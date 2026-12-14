@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BookOpen,
   Briefcase,
+  FileSearch,
   FileSignature,
   FileText,
   Gavel,
@@ -26,6 +27,7 @@ const NAV = [
   { to: "/drafts", label: "Drafts", icon: FileText },
   { to: "/research", label: "Research", icon: Search },
   { to: "/triad", label: "Triad", icon: Users },
+  { to: "/discovery", label: "Discovery", icon: FileSearch },
   { to: "/matters", label: "Matters", icon: Briefcase },
   { to: "/intake", label: "Intake", icon: Gavel },
   { to: "/playbook", label: "Playbook", icon: BookOpen },
@@ -67,13 +69,21 @@ export function Shell({ children }: { children: ReactNode }) {
             <span
               className={cn(
                 "flex size-9 items-center justify-center rounded-md border border-border bg-elevated transition-all duration-300",
-                holoMode && "border-cyan-400/40 bg-cyan-950/20 shadow-[0_0_10px_rgba(0,240,255,0.25)] group-hover:shadow-[0_0_18px_rgba(0,240,255,0.45)]",
+                holoMode &&
+                  "border-cyan-400/40 bg-cyan-950/20 shadow-[0_0_10px_rgba(0,240,255,0.25)] group-hover:shadow-[0_0_18px_rgba(0,240,255,0.45)]",
               )}
             >
-              <Scale className={cn("size-4 text-accent transition-colors", holoMode && "text-cyan-300")} />
+              <Scale
+                className={cn("size-4 text-accent transition-colors", holoMode && "text-cyan-300")}
+              />
             </span>
             <span className="min-w-0">
-              <span className={cn("block font-display text-lg leading-tight tracking-tight", holoMode && "holo-text")}>
+              <span
+                className={cn(
+                  "block font-display text-lg leading-tight tracking-tight",
+                  holoMode && "holo-text",
+                )}
+              >
                 NextLaw<span className={holoMode ? "text-cyan-400/60" : "text-muted"}>607</span>
               </span>
               <span
@@ -107,7 +117,12 @@ export function Shell({ children }: { children: ReactNode }) {
                       : "text-muted hover:bg-elevated hover:text-fg",
                   )}
                 >
-                  <Icon className={cn("size-4", on && holoMode && "text-cyan-300 drop-shadow-[0_0_4px_#00f0ff]")} />
+                  <Icon
+                    className={cn(
+                      "size-4",
+                      on && holoMode && "text-cyan-300 drop-shadow-[0_0_4px_#00f0ff]",
+                    )}
+                  />
                   {item.label}
                 </Link>
               );
@@ -146,7 +161,9 @@ export function Shell({ children }: { children: ReactNode }) {
             {holoMode ? <div className="holo-beam-top" /> : null}
             <div className="flex min-w-0 items-center gap-2 md:hidden">
               <Scale className={cn("size-4 shrink-0 text-accent", holoMode && "text-cyan-300")} />
-              <span className={cn("truncate font-display text-base", holoMode && "holo-text")}>NextLaw607</span>
+              <span className={cn("truncate font-display text-base", holoMode && "holo-text")}>
+                NextLaw607
+              </span>
             </div>
             <p
               className={cn(
@@ -183,7 +200,12 @@ export function Shell({ children }: { children: ReactNode }) {
           <div className="absolute inset-x-0 bottom-0 rounded-t-xl border border-border bg-surface p-4 pb-[calc(env(safe-area-inset-bottom)+4.5rem)]">
             <div className="mb-3 flex items-center justify-between">
               <p className="font-display text-lg">More</p>
-              <button type="button" className="size-11" onClick={() => setMore(false)} aria-label="Close">
+              <button
+                type="button"
+                className="size-11"
+                onClick={() => setMore(false)}
+                aria-label="Close"
+              >
                 <X className="size-4" />
               </button>
             </div>
