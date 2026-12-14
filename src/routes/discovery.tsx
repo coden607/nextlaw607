@@ -1,0 +1,593 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { AlertTriangle, FileSearch, FileText, Trash2, Upload } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Disclaimer } from "@/components/disclaimer";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input, Label } from "@/components/ui/input";
+import {
+  createDiscoverySet,
+  deleteAllDiscoveryData,
+  deleteDiscoverySet,
+  finalizeDiscoveryFile,
+  getDiscoverySet,
+  listDiscoverySets,
+  uploadDiscoveryChunk,
+} from "@/lib/discovery/server";
+import {
+  ACCEPT_ATTR,
+  CHUNK_BYTES,
+  MAX_FILE_BYTES,
+  formatTimestamp,
+  kindForFile,
+  type DiscoveryFileRow,
+  type DiscoveryFileText,
+  type DiscoverySetSummary,
+} from "@/lib/discovery/types";
+import { chunkCountForSize } from "@/lib/discovery/chunk";
+import { useCounsel } from "@/lib/store";
+import { cn } from "@/lib/cn";
+
+export const Route = createFileRoute("/discovery")({ component: Discovery });
+
+type QueueItem = {
+  id: string;
+  name: string;
+  sizeBytes: number;
+  uploadedChunks: number;
+  totalChunks: number;
+  status: "queued" | "uploading" | "processing" | "done" | "error";
+  error?: string;
+};
+
+type SetDetail = {
+  set: { id: string; matterId: string | null; title: string; createdAt: string };
+  files: DiscoveryFileRow[];
+  texts: Record<string, DiscoveryFileText>;
+};
+
+function arrayBufferToBase64(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  let binary = "";
+  const step = 0x8000;
+  for (let i = 0; i < bytes.length; i += step) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + step));
+  }
+  return btoa(binary);
+}
+
+function formatBytes(n: number): string {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MB`;
+}
+
+function statusTone(status: DiscoveryFileRow["status"]) {
+  switch (status) {
+    case "ready":
+      return "ok" as const;
+    case "failed":
+      return "danger" as const;
+    case "transcription_unavailable":
+      return "warn" as const;
+    default:
+      return "accent" as const;
+  }
+}
+
+function statusLabel(status: DiscoveryFileRow["status"]) {
+  switch (status) {
+    case "uploading":
+      return "Uploading";
+    case "processing":
+      return "Processing";
+    case "ready":
+      return "Ready";
+    case "failed":
+      return "Failed";
+    case "transcription_unavailable":
+      return "Transcript unavailable";
+  }
+}
+
+function Discovery() {
+  const matters = useCounsel((s) => s.matters);
+  const holoMode = useCounsel((s) => s.holoMode);
+  const [sets, setSets] = useState<DiscoverySetSummary[]>([]);
+  const [activeSetId, setActiveSetId] = useState<string | null>(null);
+  const [detail, setDetail] = useState<SetDetail | null>(null);
+  const [title, setTitle] = useState("");
+  const [matterId, setMatterId] = useState("");
+  const [queue, setQueue] = useState<QueueItem[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [openFileId, setOpenFileId] = useState<string | null>(null);
+  const [confirmDeleteSet, setConfirmDeleteSet] = useState(false);
+  const [confirmDeleteAll, setConfirmDeleteAll] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  async function refreshSets(selectId?: string) {
+    const list = await listDiscoverySets();
+    setSets(list);
+    const id = selectId ?? activeSetId;
+    if (id) {
+      const d = await getDiscoverySet({ data: { setId: id } });
+      setDetail(d);
+    }
+  }
+
+  useEffect(() => {
+    refreshSets().catch((e) =>
+      setError(e instanceof Error ? e.message : "Could not load discovery sets."),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function createSet() {
+    const name = title.trim();
+    if (!name) {
+      setError("Give the discovery set a name first.");
+      return;
+    }
+    setError(null);
+    try {
+      const created = await createDiscoverySet({
+        data: { title: name, matterId: matterId || null },
+      });
+      setTitle("");
+      setActiveSetId(created.id);
+      setDetail({
+        set: {
+          id: created.id,
+          matterId: matterId || null,
+          title: created.title,
+          createdAt: new Date().toISOString(),
+        },
+        files: [],
+        texts: {},
+      });
+      await refreshSets(created.id);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not create the set.");
+    }
+  }
+
+  async function ensureActiveSet(): Promise<string> {
+    if (activeSetId) return activeSetId;
+    const created = await createDiscoverySet({
+      data: {
+        title: `Discovery — ${new Date().toLocaleDateString()}`,
+        matterId: matterId || null,
+      },
+    });
+    setActiveSetId(created.id);
+    await refreshSets(created.id);
+    return created.id;
+  }
+
+  async function uploadFiles(fileList: FileList | null) {
+    if (!fileList || fileList.length === 0) return;
+    setError(null);
+    setNotice(null);
+    const files = [...fileList];
+    const rejected = files.filter((f) => !kindForFile(f.name, f.type) || f.size > MAX_FILE_BYTES);
+    if (rejected.length > 0) {
+      setError(
+        `Skipped ${rejected.length} file(s): only PDF, DOCX, TXT, MP3, WAV, M4A, MP4, MOV up to ${MAX_FILE_BYTES / 1024 / 1024} MB each.`,
+      );
+    }
+    const accepted = files.filter((f) => kindForFile(f.name, f.type) && f.size <= MAX_FILE_BYTES);
+    if (accepted.length === 0) return;
+    setBusy(true);
+    let setId: string;
+    try {
+      setId = await ensureActiveSet();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not create a discovery set.");
+      setBusy(false);
+      return;
+    }
+    for (const file of accepted) {
+      const fileId = crypto.randomUUID();
+      const totalChunks = chunkCountForSize(file.size);
+      const item: QueueItem = {
+        id: fileId,
+        name: file.name,
+        sizeBytes: file.size,
+        uploadedChunks: 0,
+        totalChunks,
+        status: "queued",
+      };
+      setQueue((q) => [...q, item]);
+      try {
+        for (let index = 0; index < totalChunks; index += 1) {
+          const slice = file.slice(index * CHUNK_BYTES, (index + 1) * CHUNK_BYTES);
+          const buf = await slice.arrayBuffer();
+          await uploadDiscoveryChunk({
+            data: {
+              setId,
+              fileId,
+              name: file.name,
+              mimeType: file.type,
+              sizeBytes: file.size,
+              index,
+              totalChunks,
+              chunkBase64: arrayBufferToBase64(buf),
+            },
+          });
+          setQueue((q) =>
+            q.map((it) =>
+              it.id === fileId ? { ...it, status: "uploading", uploadedChunks: index + 1 } : it,
+            ),
+          );
+        }
+        setQueue((q) => q.map((it) => (it.id === fileId ? { ...it, status: "processing" } : it)));
+        const done = await finalizeDiscoveryFile({ data: { setId, fileId } });
+        setQueue((q) =>
+          q.map((it) =>
+            it.id === fileId
+              ? {
+                  ...it,
+                  status: done.status === "ready" ? "done" : "error",
+                  error:
+                    done.status === "transcription_unavailable"
+                      ? "Transcription unavailable — the xAI key is not configured. The file was kept; no transcript was invented."
+                      : done.status === "failed"
+                        ? "Ingest failed — see the file list for detail."
+                        : undefined,
+                }
+              : it,
+          ),
+        );
+      } catch (e) {
+        setQueue((q) =>
+          q.map((it) =>
+            it.id === fileId
+              ? {
+                  ...it,
+                  status: "error",
+                  error: e instanceof Error ? e.message : "Upload failed.",
+                }
+              : it,
+          ),
+        );
+      }
+    }
+    setBusy(false);
+    await refreshSets(setId).catch(() => undefined);
+  }
+
+  async function removeSet() {
+    if (!activeSetId) return;
+    if (!confirmDeleteSet) {
+      setConfirmDeleteSet(true);
+      return;
+    }
+    try {
+      await deleteDiscoverySet({ data: { setId: activeSetId } });
+      setActiveSetId(null);
+      setDetail(null);
+      setConfirmDeleteSet(false);
+      setNotice("Discovery set deleted — files, text and transcripts are gone.");
+      await refreshSets();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not delete the set.");
+    }
+  }
+
+  async function removeAll() {
+    if (!confirmDeleteAll) {
+      setConfirmDeleteAll(true);
+      return;
+    }
+    try {
+      const res = await deleteAllDiscoveryData();
+      setActiveSetId(null);
+      setDetail(null);
+      setConfirmDeleteAll(false);
+      setNotice(
+        `Deleted ${res.deletedSets} discovery set(s) — all uploaded discovery data is gone.`,
+      );
+      await refreshSets();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not delete discovery data.");
+    }
+  }
+
+  const activeSet = sets.find((s) => s.id === activeSetId) ?? null;
+
+  return (
+    <div className="mx-auto flex max-w-6xl flex-col gap-6 pb-16">
+      <section>
+        <Badge tone={holoMode ? "holo" : "accent"}>
+          <FileSearch className="mr-1 size-3" /> Discovery
+        </Badge>
+        <h1 className="mt-3 font-display text-3xl leading-tight tracking-tight md:text-4xl">
+          Upload the whole discovery. Find the contradictions.
+        </h1>
+        <p className="mt-3 max-w-2xl text-sm leading-normal text-muted">
+          Upload documents, audio and video — one file or a whole batch. Text is extracted from
+          documents; audio and video are transcribed. Analysis (coming in the next step) compares
+          everything together and flags conflicting dates, times, names, locations and statements,
+          with exact sources. Findings are leads for a human — ideally a lawyer — to verify, never
+          conclusions.
+        </p>
+        <div className="mt-4">
+          <Disclaimer />
+        </div>
+      </section>
+
+      <section
+        className={cn("rounded-xl border border-border bg-surface p-5", holoMode && "holo-card")}
+      >
+        <h2 className="font-display text-lg">What is stored, and where</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-normal text-muted">
+          <li>
+            <strong className="text-fg">Original file bytes are never kept.</strong> During upload,
+            file pieces sit briefly in the app database and are deleted as soon as text is extracted
+            or transcribed — or after 24 hours if an upload is abandoned.
+          </li>
+          <li>
+            <strong className="text-fg">What stays:</strong> the extracted text or transcript, plus
+            file names and sizes — in this app&apos;s own database, under your signed-in account
+            only. Nothing is shared with another user, and nothing is used for training.
+          </li>
+          <li>
+            <strong className="text-fg">Transcription and analysis</strong> send text to the xAI
+            service this app already uses (the same key as the triad). If that key is not
+            configured, transcription honestly reports itself unavailable instead of inventing a
+            transcript.
+          </li>
+          <li>
+            Delete any set, or everything, below — deletion removes the files, text and transcripts
+            from the database.
+          </li>
+        </ul>
+      </section>
+
+      {error && (
+        <p
+          role="alert"
+          className="rounded-lg border border-danger bg-surface px-4 py-3 text-sm text-danger"
+        >
+          {error}
+        </p>
+      )}
+      {notice && (
+        <p className="rounded-lg border border-ok bg-surface px-4 py-3 text-sm text-ok">{notice}</p>
+      )}
+
+      <section className="grid gap-6 lg:grid-cols-[0.9fr_1.4fr]">
+        <div className="flex flex-col gap-4">
+          <article className="rounded-xl border border-border bg-surface p-5">
+            <h2 className="font-display text-lg">New discovery set</h2>
+            <div className="mt-3 flex flex-col gap-3">
+              <div>
+                <Label htmlFor="dsc-title">Set name</Label>
+                <Input
+                  id="dsc-title"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g. People v. Rivera — discovery"
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor="dsc-matter">Matter (optional)</Label>
+                <select
+                  id="dsc-matter"
+                  value={matterId}
+                  onChange={(e) => setMatterId(e.target.value)}
+                  className="mt-1 h-11 w-full rounded-md border border-border bg-elevated px-3 text-sm text-fg outline-none focus:border-accent"
+                >
+                  <option value="">No matter — discovery only</option>
+                  {matters.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.caption}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <Button onClick={() => void createSet()} disabled={!title.trim()}>
+                Create set
+              </Button>
+            </div>
+          </article>
+
+          <article className="rounded-xl border border-border bg-surface p-5">
+            <h2 className="font-display text-lg">Your discovery sets</h2>
+            {sets.length === 0 ? (
+              <p className="mt-2 text-sm text-muted">
+                No discovery uploaded yet. Create a set and upload files, or just pick files below —
+                a set is created for you.
+              </p>
+            ) : (
+              <ul className="mt-2 divide-y divide-border">
+                {sets.map((s) => (
+                  <li key={s.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveSetId(s.id);
+                        setConfirmDeleteSet(false);
+                        void refreshSets(s.id);
+                      }}
+                      className={cn(
+                        "flex w-full items-center justify-between gap-3 py-3 text-left",
+                        s.id === activeSetId && "text-accent",
+                      )}
+                    >
+                      <span>
+                        <span className="block text-sm text-fg">{s.title}</span>
+                        <span className="block text-xs text-subtle">
+                          {s.fileCount} file(s) · {s.readyCount} ready
+                          {s.failedCount > 0 ? ` · ${s.failedCount} need attention` : ""}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Button variant="danger" size="sm" className="mt-3" onClick={() => void removeAll()}>
+              <Trash2 className="size-4" />
+              {confirmDeleteAll
+                ? "Click again to delete ALL discovery data"
+                : "Delete all my discovery data"}
+            </Button>
+          </article>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <article className="rounded-xl border border-border bg-surface p-5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-display text-lg">{activeSet ? activeSet.title : "Upload"}</h2>
+              {activeSet && (
+                <Button variant="danger" size="sm" onClick={() => void removeSet()}>
+                  <Trash2 className="size-4" />
+                  {confirmDeleteSet ? "Click again to delete this set" : "Delete set"}
+                </Button>
+              )}
+            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              accept={ACCEPT_ATTR}
+              className="hidden"
+              onChange={(e) => {
+                void uploadFiles(e.target.files);
+                e.target.value = "";
+              }}
+            />
+            <Button
+              className="mt-3 w-full"
+              disabled={busy}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <Upload className="size-4" />
+              {busy ? "Uploading…" : "Choose files — PDF, DOCX, TXT, MP3, WAV, M4A, MP4, MOV"}
+            </Button>
+            <p className="mt-2 text-xs leading-normal text-subtle">
+              Large files upload in 1.5&nbsp;MB pieces with progress below. Per-file limit{" "}
+              {MAX_FILE_BYTES / 1024 / 1024}&nbsp;MB. Very large video may take a while to
+              transcribe — leave the page open until the file shows Ready.
+            </p>
+
+            {queue.length > 0 && (
+              <ul className="mt-4 flex flex-col gap-3">
+                {queue.map((item) => (
+                  <li key={item.id} className="rounded-lg border border-border bg-elevated p-3">
+                    <div className="flex items-center justify-between gap-2 text-sm">
+                      <span className="truncate text-fg">{item.name}</span>
+                      <span className="shrink-0 text-xs text-subtle">
+                        {formatBytes(item.sizeBytes)} · {item.uploadedChunks}/{item.totalChunks}{" "}
+                        pieces
+                      </span>
+                    </div>
+                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-border">
+                      <div
+                        className={cn(
+                          "h-full rounded-full transition-all",
+                          item.status === "error" ? "bg-danger" : "bg-accent",
+                        )}
+                        style={{
+                          width: `${Math.round((item.uploadedChunks / Math.max(item.totalChunks, 1)) * 100)}%`,
+                        }}
+                      />
+                    </div>
+                    <p className="mt-1 text-xs text-muted">
+                      {item.status === "done" && "Ready — text extracted / transcribed."}
+                      {item.status === "processing" && "Extracting text / transcribing…"}
+                      {item.status === "uploading" && "Uploading…"}
+                      {item.status === "queued" && "Queued…"}
+                      {item.status === "error" && (item.error ?? "Failed.")}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </article>
+
+          {detail && (
+            <article className="rounded-xl border border-border bg-surface p-5">
+              <h2 className="font-display text-lg">Files in this set</h2>
+              {detail.files.length === 0 ? (
+                <p className="mt-2 text-sm text-muted">No files yet — upload above.</p>
+              ) : (
+                <ul className="mt-3 flex flex-col gap-3">
+                  {detail.files.map((file) => {
+                    const text = detail.texts[file.id];
+                    const open = openFileId === file.id;
+                    return (
+                      <li key={file.id} className="rounded-lg border border-border bg-elevated">
+                        <button
+                          type="button"
+                          onClick={() => setOpenFileId(open ? null : file.id)}
+                          className="flex w-full items-center justify-between gap-3 p-3 text-left"
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            <FileText className="size-4 shrink-0 text-muted" />
+                            <span className="truncate text-sm text-fg">{file.name}</span>
+                          </span>
+                          <span className="flex shrink-0 items-center gap-2">
+                            <span className="text-xs text-subtle">
+                              {formatBytes(file.sizeBytes)}
+                            </span>
+                            <Badge tone={statusTone(file.status)}>{statusLabel(file.status)}</Badge>
+                          </span>
+                        </button>
+                        {file.error && (
+                          <p className="flex items-start gap-2 px-3 pb-2 text-xs leading-normal text-warn">
+                            <AlertTriangle className="mt-0.5 size-3 shrink-0" />
+                            {file.error}
+                          </p>
+                        )}
+                        {open && text && (
+                          <div className="border-t border-border p-3">
+                            <p className="text-xs text-subtle">
+                              {text.source === "transcribed"
+                                ? "Transcript — check it against the recording; automated transcription can mishear names and numbers."
+                                : "Extracted text — check it against the original document."}
+                            </p>
+                            <ol className="mt-2 flex flex-col gap-2">
+                              {text.segments.map((seg, i) => (
+                                <li key={i} className="text-sm leading-normal">
+                                  <span className="mr-2 font-mono text-xs text-accent">
+                                    {seg.page != null
+                                      ? `p. ${seg.page}`
+                                      : formatTimestamp(seg.start)}
+                                  </span>
+                                  <span className="text-fg">{seg.text}</span>
+                                </li>
+                              ))}
+                            </ol>
+                            {text.segments.length === 0 && (
+                              <pre className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap text-sm leading-normal text-fg">
+                                {text.content}
+                              </pre>
+                            )}
+                          </div>
+                        )}
+                        {open && !text && (
+                          <p className="border-t border-border p-3 text-sm text-muted">
+                            No text yet for this file.
+                          </p>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              <p className="mt-4 text-xs leading-normal text-subtle">
+                Cross-file contradiction analysis, timeline and report export land with the next
+                step of this feature.
+              </p>
+            </article>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}

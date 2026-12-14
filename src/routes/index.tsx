@@ -48,6 +48,10 @@ function Deck() {
       void navigate({ to: "/triad" });
       return;
     }
+    if (lower.startsWith("discovery")) {
+      void navigate({ to: "/discovery" });
+      return;
+    }
     void navigate({ to: "/research", search: { q } });
   }
 
@@ -56,11 +60,19 @@ function Deck() {
       <section className="grid gap-8 lg:grid-cols-[1.4fr_0.9fr] lg:items-end">
         <div>
           <Badge tone={holoMode ? "holo" : "accent"}>Zero-hallucination mandate</Badge>
-          <h1 className={cn("mt-4 font-display text-4xl leading-tight tracking-tight md:text-5xl", holoMode && "holo-flicker")}>
+          <h1
+            className={cn(
+              "mt-4 font-display text-4xl leading-tight tracking-tight md:text-5xl",
+              holoMode && "holo-flicker",
+            )}
+          >
             New York criminal law, verified before it speaks.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-normal text-muted">
-            NextLaw607 centers New York criminal law and criminal procedure: CPL and Penal Law, suppression, discovery, speedy trial, pleas, sentencing, preservation, appeals, and post-conviction work. Intersecting law remains available when it materially affects the criminal matter or remedy.
+            NextLaw607 centers New York criminal law and criminal procedure: CPL and Penal Law,
+            suppression, discovery, speedy trial, pleas, sentencing, preservation, appeals, and
+            post-conviction work. Intersecting law remains available when it materially affects the
+            criminal matter or remedy.
           </p>
         </div>
         <Disclaimer />
@@ -88,7 +100,10 @@ function Deck() {
           value={cmd}
           onChange={(e) => setCmd(e.target.value)}
           placeholder="research CPL 30.30 · draft suppression motion · cite CPL 245 · triad"
-          className={cn("border-0 bg-transparent font-mono", holoMode && "placeholder:text-cyan-400/40 text-cyan-100")}
+          className={cn(
+            "border-0 bg-transparent font-mono",
+            holoMode && "placeholder:text-cyan-400/40 text-cyan-100",
+          )}
           aria-label="Counsel command"
         />
         <Button type="submit" variant={holoMode ? "holo" : "primary"} className="shrink-0">
@@ -126,7 +141,12 @@ function Deck() {
             )}
           >
             <Badge tone={a.tone}>{a.role}</Badge>
-            <a.icon className={cn("mt-4 size-5 text-fg", holoMode && "text-cyan-300 drop-shadow-[0_0_6px_#00f0ff]")} />
+            <a.icon
+              className={cn(
+                "mt-4 size-5 text-fg",
+                holoMode && "text-cyan-300 drop-shadow-[0_0_6px_#00f0ff]",
+              )}
+            />
             <p className="mt-3 text-sm leading-normal text-muted">{a.copy}</p>
           </article>
         ))}
@@ -179,14 +199,17 @@ function Deck() {
             <h2 className="font-display text-xl">Authority of the day</h2>
             {holoMode ? <Badge tone="holo">Verified NY</Badge> : null}
           </div>
-          <p className={cn("mt-3 font-display text-lg leading-snug", holoMode && "text-cyan-100")}>{authority.name}</p>
+          <p className={cn("mt-3 font-display text-lg leading-snug", holoMode && "text-cyan-100")}>
+            {authority.name}
+          </p>
           <p className="mt-1 font-mono text-xs text-muted">{authority.bluebook}</p>
           <p className="mt-3 text-sm leading-normal text-muted">{authority.holding}</p>
           <a
             href={authority.officialUrl}
             className={cn(
               "mt-4 inline-flex h-11 items-center text-sm text-accent underline-offset-4 hover:underline",
-              holoMode && "text-cyan-300 hover:text-cyan-200 drop-shadow-[0_0_6px_rgba(0,240,255,0.4)]",
+              holoMode &&
+                "text-cyan-300 hover:text-cyan-200 drop-shadow-[0_0_6px_rgba(0,240,255,0.4)]",
             )}
             target="_blank"
             rel="noreferrer"
@@ -199,7 +222,12 @@ function Deck() {
       <section>
         <div className="flex items-end justify-between gap-3">
           <h2 className="font-display text-xl">Instrument desk</h2>
-          <p className={cn("font-mono text-[11px] uppercase tracking-wider text-subtle", holoMode && "text-cyan-400/60")}>
+          <p
+            className={cn(
+              "font-mono text-[11px] uppercase tracking-wider text-subtle",
+              holoMode && "text-cyan-400/60",
+            )}
+          >
             {CRIMINAL_STATUTES.length} statutes · {CRIMINAL_CASES.length} criminal-law cases
           </p>
         </div>
@@ -211,10 +239,18 @@ function Deck() {
               onClick={() => navigate({ to: "/draft", search: { template: t.id } })}
               className={cn(
                 "rounded-xl border border-border bg-surface p-4 text-left transition-all duration-[var(--motion-quick)] hover:bg-elevated",
-                holoMode && "border-cyan-500/20 hover:border-cyan-400/50 hover:shadow-[0_0_15px_rgba(0,240,255,0.15)]",
+                holoMode &&
+                  "border-cyan-500/20 hover:border-cyan-400/50 hover:shadow-[0_0_15px_rgba(0,240,255,0.15)]",
               )}
             >
-              <p className={cn("text-sm font-medium text-fg", holoMode && "group-hover:text-cyan-200")}>{t.name}</p>
+              <p
+                className={cn(
+                  "text-sm font-medium text-fg",
+                  holoMode && "group-hover:text-cyan-200",
+                )}
+              >
+                {t.name}
+              </p>
               <p className="mt-2 text-xs leading-normal text-muted">{t.summary}</p>
             </button>
           ))}
@@ -228,12 +264,17 @@ function Deck() {
             holoMode && "holo-card holo-corner-brackets",
           )}
         >
-          <Badge tone={latest.criticScore && latest.criticScore >= 85 ? (holoMode ? "holo" : "ok") : "warn"}>
+          <Badge
+            tone={
+              latest.criticScore && latest.criticScore >= 85 ? (holoMode ? "holo" : "ok") : "warn"
+            }
+          >
             Last triad {latest.criticScore ?? "—"}
           </Badge>
           <p className={cn("mt-3 font-display text-lg", holoMode && "holo-text")}>{latest.title}</p>
           <p className="mt-1 text-sm text-muted">
-            {new Date(latest.createdAt).toLocaleString()} · {latest.criticNotes[0] ?? "Awaiting critique"}
+            {new Date(latest.createdAt).toLocaleString()} ·{" "}
+            {latest.criticNotes[0] ?? "Awaiting critique"}
           </p>
         </article>
       ) : null}
