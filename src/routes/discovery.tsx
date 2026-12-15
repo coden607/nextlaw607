@@ -405,9 +405,7 @@ function Discovery() {
         <h2 className="font-display text-lg">What is stored, and where</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-normal text-muted">
           <li>
-            <strong className="text-fg">Original file bytes are never kept.</strong> During upload,
-            file pieces sit briefly in the app database and are deleted as soon as text is extracted
-            or transcribed — or after 24 hours if an upload is abandoned.
+            <strong className="text-fg">Original file bytes are temporary.</strong> Upload chunks are staged in the app database while processing and deleted after successful extraction/transcription. Failed or abandoned staging is purged by best-effort cleanup after 24 hours when discovery sets are listed; this is not a guaranteed timed deletion.
           </li>
           <li>
             <strong className="text-fg">What stays:</strong> extracted text or transcripts, file names and sizes are stored in this app&apos;s database under your signed-in account. The app scopes records to your account; provider processing is separate.
