@@ -141,6 +141,7 @@ export const startDiscoveryAudit = createServerFn({ method: "POST" })
       skippedFiles: files.filter((f) => !work.some((w) => w.fileId === f.id)).map((f) => ({ fileId: f.id, fileName: f.name, status: f.status })),
       totalChunks: work.reduce((sum, item) => sum + item.chunkCount, 0),
       aiAvailable: aiEnabled,
+      aiConfigured: Boolean(process.env.XAI_API_KEY?.trim()),
     };
   });
 
@@ -252,7 +253,7 @@ export const completeDiscoveryAudit = createServerFn({ method: "POST" })
     }));
     const processed = Number(analysis.processed_chunks);
     const aiChunks = Number(analysis.ai_chunks);
-    const aiExtraction = aiChunks === 0 ? "unavailable" : processed >= expectedTotal && aiChunks === processed ? "complete" : "partial";
+    const aiExtraction = !analysis.ai_enabled ? "not_enabled" : aiChunks === 0 ? "unavailable" : processed >= expectedTotal && aiChunks === processed ? "complete" : "partial";
     const report = buildAuditReport({
       files,
       claims,
