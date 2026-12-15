@@ -109,6 +109,7 @@ function Discovery() {
   const [auditBusy, setAuditBusy] = useState(false);
   const [auditProgress, setAuditProgress] = useState({ done: 0, total: 0 });
   const [auditError, setAuditError] = useState<string | null>(null);
+  const [providerConsent, setProviderConsent] = useState(false);
   const [openFileId, setOpenFileId] = useState<string | null>(null);
   const [confirmDeleteSet, setConfirmDeleteSet] = useState(false);
   const [confirmDeleteAll, setConfirmDeleteAll] = useState(false);
@@ -190,6 +191,10 @@ function Discovery() {
     }
     const accepted = files.filter((f) => kindForFile(f.name, f.type) && f.size <= MAX_FILE_BYTES);
     if (accepted.length === 0) return;
+    if (accepted.some((file) => kindForFile(file.name, file.type) !== "document") && !providerConsent) {
+      setError("Before uploading audio/video, confirm that you are authorized to send the media to the configured xAI transcription service.");
+      return;
+    }
     const existingBytes = activeSetId && detail?.set.id === activeSetId
       ? detail.files.reduce((sum, file) => sum + file.sizeBytes, 0)
       : 0;
@@ -280,6 +285,10 @@ function Discovery() {
 
   async function runAudit() {
     if (!activeSetId) return;
+    if (!providerConsent) {
+      setAuditError("Confirm that you are authorized to send extracted discovery text to the configured xAI analysis service before running the AI audit.");
+      return;
+    }
     setAuditBusy(true);
     setAudit(null);
     setAuditError(null);
@@ -403,9 +412,7 @@ function Discovery() {
             or transcribed — or after 24 hours if an upload is abandoned.
           </li>
           <li>
-            <strong className="text-fg">What stays:</strong> the extracted text or transcript, plus
-            file names and sizes — in this app&apos;s own database, under your signed-in account
-            only. Nothing is shared with another user, and nothing is used for training.
+            <strong className="text-fg">What stays:</strong> extracted text or transcripts, file names and sizes are stored in this app&apos;s database under your signed-in account. The app scopes records to your account; provider processing is separate.
           </li>
           <li>
             <strong className="text-fg">Transcription and analysis</strong> send text to the xAI
@@ -418,6 +425,17 @@ function Discovery() {
             from the database.
           </li>
         </ul>
+        <label className="mt-4 flex items-start gap-2 text-xs leading-normal text-muted">
+          <input
+            type="checkbox"
+            checked={providerConsent}
+            onChange={(event) => setProviderConsent(event.target.checked)}
+            className="mt-0.5"
+          />
+          <span>
+            I am authorized to send this discovery material to the configured xAI service for audio/video transcription and AI claim extraction. I understand that this is external provider processing, separate from storage in my NextLaw607 account.
+          </span>
+        </label>
       </section>
 
       {error && (
