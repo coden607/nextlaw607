@@ -41,6 +41,7 @@ export type AuditIssue = {
   whyFlagged: string;
   reviewSteps: string[];
   matchingFiles: Array<{ fileId: string; fileName: string }>;
+  triggered: boolean;
   authorityStatus: "PENDING VERIFICATION";
 };
 
@@ -307,17 +308,20 @@ const ISSUE_RULES: Array<Omit<AuditIssue, "matchingFiles"> & { pattern: RegExp }
 ];
 
 export function spotLegalIssueLeads(files: AuditSourceFile[]): AuditIssue[] {
-  const issues: AuditIssue[] = [];
-  for (const rule of ISSUE_RULES) {
+  return ISSUE_RULES.map((rule) => {
     const matchingFiles = files
       .filter((file) => rule.pattern.test(`${file.name}\n${file.text ?? ""}`))
       .map((file) => ({ fileId: file.id, fileName: file.name }));
-    if (matchingFiles.length) {
-      const { pattern: _pattern, ...issue } = rule;
-      issues.push({ ...issue, matchingFiles });
-    }
-  }
-  return issues;
+    const { pattern: _pattern, ...issue } = rule;
+    return {
+      ...issue,
+      matchingFiles,
+      triggered: matchingFiles.length > 0,
+      whyFlagged: matchingFiles.length
+        ? issue.whyFlagged
+        : `Baseline review category: no keyword match was found in extracted text. Manually inspect the complete record; absence of a keyword is not proof that the issue is absent.`,
+    };
+  });
 }
 
 export function buildAuditReport(input: {
