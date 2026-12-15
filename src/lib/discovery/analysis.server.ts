@@ -179,11 +179,18 @@ export const analyzeDiscoveryChunk = createServerFn({ method: "POST" })
           value = excluded.value, quote = excluded.quote, locator = excluded.locator,
           confidence = excluded.confidence`;
     }
-    await sql`update discovery_analyses
-      set processed_chunks = processed_chunks + 1,
-          ai_chunks = ai_chunks + ${raw ? 1 : 0},
-          updated_at = now()
-      where id = ${data.analysisId} and user_id = ${context.userId}`;
+    const recorded = await sql<{ analysis_id: string }>`insert into discovery_analysis_chunks
+      (analysis_id, file_id, chunk_index, ai_available)
+      values (${data.analysisId}, ${file.id}, ${chunk.index}, ${Boolean(raw)})
+      on conflict (analysis_id, file_id, chunk_index) do nothing
+      returning analysis_id`;
+    if (recorded.length > 0) {
+      await sql`update discovery_analyses
+        set processed_chunks = processed_chunks + 1,
+            ai_chunks = ai_chunks + ${raw ? 1 : 0},
+            updated_at = now()
+        where id = ${data.analysisId} and user_id = ${context.userId}`;
+    }
     return { processed: true, claimCount: claims.length, aiAvailable: Boolean(raw) };
   });
 
