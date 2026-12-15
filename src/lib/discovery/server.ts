@@ -240,7 +240,7 @@ export const uploadDiscoveryChunk = createServerFn({ method: "POST" })
 
 export const finalizeDiscoveryFile = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
-  .validator((input: { setId: string; fileId: string }) => input)
+  .validator((input: { setId: string; fileId: string; allowExternalAI?: boolean }) => input)
   .handler(async ({ context, data }) => {
     const set = await requireOwnedSet(context.userId, data.setId);
     const sql = await getSql();
@@ -304,6 +304,14 @@ export const finalizeDiscoveryFile = createServerFn({ method: "POST" })
         await storeText(extracted.content, extracted.segments, "extracted");
         await purgeChunks();
         return await finish("ready", null);
+      }
+      // Audio/video must not leave the app unless the user explicitly opted in.
+      if (data.allowExternalAI !== true) {
+        await purgeChunks();
+        return await finish(
+          "transcription_unavailable",
+          "External transcription was not authorized. The original upload was discarded; select the provider-processing consent and upload the media again if transcription is needed.",
+        );
       }
       // Audio / video: transcribe the audio track via Grok STT.
       const result = await transcribeWithGrok(bytes, file.name, file.mime_type);

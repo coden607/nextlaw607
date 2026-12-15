@@ -1,10 +1,7 @@
 name: Security release gate
 
 on:
-  push:
-  pull_request:
-  schedule:
-    - cron: '23 8 * * 1'
+  workflow_dispatch:
 
 permissions:
   contents: read

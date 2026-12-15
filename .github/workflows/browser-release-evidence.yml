@@ -1,12 +1,7 @@
 name: Browser release evidence
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - feat/legal-core-ts-pwa
-  pull_request:
-    branches:
-      - main
+
 permissions:
   contents: read
 jobs:

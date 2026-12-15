@@ -18,6 +18,7 @@ import {
   ACCEPT_ATTR,
   CHUNK_BYTES,
   MAX_FILE_BYTES,
+  MAX_SET_BYTES,
   formatTimestamp,
   kindForFile,
   type DiscoveryFileRow,
@@ -25,6 +26,8 @@ import {
   type DiscoverySetSummary,
 } from "@/lib/discovery/types";
 import { chunkCountForSize } from "@/lib/discovery/chunk";
+import { analyzeDiscoveryChunk, completeDiscoveryAudit, startDiscoveryAudit } from "@/lib/discovery/analysis";
+import type { AuditReport } from "@/lib/discovery/audit";
 import { useCounsel } from "@/lib/store";
 import { cn } from "@/lib/cn";
 
@@ -102,10 +105,16 @@ function Discovery() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [audit, setAudit] = useState<AuditReport | null>(null);
+  const [auditBusy, setAuditBusy] = useState(false);
+  const [auditProgress, setAuditProgress] = useState({ done: 0, total: 0 });
+  const [auditError, setAuditError] = useState<string | null>(null);
+  const [providerConsent, setProviderConsent] = useState(false);
   const [openFileId, setOpenFileId] = useState<string | null>(null);
   const [confirmDeleteSet, setConfirmDeleteSet] = useState(false);
   const [confirmDeleteAll, setConfirmDeleteAll] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const folderInputRef = useRef<HTMLInputElement>(null);
 
   async function refreshSets(selectId?: string) {
     const list = await listDiscoverySets();
@@ -118,6 +127,8 @@ function Discovery() {
   }
 
   useEffect(() => {
+    folderInputRef.current?.setAttribute("webkitdirectory", "");
+    folderInputRef.current?.setAttribute("directory", "");
     refreshSets().catch((e) =>
       setError(e instanceof Error ? e.message : "Could not load discovery sets."),
     );
@@ -170,6 +181,7 @@ function Discovery() {
     if (!fileList || fileList.length === 0) return;
     setError(null);
     setNotice(null);
+    setAudit(null);
     const files = [...fileList];
     const rejected = files.filter((f) => !kindForFile(f.name, f.type) || f.size > MAX_FILE_BYTES);
     if (rejected.length > 0) {
@@ -179,6 +191,18 @@ function Discovery() {
     }
     const accepted = files.filter((f) => kindForFile(f.name, f.type) && f.size <= MAX_FILE_BYTES);
     if (accepted.length === 0) return;
+    if (accepted.some((file) => kindForFile(file.name, file.type) !== "document") && !providerConsent) {
+      setError("Before uploading audio/video, confirm that you are authorized to send the media to the configured xAI transcription service.");
+      return;
+    }
+    const existingBytes = activeSetId && detail?.set.id === activeSetId
+      ? detail.files.reduce((sum, file) => sum + file.sizeBytes, 0)
+      : 0;
+    const requestedBytes = accepted.reduce((sum, file) => sum + file.size, 0);
+    if (existingBytes + requestedBytes > MAX_SET_BYTES) {
+      setError(`This discovery set is limited to ${MAX_SET_BYTES / 1024 / 1024 / 1024} GB. Split the folder into smaller batches or create another set before uploading.`);
+      return;
+    }
     setBusy(true);
     let setId: string;
     try {
@@ -189,11 +213,12 @@ function Discovery() {
       return;
     }
     for (const file of accepted) {
+      const fileName = (file as File & { webkitRelativePath?: string }).webkitRelativePath || file.name;
       const fileId = crypto.randomUUID();
       const totalChunks = chunkCountForSize(file.size);
       const item: QueueItem = {
         id: fileId,
-        name: file.name,
+        name: fileName,
         sizeBytes: file.size,
         uploadedChunks: 0,
         totalChunks,
@@ -208,7 +233,7 @@ function Discovery() {
             data: {
               setId,
               fileId,
-              name: file.name,
+              name: fileName,
               mimeType: file.type,
               sizeBytes: file.size,
               index,
@@ -223,7 +248,7 @@ function Discovery() {
           );
         }
         setQueue((q) => q.map((it) => (it.id === fileId ? { ...it, status: "processing" } : it)));
-        const done = await finalizeDiscoveryFile({ data: { setId, fileId } });
+        const done = await finalizeDiscoveryFile({ data: { setId, fileId, allowExternalAI: providerConsent } });
         setQueue((q) =>
           q.map((it) =>
             it.id === fileId
@@ -258,6 +283,60 @@ function Discovery() {
     await refreshSets(setId).catch(() => undefined);
   }
 
+  async function runAudit() {
+    if (!activeSetId) return;
+    setAuditBusy(true);
+    setAudit(null);
+    setAuditError(null);
+    setAuditProgress({ done: 0, total: 0 });
+    let failedChunks = 0;
+    try {
+      const started = await startDiscoveryAudit({ data: { setId: activeSetId, allowExternalAI: providerConsent } });
+      setAuditProgress({ done: 0, total: started.totalChunks });
+      for (const item of started.work) {
+        for (let chunkIndex = 0; chunkIndex < item.chunkCount; chunkIndex += 1) {
+          try {
+            await analyzeDiscoveryChunk({
+              data: { setId: activeSetId, analysisId: started.analysisId, fileId: item.fileId, chunkIndex },
+            });
+          } catch (e) {
+            failedChunks += 1;
+            setAuditError(e instanceof Error ? e.message : "One analysis chunk failed.");
+          }
+          setAuditProgress((p) => ({ ...p, done: p.done + 1 }));
+        }
+      }
+      const completed = await completeDiscoveryAudit({
+        data: { setId: activeSetId, analysisId: started.analysisId, totalChunks: started.totalChunks },
+      });
+      setAudit(completed.report);
+      setNotice(
+        failedChunks > 0
+          ? `Audit finished partially: ${failedChunks} chunk(s) need retry. Review the gaps and rerun after resolving the issue.`
+          : started.aiAvailable
+            ? "Evidence audit completed. Review every candidate against the original record."
+            : started.aiConfigured
+              ? "Deterministic audit completed. AI claim extraction was disabled because external-provider consent was not given."
+              : "Deterministic audit completed. AI claim extraction is unavailable because XAI_API_KEY is not configured.",
+      );
+    } catch (e) {
+      setAuditError(e instanceof Error ? e.message : "Could not complete the discovery audit.");
+    } finally {
+      setAuditBusy(false);
+    }
+  }
+
+  function downloadAuditReport() {
+    if (!audit) return;
+    const blob = new Blob([JSON.stringify(audit, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "nextlaw607-discovery-audit.json";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
   async function removeSet() {
     if (!activeSetId) return;
     if (!confirmDeleteSet) {
@@ -268,6 +347,7 @@ function Discovery() {
       await deleteDiscoverySet({ data: { setId: activeSetId } });
       setActiveSetId(null);
       setDetail(null);
+      setAudit(null);
       setConfirmDeleteSet(false);
       setNotice("Discovery set deleted — files, text and transcripts are gone.");
       await refreshSets();
@@ -285,6 +365,7 @@ function Discovery() {
       const res = await deleteAllDiscoveryData();
       setActiveSetId(null);
       setDetail(null);
+      setAudit(null);
       setConfirmDeleteAll(false);
       setNotice(
         `Deleted ${res.deletedSets} discovery set(s) — all uploaded discovery data is gone.`,
@@ -324,14 +405,10 @@ function Discovery() {
         <h2 className="font-display text-lg">What is stored, and where</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-normal text-muted">
           <li>
-            <strong className="text-fg">Original file bytes are never kept.</strong> During upload,
-            file pieces sit briefly in the app database and are deleted as soon as text is extracted
-            or transcribed — or after 24 hours if an upload is abandoned.
+            <strong className="text-fg">Original file bytes are temporary.</strong> Upload chunks are staged in the app database while processing and deleted after successful extraction/transcription. Failed or abandoned staging is purged by best-effort cleanup after 24 hours when discovery sets are listed; this is not a guaranteed timed deletion.
           </li>
           <li>
-            <strong className="text-fg">What stays:</strong> the extracted text or transcript, plus
-            file names and sizes — in this app&apos;s own database, under your signed-in account
-            only. Nothing is shared with another user, and nothing is used for training.
+            <strong className="text-fg">What stays:</strong> extracted text or transcripts, file names and sizes are stored in this app&apos;s database under your signed-in account. The app scopes records to your account; provider processing is separate.
           </li>
           <li>
             <strong className="text-fg">Transcription and analysis</strong> send text to the xAI
@@ -344,6 +421,17 @@ function Discovery() {
             from the database.
           </li>
         </ul>
+        <label className="mt-4 flex items-start gap-2 text-xs leading-normal text-muted">
+          <input
+            type="checkbox"
+            checked={providerConsent}
+            onChange={(event) => setProviderConsent(event.target.checked)}
+            className="mt-0.5"
+          />
+          <span>
+            I am authorized to send this discovery material to the configured xAI service for audio/video transcription and AI claim extraction. I understand that this is external provider processing, separate from storage in my NextLaw607 account.
+          </span>
+        </label>
       </section>
 
       {error && (
@@ -461,18 +549,36 @@ function Discovery() {
                 e.target.value = "";
               }}
             />
+            <input
+              ref={folderInputRef}
+              type="file"
+              multiple
+              accept={ACCEPT_ATTR}
+              className="hidden"
+              onChange={(e) => {
+                void uploadFiles(e.target.files);
+                e.target.value = "";
+              }}
+            />
             <Button
               className="mt-3 w-full"
+              disabled={busy}
+              onClick={() => folderInputRef.current?.click()}
+              variant="secondary"
+            >
+              <Upload className="size-4" />
+              Choose an entire discovery folder
+            </Button>
+            <Button
+              className="mt-2 w-full"
               disabled={busy}
               onClick={() => fileInputRef.current?.click()}
             >
               <Upload className="size-4" />
-              {busy ? "Uploading…" : "Choose files — PDF, DOCX, TXT, MP3, WAV, M4A, MP4, MOV"}
+              Choose individual files
             </Button>
             <p className="mt-2 text-xs leading-normal text-subtle">
-              Large files upload in 1.5&nbsp;MB pieces with progress below. Per-file limit{" "}
-              {MAX_FILE_BYTES / 1024 / 1024}&nbsp;MB. Very large video may take a while to
-              transcribe — leave the page open until the file shows Ready.
+              Folder uploads preserve relative paths. Files upload in 1.5&nbsp;MB pieces; the current limits are {MAX_FILE_BYTES / 1024 / 1024}&nbsp;MB per file and {MAX_SET_BYTES / 1024 / 1024 / 1024}&nbsp;GB per set. Leave this page open until processing finishes.
             </p>
 
             {queue.length > 0 && (
@@ -580,10 +686,142 @@ function Discovery() {
                   })}
                 </ul>
               )}
-              <p className="mt-4 text-xs leading-normal text-subtle">
-                Cross-file contradiction analysis, timeline and report export land with the next
-                step of this feature.
-              </p>
+              <div className="mt-5 border-t border-border pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="font-display text-base">Run evidence and defense-issue audit</h3>
+                    <p className="mt-1 max-w-xl text-xs leading-normal text-subtle">
+                      Compares extracted claims across files, builds a sourced timeline, flags procedural review leads,
+                      and identifies unreadable or missing material. Model quotations are retained only when verified
+                      against the source text.
+                    </p>
+                  </div>
+                  <Button onClick={() => void runAudit()} disabled={auditBusy || busy || detail.files.length === 0}>
+                    <FileSearch className="size-4" />
+                    {auditBusy ? "Auditing…" : "Run full audit"}
+                  </Button>
+                </div>
+                {auditBusy && (
+                  <div className="mt-3">
+                    <div className="flex justify-between text-xs text-subtle">
+                      <span>Processing source chunks</span>
+                      <span>{auditProgress.done}/{auditProgress.total}</span>
+                    </div>
+                    <div className="mt-1 h-2 overflow-hidden rounded-full bg-border">
+                      <div className="h-full rounded-full bg-accent" style={{ width: `${auditProgress.total ? Math.round(auditProgress.done / auditProgress.total * 100) : 0}%` }} />
+                    </div>
+                  </div>
+                )}
+                {auditError && <p role="alert" className="mt-3 text-xs text-warn">{auditError}</p>}
+              </div>
+              {audit && (
+                <div className="mt-5 flex flex-col gap-4 border-t border-border pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-display text-lg">Audit report</h3>
+                    <Button size="sm" variant="secondary" onClick={downloadAuditReport}>Export JSON</Button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+                    {[
+                      ["Files", audit.coverage.totalFiles],
+                      ["Readable", audit.coverage.readableFiles],
+                      ["Unresolved", audit.coverage.unreadableFiles],
+                      ["Conflict candidates", audit.contradictions.length],
+                      ["Timeline entries", audit.timeline.length],
+                      ["Legal issue leads", audit.legalIssueLeads.length],
+                      ["Claims", audit.coverage.claimCount],
+                      ["Chunks", audit.coverage.chunkCount],
+                    ].map(([label, value]) => (
+                      <div key={label} className="rounded-lg border border-border bg-elevated p-3">
+                        <div className="text-xl font-semibold text-fg">{value}</div>
+                        <div className="text-xs text-subtle">{label}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-xs text-subtle">
+                    Claim extraction: {audit.coverage.aiExtraction}. A candidate discrepancy is not proof of falsity.
+                  </p>
+                  <section>
+                    <h4 className="font-semibold text-sm">Potential contradictions</h4>
+                    {audit.contradictions.length === 0 ? (
+                      <p className="mt-1 text-sm text-muted">No cross-file contradiction candidates were generated. This is not proof that the record is consistent.</p>
+                    ) : (
+                      <ul className="mt-2 flex flex-col gap-3">
+                        {audit.contradictions.map((finding) => (
+                          <li key={finding.id} className="rounded-lg border border-border p-3">
+                            <div className="font-medium text-sm">{finding.title}</div>
+                            <p className="mt-1 text-xs text-muted">{finding.explanation}</p>
+                            <ul className="mt-2 flex flex-col gap-2">
+                              {finding.sources.map((source, index) => (
+                                <li key={`${source.fileId}-${index}`} className="text-xs">
+                                  <span className="font-semibold">{source.fileName}</span> · {source.locator} · value: {source.value}
+                                  <blockquote className="mt-1 border-l-2 border-border pl-2 text-muted">“{source.quote}”</blockquote>
+                                </li>
+                              ))}
+                            </ul>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                  <section>
+                    <h4 className="font-semibold text-sm">Full legal and procedural review checklist</h4>
+                    {audit.legalIssueLeads.length === 0 ? (
+                      <p className="mt-1 text-sm text-muted">No keyword-triggered issue leads. Manual legal review remains necessary.</p>
+                    ) : (
+                      <ul className="mt-2 flex flex-col gap-3">
+                        {audit.legalIssueLeads.map((issue) => (
+                          <li key={issue.id} className="rounded-lg border border-border p-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-medium text-sm">{issue.title}</span>
+                              <span className="text-xs text-subtle">{issue.triggered ? "Keyword hit" : "Baseline review"}</span>
+                            </div>
+                            <p className="mt-1 text-xs text-muted">{issue.category}: {issue.whyFlagged}</p>
+                            <ol className="mt-2 list-decimal pl-5 text-xs text-muted">
+                              {issue.reviewSteps.map((step) => <li key={step}>{step}</li>)}
+                            </ol>
+                            <p className="mt-2 text-xs text-subtle">{issue.triggered ? `Matched files: ${issue.matchingFiles.map((f) => f.fileName).join(", ")}` : "No keyword hit; manual review remains required."}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                  <section>
+                    <h4 className="font-semibold text-sm">Unresolved / unreadable evidence</h4>
+                    {audit.gaps.length === 0 ? <p className="mt-1 text-sm text-muted">No extraction gaps were recorded.</p> : (
+                      <ul className="mt-2 list-disc pl-5 text-xs text-muted">
+                        {audit.gaps.map((gap) => <li key={gap.fileId}>{gap.fileName} — {gap.status}: {gap.reason}</li>)}
+                      </ul>
+                    )}
+                  </section>
+                  <section>
+                    <h4 className="font-semibold text-sm">Chronology (explicit dates only)</h4>
+                    {audit.timeline.length === 0 ? <p className="mt-1 text-sm text-muted">No explicit dates were extracted.</p> : (
+                      <ol className="mt-2 max-h-80 overflow-auto flex flex-col gap-2">
+                        {audit.timeline.slice(0, 100).map((item, index) => (
+                          <li key={`${item.fileId}-${index}`} className="text-xs">
+                            <span className="font-mono text-accent">{item.date}{item.time ? ` ${item.time}` : ""}</span> · {item.fileName} · {item.locator}
+                            <blockquote className="mt-1 border-l-2 border-border pl-2 text-muted">{item.quote}</blockquote>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </section>
+                  {audit.duplicateTextGroups.length > 0 && (
+                    <section>
+                      <h4 className="font-semibold text-sm">Duplicate extracted text</h4>
+                      <ul className="mt-1 list-disc pl-5 text-xs text-muted">
+                        {audit.duplicateTextGroups.map((group, index) => <li key={index}>{group.fileNames.join(" ↔ ")}</li>)}
+                      </ul>
+                    </section>
+                  )}
+                  <section>
+                    <h4 className="font-semibold text-sm">Limitations and verification gates</h4>
+                    <ul className="mt-1 list-disc pl-5 text-xs text-muted">
+                      {audit.limitations.map((line) => <li key={line}>{line}</li>)}
+                    </ul>
+                  </section>
+                </div>
+              )}
             </article>
           )}
         </div>
