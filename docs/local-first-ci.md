@@ -18,7 +18,7 @@ The runner installs locked Node dependencies, creates an isolated Python virtual
 - npm high-severity dependency audit
 - Production Vite build
 
-After the first dependency setup, use `bash scripts/local-ci.sh` for repeat runs. Add `--docker` to include the local Docker image build. Add `--skip-audit` only when offline; record that the dependency audit was skipped.
+After the first dependency setup, use `bash scripts/local-ci.sh` for repeat runs. Add `--docker` to include the local Docker image build. Add `--skip-audit` only when offline; record that the dependency audit was skipped. To stop old queued/running workflows on the current branch, run `bash scripts/stop-queued-actions.sh` (requires GitHub CLI authentication).
 
 The script does not deploy, upload artifacts, or apply database migrations. It intentionally does not call `npm run build`, because this repository's build script also invokes the database migrator when `DATABASE_URL` is set. The local CI invokes the Vite build with `DATABASE_URL` removed.
 
@@ -43,7 +43,7 @@ Do not use this runner for untrusted pull requests or arbitrary third-party repo
 - `.github/workflows/verify.yml` is manual-only and uses the Kali runner.
 - The larger compatibility matrix in `.github/workflows/ci.yml` is retained but manual-only.
 - The secret/dependency scan in `.github/workflows/security.yml` is retained but manual-only; its weekly schedule and push/PR triggers are removed.
-- `vercel.json` disables automatic Git deployments for feature, fix, chore, docs, test and Dependabot branches. Production-branch deployments remain enabled. Manual Vercel deployments still consume deployment/build resources.
+- `vercel.json` disables automatic Git deployments for feat/feature, fix/hotfix, chore, docs, test, migration, refactor and Dependabot branches. Production-branch deployments remain enabled. Manual Vercel deployments still consume deployment/build resources.
 
 ## Billing note (checked 2026-12-15)
 
