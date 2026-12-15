@@ -1,5 +1,5 @@
 /**
- * Resumable discovery audit functions.
+ * Chunk-oriented discovery audit functions.
  *
  * Every read/write is scoped to the authenticated user. Model output is
  * treated as untrusted: a claim is persisted only when its quoted words can
