@@ -764,7 +764,7 @@ function Discovery() {
                     )}
                   </section>
                   <section>
-                    <h4 className="font-semibold text-sm">Potential legal and procedural issue leads</h4>
+                    <h4 className="font-semibold text-sm">Full legal and procedural review checklist</h4>
                     {audit.legalIssueLeads.length === 0 ? (
                       <p className="mt-1 text-sm text-muted">No keyword-triggered issue leads. Manual legal review remains necessary.</p>
                     ) : (
@@ -773,13 +773,13 @@ function Discovery() {
                           <li key={issue.id} className="rounded-lg border border-border p-3">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <span className="font-medium text-sm">{issue.title}</span>
-                              <Badge tone="warn">{issue.authorityStatus}</Badge>
+                              <span className="text-xs text-subtle">{issue.triggered ? "Keyword hit" : "Baseline review"}</span>
                             </div>
                             <p className="mt-1 text-xs text-muted">{issue.category}: {issue.whyFlagged}</p>
                             <ol className="mt-2 list-decimal pl-5 text-xs text-muted">
                               {issue.reviewSteps.map((step) => <li key={step}>{step}</li>)}
                             </ol>
-                            <p className="mt-2 text-xs text-subtle">Matched files: {issue.matchingFiles.map((f) => f.fileName).join(", ")}</p>
+                            <p className="mt-2 text-xs text-subtle">{issue.triggered ? `Matched files: ${issue.matchingFiles.map((f) => f.fileName).join(", ")}` : "No keyword hit; manual review remains required."}</p>
                           </li>
                         ))}
                       </ul>
