@@ -27,6 +27,7 @@ type AnalysisRow = {
   report: AuditReport | null;
   processed_chunks: number;
   ai_chunks: number;
+  ai_enabled: boolean;
   error: string | null;
 };
 
@@ -71,9 +72,9 @@ function parseJsonObject(text: string): unknown {
   return JSON.parse(raw.slice(start, end + 1));
 }
 
-async function extractClaims(sourceText: string): Promise<unknown | null> {
+async function extractClaims(sourceText: string, enabled: boolean): Promise<unknown | null> {
   const apiKey = process.env.XAI_API_KEY?.trim();
-  if (!apiKey) return null;
+  if (!enabled || !apiKey) return null;
   const response = await fetch("https://api.x.ai/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -114,7 +115,7 @@ async function extractClaims(sourceText: string): Promise<unknown | null> {
 
 export const startDiscoveryAudit = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
-  .validator((input: { setId: string }) => input)
+  .validator((input: { setId: string; allowExternalAI?: boolean }) => input)
   .handler(async ({ context, data }) => {
     const sql = await getSql();
     const sets = await sql<{ id: string }>`select id from discovery_sets
@@ -131,14 +132,15 @@ export const startDiscoveryAudit = createServerFn({ method: "POST" })
       if (chunks.length) work.push({ fileId: file.id, fileName: file.name, chunkCount: chunks.length });
     }
     const analysisId = `audit_${randomUUID()}`;
-    await sql`insert into discovery_analyses (id, set_id, user_id, status, processed_chunks, ai_chunks)
-      values (${analysisId}, ${data.setId}, ${context.userId}, 'processing', 0, 0)`;
+    const aiEnabled = data.allowExternalAI === true && Boolean(process.env.XAI_API_KEY?.trim());
+    await sql`insert into discovery_analyses (id, set_id, user_id, status, processed_chunks, ai_chunks, ai_enabled)
+      values (${analysisId}, ${data.setId}, ${context.userId}, 'processing', 0, 0, ${aiEnabled})`;
     return {
       analysisId,
       work,
       skippedFiles: files.filter((f) => !work.some((w) => w.fileId === f.id)).map((f) => ({ fileId: f.id, fileName: f.name, status: f.status })),
       totalChunks: work.reduce((sum, item) => sum + item.chunkCount, 0),
-      aiAvailable: Boolean(process.env.XAI_API_KEY?.trim()),
+      aiAvailable: aiEnabled,
     };
   });
 
@@ -155,7 +157,7 @@ export const analyzeDiscoveryChunk = createServerFn({ method: "POST" })
       throw new Error("Invalid discovery analysis chunk index.");
     }
     const chunk = chunks[data.chunkIndex];
-    const raw = await extractClaims(chunk.text);
+    const raw = await extractClaims(chunk.text, analysis.ai_enabled);
     let claims: AuditClaim[] = [];
     if (raw) {
       claims = validateExtractedClaims(raw, chunk.text, {
