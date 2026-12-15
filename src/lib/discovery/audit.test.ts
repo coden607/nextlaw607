@@ -106,6 +106,18 @@ describe("discovery audit primitives", () => {
     assert.ok(issues.every((issue) => issue.authorityStatus === "PENDING VERIFICATION"));
   });
 
+  it("covers additional identity, hearsay, expert, trial and plea defense leads", () => {
+    const files: AuditSourceFile[] = [{
+      id: "f2", name: "trial notes.txt", kind: "document", sizeBytes: 100, status: "ready", error: null,
+      text: "Alibi and photo array identification. Crawford hearsay objection. Expert disclosure and jury charge preservation. Plea allocution and bail.",
+      segments: [],
+    }];
+    const ids = spotLegalIssueLeads(files).map((issue) => issue.id);
+    for (const id of ["identity_alibi", "hearsay_confrontation", "expert_disclosure", "trial_preservation", "plea_bail_sentencing"]) {
+      assert.ok(ids.includes(id), `expected issue lead ${id}`);
+    }
+  });
+
   it("reports unreadable files and explicitly states analysis limitations", () => {
     const report = buildAuditReport({
       files: [
