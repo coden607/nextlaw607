@@ -248,7 +248,7 @@ function Discovery() {
           );
         }
         setQueue((q) => q.map((it) => (it.id === fileId ? { ...it, status: "processing" } : it)));
-        const done = await finalizeDiscoveryFile({ data: { setId, fileId } });
+        const done = await finalizeDiscoveryFile({ data: { setId, fileId, allowExternalAI: providerConsent } });
         setQueue((q) =>
           q.map((it) =>
             it.id === fileId
