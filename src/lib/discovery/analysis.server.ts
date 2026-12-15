@@ -217,6 +217,13 @@ export const completeDiscoveryAudit = createServerFn({ method: "POST" })
       text: row.content ?? "",
       segments: Array.isArray(row.segments) ? row.segments : [],
     }));
+    const expectedTotal = files.reduce(
+      (sum, file) => sum + chunkDiscoveryText(file.text ?? "", file.segments ?? []).length,
+      0,
+    );
+    if (data.totalChunks !== expectedTotal) {
+      throw new Error("Audit worklist changed. Start a fresh audit so every current source is included.");
+    }
     const claimRows = await sql<{
       file_id: string; file_name: string; chunk_index: number; event: string;
       subject: string; attribute: string; value: string; quote: string; locator: string;
@@ -242,14 +249,14 @@ export const completeDiscoveryAudit = createServerFn({ method: "POST" })
     }));
     const processed = Number(analysis.processed_chunks);
     const aiChunks = Number(analysis.ai_chunks);
-    const aiExtraction = aiChunks === 0 ? "unavailable" : processed >= data.totalChunks && aiChunks === processed ? "complete" : "partial";
+    const aiExtraction = aiChunks === 0 ? "unavailable" : processed >= expectedTotal && aiChunks === processed ? "complete" : "partial";
     const report = buildAuditReport({
       files,
       claims,
       chunkCount: processed,
       aiExtraction,
     });
-    const status = processed >= data.totalChunks ? "complete" : "partial";
+    const status = processed >= expectedTotal ? "complete" : "partial";
     await sql`update discovery_analyses set status = ${status},
       report = ${JSON.stringify(report)}::jsonb, updated_at = now()
       where id = ${data.analysisId} and set_id = ${data.setId} and user_id = ${context.userId}`;
