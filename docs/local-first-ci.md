@@ -2,10 +2,16 @@
 
 ## Normal development: Kali local CI
 
-From the repository root:
+From the repository root, the first-time bootstrap safely fetches the PR branch, cancels old queued/running Actions on that branch (when GitHub CLI is authenticated), installs dependencies and runs the suite:
 
 ```bash
-bash scripts/local-ci.sh --install
+bash scripts/bootstrap-kali-ci.sh
+```
+
+For repeat runs after setup:
+
+```bash
+bash scripts/local-ci.sh
 ```
 
 The runner installs locked Node dependencies, creates an isolated Python virtual environment, and executes:
@@ -43,7 +49,7 @@ Do not use this runner for untrusted pull requests or arbitrary third-party repo
 - `.github/workflows/verify.yml` is manual-only and uses the Kali runner.
 - The larger compatibility matrix in `.github/workflows/ci.yml` is retained but manual-only.
 - The secret/dependency scan in `.github/workflows/security.yml` is retained but manual-only; its weekly schedule and push/PR triggers are removed.
-- `vercel.json` disables automatic Git deployments for feat/feature, fix/hotfix, chore, docs, test, migration, refactor and Dependabot branches. Production-branch deployments remain enabled. Manual Vercel deployments still consume deployment/build resources.
+- `vercel.json` disables automatic Git deployments for feat/feature, fix/hotfix, chore, docs, test, migration, refactor and Dependabot branches. The Vercel project-level ignored-build command is also configured to skip Git preview builds and preserve production builds. Manual Vercel deployments still consume deployment/build resources.
 
 ## Billing note (checked 2026-12-15)
 
