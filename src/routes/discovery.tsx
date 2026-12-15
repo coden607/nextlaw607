@@ -26,7 +26,7 @@ import {
   type DiscoverySetSummary,
 } from "@/lib/discovery/types";
 import { chunkCountForSize } from "@/lib/discovery/chunk";
-import { analyzeDiscoveryChunk, completeDiscoveryAudit, startDiscoveryAudit } from "@/lib/discovery/analysis.server";
+import { analyzeDiscoveryChunk, completeDiscoveryAudit, startDiscoveryAudit } from "@/lib/discovery/analysis";
 import type { AuditReport } from "@/lib/discovery/audit";
 import { useCounsel } from "@/lib/store";
 import { cn } from "@/lib/cn";
