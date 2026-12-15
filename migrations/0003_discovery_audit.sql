@@ -11,6 +11,7 @@ create table if not exists discovery_analyses (
   report jsonb,
   processed_chunks integer not null default 0,
   ai_chunks integer not null default 0,
+  ai_consent boolean not null default false,
   ai_enabled boolean not null default true,
   error text,
   created_at timestamptz not null default now(),
