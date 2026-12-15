@@ -63,7 +63,7 @@ export type AuditReport = {
     textCharacters: number;
     claimCount: number;
     chunkCount: number;
-    aiExtraction: "complete" | "partial" | "unavailable";
+    aiExtraction: "complete" | "partial" | "unavailable" | "not_enabled";
   };
   gaps: Array<{ fileId: string; fileName: string; status: string; reason: string }>;
   duplicateTextGroups: Array<{ fileIds: string[]; fileNames: string[] }>;
