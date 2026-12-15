@@ -315,7 +315,9 @@ function Discovery() {
           ? `Audit finished partially: ${failedChunks} chunk(s) need retry. Review the gaps and rerun after resolving the issue.`
           : started.aiAvailable
             ? "Evidence audit completed. Review every candidate against the original record."
-            : "Deterministic audit completed. AI claim extraction is unavailable until XAI_API_KEY is configured.",
+            : started.aiConfigured
+              ? "Deterministic audit completed. AI claim extraction was disabled because external-provider consent was not given."
+              : "Deterministic audit completed. AI claim extraction is unavailable because XAI_API_KEY is not configured.",
       );
     } catch (e) {
       setAuditError(e instanceof Error ? e.message : "Could not complete the discovery audit.");
