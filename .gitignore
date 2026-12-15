@@ -22,3 +22,5 @@ tmp/
 .output/
 .vercel
 public-dist/
+
+.local-ci/
