@@ -14,9 +14,9 @@
 
 - PDF, DOCX, TXT, MP3, WAV, M4A, MP4 and MOV.
 - 200 MB per file; 1 GB per discovery set.
-- Original file bytes are staged in upload chunks and purged after successful extraction/transcription; abandoned chunks are removed on a best-effort 24-hour cleanup when discovery sets are listed.
+- Original file bytes are staged in upload chunks and purged after successful extraction/transcription. Failed or abandoned chunks are removed by best-effort cleanup after 24 hours when discovery sets are listed; this is not a guaranteed timed deletion.
 - Extracted text, transcripts, source locators and metadata persist in the application's database, scoped by the authenticated user.
-- Audio/video transcription and AI claim extraction send source material to the configured xAI service using the existing server-side key.
+- Audio/video transcription and AI claim extraction send source material to the configured xAI service using the existing server-side key, only when the user affirmatively opts in through the UI. Without that consent, document extraction and deterministic audit passes remain local to the app.
 
 These limits do not support a 34 GB production as one set. Scalable object storage, multi-set matter-level aggregation, OCR for scanned PDFs/photos, and additional formats (email, RTF, spreadsheets) are follow-on requirements. Do not describe the current feature as unrestricted whole-production ingestion.
 
