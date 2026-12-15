@@ -17,10 +17,12 @@ describe("discovery audit primitives", () => {
       { start: null, end: null, page: 4, text: "A".repeat(700) },
       { start: null, end: null, page: 5, text: "B".repeat(700) },
     ], 600);
-    assert.equal(chunks.length, 2);
+    assert.equal(chunks.length, 4);
     assert.equal(chunks[0].locator, "p. 4");
-    assert.equal(chunks[1].locator, "p. 5");
+    assert.equal(chunks[1].locator, "p. 4");
+    assert.equal(chunks[2].locator, "p. 5");
     assert.equal(chunks[0].text.length, 600);
+    assert.equal(chunks[1].text.length, 100);
   });
 
   it("rejects invented or altered quotations from model output", () => {
