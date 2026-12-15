@@ -18,6 +18,7 @@ import {
   ACCEPT_ATTR,
   CHUNK_BYTES,
   MAX_FILE_BYTES,
+  MAX_SET_BYTES,
   formatTimestamp,
   kindForFile,
   type DiscoveryFileRow,
@@ -112,6 +113,7 @@ function Discovery() {
   const [confirmDeleteSet, setConfirmDeleteSet] = useState(false);
   const [confirmDeleteAll, setConfirmDeleteAll] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const folderInputRef = useRef<HTMLInputElement>(null);
 
   async function refreshSets(selectId?: string) {
     const list = await listDiscoverySets();
@@ -124,6 +126,8 @@ function Discovery() {
   }
 
   useEffect(() => {
+    folderInputRef.current?.setAttribute("webkitdirectory", "");
+    folderInputRef.current?.setAttribute("directory", "");
     refreshSets().catch((e) =>
       setError(e instanceof Error ? e.message : "Could not load discovery sets."),
     );
@@ -176,6 +180,7 @@ function Discovery() {
     if (!fileList || fileList.length === 0) return;
     setError(null);
     setNotice(null);
+    setAudit(null);
     const files = [...fileList];
     const rejected = files.filter((f) => !kindForFile(f.name, f.type) || f.size > MAX_FILE_BYTES);
     if (rejected.length > 0) {
@@ -185,6 +190,14 @@ function Discovery() {
     }
     const accepted = files.filter((f) => kindForFile(f.name, f.type) && f.size <= MAX_FILE_BYTES);
     if (accepted.length === 0) return;
+    const existingBytes = activeSetId && detail?.set.id === activeSetId
+      ? detail.files.reduce((sum, file) => sum + file.sizeBytes, 0)
+      : 0;
+    const requestedBytes = accepted.reduce((sum, file) => sum + file.size, 0);
+    if (existingBytes + requestedBytes > MAX_SET_BYTES) {
+      setError(`This discovery set is limited to ${MAX_SET_BYTES / 1024 / 1024 / 1024} GB. Split the folder into smaller batches or create another set before uploading.`);
+      return;
+    }
     setBusy(true);
     let setId: string;
     try {
@@ -195,11 +208,12 @@ function Discovery() {
       return;
     }
     for (const file of accepted) {
+      const fileName = (file as File & { webkitRelativePath?: string }).webkitRelativePath || file.name;
       const fileId = crypto.randomUUID();
       const totalChunks = chunkCountForSize(file.size);
       const item: QueueItem = {
         id: fileId,
-        name: file.name,
+        name: fileName,
         sizeBytes: file.size,
         uploadedChunks: 0,
         totalChunks,
@@ -214,7 +228,7 @@ function Discovery() {
             data: {
               setId,
               fileId,
-              name: file.name,
+              name: fileName,
               mimeType: file.type,
               sizeBytes: file.size,
               index,
@@ -521,18 +535,36 @@ function Discovery() {
                 e.target.value = "";
               }}
             />
+            <input
+              ref={folderInputRef}
+              type="file"
+              multiple
+              accept={ACCEPT_ATTR}
+              className="hidden"
+              onChange={(e) => {
+                void uploadFiles(e.target.files);
+                e.target.value = "";
+              }}
+            />
             <Button
               className="mt-3 w-full"
+              disabled={busy}
+              onClick={() => folderInputRef.current?.click()}
+              variant="secondary"
+            >
+              <Upload className="size-4" />
+              Choose an entire discovery folder
+            </Button>
+            <Button
+              className="mt-2 w-full"
               disabled={busy}
               onClick={() => fileInputRef.current?.click()}
             >
               <Upload className="size-4" />
-              {busy ? "Uploading…" : "Choose files — PDF, DOCX, TXT, MP3, WAV, M4A, MP4, MOV"}
+              Choose individual files
             </Button>
             <p className="mt-2 text-xs leading-normal text-subtle">
-              Large files upload in 1.5&nbsp;MB pieces with progress below. Per-file limit{" "}
-              {MAX_FILE_BYTES / 1024 / 1024}&nbsp;MB. Very large video may take a while to
-              transcribe — leave the page open until the file shows Ready.
+              Folder uploads preserve relative paths. Files upload in 1.5&nbsp;MB pieces; the current limits are {MAX_FILE_BYTES / 1024 / 1024}&nbsp;MB per file and {MAX_SET_BYTES / 1024 / 1024 / 1024}&nbsp;GB per set. Leave this page open until processing finishes.
             </p>
 
             {queue.length > 0 && (
