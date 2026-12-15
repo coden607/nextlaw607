@@ -28,7 +28,7 @@ After the first dependency setup, use `bash scripts/local-ci.sh` for repeat runs
 
 The script does not deploy, upload artifacts, or apply database migrations. It intentionally does not call `npm run build`, because this repository's build script also invokes the database migrator when `DATABASE_URL` is set. The local CI invokes the Vite build with `DATABASE_URL` removed.
 
-Logs are written to ignored `.local-ci/latest.log`. Ctrl-C stops the current stage and leaves source files untouched.
+Each run writes a timestamped log under ignored `.local-ci/`. Ctrl-C stops the current stage and leaves source files untouched.
 
 ## Optional GitHub check on the Kali machine
 
