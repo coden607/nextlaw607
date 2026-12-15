@@ -77,6 +77,7 @@ export type TextChunk = {
   index: number;
   text: string;
   locator: string;
+  sourceSegments: Array<{ text: string; locator: string }>;
 };
 
 const MAX_CHUNK_CHARS = 8_000;
@@ -102,12 +103,18 @@ export function chunkDiscoveryText(
     : content.trim() ? [{ text: content, locator: "locator unavailable" }] : [];
   const chunks: TextChunk[] = [];
   let current = "";
-  let currentLocator = "";
+  let currentSegments: Array<{ text: string; locator: string }> = [];
   const flush = () => {
     if (!current.trim()) return;
-    chunks.push({ index: chunks.length, text: current.trim(), locator: currentLocator || "locator unavailable" });
+    const locators = [...new Set(currentSegments.map((segment) => segment.locator))];
+    chunks.push({
+      index: chunks.length,
+      text: current.trim(),
+      locator: locators.length === 1 ? locators[0] : "multiple source locators",
+      sourceSegments: [...currentSegments],
+    });
     current = "";
-    currentLocator = "";
+    currentSegments = [];
   };
   for (const segment of source) {
     const text = segment.text ?? "";
@@ -115,14 +122,20 @@ export function chunkDiscoveryText(
     if (text.length > maxChars) {
       flush();
       for (let offset = 0; offset < text.length; offset += maxChars) {
-        chunks.push({ index: chunks.length, text: text.slice(offset, offset + maxChars), locator: segment.locator });
+        const part = text.slice(offset, offset + maxChars);
+        chunks.push({
+          index: chunks.length,
+          text: part,
+          locator: segment.locator,
+          sourceSegments: [{ text: part, locator: segment.locator }],
+        });
       }
       continue;
     }
     const next = current ? `${current}\n\n${text}` : text;
     if (current && next.length > maxChars) flush();
-    if (!current) currentLocator = segment.locator;
     current = current ? `${current}\n\n${text}` : text;
+    currentSegments.push(segment);
   }
   flush();
   return chunks.map((chunk, index) => ({ ...chunk, index }));
@@ -136,7 +149,7 @@ function normalizeQuote(value: string): string {
 export function validateExtractedClaims(
   raw: unknown,
   sourceText: string,
-  source: { fileId: string; fileName: string; chunkIndex: number; locator: string },
+  source: { fileId: string; fileName: string; chunkIndex: number; locator: string; sourceSegments?: Array<{ text: string; locator: string }> },
 ): AuditClaim[] {
   if (!raw || typeof raw !== "object" || !Array.isArray((raw as { claims?: unknown }).claims)) return [];
   const haystack = normalizeQuote(sourceText);
@@ -155,6 +168,9 @@ export function validateExtractedClaims(
     if (!event || !subject || !attribute || !value || quote.length < 8) continue;
     if (!haystack.includes(normalizeQuote(quote))) continue;
     const confidence = String(c.confidence ?? "low");
+    const matchingSegment = source.sourceSegments?.find((segment) =>
+      normalizeQuote(segment.text).includes(normalizeQuote(quote)),
+    );
     claims.push({
       ...source,
       event,
@@ -162,7 +178,7 @@ export function validateExtractedClaims(
       attribute,
       value,
       quote,
-      locator: source.locator,
+      locator: matchingSegment?.locator ?? source.locator,
       confidence: allowedConfidence.has(confidence) ? confidence as AuditClaim["confidence"] : "low",
     });
   }
