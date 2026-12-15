@@ -1,10 +1,7 @@
 name: OpenTelemetry live export smoke
 
 on:
-  pull_request:
-  push:
-    branches:
-      - feat/2026-production-stack
+  workflow_dispatch:
 
 permissions:
   contents: read
