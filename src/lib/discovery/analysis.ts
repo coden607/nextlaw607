@@ -27,6 +27,7 @@ type AnalysisRow = {
   report: AuditReport | null;
   processed_chunks: number;
   ai_chunks: number;
+  ai_consent: boolean;
   ai_enabled: boolean;
   error: string | null;
 };
@@ -44,7 +45,7 @@ type FileRow = {
 
 async function ownedAnalysis(userId: string, analysisId: string, setId: string) {
   const sql = await getSql();
-  const rows = await sql<AnalysisRow>`select id, set_id, status, report, processed_chunks, ai_chunks, ai_enabled, error
+  const rows = await sql<AnalysisRow>`select id, set_id, status, report, processed_chunks, ai_chunks, ai_consent, ai_enabled, error
     from discovery_analyses
     where id = ${analysisId} and set_id = ${setId} and user_id = ${userId}`;
   if (!rows.length) throw new Error("Discovery audit not found.");
@@ -133,8 +134,8 @@ export const startDiscoveryAudit = createServerFn({ method: "POST" })
     }
     const analysisId = `audit_${randomUUID()}`;
     const aiEnabled = data.allowExternalAI === true && Boolean(process.env.XAI_API_KEY?.trim());
-    await sql`insert into discovery_analyses (id, set_id, user_id, status, processed_chunks, ai_chunks, ai_enabled)
-      values (${analysisId}, ${data.setId}, ${context.userId}, 'processing', 0, 0, ${aiEnabled})`;
+    await sql`insert into discovery_analyses (id, set_id, user_id, status, processed_chunks, ai_chunks, ai_consent, ai_enabled)
+      values (${analysisId}, ${data.setId}, ${context.userId}, 'processing', 0, 0, ${data.allowExternalAI === true}, ${aiEnabled})`;
     return {
       analysisId,
       work,
@@ -253,7 +254,7 @@ export const completeDiscoveryAudit = createServerFn({ method: "POST" })
     }));
     const processed = Number(analysis.processed_chunks);
     const aiChunks = Number(analysis.ai_chunks);
-    const aiExtraction = !analysis.ai_enabled ? "not_enabled" : aiChunks === 0 ? "unavailable" : processed >= expectedTotal && aiChunks === processed ? "complete" : "partial";
+    const aiExtraction = !analysis.ai_consent ? "not_enabled" : !analysis.ai_enabled || aiChunks === 0 ? "unavailable" : processed >= expectedTotal && aiChunks === processed ? "complete" : "partial";
     const report = buildAuditReport({
       files,
       claims,
