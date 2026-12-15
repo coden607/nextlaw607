@@ -27,7 +27,7 @@ These limits do not support a 34 GB production as one set. Scalable object stora
 - **Cross-source comparison:** groups claims by normalized event, subject and attribute. Different values appearing in at least two files become discrepancy candidates, not credibility findings.
 - **Chronology:** extracts explicit dates and nearby explicit times from source segments. It does not infer missing years, time zones, event sequence, or deadlines.
 - **Duplicates:** detects exact duplicate extracted text after whitespace/case normalization.
-- **Legal issue leads:** keyword triggers identify areas for human review, including CPL Article 245/COC, Brady/Giglio/Rosario, CPL 30.30/30.20, grand-jury notice, preliminary-hearing procedure, suppression, justification, medical/forensic proof, digital evidence and witness investigation.
+- **Legal issue leads:** the report always includes a baseline review checklist for CPL Article 245/COC, Brady/Giglio/Rosario, CPL 30.30/30.20, grand-jury notice, preliminary-hearing procedure, suppression, justification, element sufficiency, identity/alibi, hearsay/confrontation, expert disclosure, trial preservation, plea/bail/sentencing, jurisdiction/double jeopardy, post-conviction review, medical/forensic proof, digital evidence and witness investigation. Keyword matches are identified separately; no match does not remove a category from manual review.
 
 ## Legal reliability and limitations
 
