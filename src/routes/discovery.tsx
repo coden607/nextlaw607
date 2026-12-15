@@ -285,17 +285,13 @@ function Discovery() {
 
   async function runAudit() {
     if (!activeSetId) return;
-    if (!providerConsent) {
-      setAuditError("Confirm that you are authorized to send extracted discovery text to the configured xAI analysis service before running the AI audit.");
-      return;
-    }
     setAuditBusy(true);
     setAudit(null);
     setAuditError(null);
     setAuditProgress({ done: 0, total: 0 });
     let failedChunks = 0;
     try {
-      const started = await startDiscoveryAudit({ data: { setId: activeSetId } });
+      const started = await startDiscoveryAudit({ data: { setId: activeSetId, allowExternalAI: providerConsent } });
       setAuditProgress({ done: 0, total: started.totalChunks });
       for (const item of started.work) {
         for (let chunkIndex = 0; chunkIndex < item.chunkCount; chunkIndex += 1) {
