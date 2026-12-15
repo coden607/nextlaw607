@@ -19,7 +19,7 @@ done
 
 LOG_DIR="$ROOT/.local-ci"
 mkdir -p "$LOG_DIR"
-LOG="$LOG_DIR/latest.log"
+LOG="$LOG_DIR/run-$(date -u +%Y%m%dT%H%M%SZ)-$.log"
 : > "$LOG"
 TOTAL=11
 (( DOCKER )) && TOTAL=12
