@@ -25,6 +25,8 @@ import {
   type DiscoverySetSummary,
 } from "@/lib/discovery/types";
 import { chunkCountForSize } from "@/lib/discovery/chunk";
+import { analyzeDiscoveryChunk, completeDiscoveryAudit, startDiscoveryAudit } from "@/lib/discovery/analysis.server";
+import type { AuditReport } from "@/lib/discovery/audit";
 import { useCounsel } from "@/lib/store";
 import { cn } from "@/lib/cn";
 
@@ -102,6 +104,10 @@ function Discovery() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [audit, setAudit] = useState<AuditReport | null>(null);
+  const [auditBusy, setAuditBusy] = useState(false);
+  const [auditProgress, setAuditProgress] = useState({ done: 0, total: 0 });
+  const [auditError, setAuditError] = useState<string | null>(null);
   const [openFileId, setOpenFileId] = useState<string | null>(null);
   const [confirmDeleteSet, setConfirmDeleteSet] = useState(false);
   const [confirmDeleteAll, setConfirmDeleteAll] = useState(false);
@@ -258,6 +264,58 @@ function Discovery() {
     await refreshSets(setId).catch(() => undefined);
   }
 
+  async function runAudit() {
+    if (!activeSetId) return;
+    setAuditBusy(true);
+    setAudit(null);
+    setAuditError(null);
+    setAuditProgress({ done: 0, total: 0 });
+    let failedChunks = 0;
+    try {
+      const started = await startDiscoveryAudit({ data: { setId: activeSetId } });
+      setAuditProgress({ done: 0, total: started.totalChunks });
+      for (const item of started.work) {
+        for (let chunkIndex = 0; chunkIndex < item.chunkCount; chunkIndex += 1) {
+          try {
+            await analyzeDiscoveryChunk({
+              data: { setId: activeSetId, analysisId: started.analysisId, fileId: item.fileId, chunkIndex },
+            });
+          } catch (e) {
+            failedChunks += 1;
+            setAuditError(e instanceof Error ? e.message : "One analysis chunk failed.");
+          }
+          setAuditProgress((p) => ({ ...p, done: p.done + 1 }));
+        }
+      }
+      const completed = await completeDiscoveryAudit({
+        data: { setId: activeSetId, analysisId: started.analysisId, totalChunks: started.totalChunks },
+      });
+      setAudit(completed.report);
+      setNotice(
+        failedChunks > 0
+          ? `Audit finished partially: ${failedChunks} chunk(s) need retry. Review the gaps and rerun after resolving the issue.`
+          : started.aiAvailable
+            ? "Evidence audit completed. Review every candidate against the original record."
+            : "Deterministic audit completed. AI claim extraction is unavailable until XAI_API_KEY is configured.",
+      );
+    } catch (e) {
+      setAuditError(e instanceof Error ? e.message : "Could not complete the discovery audit.");
+    } finally {
+      setAuditBusy(false);
+    }
+  }
+
+  function downloadAuditReport() {
+    if (!audit) return;
+    const blob = new Blob([JSON.stringify(audit, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "nextlaw607-discovery-audit.json";
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
   async function removeSet() {
     if (!activeSetId) return;
     if (!confirmDeleteSet) {
@@ -268,6 +326,7 @@ function Discovery() {
       await deleteDiscoverySet({ data: { setId: activeSetId } });
       setActiveSetId(null);
       setDetail(null);
+      setAudit(null);
       setConfirmDeleteSet(false);
       setNotice("Discovery set deleted — files, text and transcripts are gone.");
       await refreshSets();
@@ -285,6 +344,7 @@ function Discovery() {
       const res = await deleteAllDiscoveryData();
       setActiveSetId(null);
       setDetail(null);
+      setAudit(null);
       setConfirmDeleteAll(false);
       setNotice(
         `Deleted ${res.deletedSets} discovery set(s) — all uploaded discovery data is gone.`,
@@ -580,10 +640,142 @@ function Discovery() {
                   })}
                 </ul>
               )}
-              <p className="mt-4 text-xs leading-normal text-subtle">
-                Cross-file contradiction analysis, timeline and report export land with the next
-                step of this feature.
-              </p>
+              <div className="mt-5 border-t border-border pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="font-display text-base">Run evidence and defense-issue audit</h3>
+                    <p className="mt-1 max-w-xl text-xs leading-normal text-subtle">
+                      Compares extracted claims across files, builds a sourced timeline, flags procedural review leads,
+                      and identifies unreadable or missing material. Model quotations are retained only when verified
+                      against the source text.
+                    </p>
+                  </div>
+                  <Button onClick={() => void runAudit()} disabled={auditBusy || busy || detail.files.length === 0}>
+                    <FileSearch className="size-4" />
+                    {auditBusy ? "Auditing…" : "Run full audit"}
+                  </Button>
+                </div>
+                {auditBusy && (
+                  <div className="mt-3">
+                    <div className="flex justify-between text-xs text-subtle">
+                      <span>Processing source chunks</span>
+                      <span>{auditProgress.done}/{auditProgress.total}</span>
+                    </div>
+                    <div className="mt-1 h-2 overflow-hidden rounded-full bg-border">
+                      <div className="h-full rounded-full bg-accent" style={{ width: `${auditProgress.total ? Math.round(auditProgress.done / auditProgress.total * 100) : 0}%` }} />
+                    </div>
+                  </div>
+                )}
+                {auditError && <p role="alert" className="mt-3 text-xs text-warn">{auditError}</p>}
+              </div>
+              {audit && (
+                <div className="mt-5 flex flex-col gap-4 border-t border-border pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-display text-lg">Audit report</h3>
+                    <Button size="sm" variant="secondary" onClick={downloadAuditReport}>Export JSON</Button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+                    {[
+                      ["Files", audit.coverage.totalFiles],
+                      ["Readable", audit.coverage.readableFiles],
+                      ["Unresolved", audit.coverage.unreadableFiles],
+                      ["Conflict candidates", audit.contradictions.length],
+                      ["Timeline entries", audit.timeline.length],
+                      ["Legal issue leads", audit.legalIssueLeads.length],
+                      ["Claims", audit.coverage.claimCount],
+                      ["Chunks", audit.coverage.chunkCount],
+                    ].map(([label, value]) => (
+                      <div key={label} className="rounded-lg border border-border bg-elevated p-3">
+                        <div className="text-xl font-semibold text-fg">{value}</div>
+                        <div className="text-xs text-subtle">{label}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-xs text-subtle">
+                    Claim extraction: {audit.coverage.aiExtraction}. A candidate discrepancy is not proof of falsity.
+                  </p>
+                  <section>
+                    <h4 className="font-semibold text-sm">Potential contradictions</h4>
+                    {audit.contradictions.length === 0 ? (
+                      <p className="mt-1 text-sm text-muted">No cross-file contradiction candidates were generated. This is not proof that the record is consistent.</p>
+                    ) : (
+                      <ul className="mt-2 flex flex-col gap-3">
+                        {audit.contradictions.map((finding) => (
+                          <li key={finding.id} className="rounded-lg border border-border p-3">
+                            <div className="font-medium text-sm">{finding.title}</div>
+                            <p className="mt-1 text-xs text-muted">{finding.explanation}</p>
+                            <ul className="mt-2 flex flex-col gap-2">
+                              {finding.sources.map((source, index) => (
+                                <li key={`${source.fileId}-${index}`} className="text-xs">
+                                  <span className="font-semibold">{source.fileName}</span> · {source.locator} · value: {source.value}
+                                  <blockquote className="mt-1 border-l-2 border-border pl-2 text-muted">“{source.quote}”</blockquote>
+                                </li>
+                              ))}
+                            </ul>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                  <section>
+                    <h4 className="font-semibold text-sm">Potential legal and procedural issue leads</h4>
+                    {audit.legalIssueLeads.length === 0 ? (
+                      <p className="mt-1 text-sm text-muted">No keyword-triggered issue leads. Manual legal review remains necessary.</p>
+                    ) : (
+                      <ul className="mt-2 flex flex-col gap-3">
+                        {audit.legalIssueLeads.map((issue) => (
+                          <li key={issue.id} className="rounded-lg border border-border p-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-medium text-sm">{issue.title}</span>
+                              <Badge tone="warn">{issue.authorityStatus}</Badge>
+                            </div>
+                            <p className="mt-1 text-xs text-muted">{issue.category}: {issue.whyFlagged}</p>
+                            <ol className="mt-2 list-decimal pl-5 text-xs text-muted">
+                              {issue.reviewSteps.map((step) => <li key={step}>{step}</li>)}
+                            </ol>
+                            <p className="mt-2 text-xs text-subtle">Matched files: {issue.matchingFiles.map((f) => f.fileName).join(", ")}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                  <section>
+                    <h4 className="font-semibold text-sm">Unresolved / unreadable evidence</h4>
+                    {audit.gaps.length === 0 ? <p className="mt-1 text-sm text-muted">No extraction gaps were recorded.</p> : (
+                      <ul className="mt-2 list-disc pl-5 text-xs text-muted">
+                        {audit.gaps.map((gap) => <li key={gap.fileId}>{gap.fileName} — {gap.status}: {gap.reason}</li>)}
+                      </ul>
+                    )}
+                  </section>
+                  <section>
+                    <h4 className="font-semibold text-sm">Chronology (explicit dates only)</h4>
+                    {audit.timeline.length === 0 ? <p className="mt-1 text-sm text-muted">No explicit dates were extracted.</p> : (
+                      <ol className="mt-2 max-h-80 overflow-auto flex flex-col gap-2">
+                        {audit.timeline.slice(0, 100).map((item, index) => (
+                          <li key={`${item.fileId}-${index}`} className="text-xs">
+                            <span className="font-mono text-accent">{item.date}{item.time ? ` ${item.time}` : ""}</span> · {item.fileName} · {item.locator}
+                            <blockquote className="mt-1 border-l-2 border-border pl-2 text-muted">{item.quote}</blockquote>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </section>
+                  {audit.duplicateTextGroups.length > 0 && (
+                    <section>
+                      <h4 className="font-semibold text-sm">Duplicate extracted text</h4>
+                      <ul className="mt-1 list-disc pl-5 text-xs text-muted">
+                        {audit.duplicateTextGroups.map((group, index) => <li key={index}>{group.fileNames.join(" ↔ ")}</li>)}
+                      </ul>
+                    </section>
+                  )}
+                  <section>
+                    <h4 className="font-semibold text-sm">Limitations and verification gates</h4>
+                    <ul className="mt-1 list-disc pl-5 text-xs text-muted">
+                      {audit.limitations.map((line) => <li key={line}>{line}</li>)}
+                    </ul>
+                  </section>
+                </div>
+              )}
             </article>
           )}
         </div>
