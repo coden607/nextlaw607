@@ -23,8 +23,8 @@ if [[ ! -x ./config.sh || ! -x ./run.sh ]]; then
   echo "[1/4] Fetch latest official runner release metadata"
   RELEASE="$(curl -fsSL https://api.github.com/repos/actions/runner/releases/latest)"
   PREFIX="actions-runner-linux-${RID}-"
-  URL="$(jq -r --arg prefix "$PREFIX" '.assets[] | select(.name | startswith($prefix) and endswith(".tar.gz")) | .browser_download_url' <<<"$RELEASE" | head -n1)"
-  DIGEST="$(jq -r --arg prefix "$PREFIX" '.assets[] | select(.name | startswith($prefix) and endswith(".tar.gz")) | .digest // empty' <<<"$RELEASE" | head -n1)"
+  URL="$(jq -r --arg prefix "$PREFIX" '.assets[] | select((.name | startswith($prefix)) and (.name | endswith(".tar.gz"))) | .browser_download_url' <<<"$RELEASE" | head -n1)"
+  DIGEST="$(jq -r --arg prefix "$PREFIX" '.assets[] | select((.name | startswith($prefix)) and (.name | endswith(".tar.gz"))) | .digest // empty' <<<"$RELEASE" | head -n1)"
   [[ -n "$URL" && "$DIGEST" == sha256:* ]] || { echo "Release asset or SHA-256 digest unavailable; refusing unverified runner download." >&2; exit 1; }
   curl -fL "$URL" -o runner.tar.gz
   EXPECTED="${DIGEST#sha256:}"
