@@ -25,6 +25,21 @@ describe("discovery audit primitives", () => {
     assert.equal(chunks[1].text.length, 100);
   });
 
+  it("maps claims to the exact page when one chunk contains multiple pages", () => {
+    const chunks = chunkDiscoveryText("", [
+      { start: null, end: null, page: 4, text: "The first page describes the initial contact." },
+      { start: null, end: null, page: 5, text: "Officer Park arrived at 22:09." },
+    ], 2_000);
+    assert.equal(chunks.length, 1);
+    assert.equal(chunks[0].locator, "multiple source locators");
+    const claims = validateExtractedClaims(
+      { claims: [{ event: "response", subject: "officer park", attribute: "arrival_time", value: "22:09", quote: "Officer Park arrived at 22:09.", confidence: "high" }] },
+      chunks[0].text,
+      { fileId: "f1", fileName: "CAD.pdf", chunkIndex: 0, locator: chunks[0].locator, sourceSegments: chunks[0].sourceSegments },
+    );
+    assert.equal(claims[0].locator, "p. 5");
+  });
+
   it("rejects invented or altered quotations from model output", () => {
     const valid = validateExtractedClaims(
       { claims: [
