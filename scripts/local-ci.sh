@@ -56,7 +56,7 @@ step "Check local toolchain" bash -c '
   command -v npm >/dev/null
   command -v python3 >/dev/null
   bash -n scripts/local-ci.sh scripts/kali-runner.sh scripts/bootstrap-kali-ci.sh scripts/stop-queued-actions.sh
-  node_major="$(node -p "Number(process.versions.node.split('.')[0])")"
+  node_major="$(node -p "Number(process.versions.node.split(String.fromCharCode(46))[0])")"
   test "$node_major" -ge 22
   printf "Node %s | npm %s | Python %s\n" "$(node -v)" "$(npm -v)" "$(python3 --version)"
 '
