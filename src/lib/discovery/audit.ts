@@ -1,0 +1,352 @@
+import type { DiscoverySegment } from "./types.ts";
+
+export type AuditSourceFile = {
+  id: string;
+  name: string;
+  kind: "document" | "audio" | "video";
+  sizeBytes: number;
+  status: string;
+  error: string | null;
+  text?: string;
+  segments?: DiscoverySegment[];
+};
+
+export type AuditClaim = {
+  fileId: string;
+  fileName: string;
+  chunkIndex: number;
+  event: string;
+  subject: string;
+  attribute: string;
+  value: string;
+  quote: string;
+  locator: string;
+  confidence: "high" | "medium" | "low";
+};
+
+export type AuditFinding = {
+  id: string;
+  kind: "date_conflict" | "time_conflict" | "person_conflict" | "location_conflict" | "statement_conflict" | "fact_conflict";
+  severity: "high" | "medium" | "low";
+  title: string;
+  explanation: string;
+  sources: Array<{ fileId: string; fileName: string; locator: string; quote: string; value: string }>;
+  status: "candidate_for_human_review";
+};
+
+export type AuditIssue = {
+  id: string;
+  title: string;
+  category: string;
+  whyFlagged: string;
+  reviewSteps: string[];
+  matchingFiles: Array<{ fileId: string; fileName: string }>;
+  authorityStatus: "PENDING VERIFICATION";
+};
+
+export type AuditTimelineItem = {
+  date: string;
+  time: string | null;
+  fileId: string;
+  fileName: string;
+  locator: string;
+  quote: string;
+};
+
+export type AuditReport = {
+  version: 1;
+  generatedAt: string;
+  coverage: {
+    totalFiles: number;
+    readableFiles: number;
+    unreadableFiles: number;
+    textCharacters: number;
+    claimCount: number;
+    chunkCount: number;
+    aiExtraction: "complete" | "partial" | "unavailable";
+  };
+  gaps: Array<{ fileId: string; fileName: string; status: string; reason: string }>;
+  duplicateTextGroups: Array<{ fileIds: string[]; fileNames: string[] }>;
+  contradictions: AuditFinding[];
+  timeline: AuditTimelineItem[];
+  legalIssueLeads: AuditIssue[];
+  limitations: string[];
+};
+
+export type TextChunk = {
+  index: number;
+  text: string;
+  locator: string;
+};
+
+const MAX_CHUNK_CHARS = 8_000;
+
+function locatorFor(segment: DiscoverySegment): string {
+  if (segment.page != null) return `p. ${segment.page}`;
+  if (segment.start != null) {
+    const seconds = Math.floor(segment.start);
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+  }
+  return "locator unavailable";
+}
+
+/** Split extracted text while retaining the source page/time locator. */
+export function chunkDiscoveryText(
+  content: string,
+  segments: DiscoverySegment[],
+  maxChars = MAX_CHUNK_CHARS,
+): TextChunk[] {
+  if (!Number.isInteger(maxChars) || maxChars < 500) throw new Error("maxChars must be at least 500");
+  const source = segments.length > 0
+    ? segments.map((segment) => ({ text: segment.text, locator: locatorFor(segment) }))
+    : content.trim() ? [{ text: content, locator: "locator unavailable" }] : [];
+  const chunks: TextChunk[] = [];
+  let current = "";
+  let currentLocator = "";
+  const flush = () => {
+    if (!current.trim()) return;
+    chunks.push({ index: chunks.length, text: current.trim(), locator: currentLocator || "locator unavailable" });
+    current = "";
+    currentLocator = "";
+  };
+  for (const segment of source) {
+    const text = segment.text ?? "";
+    if (!text.trim()) continue;
+    if (text.length > maxChars) {
+      flush();
+      for (let offset = 0; offset < text.length; offset += maxChars) {
+        chunks.push({ index: chunks.length, text: text.slice(offset, offset + maxChars), locator: segment.locator });
+      }
+      continue;
+    }
+    const next = current ? `${current}\n\n${text}` : text;
+    if (current && next.length > maxChars) flush();
+    if (!current) currentLocator = segment.locator;
+    current = current ? `${current}\n\n${text}` : text;
+  }
+  flush();
+  return chunks.map((chunk, index) => ({ ...chunk, index }));
+}
+
+function normalizeQuote(value: string): string {
+  return value.normalize("NFKC").replace(/\s+/g, " ").trim().toLocaleLowerCase("en-US");
+}
+
+/** Accept only model claims whose quotations occur verbatim (modulo whitespace/case) in the source chunk. */
+export function validateExtractedClaims(
+  raw: unknown,
+  sourceText: string,
+  source: { fileId: string; fileName: string; chunkIndex: number; locator: string },
+): AuditClaim[] {
+  if (!raw || typeof raw !== "object" || !Array.isArray((raw as { claims?: unknown }).claims)) return [];
+  const haystack = normalizeQuote(sourceText);
+  const allowedConfidence = new Set(["high", "medium", "low"]);
+  const claims: AuditClaim[] = [];
+  for (const item of (raw as { claims: unknown[] }).claims.slice(0, 80)) {
+    if (!item || typeof item !== "object") continue;
+    const c = item as Record<string, unknown>;
+    const fields = ["event", "subject", "attribute", "value", "quote"];
+    if (fields.some((key) => typeof c[key] !== "string")) continue;
+    const event = String(c.event).trim().slice(0, 120);
+    const subject = String(c.subject).trim().slice(0, 100);
+    const attribute = String(c.attribute).trim().slice(0, 100);
+    const value = String(c.value).trim().slice(0, 240);
+    const quote = String(c.quote).trim().slice(0, 600);
+    if (!event || !subject || !attribute || !value || quote.length < 8) continue;
+    if (!haystack.includes(normalizeQuote(quote))) continue;
+    const confidence = String(c.confidence ?? "low");
+    claims.push({
+      ...source,
+      event,
+      subject,
+      attribute,
+      value,
+      quote,
+      locator: source.locator,
+      confidence: allowedConfidence.has(confidence) ? confidence as AuditClaim["confidence"] : "low",
+    });
+  }
+  return claims;
+}
+
+function keyPart(value: string): string {
+  return value.normalize("NFKC").toLocaleLowerCase("en-US").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function findingKind(attribute: string): AuditFinding["kind"] {
+  const key = keyPart(attribute);
+  if (/date|day/.test(key)) return "date_conflict";
+  if (/time|hour|minute/.test(key)) return "time_conflict";
+  if (/person|identity|name|speaker/.test(key)) return "person_conflict";
+  if (/location|address|place/.test(key)) return "location_conflict";
+  if (/statement|said|reported|admission|denial/.test(key)) return "statement_conflict";
+  return "fact_conflict";
+}
+
+/** Cross-source disagreement candidates; never labels a discrepancy as proven falsity. */
+export function findContradictionCandidates(claims: AuditClaim[]): AuditFinding[] {
+  const groups = new Map<string, AuditClaim[]>();
+  for (const claim of claims) {
+    const key = [claim.event, claim.subject, claim.attribute].map(keyPart).join("|");
+    if (!key.replaceAll("|", "")) continue;
+    groups.set(key, [...(groups.get(key) ?? []), claim]);
+  }
+  const findings: AuditFinding[] = [];
+  for (const [key, group] of groups) {
+    const byValue = new Map<string, AuditClaim[]>();
+    for (const claim of group) {
+      const valueKey = keyPart(claim.value);
+      byValue.set(valueKey, [...(byValue.get(valueKey) ?? []), claim]);
+    }
+    if (byValue.size < 2) continue;
+    const allFiles = new Set(group.map((claim) => claim.fileId));
+    if (allFiles.size < 2) continue;
+    const sources = [...byValue.values()].flat().map((claim) => ({
+      fileId: claim.fileId,
+      fileName: claim.fileName,
+      locator: claim.locator,
+      quote: claim.quote,
+      value: claim.value,
+    }));
+    const [event, subject, attribute] = key.split("|");
+    findings.push({
+      id: `conflict_${findings.length + 1}`,
+      kind: findingKind(attribute ?? ""),
+      severity: group.some((claim) => claim.confidence === "high") ? "medium" : "low",
+      title: `Conflicting accounts: ${subject} — ${attribute}`,
+      explanation: `Sources describe the same normalized event/subject/attribute differently (${event}). This is a discrepancy candidate, not a finding that either source is false; verify context, timing, and whether the statements address the same event.`,
+      sources,
+      status: "candidate_for_human_review",
+    });
+  }
+  return findings;
+}
+
+function validDate(year: number, month: number, day: number): string | null {
+  const d = new Date(Date.UTC(year, month - 1, day));
+  if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) return null;
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+const MONTHS: Record<string, number> = {
+  january: 1, february: 2, march: 3, april: 4, may: 5, june: 6,
+  july: 7, august: 8, september: 9, october: 10, november: 11, december: 12,
+};
+
+/** Extract explicit dates/times only; no inferred dates, time zones, or deadline calculations. */
+export function extractTimeline(files: AuditSourceFile[]): AuditTimelineItem[] {
+  const out: AuditTimelineItem[] = [];
+  for (const file of files) {
+    for (const segment of file.segments ?? []) {
+      const text = segment.text ?? "";
+      const dates: string[] = [];
+      for (const match of text.matchAll(/\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/g)) {
+        const d = validDate(Number(match[1]), Number(match[2]), Number(match[3]));
+        if (d) dates.push(d);
+      }
+      for (const match of text.matchAll(/\b(\d{1,2})[/-](\d{1,2})[/-](20\d{2})\b/g)) {
+        const d = validDate(Number(match[3]), Number(match[1]), Number(match[2]));
+        if (d) dates.push(d);
+      }
+      for (const match of text.matchAll(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),?\s+(20\d{2})\b/gi)) {
+        const d = validDate(Number(match[3]), MONTHS[match[1].toLowerCase()], Number(match[2]));
+        if (d) dates.push(d);
+      }
+      if (dates.length === 0) continue;
+      const timeMatch = text.match(/\b(0?[1-9]|1[0-2]):([0-5]\d)\s*(AM|PM)\b|\b([01]?\d|2[0-3]):([0-5]\d)\b/i);
+      const time = timeMatch
+        ? timeMatch[0].replace(/\s+/g, " ").toUpperCase()
+        : null;
+      const locator = segment.page != null
+        ? `p. ${segment.page}`
+        : segment.start != null
+          ? `${Math.floor(segment.start / 60)}:${String(Math.floor(segment.start % 60)).padStart(2, "0")}`
+          : "locator unavailable";
+      for (const date of new Set(dates)) {
+        out.push({ date, time, fileId: file.id, fileName: file.name, locator, quote: text.slice(0, 800) });
+      }
+    }
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? ""));
+}
+
+const ISSUE_RULES: Array<Omit<AuditIssue, "matchingFiles"> & { pattern: RegExp }> = [
+  { id: "article_245", title: "Discovery compliance / due diligence", category: "CPL Article 245", whyFlagged: "The production contains references to discovery, disclosure, a certificate of compliance, or a compliance report. Compare each certificate against the actual production, due-diligence steps, supplemental disclosures, and outstanding items.", reviewSteps: ["Build a file-by-file production ledger with received dates and hashes.", "Compare each COC and supplemental COC to the actual materials available at that time.", "Identify missing, late, inaccessible, corrupted, or undisclosed items and the prosecution's documented search/inquiry.", "Verify current CPL 245.20, 245.50, 245.60, 245.70 and controlling appellate authority."], authorityStatus: "PENDING VERIFICATION", pattern: /certificate of compliance|\bCOC\b|discovery package|discovery compliance|disclosure|discovery/i },
+  { id: "brady_rosario", title: "Potential favorable / impeachment / prior-statement material", category: "Brady / Giglio / Rosario / CPL 245", whyFlagged: "References suggest potentially favorable evidence, impeachment material, prior statements, or witness materials should be reconciled.", reviewSteps: ["Compare all witness statements across dates and formats.", "Identify inconsistent accounts, benefits, promises, pending charges, bias, and impeachment.", "Verify whether the material was disclosed, when, and in what usable form.", "Determine whether the prosecution or law-enforcement team possessed or controlled it; do not assume private third-party records are prosecution-held."], authorityStatus: "PENDING VERIFICATION", pattern: /brady|giglio|rosario|impeach|exculpatory|favorable evidence|prior statement/i },
+  { id: "speedy_trial", title: "Readiness / speedy-trial chronology", category: "CPL 30.30 / 30.20", whyFlagged: "The materials mention readiness, adjournments, COC, filing dates, or speedy-trial events.", reviewSteps: ["Verify commencement and each relevant arraignment date from court records.", "Create a complete appearance/adjournment ledger with who requested each adjournment and the stated reason.", "Reconcile each readiness declaration with COC validity and discovery status under the law then in effect.", "Apply exclusions only from verified minutes/orders and calculate separately under CPL 30.30 and constitutional speedy-trial standards."], authorityStatus: "PENDING VERIFICATION", pattern: /30\.30|30\.20|speedy trial|readiness|adjournment|certificate of compliance|\bCOC\b/i },
+  { id: "grand_jury", title: "Grand-jury notice / right to testify / proceedings", category: "CPL 190.50 / 190.25 / 210.20", whyFlagged: "References indicate grand-jury proceedings, notice, service, waiver, or indictment materials.", reviewSteps: ["Establish felony-complaint arraignment and grand-jury submission dates from certified records.", "Inspect notice content, service method, recipients, transmission and receipt proof, and reasonable opportunity to appear.", "Compare notice and waiver records with CPL 190.50(5) as then in effect.", "Review the complete available grand-jury minutes for legal sufficiency, instructions, and material defects; verify preservation and remedy."], authorityStatus: "PENDING VERIFICATION", pattern: /grand[ -]jury|190\.50|190\.25|notice to testify|waiver of.*testify|indictment/i },
+  { id: "preliminary_hearing", title: "Preliminary-hearing request / felony hearing", category: "CPL Article 180", whyFlagged: "References indicate a felony hearing, preliminary hearing, waiver, or replacement by grand-jury action.", reviewSteps: ["Verify the local-court arraignment, request, scheduling, waiver, and any adjournment in certified minutes.", "Determine when an indictment was voted and filed and whether the felony complaint was superseded.", "Compare the actual sequence with CPL 180.10 and related provisions; do not equate the preliminary-hearing right with the separate grand-jury notice right."], authorityStatus: "PENDING VERIFICATION", pattern: /preliminary hearing|felony hearing|180\.10|180\.30|prelim/i },
+  { id: "suppression", title: "Potential suppression / statement-notice issues", category: "CPL Article 710 / constitutional search and seizure", whyFlagged: "References to police questioning, statements, searches, warrants, seizures, identification, or Miranda/Huntley procedures appear.", reviewSteps: ["Build a second-by-second encounter chronology from 911/CAD/BWC and certified minutes.", "Identify custody, interrogation, warnings, waiver, invocation, consent, warrant, probable cause, and seizure facts separately.", "Compare CPL 710.30 notices with the statements/identifications actually attributed to the accused.", "Review prior suppression orders and hearing scope; identify preserved issues and available remedies."], authorityStatus: "PENDING VERIFICATION", pattern: /miranda|huntley|mapp|dunaway|710\.30|search warrant|search|seizure|interrogat|custod|identification|photo array|lineup/i },
+  { id: "justification", title: "Justification / defense-of-person lead", category: "Penal Law § 35.15", whyFlagged: "Materials contain references to self-defense, an initial attack, threats, defensive conduct, or injuries to either participant.", reviewSteps: ["Reconstruct sequence, imminence, perceived threat, force used, retreat applicability, and any statutory exceptions.", "Compare defendant statements, 911, BWC, photographs, medical records, and independent witnesses.", "Separate admissible evidence from allegations and attorney/client representations.", "Verify current Penal Law § 35.15 and controlling cases, including adverse authority."], authorityStatus: "PENDING VERIFICATION", pattern: /self.defen[cs]e|justification|attacked me first|defense of person|35\.15/i },
+  { id: "medical_forensic", title: "Injury / medical / forensic proof reconciliation", category: "Elements, causation, foundation and expert proof", whyFlagged: "Medical, EMS, injury, forensic, toxicology, or photographic evidence is referenced.", reviewSteps: ["Map each claimed injury to exact anatomical location, date, source, and admissible exhibit.", "Compare contemporaneous observations with later statements and medical/EMS records.", "Check collection, testing, chain of custody, methods, expert disclosure, and alternative explanations.", "Do not infer a diagnosis, substance, loss of consciousness, or causation from a photograph or label alone."], authorityStatus: "PENDING VERIFICATION", pattern: /EMS|ambulance|medical|hospital|injur|forensic|toxicology|DNA|blood|photograph|bruise|scratch|loss of consciousness|stupor/i },
+  { id: "digital_evidence", title: "Digital evidence / media completeness / provenance", category: "Authentication, completeness, chain of custody", whyFlagged: "Audio/video, body-camera, surveillance, metadata, digital exports, or media access logs are referenced.", reviewSteps: ["Inventory originals, native exports, hashes, file sizes, timestamps, time zones, and all versions.", "Reconcile evidence-system export lists against files actually delivered and accessible.", "Preserve original media; document playback failures, missing segments, transcoding, and clock offsets.", "Compare transcripts to recordings; automated transcripts are leads, not verbatim proof."], authorityStatus: "PENDING VERIFICATION", pattern: /Axon|body.?cam|body worn|surveillance|video|audio|recording|metadata|EXIF|hash|digital evidence|media/i },
+  { id: "witness_investigation", title: "Witness / alternate-suspect / corroboration leads", category: "Investigation and favorable evidence", whyFlagged: "Witness, roommate, neighbor, dispatch, 911, or interview references appear.", reviewSteps: ["Identify each named or implied witness and the source/date of the reference.", "Check police canvass, interview logs, CAD/911, preservation, and disclosure records.", "Distinguish a blank form field from proof that no witness or investigation existed.", "Preserve leads without contacting represented parties or witnesses unlawfully."], authorityStatus: "PENDING VERIFICATION", pattern: /witness|roommate|neighbor|bystander|interview|canvass|911|CAD|dispatch|caller/i },
+];
+
+export function spotLegalIssueLeads(files: AuditSourceFile[]): AuditIssue[] {
+  const issues: AuditIssue[] = [];
+  for (const rule of ISSUE_RULES) {
+    const matchingFiles = files
+      .filter((file) => rule.pattern.test(`${file.name}\n${file.text ?? ""}`))
+      .map((file) => ({ fileId: file.id, fileName: file.name }));
+    if (matchingFiles.length) {
+      const { pattern: _pattern, ...issue } = rule;
+      issues.push({ ...issue, matchingFiles });
+    }
+  }
+  return issues;
+}
+
+export function buildAuditReport(input: {
+  files: AuditSourceFile[];
+  claims: AuditClaim[];
+  chunkCount: number;
+  aiExtraction: AuditReport["coverage"]["aiExtraction"];
+}): AuditReport {
+  const { files, claims } = input;
+  const readable = files.filter((file) => Boolean(file.text?.trim()));
+  const gaps = files
+    .filter((file) => !file.text?.trim() || file.status !== "ready")
+    .map((file) => ({
+      fileId: file.id,
+      fileName: file.name,
+      status: file.status,
+      reason: file.error ?? (!file.text?.trim() ? "No extracted text or transcript is available." : "File is not marked ready."),
+    }));
+  const duplicateMap = new Map<string, AuditSourceFile[]>();
+  for (const file of readable) {
+    const normalized = normalizeQuote(file.text ?? "");
+    if (normalized.length < 40) continue;
+    duplicateMap.set(normalized, [...(duplicateMap.get(normalized) ?? []), file]);
+  }
+  const duplicateTextGroups = [...duplicateMap.values()]
+    .filter((group) => group.length > 1)
+    .map((group) => ({ fileIds: group.map((f) => f.id), fileNames: group.map((f) => f.name) }));
+  const textCharacters = readable.reduce((sum, file) => sum + (file.text?.length ?? 0), 0);
+  return {
+    version: 1,
+    generatedAt: new Date().toISOString(),
+    coverage: {
+      totalFiles: files.length,
+      readableFiles: readable.length,
+      unreadableFiles: files.length - readable.length,
+      textCharacters,
+      claimCount: claims.length,
+      chunkCount: input.chunkCount,
+      aiExtraction: input.aiExtraction,
+    },
+    gaps,
+    duplicateTextGroups,
+    contradictions: findContradictionCandidates(claims),
+    timeline: extractTimeline(readable),
+    legalIssueLeads: spotLegalIssueLeads(files),
+    limitations: [
+      "This is an issue-spotting and evidence-reconciliation aid, not a legal conclusion or filing-ready opinion.",
+      "A contradiction candidate is not proof that a witness lied; verify that sources address the same event, time frame, question, and context.",
+      "Model-extracted claims are retained only when their quoted text can be located in the source chunk. Human review is still required.",
+      "Legal authorities, statutory versions, deadlines, procedural posture, preservation, harmless error, and remedies remain PENDING VERIFICATION until checked against current primary sources and the court record.",
+      "A date or time appearing in a source is not a verified event date or a deadline. No speedy-trial or filing deadline is calculated here.",
+      "Scanned-image OCR, handwriting recognition, forensic media analysis, and speaker identification are not performed by this report.",
+    ],
+  };
+}
