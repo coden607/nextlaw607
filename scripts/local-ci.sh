@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local-only NextLaw607 verification. Never runs database migrations or deploys.
+# Local-only NextLaw607 verification. Never deploys or applies database migrations.
 set -Eeuo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -21,8 +21,8 @@ LOG_DIR="$ROOT/.local-ci"
 mkdir -p "$LOG_DIR"
 LOG="$LOG_DIR/latest.log"
 : > "$LOG"
-TOTAL=9
-(( DOCKER )) && TOTAL=10
+TOTAL=11
+(( DOCKER )) && TOTAL=12
 DONE=0
 
 cleanup() {
@@ -41,7 +41,7 @@ step() {
   printf '\n[%02d/%02d | %3d%%] %s\n' "$next" "$TOTAL" "$((next * 100 / TOTAL))" "$label"
   set +e
   "$@" 2>&1 | tee -a "$LOG"
-  local rc=${PIPESTATUS[0]}
+  local rc="${PIPESTATUS[0]}"
   set -e
   if (( rc != 0 )); then
     printf '[FAIL] %s (exit %s)\n' "$label" "$rc" | tee -a "$LOG"
@@ -55,7 +55,7 @@ step "Check local toolchain" bash -c '
   command -v node >/dev/null
   command -v npm >/dev/null
   command -v python3 >/dev/null
-  node -e "if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)"
+  node -e '''if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)'''
   printf "Node %s | npm %s | Python %s\n" "$(node -v)" "$(npm -v)" "$(python3 --version)"
 '
 
@@ -84,10 +84,14 @@ step "Node test suite (including discovery audit)" npm test
 step "Authentication environment invariant" npm run check:auth
 
 if (( SKIP_AUDIT )); then
-  DONE=$((DONE + 1))
-  printf '\n[%02d/%02d | %3d%%] Dependency audit SKIPPED by request\n' "$DONE" "$TOTAL" "$((DONE * 100 / TOTAL))"
+  for audit_name in "root npm audit" "Python pip-audit" "static-web npm audit"; do
+    DONE=$((DONE + 1))
+    printf '\n[%02d/%02d | %3d%%] %s SKIPPED by request\n' "$DONE" "$TOTAL" "$((DONE * 100 / TOTAL))" "$audit_name"
+  done
 else
-  step "npm dependency audit (high severity and above)" npm audit --audit-level=high
+  step "Root npm dependency audit (high severity and above)" npm audit --audit-level=high
+  step "Python dependency audit" .venv/bin/pip-audit --local
+  step "Static-web npm dependency audit" npm --prefix apps/web audit --audit-level=high
 fi
 
 # Do not invoke npm run build: it also applies DB migrations when DATABASE_URL exists.
