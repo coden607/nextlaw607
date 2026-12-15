@@ -44,7 +44,7 @@ type FileRow = {
 
 async function ownedAnalysis(userId: string, analysisId: string, setId: string) {
   const sql = await getSql();
-  const rows = await sql<AnalysisRow>`select id, set_id, status, report, processed_chunks, ai_chunks, error
+  const rows = await sql<AnalysisRow>`select id, set_id, status, report, processed_chunks, ai_chunks, ai_enabled, error
     from discovery_analyses
     where id = ${analysisId} and set_id = ${setId} and user_id = ${userId}`;
   if (!rows.length) throw new Error("Discovery audit not found.");
