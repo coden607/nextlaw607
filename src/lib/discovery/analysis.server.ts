@@ -163,6 +163,7 @@ export const analyzeDiscoveryChunk = createServerFn({ method: "POST" })
         fileName: file.name,
         chunkIndex: chunk.index,
         locator: chunk.locator,
+        sourceSegments: chunk.sourceSegments,
       });
     }
     const sql = await getSql();
