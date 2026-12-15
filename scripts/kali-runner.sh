@@ -4,7 +4,7 @@
 set -Eeuo pipefail
 REPO="coden607/nextlaw607"
 RUNNER_DIR="${HOME}/.local/share/nextlaw607-actions-runner"
-API="https://api.github.com/repos/${REPO}/actions/runners"
+API="repos/${REPO}/actions/runners"
 command -v gh >/dev/null || { echo "Install GitHub CLI (gh) first." >&2; exit 1; }
 command -v curl >/dev/null || { echo "curl is required." >&2; exit 1; }
 command -v jq >/dev/null || { echo "jq is required." >&2; exit 1; }
@@ -43,8 +43,20 @@ echo "[3/4] Configure one-job ephemeral runner: $NAME"
 ./config.sh --unattended --url "https://github.com/$REPO" --token "$TOKEN" --name "$NAME" --labels "kali-local" --ephemeral --disableupdate
 unset TOKEN
 
-echo "[4/4] Runner online. Dispatch the manual Verify (Kali local) workflow now."
-echo "Keep this terminal open. Ctrl-C stops the runner."
+cleanup() {
+  if [[ -f .runner ]]; then
+    REMOVE_TOKEN="$(gh api "$API/remove-token" --method POST --jq .token 2>/dev/null || true)"
+    if [[ -n "$REMOVE_TOKEN" && "$REMOVE_TOKEN" != "null" ]]; then
+      ./config.sh remove --token "$REMOVE_TOKEN" >/dev/null 2>&1 || true
+      unset REMOVE_TOKEN
+    fi
+  fi
+}
+trap cleanup EXIT INT TERM HUP
+
+echo "[4/4] Runner registered. Keep this terminal open while a manual workflow is dispatched."
+echo "Ctrl-C unregisters the ephemeral runner."
+
 set +e
 ./run.sh
 RC=$?
