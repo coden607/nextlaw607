@@ -65,7 +65,7 @@ if (( FORCE_INSTALL )) || [[ ! -x node_modules/.bin/eslint ]] || [[ ! -x apps/we
     npm ci --no-audit --no-fund
     npm --prefix apps/web ci --no-audit --no-fund
     python3 -m venv .venv
-    .venv/bin/python -m pip install -e . fastapi uvicorn httpx pytest
+    .venv/bin/python -m pip install -e . fastapi uvicorn httpx pytest pip-audit
   '
 else
   step "Verify dependency installations" bash -c '
@@ -73,6 +73,7 @@ else
     test -x apps/web/node_modules/.bin/tsc
     test -x .venv/bin/python
     .venv/bin/python -m pytest --version
+    .venv/bin/pip-audit --version
   '
 fi
 
