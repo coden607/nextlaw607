@@ -104,6 +104,7 @@ describe("discovery audit primitives", () => {
     assert.ok(issues.some((issue) => issue.id === "article_245"));
     assert.ok(issues.some((issue) => issue.id === "preliminary_hearing"));
     assert.ok(issues.every((issue) => issue.authorityStatus === "PENDING VERIFICATION"));
+    assert.ok(issues.some((issue) => !issue.triggered), "baseline categories remain visible without keyword hits");
   });
 
   it("covers additional identity, hearsay, expert, trial and plea defense leads", () => {
