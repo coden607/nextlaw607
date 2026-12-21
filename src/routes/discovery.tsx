@@ -25,6 +25,8 @@ import {
   type DiscoverySetSummary,
 } from "@/lib/discovery/types";
 import { chunkCountForSize } from "@/lib/discovery/chunk";
+import { getLatestDiscoveryAnalysis, runDiscoveryAnalysis } from "@/lib/discovery/analysis-rpc";
+import type { AnalysisResult, DocClass } from "@/lib/discovery/analysis-types";
 import { useCounsel } from "@/lib/store";
 import { cn } from "@/lib/cn";
 
@@ -105,6 +107,10 @@ function Discovery() {
   const [openFileId, setOpenFileId] = useState<string | null>(null);
   const [confirmDeleteSet, setConfirmDeleteSet] = useState(false);
   const [confirmDeleteAll, setConfirmDeleteAll] = useState(false);
+  const [docClass, setDocClass] = useState<DocClass>("discovery");
+  const [analysis, setAnalysis] = useState<(AnalysisResult & { report?: string }) | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   async function refreshSets(selectId?: string) {
@@ -114,6 +120,7 @@ function Discovery() {
     if (id) {
       const d = await getDiscoverySet({ data: { setId: id } });
       setDetail(d);
+      setAnalysis(await getLatestDiscoveryAnalysis({ data: { setId: id } }).catch(() => null));
     }
   }
 
@@ -295,10 +302,29 @@ function Discovery() {
     }
   }
 
+  async function runAnalysis() {
+    if (!activeSetId) return;
+    setAnalyzing(true); setError(null);
+    try {
+      setAnalysis(await runDiscoveryAnalysis({ data: { setId: activeSetId, jurisdiction: "NY" } }));
+      setCategoryFilter("all");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Analysis failed.");
+    } finally { setAnalyzing(false); }
+  }
+
+  function downloadReport() {
+    if (!analysis?.report) return;
+    const url = URL.createObjectURL(new Blob([analysis.report], { type: "text/markdown" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = "discovery-analysis-report.md"; a.click();
+    URL.revokeObjectURL(url);
+  }
+
   const activeSet = sets.find((s) => s.id === activeSetId) ?? null;
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6 pb-16">
+    <div className="mx-auto flex max-w-6xl flex-col gap-6 px-1 pb-[max(4rem,env(safe-area-inset-bottom))]">
       <section>
         <Badge tone={holoMode ? "holo" : "accent"}>
           <FileSearch className="mr-1 size-3" /> Discovery
@@ -308,7 +334,7 @@ function Discovery() {
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-normal text-muted">
           Upload documents, audio and video — one file or a whole batch. Text is extracted from
-          documents; audio and video are transcribed. Analysis (coming in the next step) compares
+          documents; audio and video are transcribed. Analysis compares
           everything together and flags conflicting dates, times, names, locations and statements,
           with exact sources. Findings are leads for a human — ideally a lawyer — to verify, never
           conclusions.
@@ -510,6 +536,125 @@ function Discovery() {
             )}
           </article>
 
+
+          <article className="rounded-xl border border-border bg-surface p-5">
+            <h2 className="font-display text-lg">What are you uploading?</h2>
+            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Document type">
+              {([
+                ["discovery", "Discovery"],
+                ["minutes", "Court minutes / transcript"],
+                ["grand_jury_minutes", "Grand jury minutes"],
+              ] as [DocClass, string][]).map(([value, label]) => (
+                <button key={value} type="button" onClick={() => setDocClass(value)}
+                  className={cn("min-h-11 rounded-md border px-3 text-sm",
+                    docClass === value ? "border-accent text-accent" : "border-border text-muted")}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-xs leading-normal text-subtle">
+              Minutes are cross-checked against the paperwork — testimony vs reports, objections
+              preserved or not, rulings — with page/line cites. Only upload grand jury minutes you
+              lawfully possess.
+            </p>
+          </article>
+
+          {detail && (
+            <article className="rounded-xl border border-border bg-surface p-5">
+              <h2 className="font-display text-lg">Defenses &amp; discrepancies</h2>
+              <p className="mt-1 text-sm leading-normal text-muted">
+                Runs every ready file together: contradictions, timeline, missing records, and
+                defense leads (suppression, Miranda, identification, CPL 30.30 / 245, alibi,
+                justification, entrapment, grand jury, Brady) — each with exact quotes and the
+                controlling NY case law and statutes behind it. Leads for human verification,
+                not legal advice.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button className="min-h-11" disabled={analyzing || !activeSetId}
+                  onClick={() => void runAnalysis()}>
+                  {analyzing ? "Analyzing…" : "Run analysis"}
+                </Button>
+                {analysis?.report && (
+                  <Button variant="ghost" className="min-h-11" onClick={downloadReport}>
+                    Download report (.md)
+                  </Button>
+                )}
+              </div>
+              {analysis && (
+                <div className="mt-4">
+                  <p className="text-xs leading-normal text-subtle">
+                    {analysis.analyzedFiles} file(s) analyzed · {analysis.findings.length} finding(s) ·{" "}
+                    {analysis.modelNote}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {["all", ...new Set(analysis.findings.map((f) => f.category))].map((c) => (
+                      <button key={c} type="button" onClick={() => setCategoryFilter(c)}
+                        className={cn("min-h-11 rounded-md border px-3 text-xs",
+                          categoryFilter === c ? "border-accent text-accent" : "border-border text-muted")}>
+                        {c.replace(/_/g, " ")}
+                      </button>
+                    ))}
+                  </div>
+                  <ul className="mt-3 flex flex-col gap-3">
+                    {analysis.findings
+                      .filter((f) => categoryFilter === "all" || f.category === categoryFilter)
+                      .map((f) => (
+                        <li key={f.id} className="rounded-lg border border-border bg-elevated p-3">
+                          <p className="text-sm text-fg">{f.title}</p>
+                          <p className="mt-1 text-xs text-subtle">
+                            {f.category.replace(/_/g, " ")} · {f.strength.replace(/_/g, " ")} · {f.origin}
+                          </p>
+                          <p className="mt-2 text-sm leading-normal text-muted">{f.explanation}</p>
+                          <ul className="mt-2 flex flex-col gap-1">
+                            {f.sources.map((src, i) => (
+                              <li key={i} className="text-xs leading-normal text-muted">
+                                <span className="font-mono text-accent">{src.fileName} {src.locator}</span>{" "}
+                                &ldquo;{src.quote}&rdquo;
+                              </li>
+                            ))}
+                          </ul>
+                          {f.verify.length > 0 && (
+                            <p className="mt-2 text-xs leading-normal text-subtle">
+                              Verify: {f.verify.join(" ")}
+                            </p>
+                          )}
+                          {f.authorities.length > 0 && (
+                            <ul className="mt-2 flex flex-col gap-1 border-t border-border pt-2">
+                              {f.authorities.map((a) => (
+                                <li key={a.citation} className="text-xs leading-normal text-muted">
+                                  <strong className="text-fg">{a.citation}</strong>
+                                  {a.court ? ` (${a.court}${a.year ? ` ${a.year}` : ""})` : ""} — {a.holding}{" "}
+                                  <span className="text-subtle">
+                                    [{a.weight}
+                                    {a.verified && a.sourceUrl ? (
+                                      <>; <a className="text-accent underline" href={a.sourceUrl} target="_blank" rel="noreferrer">verified source</a></>
+                                    ) : "; UNVERIFIED LEAD — verify before citing"}]
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                  </ul>
+                  {analysis.timeline.length > 0 && (
+                    <div className="mt-4">
+                      <h3 className="font-display text-base">Timeline</h3>
+                      <ul className="mt-2 flex flex-col gap-1">
+                        {analysis.timeline.map((e, i) => (
+                          <li key={i} className="text-xs leading-normal text-muted">
+                            <span className="font-mono text-accent">{e.date}{e.time ? ` ${e.time}` : ""}</span>{" "}
+                            {e.fileName} {e.locator} — &ldquo;{e.quote}&rdquo;
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
+            </article>
+          )}
+
           {detail && (
             <article className="rounded-xl border border-border bg-surface p-5">
               <h2 className="font-display text-lg">Files in this set</h2>
@@ -581,8 +726,8 @@ function Discovery() {
                 </ul>
               )}
               <p className="mt-4 text-xs leading-normal text-subtle">
-                Cross-file contradiction analysis, timeline and report export land with the next
-                step of this feature.
+                Minutes, discovery and transcripts are analyzed together above — defenses,
+                discrepancies, controlling authority, timeline and report export.
               </p>
             </article>
           )}
