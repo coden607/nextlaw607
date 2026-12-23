@@ -111,6 +111,7 @@ export const ACCEPTED_EXTENSIONS = [
   ".m4a",
   ".mp4",
   ".mov",
+  ".zip",
 ] as const;
 
 export const ACCEPT_ATTR = ACCEPTED_EXTENSIONS.join(",");
@@ -122,6 +123,11 @@ export function kindForFile(name: string, mimeType: string): DiscoveryKind | nul
     lower.endsWith(".pdf") ||
     lower.endsWith(".docx") ||
     lower.endsWith(".txt") ||
+    // A .zip is a document container: ingest expands it entry by entry
+    // (see ingest.server.ts) instead of extracting text from the archive.
+    lower.endsWith(".zip") ||
+    mime === "application/zip" ||
+    mime === "application/x-zip-compressed" ||
     mime === "application/pdf" ||
     mime === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
     mime === "text/plain"
