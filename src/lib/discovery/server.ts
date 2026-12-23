@@ -26,6 +26,7 @@ import {
   joinChunks,
 } from "./chunk";
 import { extractDocumentText } from "./extract.server";
+import { ingestBytes, isDiscoverySource, sha256Hex } from "./ingest.server";
 import { transcribeWithGrok } from "./stt.server";
 import {
   MAX_FILE_BYTES,
@@ -188,6 +189,10 @@ export const uploadDiscoveryChunk = createServerFn({ method: "POST" })
       index: number;
       totalChunks: number;
       chunkBase64: string;
+      /** SHA-256 hex of the whole file, when the client computed one. */
+      contentHash?: string;
+      /** Import source; defaults to 'upload'. */
+      source?: string;
     }) => input,
   )
   .handler(async ({ context, data }) => {
@@ -211,7 +216,7 @@ export const uploadDiscoveryChunk = createServerFn({ method: "POST" })
     const kind = kindForFile(data.name, data.mimeType);
     if (!kind) {
       throw new Error(
-        `Unsupported file type: ${data.name}. Accepted: PDF, DOCX, TXT, MP3, WAV, M4A, MP4, MOV.`,
+        `Unsupported file type: ${data.name}. Accepted: PDF, DOCX, TXT, MP3, WAV, M4A, MP4, MOV, ZIP.`,
       );
     }
     const sql = await getSql();
@@ -220,6 +225,29 @@ export const uploadDiscoveryChunk = createServerFn({ method: "POST" })
       from discovery_files where set_id = ${set.id} and user_id = ${context.userId}`;
     const existing = await sql<{ id: string; size_bytes: number }>`select id, size_bytes
       from discovery_files where id = ${data.fileId} and user_id = ${context.userId}`;
+    // Dedupe on chunk 0: identical bytes already ready in this set means
+    // the client can skip the whole upload. A malformed hash is ignored
+    // (upload proceeds, finalize computes the real hash) rather than
+    // failing an otherwise valid upload.
+    const contentHash =
+      data.contentHash && /^[a-f0-9]{64}$/i.test(data.contentHash)
+        ? data.contentHash.toLowerCase()
+        : null;
+    const source = isDiscoverySource(data.source) ? data.source : "upload";
+    if (existing.length === 0 && data.index === 0 && contentHash) {
+      const duplicate = await sql<{ id: string }>`select id from discovery_files
+        where set_id = ${set.id} and user_id = ${context.userId}
+          and content_hash = ${contentHash} and status = 'ready'
+        order by created_at asc limit 1`;
+      if (duplicate.length > 0) {
+        return {
+          duplicate: true as const,
+          duplicateOf: duplicate[0].id,
+          received: data.totalChunks,
+          totalChunks: data.totalChunks,
+        };
+      }
+    }
     const currentTotal = Number(totals[0]?.total ?? 0);
     const alreadyCounted = existing.length > 0 ? Number(existing[0].size_bytes) : 0;
     if (currentTotal - alreadyCounted + data.sizeBytes > MAX_SET_BYTES) {
@@ -233,9 +261,17 @@ export const uploadDiscoveryChunk = createServerFn({ method: "POST" })
         ? (data.docClass as string)
         : "discovery";
       await sql`insert into discovery_files
-        (id, set_id, user_id, name, mime_type, kind, doc_class, size_bytes, status)
+        (id, set_id, user_id, name, mime_type, kind, doc_class, size_bytes, status,
+         content_hash, source)
         values (${data.fileId}, ${set.id}, ${context.userId}, ${data.name},
-          ${data.mimeType}, ${kind}, ${docClass}, ${data.sizeBytes}, 'uploading')`;
+          ${data.mimeType}, ${kind}, ${docClass}, ${data.sizeBytes}, 'uploading',
+          ${contentHash}, ${source})`;
+    } else if (contentHash) {
+      // Resume from a client that now sends the hash: backfill it so later
+      // duplicates of this file are recognised.
+      await sql`update discovery_files
+        set content_hash = coalesce(content_hash, ${contentHash})
+        where id = ${data.fileId} and user_id = ${context.userId}`;
     }
     // Idempotent retry: a re-sent chunk is a no-op.
     await sql`insert into discovery_upload_chunks (file_id, idx, chunk_base64)
@@ -279,7 +315,9 @@ export const finalizeDiscoveryFile = createServerFn({ method: "POST" })
       throw new Error("Upload is corrupt: decoded size does not match the file size.");
     }
     const bytes = Buffer.from(joined, "base64");
-    await sql`update discovery_files set status = 'processing', updated_at = now()
+    await sql`update discovery_files set status = 'processing',
+        content_hash = coalesce(content_hash, ${sha256Hex(bytes)}),
+        updated_at = now()
       where id = ${file.id}`;
 
     const storeText = async (
@@ -305,6 +343,49 @@ export const finalizeDiscoveryFile = createServerFn({ method: "POST" })
     };
 
     try {
+      if (file.name.toLowerCase().endsWith(".zip")) {
+        // Expand the archive: each entry is ingested (source 'zip',
+        // deduped/capped individually) and this zip row is marked ready
+        // with a plain summary as its text. Chunks are purged either way —
+        // a failed expansion is retried by re-uploading, and entries that
+        // already landed dedupe on the retry.
+        try {
+          const result = await ingestBytes({
+            userId: context.userId,
+            setId: set.id,
+            name: file.name,
+            mimeType: file.mime_type,
+            docClass: file.doc_class,
+            bytes,
+            source: "zip",
+          });
+          if (!("imported" in result)) {
+            // Same archive already ready in this set (hash matched a
+            // different row): nothing new to expand.
+            await purgeChunks();
+            return await finish("ready", null);
+          }
+          const summary =
+            `ZIP archive expanded: ${result.imported} file(s) imported, ` +
+            `${result.duplicates} duplicate(s) skipped, ` +
+            `${result.skipped} unsupported entr${result.skipped === 1 ? "y" : "ies"} skipped` +
+            (result.failed > 0
+              ? `, ${result.failed} entr${result.failed === 1 ? "y" : "ies"} failed`
+              : "") +
+            ". The archive itself was not kept.";
+          await storeText(
+            summary,
+            [{ start: null, end: null, page: null, text: summary }],
+            "extracted",
+          );
+          await purgeChunks();
+          return await finish("ready", null);
+        } catch (err) {
+          const message = err instanceof Error ? err.message : "ZIP expansion failed.";
+          await purgeChunks();
+          return await finish("failed", message.slice(0, 500));
+        }
+      }
       if (file.kind === "document") {
         const extracted = await extractDocumentText(file.name, bytes);
         await storeText(extracted.content, extracted.segments, "extracted");

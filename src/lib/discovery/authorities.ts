@@ -8,6 +8,8 @@
  * Model output never supplies citations; authority comes only from here.
  */
 import type { Authority, FindingCategory } from "./analysis-types.ts";
+import { DEPARTMENT_AUTHORITIES } from "./dept-authorities.ts";
+import { parseJurisdiction, weightFor } from "./jurisdiction.ts";
 
 export const AUTHORITY_LIBRARY: Partial<Record<FindingCategory, Authority[]>> = {
   "search_seizure": [
@@ -614,6 +616,14 @@ export function authoritiesFor(
   jurisdiction: string,
   _explanation: string,
 ): Authority[] {
-  if (!/^ny|new york/i.test(jurisdiction)) return [];
-  return (AUTHORITY_LIBRARY[category] ?? []).map((a) => ({ ...a }));
+  if (!/^ny|new york|broome|county|dept|department|ad[1-4]/i.test(jurisdiction)) return [];
+  const { jurisdiction: jur } = parseJurisdiction(jurisdiction);
+  const all = [
+    ...(DEPARTMENT_AUTHORITIES[category] ?? []),
+    ...(AUTHORITY_LIBRARY[category] ?? []),
+  ];
+  // Re-tag binding vs persuasive for the user's actual department:
+  // home-department AD + CoA + US Supreme control; sister departments
+  // are persuasive only and are never presented as controlling.
+  return all.map((a) => ({ ...a, weight: weightFor(a, jur).weight }));
 }

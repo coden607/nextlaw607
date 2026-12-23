@@ -26,6 +26,34 @@ import {
 } from "@/lib/discovery/types";
 import { chunkCountForSize } from "@/lib/discovery/chunk";
 import { getLatestDiscoveryAnalysis, runDiscoveryAnalysis } from "@/lib/discovery/analysis-rpc";
+import {
+  WIZARD_STEPS,
+  classifyDocClass,
+  dedupeKey,
+  formatBytes as wizardFormatBytes,
+  overallProgress,
+  shouldAutoAnalyze,
+  type WizardStep,
+} from "@/lib/discovery/wizard";
+import { CLOUD_PROVIDERS, providerConfigured, type CloudProviderId } from "@/lib/discovery/cloud";
+import {
+  NY_COUNTIES,
+  departmentLabel,
+  jurisdictionForCounty,
+} from "@/lib/discovery/jurisdiction";
+import {
+  CASELAW_TREATMENT_LABEL,
+  checkTreatment,
+  getCaselawSourceStatus,
+  searchCaselaw,
+  type CheckTreatmentResult,
+  type SearchCaselawResult,
+} from "@/lib/discovery/caselaw-rpc";
+import {
+  getCloudImportStatus,
+  getUploadResumeState,
+  importCloudFiles,
+} from "@/lib/discovery/cloud-rpc";
 import type { AnalysisResult, DocClass } from "@/lib/discovery/analysis-types";
 import { useCounsel } from "@/lib/store";
 import { cn } from "@/lib/cn";
@@ -38,9 +66,41 @@ type QueueItem = {
   sizeBytes: number;
   uploadedChunks: number;
   totalChunks: number;
-  status: "queued" | "uploading" | "processing" | "done" | "error";
+  status: "queued" | "uploading" | "processing" | "done" | "error" | "paused" | "duplicate";
   error?: string;
+  docClass: DocClass;
 };
+
+type StagedFile = {
+  id: string;
+  file: File;
+  path: string;
+  docClass: DocClass;
+  duplicateInBatch: boolean;
+};
+
+type CloudStatus = Awaited<ReturnType<typeof getCloudImportStatus>>;
+
+function loadScript(src: string, attrs: Record<string, string> = {}): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${src}"]`)) return resolve();
+    const el = document.createElement("script");
+    el.src = src;
+    el.async = true;
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    el.onload = () => resolve();
+    el.onerror = () => reject(new Error(`Could not load ${src}`));
+    document.head.appendChild(el);
+  });
+}
+
+async function sha256Hex(file: File): Promise<string | undefined> {
+  // Whole-file hash only for modest files; the server backfills the hash
+  // from uploaded bytes for large ones (dedupe then applies on re-upload).
+  if (file.size > 50 * 1024 * 1024 || !crypto?.subtle) return undefined;
+  const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 type SetDetail = {
   set: { id: string; matterId: string | null; title: string; createdAt: string };
@@ -112,6 +172,25 @@ function Discovery() {
   const [analyzing, setAnalyzing] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const folderInputRef = useRef<HTMLInputElement>(null);
+  const [step, setStep] = useState<WizardStep>("source");
+  const [staged, setStaged] = useState<StagedFile[]>([]);
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  const queueFilesRef = useRef(new Map<string, File>());
+  const [dragOver, setDragOver] = useState(false);
+  const [cloudStatus, setCloudStatus] = useState<CloudStatus | null>(null);
+  const [cloudBusy, setCloudBusy] = useState<string | null>(null);
+  const [manualProvider, setManualProvider] = useState<CloudProviderId>("google-drive");
+  const [manualRef, setManualRef] = useState("");
+  const [manualToken, setManualToken] = useState("");
+  const [county, setCounty] = useState("Broome");
+  const [caselawQuery, setCaselawQuery] = useState("");
+  const [caselawResult, setCaselawResult] = useState<SearchCaselawResult | null>(null);
+  const [treatmentCitation, setTreatmentCitation] = useState("");
+  const [treatment, setTreatment] = useState<CheckTreatmentResult | null>(null);
+  const [caselawBusy, setCaselawBusy] = useState(false);
+  const [sourceStatus, setSourceStatus] = useState<Awaited<ReturnType<typeof getCaselawSourceStatus>> | null>(null);
 
   async function refreshSets(selectId?: string) {
     const list = await listDiscoverySets();
@@ -128,6 +207,8 @@ function Discovery() {
     refreshSets().catch((e) =>
       setError(e instanceof Error ? e.message : "Could not load discovery sets."),
     );
+    getCloudImportStatus().then(setCloudStatus).catch(() => setCloudStatus(null));
+    getCaselawSourceStatus().then(setSourceStatus).catch(() => setSourceStatus(null));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -173,7 +254,7 @@ function Discovery() {
     return created.id;
   }
 
-  async function uploadFiles(fileList: FileList | null) {
+  function stageFiles(fileList: FileList | File[] | null) {
     if (!fileList || fileList.length === 0) return;
     setError(null);
     setNotice(null);
@@ -181,12 +262,114 @@ function Discovery() {
     const rejected = files.filter((f) => !kindForFile(f.name, f.type) || f.size > MAX_FILE_BYTES);
     if (rejected.length > 0) {
       setError(
-        `Skipped ${rejected.length} file(s): only PDF, DOCX, TXT, MP3, WAV, M4A, MP4, MOV up to ${MAX_FILE_BYTES / 1024 / 1024} MB each.`,
+        `Skipped ${rejected.length} file(s): only PDF, DOCX, TXT, ZIP, MP3, WAV, M4A, MP4, MOV up to ${MAX_FILE_BYTES / 1024 / 1024} MB each.`,
       );
     }
     const accepted = files.filter((f) => kindForFile(f.name, f.type) && f.size <= MAX_FILE_BYTES);
     if (accepted.length === 0) return;
+    setStaged((prev) => {
+      const seen = new Set(prev.map((it) => dedupeKey(it.file.name, it.file.size)));
+      const next = [...prev];
+      for (const file of accepted) {
+        const path = (file as File & { webkitRelativePath?: string }).webkitRelativePath || file.name;
+        const key = dedupeKey(file.name, file.size);
+        next.push({
+          id: crypto.randomUUID(),
+          file,
+          path,
+          docClass: classifyDocClass(path),
+          duplicateInBatch: seen.has(key),
+        });
+        seen.add(key);
+      }
+      return next;
+    });
+    setStep("review");
+  }
+
+  async function waitWhilePaused(itemId: string) {
+    while (pausedRef.current) {
+      setQueue((q) =>
+        q.map((it) => (it.id === itemId && it.status === "uploading" ? { ...it, status: "paused" } : it)),
+      );
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    setQueue((q) =>
+      q.map((it) => (it.id === itemId && it.status === "paused" ? { ...it, status: "uploading" } : it)),
+    );
+  }
+
+  async function uploadOne(setId: string, stagedItem: StagedFile): Promise<string> {
+    const file = stagedItem.file;
+    // Resume: reuse the file id from an interrupted attempt of the same file.
+    const resumeKey = `nextlaw-upload:${setId}:${dedupeKey(file.name, file.size)}`;
+    const fileId = localStorage.getItem(resumeKey) ?? crypto.randomUUID();
+    localStorage.setItem(resumeKey, fileId);
+    queueFilesRef.current.set(fileId, file);
+    const totalChunks = chunkCountForSize(file.size);
+    setQueue((q) => [
+      ...q.filter((it) => it.id !== fileId),
+      {
+        id: fileId, name: stagedItem.path, sizeBytes: file.size, uploadedChunks: 0,
+        totalChunks, status: "queued", docClass: stagedItem.docClass,
+      },
+    ]);
+    const contentHash = await sha256Hex(file).catch(() => undefined);
+    let received = new Set<number>();
+    try {
+      const state = await getUploadResumeState({ data: { setId, fileId } });
+      received = new Set(state.receivedIndexes);
+      if (state.status === "ready") {
+        setQueue((q) => q.map((it) => it.id === fileId
+          ? { ...it, status: "done", uploadedChunks: totalChunks } : it));
+        localStorage.removeItem(resumeKey);
+        return "done";
+      }
+    } catch { /* fresh upload */ }
+    let sent = received.size;
+    setQueue((q) => q.map((it) => it.id === fileId
+      ? { ...it, status: "uploading", uploadedChunks: sent } : it));
+    for (let index = 0; index < totalChunks; index += 1) {
+      if (received.has(index)) continue;
+      await waitWhilePaused(fileId);
+      const slice = file.slice(index * CHUNK_BYTES, (index + 1) * CHUNK_BYTES);
+      const buf = await slice.arrayBuffer();
+      const res = await uploadDiscoveryChunk({
+        data: {
+          setId, fileId, name: file.name, mimeType: file.type,
+          docClass: stagedItem.docClass, sizeBytes: file.size, index, totalChunks,
+          chunkBase64: arrayBufferToBase64(buf), contentHash,
+        },
+      }) as { duplicate?: boolean };
+      if (res.duplicate) {
+        setQueue((q) => q.map((it) => it.id === fileId
+          ? { ...it, status: "duplicate", uploadedChunks: totalChunks,
+              error: "Already in this set (same content) — skipped." } : it));
+        localStorage.removeItem(resumeKey);
+        return "duplicate";
+      }
+      sent += 1;
+      setQueue((q) => q.map((it) => it.id === fileId
+        ? { ...it, status: "uploading", uploadedChunks: sent } : it));
+    }
+    setQueue((q) => q.map((it) => (it.id === fileId ? { ...it, status: "processing" } : it)));
+    const done = await finalizeDiscoveryFile({ data: { setId, fileId } });
+    localStorage.removeItem(resumeKey);
+    const status = done.status === "ready" ? "done" : "error";
+    setQueue((q) => q.map((it) => it.id === fileId ? {
+      ...it, status,
+      error: done.status === "transcription_unavailable"
+        ? "Transcription unavailable — the xAI key is not configured. The file was kept; no transcript was invented."
+        : done.status === "failed" ? "Ingest failed — see the file list for detail." : undefined,
+    } : it));
+    return status;
+  }
+
+  async function processStaged(items: StagedFile[]) {
+    if (items.length === 0) return;
+    setStep("process");
     setBusy(true);
+    setError(null);
     let setId: string;
     try {
       setId = await ensureActiveSet();
@@ -195,74 +378,161 @@ function Discovery() {
       setBusy(false);
       return;
     }
-    for (const file of accepted) {
-      const fileId = crypto.randomUUID();
-      const totalChunks = chunkCountForSize(file.size);
-      const item: QueueItem = {
-        id: fileId,
-        name: file.name,
-        sizeBytes: file.size,
-        uploadedChunks: 0,
-        totalChunks,
-        status: "queued",
-      };
-      setQueue((q) => [...q, item]);
+    const results: string[] = [];
+    for (const item of items) {
       try {
-        for (let index = 0; index < totalChunks; index += 1) {
-          const slice = file.slice(index * CHUNK_BYTES, (index + 1) * CHUNK_BYTES);
-          const buf = await slice.arrayBuffer();
-          await uploadDiscoveryChunk({
-            data: {
-              setId,
-              fileId,
-              name: file.name,
-              mimeType: file.type,
-              sizeBytes: file.size,
-              index,
-              totalChunks,
-              chunkBase64: arrayBufferToBase64(buf),
-            },
-          });
-          setQueue((q) =>
-            q.map((it) =>
-              it.id === fileId ? { ...it, status: "uploading", uploadedChunks: index + 1 } : it,
-            ),
-          );
-        }
-        setQueue((q) => q.map((it) => (it.id === fileId ? { ...it, status: "processing" } : it)));
-        const done = await finalizeDiscoveryFile({ data: { setId, fileId } });
-        setQueue((q) =>
-          q.map((it) =>
-            it.id === fileId
-              ? {
-                  ...it,
-                  status: done.status === "ready" ? "done" : "error",
-                  error:
-                    done.status === "transcription_unavailable"
-                      ? "Transcription unavailable — the xAI key is not configured. The file was kept; no transcript was invented."
-                      : done.status === "failed"
-                        ? "Ingest failed — see the file list for detail."
-                        : undefined,
-                }
-              : it,
-          ),
-        );
+        results.push(await uploadOne(setId, item));
       } catch (e) {
-        setQueue((q) =>
-          q.map((it) =>
-            it.id === fileId
-              ? {
-                  ...it,
-                  status: "error",
-                  error: e instanceof Error ? e.message : "Upload failed.",
-                }
-              : it,
-          ),
-        );
+        results.push("error");
+        setQueue((q) => q.map((it) => it.name === item.path && it.status !== "done"
+          ? { ...it, status: "error", error: e instanceof Error ? e.message : "Upload failed." }
+          : it));
       }
     }
+    setStaged((prev) => prev.filter((it) => !items.some((i) => i.id === it.id)));
     setBusy(false);
     await refreshSets(setId).catch(() => undefined);
+    // Defenses assemble automatically once the batch lands.
+    if (shouldAutoAnalyze(results.map((status) => ({ status }))) && results.includes("done")) {
+      setStep("report");
+      setAnalyzing(true);
+      try {
+        setAnalysis(await runDiscoveryAnalysis({ data: { setId, jurisdiction: county } }));
+        setCategoryFilter("all");
+        setNotice("Upload complete — defenses, discrepancies and controlling authority are assembled below.");
+      } catch (e) {
+        setError(e instanceof Error ? e.message : "Auto-analysis failed — use Run analysis below.");
+      } finally { setAnalyzing(false); }
+    }
+  }
+
+  async function retryItem(item: QueueItem) {
+    const file = queueFilesRef.current.get(item.id);
+    if (!file || !activeSetId) {
+      setError("Re-select that file to retry — the browser no longer holds it after a reload.");
+      return;
+    }
+    setBusy(true);
+    const result = await uploadOne(activeSetId, {
+      id: item.id, file, path: item.name, docClass: item.docClass, duplicateInBatch: false,
+    }).catch((e) => {
+      setQueue((q) => q.map((it) => it.id === item.id
+        ? { ...it, status: "error", error: e instanceof Error ? e.message : "Retry failed." } : it));
+      return "error";
+    });
+    setBusy(false);
+    await refreshSets(activeSetId).catch(() => undefined);
+    if (result === "done") void runAnalysis();
+  }
+
+  async function importFromCloud(
+    provider: CloudProviderId,
+    items: { id?: string; name: string; mimeType?: string; sizeBytes?: number; downloadUrl?: string }[],
+    accessToken?: string,
+  ) {
+    if (items.length === 0) return;
+    setCloudBusy(provider);
+    setError(null);
+    try {
+      const setId = await ensureActiveSet();
+      setStep("process");
+      const { results } = await importCloudFiles({
+        data: {
+          setId, provider, accessToken,
+          items: items.map((it) => ({ ...it, docClass: classifyDocClass(it.name) })),
+        },
+      });
+      const ok = results.filter((r) => r.status === "ready").length;
+      const dup = results.filter((r) => r.status === "duplicate").length;
+      const bad = results.filter((r) => r.status !== "ready" && r.status !== "duplicate");
+      setNotice(`Cloud import: ${ok} imported${dup ? `, ${dup} duplicate(s) skipped` : ""}` +
+        (bad.length ? `, ${bad.length} failed (${bad.map((b) => `${b.name}: ${b.error ?? b.status}`).join("; ")})` : "") + ".");
+      await refreshSets(setId).catch(() => undefined);
+      if (ok > 0) { setStep("report"); void runAnalysisFor(setId); }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Cloud import failed.");
+    } finally { setCloudBusy(null); }
+  }
+
+  async function runAnalysisFor(setId: string) {
+    setAnalyzing(true);
+    try {
+      setAnalysis(await runDiscoveryAnalysis({ data: { setId, jurisdiction: county } }));
+      setCategoryFilter("all");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Auto-analysis failed — use Run analysis below.");
+    } finally { setAnalyzing(false); }
+  }
+
+  const clientEnv = {
+    VITE_GOOGLE_CLIENT_ID: import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined,
+    VITE_GOOGLE_API_KEY: import.meta.env.VITE_GOOGLE_API_KEY as string | undefined,
+    VITE_DROPBOX_APP_KEY: import.meta.env.VITE_DROPBOX_APP_KEY as string | undefined,
+    VITE_ONEDRIVE_CLIENT_ID: import.meta.env.VITE_ONEDRIVE_CLIENT_ID as string | undefined,
+    VITE_BOX_CLIENT_ID: import.meta.env.VITE_BOX_CLIENT_ID as string | undefined,
+  };
+
+  async function openCloudPicker(provider: CloudProviderId) {
+    setError(null);
+    try {
+      if (provider === "google-drive") {
+        await loadScript("https://apis.google.com/js/api.js");
+        await loadScript("https://accounts.google.com/gsi/client");
+        const g = window as unknown as Record<string, any>;
+        await new Promise<void>((res) => g.gapi.load("picker", () => res()));
+        const tokenClient = g.google.accounts.oauth2.initTokenClient({
+          client_id: clientEnv.VITE_GOOGLE_CLIENT_ID,
+          scope: "https://www.googleapis.com/auth/drive.file",
+          callback: (resp: { access_token?: string }) => {
+            if (!resp.access_token) return;
+            const picker = new g.google.picker.PickerBuilder()
+              .addView(new g.google.picker.DocsView().setIncludeFolders(true).setSelectFolderEnabled(false))
+              .enableFeature(g.google.picker.Feature.MULTISELECT_ENABLED)
+              .setOAuthToken(resp.access_token)
+              .setDeveloperKey(clientEnv.VITE_GOOGLE_API_KEY)
+              .setCallback((data: Record<string, any>) => {
+                if (data.action !== g.google.picker.Action.PICKED) return;
+                const docs = (data.docs ?? []) as Record<string, any>[];
+                void importFromCloud("google-drive",
+                  docs.map((d) => ({ id: String(d.id), name: String(d.name), mimeType: String(d.mimeType ?? "") })),
+                  resp.access_token);
+              })
+              .build();
+            picker.setVisible(true);
+          },
+        });
+        tokenClient.requestAccessToken();
+      } else if (provider === "dropbox") {
+        await loadScript("https://www.dropbox.com/static/api/2/dropins.js",
+          { id: "dropboxjs", "data-app-key": clientEnv.VITE_DROPBOX_APP_KEY ?? "" });
+        const g = window as unknown as Record<string, any>;
+        g.Dropbox.choose({
+          linkType: "direct", multiselect: true,
+          extensions: [".pdf", ".docx", ".txt", ".zip", ".mp3", ".wav", ".m4a", ".mp4", ".mov"],
+          success: (files: Record<string, any>[]) => void importFromCloud("dropbox",
+            files.map((f) => ({ name: String(f.name), downloadUrl: String(f.link), sizeBytes: Number(f.bytes ?? 0) }))),
+        });
+      } else if (provider === "onedrive") {
+        await loadScript("https://js.live.net/v7.2/OneDrive.js");
+        const g = window as unknown as Record<string, any>;
+        g.OneDrive.open({
+          clientId: clientEnv.VITE_ONEDRIVE_CLIENT_ID, action: "download", multiSelect: true,
+          advanced: { filter: ".pdf,.docx,.txt,.zip,.mp3,.wav,.m4a,.mp4,.mov" },
+          success: (resp: Record<string, any>) => void importFromCloud("onedrive",
+            ((resp.value ?? []) as Record<string, any>[]).map((f) => ({
+              id: String(f.id), name: String(f.name),
+              downloadUrl: String(f["@microsoft.graph.downloadUrl"] ?? ""),
+              sizeBytes: Number(f.size ?? 0),
+            }))),
+          error: (e: unknown) => setError(`OneDrive picker failed: ${String(e)}`),
+        });
+      } else {
+        setNotice("Box: paste a Box file ID and a read-only access token in the manual import below — Box has no keyless picker.");
+        setManualProvider("box");
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not open the cloud picker.");
+    }
   }
 
   async function removeSet() {
@@ -304,13 +574,8 @@ function Discovery() {
 
   async function runAnalysis() {
     if (!activeSetId) return;
-    setAnalyzing(true); setError(null);
-    try {
-      setAnalysis(await runDiscoveryAnalysis({ data: { setId: activeSetId, jurisdiction: "NY" } }));
-      setCategoryFilter("all");
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Analysis failed.");
-    } finally { setAnalyzing(false); }
+    setError(null);
+    await runAnalysisFor(activeSetId);
   }
 
   function downloadReport() {
@@ -371,6 +636,16 @@ function Discovery() {
           </li>
         </ul>
       </section>
+
+      <nav aria-label="Upload steps" className="flex flex-wrap gap-2">
+        {WIZARD_STEPS.map((ws, i) => (
+          <span key={ws.id} title={ws.help}
+            className={cn("flex min-h-11 items-center gap-2 rounded-full border px-3 text-sm",
+              step === ws.id ? "border-accent text-accent" : "border-border text-muted")}>
+            <span className="font-mono text-xs">{i + 1}</span> {ws.label}
+          </span>
+        ))}
+      </nav>
 
       {error && (
         <p
@@ -482,27 +757,173 @@ function Discovery() {
               multiple
               accept={ACCEPT_ATTR}
               className="hidden"
-              onChange={(e) => {
-                void uploadFiles(e.target.files);
-                e.target.value = "";
-              }}
+              onChange={(e) => { stageFiles(e.target.files); e.target.value = ""; }}
             />
-            <Button
-              className="mt-3 w-full"
-              disabled={busy}
+            <input
+              ref={folderInputRef}
+              type="file"
+              multiple
+              // @ts-expect-error webkitdirectory is not in React types
+              webkitdirectory=""
+              className="hidden"
+              onChange={(e) => { stageFiles(e.target.files); e.target.value = ""; }}
+            />
+            <div
+              role="button" tabIndex={0}
+              aria-label="Drop discovery files or a ZIP here, or tap to choose files"
               onClick={() => fileInputRef.current?.click()}
+              onKeyDown={(e) => { if (e.key === "Enter") fileInputRef.current?.click(); }}
+              onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={(e) => { e.preventDefault(); setDragOver(false); stageFiles(e.dataTransfer.files); }}
+              className={cn("mt-3 flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-5 text-center",
+                dragOver ? "border-accent bg-elevated" : "border-border")}
             >
-              <Upload className="size-4" />
-              {busy ? "Uploading…" : "Choose files — PDF, DOCX, TXT, MP3, WAV, M4A, MP4, MOV"}
-            </Button>
+              <Upload className="size-6 text-accent" />
+              <span className="text-sm text-fg">Drag &amp; drop the whole discovery here — files, folders of files, or a ZIP</span>
+              <span className="text-xs text-subtle">or tap to choose files · PDF, DOCX, TXT, ZIP, MP3, WAV, M4A, MP4, MOV</span>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button variant="ghost" className="min-h-11" onClick={() => folderInputRef.current?.click()}>
+                Choose a folder
+              </Button>
+              <Button variant="ghost" className="min-h-11" onClick={() => fileInputRef.current?.click()}>
+                Choose files
+              </Button>
+              {busy && (
+                <Button variant="ghost" className="min-h-11" onClick={() => {
+                  pausedRef.current = !pausedRef.current; setPaused(pausedRef.current);
+                }}>
+                  {paused ? "Resume uploads" : "Pause uploads"}
+                </Button>
+              )}
+            </div>
             <p className="mt-2 text-xs leading-normal text-subtle">
-              Large files upload in 1.5&nbsp;MB pieces with progress below. Per-file limit{" "}
-              {MAX_FILE_BYTES / 1024 / 1024}&nbsp;MB. Very large video may take a while to
-              transcribe — leave the page open until the file shows Ready.
+              Large files upload in 1.5&nbsp;MB pieces and resume where they left off if interrupted.
+              Per-file limit {MAX_FILE_BYTES / 1024 / 1024}&nbsp;MB, 1&nbsp;GB per set. ZIPs expand
+              on the server (max 500 files inside). Duplicates already in the set are skipped.
+              When the batch finishes, defenses assemble automatically below.
             </p>
 
+            {staged.length > 0 && (
+              <div className="mt-4 rounded-lg border border-border bg-elevated p-3">
+                <h3 className="text-sm text-fg">
+                  Review {staged.length} file(s) · {wizardFormatBytes(staged.reduce((a, i) => a + i.file.size, 0))}
+                </h3>
+                <p className="mt-1 text-xs text-subtle">
+                  Type is guessed from the name/path — fix any that are wrong before uploading.
+                </p>
+                <ul className="mt-3 flex max-h-80 flex-col gap-2 overflow-auto">
+                  {staged.map((item) => (
+                    <li key={item.id} className="flex flex-wrap items-center gap-2 text-sm">
+                      <span className="min-w-0 flex-1 truncate text-fg">{item.path}</span>
+                      <span className="text-xs text-subtle">{wizardFormatBytes(item.file.size)}</span>
+                      {item.duplicateInBatch && <Badge tone="warn">duplicate in batch</Badge>}
+                      <select aria-label={`Type for ${item.path}`} value={item.docClass}
+                        onChange={(e) => setStaged((prev) => prev.map((it) =>
+                          it.id === item.id ? { ...it, docClass: e.target.value as DocClass } : it))}
+                        className="h-11 rounded-md border border-border bg-surface px-2 text-xs text-fg">
+                        <option value="discovery">Discovery</option>
+                        <option value="minutes">Court minutes</option>
+                        <option value="grand_jury_minutes">Grand jury minutes</option>
+                      </select>
+                      <Button variant="ghost" size="sm" className="min-h-11"
+                        onClick={() => setStaged((prev) => prev.filter((it) => it.id !== item.id))}>
+                        Remove
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Button className="min-h-11" disabled={busy}
+                    onClick={() => void processStaged(staged.filter((i) => !i.duplicateInBatch))}>
+                    Upload {staged.filter((i) => !i.duplicateInBatch).length} file(s) &amp; build defenses
+                  </Button>
+                  <Button variant="ghost" className="min-h-11" onClick={() => setStaged([])}>
+                    Clear
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            <div className="mt-4 rounded-lg border border-border bg-elevated p-3">
+              <h3 className="text-sm text-fg">Import from cloud storage</h3>
+              <p className="mt-1 text-xs leading-normal text-subtle">
+                Read-only. Files are downloaded to the server, text is extracted, and the original
+                is not kept — same rule as uploads. Tokens are used once for the download and
+                never stored.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {CLOUD_PROVIDERS.map((provider) => {
+                  const configured = providerConfigured(provider.id, clientEnv) ||
+                    (cloudStatus?.providers.find((c) => c.id === provider.id)?.configured ?? false);
+                  return (
+                    <Button key={provider.id} variant="ghost" className="min-h-11"
+                      disabled={!configured || cloudBusy !== null}
+                      title={configured ? provider.scopeNote : "Not configured — see setup steps below"}
+                      onClick={() => void openCloudPicker(provider.id)}>
+                      {cloudBusy === provider.id ? "Importing…" : provider.label}
+                      {configured ? "" : " (not configured)"}
+                    </Button>
+                  );
+                })}
+              </div>
+              {CLOUD_PROVIDERS.filter((provider) => !providerConfigured(provider.id, clientEnv)).map((provider) => (
+                <details key={provider.id} className="mt-2 text-xs leading-normal text-muted">
+                  <summary className="min-h-11 cursor-pointer py-2 text-fg">
+                    Set up {provider.label} ({provider.clientEnvVars.join(" + ")})
+                  </summary>
+                  <ol className="list-decimal space-y-1 pl-5">
+                    {provider.setupSteps.map((stepText) => <li key={stepText}>{stepText}</li>)}
+                  </ol>
+                  <p className="mt-1 text-subtle">{provider.scopeNote}</p>
+                </details>
+              ))}
+              <div className="mt-3 flex flex-col gap-2">
+                <p className="text-xs text-subtle">
+                  Manual import (any provider): paste a file ID or direct download link, plus a
+                  read-only access token if the provider needs one.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <select aria-label="Cloud provider" value={manualProvider}
+                    onChange={(e) => setManualProvider(e.target.value as CloudProviderId)}
+                    className="h-11 rounded-md border border-border bg-surface px-2 text-sm text-fg">
+                    {CLOUD_PROVIDERS.map((provider) => (
+                      <option key={provider.id} value={provider.id}>{provider.label}</option>
+                    ))}
+                  </select>
+                  <Input aria-label="File ID or download link" value={manualRef}
+                    onChange={(e) => setManualRef(e.target.value)}
+                    placeholder="File ID or https:// download link" className="min-w-52 flex-1" />
+                  <Input aria-label="Access token (optional)" type="password" value={manualToken}
+                    onChange={(e) => setManualToken(e.target.value)}
+                    placeholder="Access token (if needed)" className="min-w-44 flex-1" />
+                  <Button className="min-h-11" disabled={!manualRef.trim() || cloudBusy !== null}
+                    onClick={() => {
+                      const ref = manualRef.trim();
+                      const isUrl = ref.startsWith("https://");
+                      const name = isUrl
+                        ? decodeURIComponent(ref.split("/").pop()?.split("?")[0] || "cloud-file")
+                        : `cloud-file-${ref.slice(0, 8)}`;
+                      void importFromCloud(manualProvider,
+                        [{ id: isUrl ? undefined : ref, name, downloadUrl: isUrl ? ref : undefined }],
+                        manualToken.trim() || undefined);
+                      setManualToken("");
+                    }}>
+                    Import
+                  </Button>
+                </div>
+              </div>
+            </div>
+
             {queue.length > 0 && (
-              <ul className="mt-4 flex flex-col gap-3">
+              <>
+              <p className="mt-4 text-sm text-muted">
+                Overall: {overallProgress(queue).percent}% · {overallProgress(queue).done} done
+                {overallProgress(queue).failed > 0 ? ` · ${overallProgress(queue).failed} failed` : ""}
+                {" "}of {overallProgress(queue).total}
+              </p>
+              <ul className="mt-2 flex flex-col gap-3">
                 {queue.map((item) => (
                   <li key={item.id} className="rounded-lg border border-border bg-elevated p-3">
                     <div className="flex items-center justify-between gap-2 text-sm">
@@ -529,10 +950,19 @@ function Discovery() {
                       {item.status === "uploading" && "Uploading…"}
                       {item.status === "queued" && "Queued…"}
                       {item.status === "error" && (item.error ?? "Failed.")}
+                      {item.status === "paused" && "Paused — tap Resume uploads to continue."}
+                      {item.status === "duplicate" && (item.error ?? "Duplicate skipped.")}
                     </p>
+                    {item.status === "error" && (
+                      <Button variant="ghost" size="sm" className="mt-2 min-h-11"
+                        disabled={busy} onClick={() => void retryItem(item)}>
+                        Retry (resumes from received pieces)
+                      </Button>
+                    )}
                   </li>
                 ))}
               </ul>
+              </>
             )}
           </article>
 
@@ -557,6 +987,123 @@ function Discovery() {
               preserved or not, rulings — with page/line cites. Only upload grand jury minutes you
               lawfully possess.
             </p>
+          </article>
+
+          <article className="rounded-xl border border-border bg-surface p-5">
+            <h2 className="font-display text-lg">Jurisdiction &amp; case-law check</h2>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Label htmlFor="dsc-county">County</Label>
+              <select id="dsc-county" value={county} onChange={(e) => setCounty(e.target.value)}
+                className="h-11 rounded-md border border-border bg-elevated px-3 text-sm text-fg">
+                {NY_COUNTIES.map((c) => <option key={c} value={c}>{c} County</option>)}
+              </select>
+              <span className="text-sm text-muted">
+                {(() => { const j = jurisdictionForCounty(county); return j
+                  ? `${departmentLabel(j.department)} controls here · ${j.federalDistrict}, 2nd Circuit`
+                  : "Department unknown — verify"; })()}
+              </span>
+            </div>
+            <p className="mt-2 text-xs leading-normal text-subtle">
+              Authorities below are tagged for this county: NY Court of Appeals, U.S. Supreme Court
+              and your home Appellate Division department are controlling; sister departments and
+              trial courts are persuasive only, never presented as controlling. If your department
+              has no case on point, that gap is flagged and sister-department cases are shown as
+              persuasive.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Input aria-label="Search case law" value={caselawQuery}
+                onChange={(e) => setCaselawQuery(e.target.value)}
+                placeholder="Search case law — e.g. CPL 245 certificate of compliance"
+                className="min-w-64 flex-1" />
+              <Button className="min-h-11" disabled={caselawBusy || !caselawQuery.trim()}
+                onClick={async () => {
+                  setCaselawBusy(true); setError(null);
+                  try { setCaselawResult(await searchCaselaw({ data: { query: caselawQuery } })); }
+                  catch (e) { setError(e instanceof Error ? e.message : "Case-law search failed."); }
+                  finally { setCaselawBusy(false); }
+                }}>
+                Search public sources
+              </Button>
+            </div>
+            {sourceStatus && (
+              <p className="mt-2 text-xs leading-normal text-subtle">
+                Sources: {sourceStatus.sources.map((src) =>
+                  `${src.label}${src.needsKey ? (src.configured ? " (key set)" : " (needs free key)") : " (keyless)"}`).join(" · ")}
+              </p>
+            )}
+            {caselawResult && (
+              <div className="mt-3 text-sm">
+                <p className="text-muted">{caselawResult.note}</p>
+                {caselawResult.courtListener.error && (
+                  <p className="mt-1 text-xs text-warn">{caselawResult.courtListener.error}</p>
+                )}
+                <ul className="mt-2 flex flex-col gap-1">
+                  {caselawResult.courtListener.results.map((r, i) => (
+                    <li key={i} className="text-xs leading-normal text-muted">
+                      <a className="text-accent underline" href={r.url} target="_blank" rel="noreferrer">
+                        {r.caseName}
+                      </a>{" "}{r.citations.join(", ")} · {r.court} · {r.dateFiled ?? ""}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                  {caselawResult.links.map((l) => (
+                    <a key={l.id} className="text-accent underline" href={l.url}
+                      target="_blank" rel="noreferrer">{l.label}</a>
+                  ))}
+                </p>
+              </div>
+            )}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Input aria-label="Citation to check treatment" value={treatmentCitation}
+                onChange={(e) => setTreatmentCitation(e.target.value)}
+                placeholder="Check a citation — e.g. People v De Bour, 40 NY2d 210"
+                className="min-w-64 flex-1" />
+              <Button variant="ghost" className="min-h-11" disabled={caselawBusy || !treatmentCitation.trim()}
+                onClick={async () => {
+                  setCaselawBusy(true); setError(null);
+                  try { setTreatment(await checkTreatment({ data: { citation: treatmentCitation } })); }
+                  catch (e) { setError(e instanceof Error ? e.message : "Treatment check failed."); }
+                  finally { setCaselawBusy(false); }
+                }}>
+                Check later history
+              </Button>
+            </div>
+            <p className="mt-1 text-xs text-subtle">{CASELAW_TREATMENT_LABEL}.</p>
+            {treatment && (
+              <div className="mt-3 rounded-lg border border-border bg-elevated p-3 text-sm">
+                <p className={treatment.status === "negative" ? "text-danger"
+                  : treatment.status === "caution" ? "text-warn" : "text-fg"}>
+                  {treatment.statusLabel}
+                </p>
+                {treatment.redFlags.map((f) => (
+                  <p key={f} className="mt-1 text-xs text-danger">⚠ {f}</p>
+                ))}
+                {treatment.error && <p className="mt-1 text-xs text-warn">{treatment.error}</p>}
+                <p className="mt-1 text-xs text-subtle">
+                  {treatment.citingCount} citing case(s) checked
+                  {treatment.retrievedAt ? ` · retrieved ${new Date(treatment.retrievedAt).toLocaleString()}` : ""}
+                  {" "}· {treatment.note}
+                </p>
+                <ul className="mt-2 flex flex-col gap-1">
+                  {treatment.timeline.map((t, i) => (
+                    <li key={i} className="text-xs leading-normal text-muted">
+                      <span className="font-mono text-accent">{t.dateFiled ?? "undated"}</span>{" "}
+                      <a className="text-accent underline" href={t.url} target="_blank" rel="noreferrer">
+                        {t.caseName}
+                      </a>{" "}· {t.court} · <strong className="text-fg">{t.signal}</strong>
+                      {t.matchedPhrase ? ` (“${t.matchedPhrase}”)` : ""}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                  {treatment.evidenceLinks.map((l) => (
+                    <a key={l.id} className="text-accent underline" href={l.url}
+                      target="_blank" rel="noreferrer">{l.label}</a>
+                  ))}
+                </p>
+              </div>
+            )}
           </article>
 
           {detail && (
