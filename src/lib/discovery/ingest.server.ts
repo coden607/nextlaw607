@@ -13,6 +13,7 @@
  * only in memory for the duration of the call.
  */
 import { createHash, randomUUID } from "node:crypto";
+import { archiveOriginal } from "./originals.server";
 import { inflateRawSync } from "node:zlib";
 import { getSql } from "@/lib/db";
 import { extractDocumentText } from "./extract.server";
@@ -222,12 +223,15 @@ async function ingestBytesInternal(input: IngestInput, depth: number): Promise<I
   await enforceSetCap(userId, setId, bytes.length);
 
   const fileId = `dscf_${randomUUID()}`;
+  const original = await archiveOriginal({ userId, setId, fileId, bytes, mimeType });
   await sql`insert into discovery_files
     (id, set_id, user_id, name, mime_type, kind, doc_class, size_bytes, status,
      content_hash, source)
     values (${fileId}, ${setId}, ${userId}, ${name}, ${mimeType}, ${kind},
       ${normalizeDocClass(input.docClass)}, ${bytes.length}, 'processing',
       ${contentHash}, ${input.source})`;
+  await sql`update discovery_files set original_storage_status = ${original.status}, original_storage_key = ${original.key}, original_sha256 = ${original.sha256}, original_stored_at = case when ${original.status} = 'stored' then now() else null end where id = ${fileId} and user_id = ${userId}`;
+  if (original.status === 'stored') await sql`insert into discovery_original_audit (file_id, set_id, user_id, action, content_sha256) values (${fileId}, ${setId}, ${userId}, 'stored', ${original.sha256})`;
 
   const finish = async (
     status: "ready" | "failed" | "transcription_unavailable",

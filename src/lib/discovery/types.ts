@@ -41,6 +41,7 @@ export type DiscoveryFileRow = {
   status: DiscoveryFileStatus;
   error: string | null;
   createdAt: string;
+  originalStorageStatus: "stored" | "not_configured" | "failed" | "deleted";
 };
 
 export type DiscoveryFileText = {
