@@ -16,7 +16,7 @@
  */
 import { createServerFn } from "@tanstack/react-start";
 import { randomUUID } from "node:crypto";
-import { archiveOriginal, presignOriginalGet } from "./originals.server";
+import { archiveOriginal, deleteOriginal, presignOriginalGet } from "./originals.server";
 import { getSql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import {
@@ -420,6 +420,8 @@ export const deleteDiscoverySet = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     const set = await requireOwnedSet(context.userId, data.setId);
     const sql = await getSql();
+    const originals = await sql<{ original_storage_key: string | null }>`select original_storage_key from discovery_files where set_id = ${set.id} and user_id = ${context.userId} and original_storage_key is not null`;
+    for (const item of originals) if (item.original_storage_key) await deleteOriginal(item.original_storage_key);
     await sql`delete from discovery_sets where id = ${set.id} and user_id = ${context.userId}`;
     return { deletedSetId: set.id };
   });
@@ -442,8 +444,9 @@ export const deleteAllDiscoveryData = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
     const sql = await getSql();
-    const rows = await sql<{ count: number }>`select count(*)::int as count
-      from discovery_sets where user_id = ${context.userId}`;
+    const rows = await sql<{ count: number }>`select count(*)::int as count from discovery_sets where user_id = ${context.userId}`;
+    const originals = await sql<{ original_storage_key: string | null }>`select f.original_storage_key from discovery_files f join discovery_sets s on s.id = f.set_id where s.user_id = ${context.userId} and f.original_storage_key is not null`;
+    for (const item of originals) if (item.original_storage_key) await deleteOriginal(item.original_storage_key);
     await sql`delete from discovery_sets where user_id = ${context.userId}`;
     return { deletedSets: Number(rows[0]?.count ?? 0) };
   });
