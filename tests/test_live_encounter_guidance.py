@@ -6,7 +6,7 @@ client = TestClient(app)
 
 def test_live_search_endpoint_preserves_nonconsent_and_safety():
     body = client.post("/api/live", json={"mode": "search"}).json()
-    assert "I do not consent to this search." in body["say_now"]
+    assert "I do not consent to any search." in body["say_now"]
     assert body["verified_authority"] is False
     assert any("physically" in line for line in body["safety"])
 
