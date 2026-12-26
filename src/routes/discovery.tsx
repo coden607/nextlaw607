@@ -1234,11 +1234,7 @@ function Discovery() {
                             ) : (
                               <Badge tone='warn'>Original not archived</Badge>
                             )}
-                            {file.originalStorageStatus === "stored" ? (
-                              <Button size="sm" variant="ghost" onClick={() => getDiscoveryOriginalDownloadUrl({ data: { fileId: file.id } }).then((v) => window.open(v.url, "_blank", "noopener,noreferrer")).catch((e) => setError(e instanceof Error ? e.message : "Original unavailable."))}>Original · SHA-256 archived</Button>
-                            ) : (
-                              <Badge tone="warn">Original not archived</Badge>
-                            )}
+                            
                           </span>
                         </button>
                         {file.error && (
