@@ -16,7 +16,7 @@
  */
 import { createServerFn } from "@tanstack/react-start";
 import { randomUUID } from "node:crypto";
-import { presignOriginalGet } from "./originals.server";
+import { archiveOriginal, presignOriginalGet } from "./originals.server";
 import { getSql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import {
@@ -318,11 +318,11 @@ export const finalizeDiscoveryFile = createServerFn({ method: "POST" })
       throw new Error("Upload is corrupt: decoded size does not match the file size.");
     }
     const bytes = Buffer.from(joined, "base64");
-    await sql`update discovery_files set status = 'processing',
-        content_hash = coalesce(content_hash, ${sha256Hex(bytes)}),
-        updated_at = now()
-      where id = ${file.id}`;
-
+    const original = await archiveOriginal({ userId: context.userId, setId: set.id, fileId: file.id, bytes, mimeType: file.mime_type });
+    await sql`update discovery_files set status = 'processing', content_hash = coalesce(content_hash, ${sha256Hex(bytes)}), original_storage_status = ${original.status}, original_storage_key = ${original.key}, original_sha256 = ${original.sha256}, original_stored_at = case when ${original.status} = 'stored' then now() else null end, updated_at = now() where id = ${file.id}`;
+    if (original.status === "stored") {
+      await sql`insert into discovery_original_audit (file_id, set_id, user_id, action, content_sha256) values (${file.id}, ${set.id}, ${context.userId}, 'stored', ${original.sha256})`;
+    }
     const storeText = async (
       content: string,
       segments: DiscoveryFileText["segments"],
