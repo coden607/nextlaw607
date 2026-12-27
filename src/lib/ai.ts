@@ -3,6 +3,7 @@ import { CASES, STATUTES, corpusPromptBlock } from "./corpus";
 import { PERSONA, skillsPromptBlock } from "./skills";
 import { CRIMINAL_TEMPLATES, templateById } from "./templates";
 import { requireCriminalCenteredScope } from "./criminal-scope";
+import { counselJson } from "./ai-provider";
 import type { PracticeArea, TriadResult } from "./types";
 
 type CounselInput = {
@@ -120,35 +121,6 @@ function parseTriad(raw: unknown): TriadResult {
   };
 }
 
-async function grokJson(system: string, user: string): Promise<string> {
-  const apiKey = process.env.XAI_API_KEY;
-  if (!apiKey) throw new Error("NO_AI");
-  const res = await fetch("https://api.x.ai/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: "grok-4.5",
-      temperature: 0.2,
-      max_tokens: 3200,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-    }),
-  });
-  if (!res.ok) {
-    const t = await res.text().catch(() => "");
-    throw new Error(`xAI API error ${res.status} ${t.slice(0, 200)}`);
-  }
-  const body = (await res.json()) as {
-    choices: { message: { content: string } }[];
-  };
-  return body.choices[0]?.message.content ?? "";
-}
-
 function systemPrompt(context: string): string {
   return `${PERSONA}
 
@@ -205,17 +177,18 @@ export const runTriad = createServerFn({ method: "POST" })
       .join("\n\n");
 
     try {
-      const text = await grokJson(systemPrompt(user), user);
+      const text = await counselJson(systemPrompt(user), user);
       const parsed = parseTriad(extractJson(text));
       return { ok: true as const, result: parsed, offline: false };
     } catch (err) {
       const message = err instanceof Error ? err.message : "unknown";
-      if (message === "NO_AI" || message.startsWith("xAI API error")) {
+      if (message === "NO_AI" || message.startsWith("Counsel AI error")) {
         return {
           ok: true as const,
           result: fallbackTriad(data),
           offline: true,
-          error: message === "NO_AI" ? "Counsel AI is not configured in this environment." : message,
+          error:
+            message === "NO_AI" ? "Counsel AI is not configured in this environment." : message,
         };
       }
       return {
