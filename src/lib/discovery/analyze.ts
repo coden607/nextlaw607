@@ -381,14 +381,15 @@ export function timeline(files: AnalyzedFile[]): { date: string; time: string | 
 
 export function deterministicAnalysis(files: AnalyzedFile[], jurisdiction: string) {
   seq = 0;
-  return {
-    findings: [
-      ...discrepancies(files, jurisdiction),
-      ...minutesFindings(files, jurisdiction),
-      ...defenseLeads(files, jurisdiction),
-    ],
-    timeline: timeline(files),
-  };
+  const findings = [
+    ...discrepancies(files, jurisdiction),
+    ...minutesFindings(files, jurisdiction),
+    ...defenseLeads(files, jurisdiction),
+  ];
+  // Lazy require-free circular-safe: arguments.ts imports extractDates from
+  // this module, so it is loaded via dynamic import in the RPC layer; here
+  // we only return findings/timeline and let callers attach arguments.
+  return { findings, timeline: timeline(files) };
 }
 
 /** Normalized quote check: model findings must cite real ingested text. */
@@ -401,15 +402,53 @@ export function quoteInCorpus(quote: string, files: AnalyzedFile[]): AnalyzedFil
 
 export function reportMarkdown(
   title: string,
-  result: { findings: AnalysisFinding[]; timeline: ReturnType<typeof timeline>; modelNote: string; jurisdiction: string },
+  result: {
+    findings: AnalysisFinding[];
+    timeline: ReturnType<typeof timeline>;
+    modelNote: string;
+    jurisdiction: string;
+    arguments?: import("./analysis-types.ts").CaseArgument[];
+    checks?: import("./analysis-types.ts").ComplianceCheck[];
+  },
 ): string {
+  const disc = result.findings.filter((f) => f.category === "discrepancy" || f.category === "minutes").length;
+  const high = result.findings.filter((f) => f.severity === "high").length;
   const lines: string[] = [
     `# Discovery & Minutes Analysis — ${title}`,
     "",
     `Jurisdiction: ${result.jurisdiction}. ${result.modelNote}`,
-    "Findings are leads for human verification, not legal advice. Every finding cites ingested text.",
+    "Findings are leads for human verification, not legal advice. Every finding cites ingested text. Authority treatment is not Shepard's/KeyCite — verify before citing.",
+    "",
+    "## Executive summary",
+    "",
+    `- ${result.findings.length} finding(s): ${disc} discrepancy/minutes, ${high} high severity.`,
+    `- ${(result.arguments ?? []).length} three-sided argument(s) (defense / prosecution / bench).`,
+    `- ${(result.checks ?? []).length} compliance check(s): Brady, CPL 245, CPL 30.30.`,
     "",
   ];
+  if (result.checks?.length) {
+    lines.push("## Brady / CPL 245 / CPL 30.30 checks", "");
+    for (const c of result.checks) {
+      lines.push(`### ${c.title} [${c.status}]`, "", c.detail, "");
+      for (const src of c.sources) lines.push(`- **${src.fileName} ${src.locator}:** "${src.quote}"`);
+      if (c.verify.length) lines.push("", "Verify:", ...c.verify.map((v) => `- ${v}`));
+      lines.push("");
+    }
+  }
+  if (result.arguments?.length) {
+    lines.push("## Argument finder — every issue, three ways", "");
+    for (const a of result.arguments) {
+      lines.push(
+        `### ${a.issue} (${a.strength.replace(/_/g, " ")})`, "",
+        `**Defense:** ${a.defense}`, "",
+        `**Prosecution:** ${a.prosecution}`, "",
+        `**Bench (neutral):** ${a.bench}`, "",
+      );
+      for (const src of a.sources) lines.push(`- **${src.fileName} ${src.locator}:** "${src.quote}"`);
+      if (a.verify.length) lines.push("", "Verify:", ...a.verify.map((v) => `- ${v}`));
+      lines.push("");
+    }
+  }
   const byCat = new Map<string, AnalysisFinding[]>();
   for (const f of result.findings) byCat.set(f.category, [...(byCat.get(f.category) ?? []), f]);
   for (const [cat, items] of byCat) {
@@ -435,7 +474,8 @@ export function reportMarkdown(
     for (const a of f.authorities) {
       if (seen.has(a.citation)) continue;
       seen.add(a.citation);
-      lines.push(`- **${a.citation}**${a.court ? ` (${a.court}${a.year ? ` ${a.year}` : ""})` : ""} — ${a.holding} [${a.weight}${a.verified && a.sourceUrl ? `; verified: ${a.sourceUrl}` : "; UNVERIFIED LEAD — verify before citing"}]`);
+      const cite = a.verified && a.sourceUrl ? `[${a.citation}](${a.sourceUrl})` : a.citation;
+      lines.push(`- **${cite}**${a.court ? ` (${a.court}${a.year ? ` ${a.year}` : ""})` : ""} — ${a.holding} [${a.weight}${a.verified && a.sourceUrl ? "; verified source linked" : "; UNVERIFIED LEAD — verify before citing"}]`);
     }
   if (result.timeline.length) {
     lines.push("", "## Timeline", "");

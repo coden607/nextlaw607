@@ -52,8 +52,45 @@ export type AnalysisFinding = {
   origin: "deterministic" | "model";
 };
 
+/** One issue argued three ways from the same quoted case-file sources. */
+export type CaseArgument = {
+  id: string;
+  issue: string;
+  category: FindingCategory;
+  strength: Strength;
+  defense: string;
+  prosecution: string;
+  /** Neutral bench framing: what a judge must decide + questions for both sides. */
+  bench: string;
+  sources: FindingSource[];
+  verify: string[];
+  authorities: Authority[];
+};
+
+export type ComplianceArea = "brady" | "cpl_245" | "cpl_30_30";
+
+/**
+ * Structured compliance check. "flag" = signal found in the uploaded set;
+ * "no_signal" = nothing in the uploaded set speaks to it (NOT proof of
+ * compliance or violation); "needs_dates" = dates present but chargeable
+ * time cannot be computed without a full adjournment chart.
+ */
+export type ComplianceCheck = {
+  id: string;
+  area: ComplianceArea;
+  status: "flag" | "no_signal" | "needs_dates";
+  title: string;
+  detail: string;
+  sources: FindingSource[];
+  verify: string[];
+  authorities: Authority[];
+};
+
 export type AnalysisResult = {
   findings: AnalysisFinding[];
+  /** Optional: absent on analyses stored before the argument finder shipped. */
+  arguments?: CaseArgument[];
+  checks?: ComplianceCheck[];
   timeline: { date: string; time: string | null; fileName: string; locator: string; quote: string }[];
   modelStatus: "used" | "no_key" | "error";
   modelNote: string;

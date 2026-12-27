@@ -18,6 +18,7 @@ import {
   type AnalyzedFile,
 } from "./analyze";
 import type { AnalysisFinding, AnalysisResult, DocClass } from "./analysis-types";
+import { buildArguments, complianceChecks } from "./arguments";
 
 async function loadFiles(userId: string, setId: string): Promise<{ title: string; files: AnalyzedFile[] }> {
   const sql = await getSql();
@@ -122,8 +123,11 @@ export const runDiscoveryAnalysis = createServerFn({ method: "POST" })
       throw new Error("No ready files in this set yet — upload discovery/minutes and wait for Ready.");
     const det = deterministicAnalysis(files, jurisdiction);
     const model = await modelFindings(files, jurisdiction);
+    const allFindings = [...model.findings, ...det.findings];
     const result: AnalysisResult = {
-      findings: [...model.findings, ...det.findings],
+      findings: allFindings,
+      arguments: buildArguments(allFindings),
+      checks: complianceChecks(files, allFindings, jurisdiction),
       timeline: det.timeline,
       modelStatus: model.status,
       modelNote: model.note,
