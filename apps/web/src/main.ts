@@ -2,7 +2,7 @@ import { PROCEDURE_STAGES, RIGHTS_PACK, type CaseGuardianMatter, type EncounterM
 import { clearLocalData, exportLocalData, importLocalData, readCases, readPrivacy, writePrivacy } from "./storage.js";
 import { addMatterIssue, createMatter, matterSummary, setMatterStage, setNextAppearance, updateMatter } from "./caseguardian.js";
 import { escapeHtml } from "./html.js";
-import { requestCaseNextActions } from "./api.js";
+import { requestCaseNextActions, requestLiveGuidance } from "./api.js";
 
 const appNode = document.querySelector<HTMLElement>("#app");
 if (!appNode) throw new Error("#app missing");
@@ -106,15 +106,69 @@ function renderHome(): void {
 function renderRights(mode: EncounterMode): void {
   const card = RIGHTS_PACK[mode];
   app.innerHTML = `
-    <main class="rights">
-      <button id="back" class="back">← Back</button>
-      <p class="eyebrow">Live rights mode</p>
-      <h1>${escapeHtml(card.title)}</h1>
-      <section><h2>Do now</h2><ol>${card.actions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ol></section>
-      <section class="warning"><h2>Safety</h2><ul>${card.never.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul></section>
-      <p class="source-note">Offline rights pack. Verify current jurisdiction-specific law when connectivity is available.</p>
+    <main class="rights" aria-labelledby="rights-title">
+      <button id="back" class="back" type="button">← Back</button>
+      <p class="eyebrow">Police Encounter Live · New York</p>
+      <h1 id="rights-title">${escapeHtml(card.title)}</h1>
+      <section class="warning" aria-label="Immediate safety">
+        <h2>First: stay safe</h2>
+        <p>Stay calm, keep your hands visible, do not run, physically resist, threaten, interfere, or obstruct. Do not make sudden movements. Put this phone away if using it could escalate the encounter.</p>
+      </section>
+      <section>
+        <h2>What you can say</h2>
+        <ol id="live-say-now">${card.actions.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
+      </section>
+      <section class="warning">
+        <h2>Safety reminders</h2>
+        <ul id="live-safety">${card.never.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+      </section>
+      <section>
+        <h2>When it is safe, preserve details</h2>
+        <ul id="live-preserve"><li>Write down the time, location, agency, officer names or badge numbers, witnesses, paperwork, and sequence of events.</li><li>Do not investigate, confront anyone, or alter or delete potential evidence.</li></ul>
+      </section>
+      <section>
+        <div class="row between wrap">
+          <h2>Connection status</h2>
+          <button id="refresh-live" type="button">Refresh guidance</button>
+        </div>
+        <p id="live-status" class="source-note" role="status" aria-live="polite">Showing the built-in offline guide. Checking the live guidance service…</p>
+        <p id="live-authority" class="source-note">No legal authority has been verified for this encounter. This is general safety and rights information, not a determination that a stop, detention, entry, or search is lawful or unlawful.</p>
+      </section>
+      <section>
+        <h2>New York reference sources</h2>
+        <ul>
+          <li><a href="https://www.nyclu.org/resources/know-your-rights/what-do-if-youre-stopped-police" target="_blank" rel="noopener noreferrer">NYCLU: What to do if stopped by police</a></li>
+          <li><a href="https://www.nyc.gov/site/ccrb/complaints/file-a-complaint/know-your-rights.page" target="_blank" rel="noopener noreferrer">NYC Civilian Complaint Review Board: encounter levels</a></li>
+          <li><a href="https://www.nyc.gov/site/nypd/about/about-nypd/police-encounters.page" target="_blank" rel="noopener noreferrer">NYPD: police encounters and stop reports</a></li>
+        </ul>
+      </section>
+      <p class="source-note">This guide does not record audio, activate the camera, or collect location. It cannot replace a lawyer. If anyone faces immediate danger or needs urgent medical help, seek emergency assistance when safe.</p>
     </main>`;
   app.querySelector<HTMLButtonElement>("#back")?.addEventListener("click", renderHome);
+  app.querySelector<HTMLButtonElement>("#refresh-live")?.addEventListener("click", () => void refreshLiveGuidance(mode));
+  void refreshLiveGuidance(mode);
+}
+
+async function refreshLiveGuidance(mode: EncounterMode): Promise<void> {
+  const status = app.querySelector<HTMLElement>("#live-status");
+  if (status) status.textContent = "Requesting concise encounter guidance…";
+  try {
+    const response = await requestLiveGuidance(mode);
+    const say = app.querySelector<HTMLOListElement>("#live-say-now");
+    const safety = app.querySelector<HTMLUListElement>("#live-safety");
+    const preserve = app.querySelector<HTMLUListElement>("#live-preserve");
+    const authority = app.querySelector<HTMLElement>("#live-authority");
+    if (!say || !safety || !preserve || !authority) return;
+    say.innerHTML = response.say_now.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+    safety.innerHTML = response.safety.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+    preserve.innerHTML = response.preserve_for_later.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+    authority.textContent = response.verified_authority
+      ? response.authority_note
+      : `No legal authority was verified. ${response.authority_note}`;
+    if (status) status.textContent = "Live service responded. Guidance remains general and is not a legal determination.";
+  } catch {
+    if (status) status.textContent = "Live service unavailable. The built-in offline safety guide remains visible; do not wait for this app to act safely.";
+  }
 }
 
 function findMatter(matterId: string): CaseGuardianMatter | undefined {
