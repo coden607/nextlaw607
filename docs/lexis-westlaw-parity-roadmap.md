@@ -1,5 +1,6 @@
 # LexisNexis/Westlaw parity roadmap (honest)
 Now shipped: discovery/motion upload wizard (PDF/DOCX/TXT/ZIP/audio/video, chunked resumable, cloud import), defenses/discrepancies/minutes analysis citation-validated, jurisdiction controlling vs persuasive (62 NY counties), case-law treatment check from public sources, motion scan (citation extraction, unfinished markers, section check).
 Not parity yet: no licensed citator (Shepard's/KeyCite equivalent needs comprehensive citing-reference corpus — CourtListener token + CAP key next), primary-law full-text search limited to public sources (Cornell LII/Justia/nycourts/NY Senate/govinfo), no docket/PACER integration, brief analysis = motion scan + treatment, drafting = triad/draft routes.
-Next: 1) CourtListener token in Vercel 2) citation graph persistence 3) statute full-text index 4) docket alerts 5) brief-check UI wiring motion-scan into discovery report.
+Shipped next: /brief-check UI (paste motion -> citations, verified-bank match + source links, treatment-in-brief, citation graph, warnings), ranked statute/case index over verified bank, CourtListener readiness helper (token presence only), docket-alert draft scaffold (no feed connected, export JSON only).
+Next: 1) CourtListener token in Vercel + live verify 2) citation graph persistence + citing-reference corpus 3) statute full-text ingestion beyond bank 4) lawful docket feed (NY eCourts/PACER-RECAP) 5) brief-check file upload + quote/pin verification.
 Never fake: label treatment unknown, verify before filing, not legal advice.
