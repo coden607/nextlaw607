@@ -74,7 +74,7 @@ async function extractPdf(bytes: Buffer): Promise<ExtractedDocument> {
  */
 export async function extractDocumentText(name: string, bytes: Buffer): Promise<ExtractedDocument> {
   const lower = name.toLowerCase();
-  if (lower.endsWith(".txt")) return extractTxt(bytes);
+  if (/\.(txt|csv|eml|md|html|json|xml)$/i.test(lower)) return extractTxt(bytes);
   if (lower.endsWith(".docx")) return extractDocx(bytes);
   if (lower.endsWith(".pdf")) return extractPdf(bytes);
   throw new Error(`unsupported document type: ${name}`);

@@ -16,6 +16,7 @@
  */
 import { createServerFn } from "@tanstack/react-start";
 import { randomUUID } from "node:crypto";
+import { archiveOriginal, deleteOriginal, presignOriginalGet } from "./originals.server";
 import { getSql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import {
@@ -46,6 +47,7 @@ type SetRow = {
 
 type FileRow = {
   id: string;
+  original_storage_status?: string;
   set_id: string;
   name: string;
   mime_type: string;
@@ -69,6 +71,7 @@ function toFileRow(row: FileRow): DiscoveryFileRow {
     status: row.status as DiscoveryFileRow["status"],
     error: row.error,
     createdAt: row.created_at,
+    originalStorageStatus: (row.original_storage_status ?? "not_configured") as DiscoveryFileRow["originalStorageStatus"],
   };
 }
 
@@ -137,7 +140,7 @@ export const getDiscoverySet = createServerFn({ method: "GET" })
     const set = await requireOwnedSet(context.userId, data.setId);
     const sql = await getSql();
     const files = await sql<FileRow>`select id, set_id, name, mime_type, kind, doc_class,
-        size_bytes, status, error, created_at
+        size_bytes, status, error, created_at, original_storage_status
       from discovery_files
       where set_id = ${set.id} and user_id = ${context.userId}
       order by created_at asc`;
@@ -315,11 +318,11 @@ export const finalizeDiscoveryFile = createServerFn({ method: "POST" })
       throw new Error("Upload is corrupt: decoded size does not match the file size.");
     }
     const bytes = Buffer.from(joined, "base64");
-    await sql`update discovery_files set status = 'processing',
-        content_hash = coalesce(content_hash, ${sha256Hex(bytes)}),
-        updated_at = now()
-      where id = ${file.id}`;
-
+    const original = await archiveOriginal({ userId: context.userId, setId: set.id, fileId: file.id, bytes, mimeType: file.mime_type });
+    await sql`update discovery_files set status = 'processing', content_hash = coalesce(content_hash, ${sha256Hex(bytes)}), original_storage_status = ${original.status}, original_storage_key = ${original.key}, original_sha256 = ${original.sha256}, original_stored_at = case when ${original.status} = 'stored' then now() else null end, updated_at = now() where id = ${file.id}`;
+    if (original.status === "stored") {
+      await sql`insert into discovery_original_audit (file_id, set_id, user_id, action, content_sha256) values (${file.id}, ${set.id}, ${context.userId}, 'stored', ${original.sha256})`;
+    }
     const storeText = async (
       content: string,
       segments: DiscoveryFileText["segments"],
@@ -417,16 +420,33 @@ export const deleteDiscoverySet = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     const set = await requireOwnedSet(context.userId, data.setId);
     const sql = await getSql();
+    const originals = await sql<{ original_storage_key: string | null }>`select original_storage_key from discovery_files where set_id = ${set.id} and user_id = ${context.userId} and original_storage_key is not null`;
+    for (const item of originals) if (item.original_storage_key) await deleteOriginal(item.original_storage_key);
     await sql`delete from discovery_sets where id = ${set.id} and user_id = ${context.userId}`;
     return { deletedSetId: set.id };
+  });
+
+/** Short-lived private original download URL after per-user ownership verification. */
+export const getDiscoveryOriginalDownloadUrl = createServerFn({ method: "GET" })
+  .middleware([authMiddleware])
+  .validator((input: { fileId: string }) => input)
+  .handler(async ({ context, data }) => {
+    const sql = await getSql();
+    const rows = await sql<{ id: string; set_id: string; original_storage_key: string | null; original_sha256: string | null; original_storage_status: string }>`select id, set_id, original_storage_key, original_sha256, original_storage_status from discovery_files where id = ${data.fileId} and user_id = ${context.userId} limit 1`;
+    const file = rows[0];
+    if (!file || file.original_storage_status !== "stored" || !file.original_storage_key) throw new Error("Original file is not retained in private object storage.");
+    const url = await presignOriginalGet(file.original_storage_key, 300);
+    await sql`insert into discovery_original_audit (file_id, set_id, user_id, action, content_sha256) values (${file.id}, ${file.set_id}, ${context.userId}, 'download_url_issued', ${file.original_sha256})`;
+    return { url, expiresInSeconds: 300, sha256: file.original_sha256 };
   });
 
 export const deleteAllDiscoveryData = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
     const sql = await getSql();
-    const rows = await sql<{ count: number }>`select count(*)::int as count
-      from discovery_sets where user_id = ${context.userId}`;
+    const rows = await sql<{ count: number }>`select count(*)::int as count from discovery_sets where user_id = ${context.userId}`;
+    const originals = await sql<{ original_storage_key: string | null }>`select f.original_storage_key from discovery_files f join discovery_sets s on s.id = f.set_id where s.user_id = ${context.userId} and f.original_storage_key is not null`;
+    for (const item of originals) if (item.original_storage_key) await deleteOriginal(item.original_storage_key);
     await sql`delete from discovery_sets where user_id = ${context.userId}`;
     return { deletedSets: Number(rows[0]?.count ?? 0) };
   });

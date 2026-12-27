@@ -41,6 +41,7 @@ export type DiscoveryFileRow = {
   status: DiscoveryFileStatus;
   error: string | null;
   createdAt: string;
+  originalStorageStatus: "stored" | "not_configured" | "failed" | "deleted";
 };
 
 export type DiscoveryFileText = {
@@ -106,6 +107,12 @@ export const ACCEPTED_EXTENSIONS = [
   ".pdf",
   ".docx",
   ".txt",
+  ".csv",
+  ".eml",
+  ".md",
+  ".html",
+  ".json",
+  ".xml",
   ".mp3",
   ".wav",
   ".m4a",
@@ -123,6 +130,8 @@ export function kindForFile(name: string, mimeType: string): DiscoveryKind | nul
     lower.endsWith(".pdf") ||
     lower.endsWith(".docx") ||
     lower.endsWith(".txt") ||
+    lower.endsWith(".csv") || lower.endsWith(".eml") || lower.endsWith(".md") ||
+    lower.endsWith(".html") || lower.endsWith(".json") || lower.endsWith(".xml") ||
     // A .zip is a document container: ingest expands it entry by entry
     // (see ingest.server.ts) instead of extracting text from the archive.
     lower.endsWith(".zip") ||
@@ -130,7 +139,7 @@ export function kindForFile(name: string, mimeType: string): DiscoveryKind | nul
     mime === "application/x-zip-compressed" ||
     mime === "application/pdf" ||
     mime === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
-    mime === "text/plain"
+    mime === "text/plain" || mime === "text/csv" || mime === "message/rfc822" || mime === "text/markdown" || mime === "text/html" || mime === "application/json" || mime === "application/xml" || mime === "text/xml"
   ) {
     return "document";
   }
