@@ -20,9 +20,15 @@ repository migration process before enabling production auth/data flows.
 
 ## Environment
 
-See `.env.example` for variable names only. `XAI_API_KEY`,
-`COURTLISTENER_API_TOKEN`, and `NYSENATE_API_KEY` are server-only. Rotate a key
-at the provider if exposure is suspected.
+See `.env.example` for variable names only. `FREELLMAPI_API_KEY`,
+`FREELLMAPI_BASE_URL`, `FREELLMAPI_MODEL`, `XAI_API_KEY`,
+`COURTLISTENER_API_TOKEN`, and `NYSENATE_API_KEY` are server-only. Counsel
+priority is FreeLLMAPI first (both key and base URL required), then xAI, then
+the honest offline template fallback. On Vercel, `FREELLMAPI_BASE_URL` must
+point at a publicly reachable HTTPS FreeLLMAPI instance
+(`https://<host>/v1`); Vercel cannot reach a localhost instance, so a key
+alone will not bring the live model online. Rotate a key at the provider if
+exposure is suspected.
 
 ## Release safety
 

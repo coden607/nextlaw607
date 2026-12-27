@@ -1,6 +1,7 @@
 # NextLaw607
 
 <!-- showcase:start -->
+
 **A New York criminal-law research and drafting terminal with verified-citation gates. It is not a law firm and does not give legal advice.**
 
 [![Live demo](https://img.shields.io/badge/live_demo-nextlaw607--tau.vercel.app-2ea44f?logo=vercel)](https://nextlaw607-tau.vercel.app) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -28,7 +29,6 @@ npm test
 
 <!-- showcase:end -->
 
-
 New York criminal-law research and drafting terminal. Criminal law and criminal procedure are the primary product surfaces.
 
 Not a law firm. Not legal advice. A human New York attorney must review anything before execution or filing.
@@ -37,7 +37,7 @@ Not a law firm. Not legal advice. A human New York attorney must review anything
 
 - **Criminal instrument desk** — suppression, discovery, speedy-trial, sentencing, appellate, and post-conviction work products tied to verified criminal-law authority.
 - **Authority harvest** — CourtListener v4 opinions (NY / Appellate Division / Supreme / 2d Cir.) plus NY Senate Open Legislation pulls and a verified internal bank the critic is allowed to trust.
-- **Planner · Executor · Critic triad** — one user-initiated Grok run. Score below 85 forces rewrite. Unverified cites are rejected.
+- **Planner · Executor · Critic triad** — one user-initiated counsel-model run (FreeLLMAPI first, xAI fallback). Score below 85 forces rewrite. Unverified cites are rejected.
 - **Matter files** — local intake, captions, counties, parties. Nothing is a court filing.
 - **Playbook** — persona, skills, MCP gateway, and the six-step workflow.
 - **Stack** — Cole Medin’s 2026 AI-first stack mapped onto this counsel terminal.
@@ -62,12 +62,15 @@ npm run dev
 
 Server-only environment (never `VITE_`):
 
-| Variable | Purpose |
-| --- | --- |
-| `XAI_API_KEY` | Grok counsel + optional TTS |
-| `COURTLISTENER_API_TOKEN` | Raises Free Law Project rate limits |
+| Variable                  | Purpose                                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `FREELLMAPI_API_KEY`      | FreeLLMAPI unified key — first-choice counsel provider                                                 |
+| `FREELLMAPI_BASE_URL`     | FreeLLMAPI base URL, e.g. `https://<host>/v1`; on Vercel it must be a public HTTPS host, not localhost |
+| `FREELLMAPI_MODEL`        | Optional model, default `auto:smart`                                                                   |
+| `XAI_API_KEY`             | xAI/Grok counsel fallback + optional TTS/STT                                                           |
+| `COURTLISTENER_API_TOKEN` | Raises Free Law Project rate limits                                                                    |
 
-Without a model key the desk still fills verified criminal-law templates offline.
+Counsel priority is FreeLLMAPI (when both its key and base URL are set), then xAI. Without any working model provider the desk still fills verified criminal-law templates offline and labels the result as offline.
 
 ```bash
 npm run typecheck
@@ -89,7 +92,6 @@ Pack metadata lives in `packs/nextlaw607/`.
 
 Output is a criminal-law research and drafting aid. A licensed attorney should review work before filing or relying on it. The terminal will not pretend a PDF is filed.
 
-
 ## NY Criminal / Continuity OS roadmap
 
 The first deep legal-intelligence vertical is New York criminal law, implemented as a NextLaw607 application/pack on Continuity OS rather than a duplicate orchestration stack.
@@ -98,7 +100,6 @@ The first deep legal-intelligence vertical is New York criminal law, implemented
 - [Architecture and migration decision](docs/nextlaw607-ny-criminal-continuity-architecture.md)
 
 Implementation starts with a keep/port/replace/retire inventory of the existing NextLaw code. Preserve useful product behavior; replace shared infrastructure only after parity is demonstrated. Canonical cross-agent skills remain in `coden607/skills`, with `compress-token-spend`, Jev routing, Software Factory and Legal War Room forming the default workflow.
-
 
 ### Agent/runtime enforcement
 
