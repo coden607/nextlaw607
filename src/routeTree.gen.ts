@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BriefCheckRouteImport } from './routes/brief-check'
 import { Route as DiscoveryRouteImport } from './routes/discovery'
 import { Route as DraftRouteImport } from './routes/draft'
 import { Route as DraftsRouteImport } from './routes/drafts'
@@ -23,6 +24,11 @@ import { Route as TriadRouteImport } from './routes/triad'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BriefCheckRoute = BriefCheckRouteImport.update({
+  id: '/brief-check',
+  path: '/brief-check',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DiscoveryRoute = DiscoveryRouteImport.update({
@@ -73,6 +79,7 @@ const TriadRoute = TriadRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/brief-check': typeof BriefCheckRoute
   '/discovery': typeof DiscoveryRoute
   '/draft': typeof DraftRoute
   '/drafts': typeof DraftsRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/brief-check': typeof BriefCheckRoute
   '/discovery': typeof DiscoveryRoute
   '/draft': typeof DraftRoute
   '/drafts': typeof DraftsRoute
@@ -98,6 +106,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/brief-check': typeof BriefCheckRoute
   '/discovery': typeof DiscoveryRoute
   '/draft': typeof DraftRoute
   '/drafts': typeof DraftsRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/brief-check'
     | '/discovery'
     | '/draft'
     | '/drafts'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/brief-check'
     | '/discovery'
     | '/draft'
     | '/drafts'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/brief-check'
     | '/discovery'
     | '/draft'
     | '/drafts'
@@ -149,6 +161,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BriefCheckRoute: typeof BriefCheckRoute
   DiscoveryRoute: typeof DiscoveryRoute
   DraftRoute: typeof DraftRoute
   DraftsRoute: typeof DraftsRoute
@@ -167,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brief-check': {
+      id: '/brief-check'
+      path: '/brief-check'
+      fullPath: '/brief-check'
+      preLoaderRoute: typeof BriefCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/discovery': {
@@ -237,6 +257,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BriefCheckRoute: BriefCheckRoute,
   DiscoveryRoute: DiscoveryRoute,
   DraftRoute: DraftRoute,
   DraftsRoute: DraftsRoute,
