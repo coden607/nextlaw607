@@ -1111,7 +1111,7 @@ function Discovery() {
               <h2 className="font-display text-lg">Defenses &amp; discrepancies</h2>
               <p className="mt-1 text-sm leading-normal text-muted">
                 Runs every ready file together: contradictions, timeline, missing records, and
-                defense leads (suppression, Miranda, identification, CPL 30.30 / 245, alibi,
+                three-sided arguments (defense / prosecution / bench), Brady / CPL 245 / CPL 30.30 checks, defense leads (suppression, Miranda, identification, alibi,
                 justification, entrapment, grand jury, Brady) — each with exact quotes and the
                 controlling NY case law and statutes behind it. Leads for human verification,
                 not legal advice.
@@ -1184,6 +1184,76 @@ function Discovery() {
                         </li>
                       ))}
                   </ul>
+                  {(analysis.checks ?? []).length > 0 && (
+                    <div className="mt-4">
+                      <h3 className="font-display text-base">Brady / CPL 245 / CPL 30.30 checks</h3>
+                      <p className="mt-1 text-xs leading-normal text-subtle">
+                        Signals quoted from the uploaded set. “No signal” means these files do not
+                        speak to it — not proof of compliance or violation. Not legal advice.
+                      </p>
+                      <ul className="mt-2 flex flex-col gap-3">
+                        {(analysis.checks ?? []).map((c) => (
+                          <li key={c.id} className="rounded-lg border border-border bg-elevated p-3">
+                            <p className="text-sm text-fg">{c.title}</p>
+                            <p className="mt-1 text-xs text-subtle">{c.area.replace(/_/g, " ")} · {c.status.replace(/_/g, " ")}</p>
+                            <p className="mt-2 text-sm leading-normal text-muted">{c.detail}</p>
+                            <ul className="mt-2 flex flex-col gap-1">
+                              {c.sources.map((src, i) => (
+                                <li key={i} className="text-xs leading-normal text-muted">
+                                  <span className="font-mono text-accent">{src.fileName} {src.locator}</span>{" "}
+                                  &ldquo;{src.quote}&rdquo;
+                                </li>
+                              ))}
+                            </ul>
+                            {c.verify.length > 0 && (
+                              <p className="mt-2 text-xs leading-normal text-subtle">Verify: {c.verify.join(" ")}</p>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {(analysis.arguments ?? []).length > 0 && (
+                    <div className="mt-4">
+                      <h3 className="font-display text-base">Argument finder — every issue, three ways</h3>
+                      <p className="mt-1 text-xs leading-normal text-subtle">
+                        Same quoted sources argued for defense, prosecution, and a neutral bench.
+                        Leads for human verification; authority treatment is not Shepard&rsquo;s/KeyCite.
+                      </p>
+                      <ul className="mt-2 flex flex-col gap-3">
+                        {(analysis.arguments ?? []).map((a) => (
+                          <li key={a.id} className="rounded-lg border border-border bg-elevated p-3">
+                            <p className="text-sm text-fg">{a.issue}</p>
+                            <p className="mt-1 text-xs text-subtle">{a.category.replace(/_/g, " ")} · {a.strength.replace(/_/g, " ")}</p>
+                            <p className="mt-2 text-sm leading-normal text-muted"><strong className="text-fg">Defense:</strong> {a.defense}</p>
+                            <p className="mt-1 text-sm leading-normal text-muted"><strong className="text-fg">Prosecution:</strong> {a.prosecution}</p>
+                            <p className="mt-1 text-sm leading-normal text-muted"><strong className="text-fg">Bench:</strong> {a.bench}</p>
+                            <ul className="mt-2 flex flex-col gap-1">
+                              {a.sources.map((src, i) => (
+                                <li key={i} className="text-xs leading-normal text-muted">
+                                  <span className="font-mono text-accent">{src.fileName} {src.locator}</span>{" "}
+                                  &ldquo;{src.quote}&rdquo;
+                                </li>
+                              ))}
+                            </ul>
+                            {a.authorities.length > 0 && (
+                              <ul className="mt-2 flex flex-col gap-1 border-t border-border pt-2">
+                                {a.authorities.map((auth) => (
+                                  <li key={auth.citation} className="text-xs leading-normal text-muted">
+                                    <strong className="text-fg">{auth.citation}</strong> — {auth.holding}{" "}
+                                    <span className="text-subtle">[{auth.weight}
+                                    {auth.verified && auth.sourceUrl ? (
+                                      <>; <a className="text-accent underline" href={auth.sourceUrl} target="_blank" rel="noreferrer">verified source</a></>
+                                    ) : "; UNVERIFIED LEAD"}]</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   {analysis.timeline.length > 0 && (
                     <div className="mt-4">
                       <h3 className="font-display text-base">Timeline</h3>
