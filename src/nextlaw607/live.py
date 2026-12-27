@@ -51,9 +51,9 @@ class LiveEncounterEngine:
             )
         elif mode is EncounterMode.SEARCH:
             say = (
-                "If safe, calmly say: “I do not consent to any search.”",
-                "You may ask whether officers have a warrant and ask to see it.",
-                "Do not physically block or interfere with officers, even if you disagree.",
+                "I do not consent to any search.",
+                "If safe, calmly say that exact phrase; you may ask whether officers have a warrant and ask to see it.",
+                "Do not physically block or interfere with officers, even if you disagree; do not physically resist.",
             )
         elif mode is EncounterMode.HOME_ENTRY:
             say = (
