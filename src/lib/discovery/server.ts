@@ -49,6 +49,7 @@ type FileRow = {
   name: string;
   mime_type: string;
   kind: string;
+  doc_class?: string;
   size_bytes: number;
   status: string;
   error: string | null;
@@ -62,6 +63,7 @@ function toFileRow(row: FileRow): DiscoveryFileRow {
     name: row.name,
     mimeType: row.mime_type,
     kind: row.kind as DiscoveryFileRow["kind"],
+    docClass: (row.doc_class ?? "discovery") as DiscoveryFileRow["docClass"],
     sizeBytes: Number(row.size_bytes),
     status: row.status as DiscoveryFileRow["status"],
     error: row.error,
@@ -133,7 +135,7 @@ export const getDiscoverySet = createServerFn({ method: "GET" })
   .handler(async ({ context, data }) => {
     const set = await requireOwnedSet(context.userId, data.setId);
     const sql = await getSql();
-    const files = await sql<FileRow>`select id, set_id, name, mime_type, kind,
+    const files = await sql<FileRow>`select id, set_id, name, mime_type, kind, doc_class,
         size_bytes, status, error, created_at
       from discovery_files
       where set_id = ${set.id} and user_id = ${context.userId}
@@ -181,6 +183,7 @@ export const uploadDiscoveryChunk = createServerFn({ method: "POST" })
       fileId: string;
       name: string;
       mimeType: string;
+      docClass?: string;
       sizeBytes: number;
       index: number;
       totalChunks: number;
@@ -226,10 +229,13 @@ export const uploadDiscoveryChunk = createServerFn({ method: "POST" })
       if (data.index !== 0) {
         throw new Error("Upload must start with chunk 0.");
       }
+      const docClass = ["discovery", "minutes", "grand_jury_minutes"].includes(data.docClass ?? "")
+        ? (data.docClass as string)
+        : "discovery";
       await sql`insert into discovery_files
-        (id, set_id, user_id, name, mime_type, kind, size_bytes, status)
+        (id, set_id, user_id, name, mime_type, kind, doc_class, size_bytes, status)
         values (${data.fileId}, ${set.id}, ${context.userId}, ${data.name},
-          ${data.mimeType}, ${kind}, ${data.sizeBytes}, 'uploading')`;
+          ${data.mimeType}, ${kind}, ${docClass}, ${data.sizeBytes}, 'uploading')`;
     }
     // Idempotent retry: a re-sent chunk is a no-op.
     await sql`insert into discovery_upload_chunks (file_id, idx, chunk_base64)
@@ -244,7 +250,7 @@ export const finalizeDiscoveryFile = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     const set = await requireOwnedSet(context.userId, data.setId);
     const sql = await getSql();
-    const rows = await sql<FileRow>`select id, set_id, name, mime_type, kind,
+    const rows = await sql<FileRow>`select id, set_id, name, mime_type, kind, doc_class,
         size_bytes, status, error, created_at
       from discovery_files
       where id = ${data.fileId} and set_id = ${set.id} and user_id = ${context.userId}`;
