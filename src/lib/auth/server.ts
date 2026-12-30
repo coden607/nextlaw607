@@ -195,6 +195,12 @@ export const auth = betterAuth({
   // `account_not_linked` (Better Auth refuses to attach an untrusted, unverified
   // identity to an existing user). Google and X carry DISTINCT emails, so this
   // never merges them into one user — they stay separate identities.
+  user: {
+    // Public sign-up must include self-service account deletion (cleanup /
+    // privacy); Better Auth requires the account password to delete.
+    deleteUser: { enabled: true },
+  },
+
   account: {
     encryptOAuthTokens: true,
     accountLinking: {
