@@ -404,6 +404,162 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "pl-60-05",
+    lawId: "PEN",
+    section: "60.05",
+    title: "Authorized dispositions; other class A, B, certain C and D felonies and multiple felony offenders",
+    chapter: "Penal Law",
+    blackletter:
+      "Governs which dispositions are authorized on conviction of a class A or B felony, specified class C, D, or E felonies, and for multiple felony offenders, apart from drug felonies under section 60.04 and felony sex offenses under section 60.13. It is the gate that decides whether probation, conditional discharge, or a split sentence is even available before the court reaches discretion.",
+    practiceNotes:
+      "Check authorized disposition before negotiating: a promised probation sentence the statute does not authorize is an illegal sentence, not a bargain.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/60.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pl-65-00",
+    lawId: "PEN",
+    section: "65.00",
+    title: "Sentence of probation",
+    chapter: "Penal Law",
+    blackletter:
+      "Except as otherwise required by section 60.04 or 60.05, the court may sentence a person to probation on conviction of any crime if, having regard to the nature and circumstances of the crime and the history, character, and condition of the defendant, institutional confinement is or may not be necessary for the protection of the public, the defendant is in need of guidance, training, or other assistance that probation supervision can provide, and such a disposition is not inconsistent with the ends of justice.",
+    practiceNotes:
+      "Build the probation pitch on the three statutory criteria with documents (treatment, work, housing), not adjectives; the presentence report usually frames all three.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/65.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pl-65-05",
+    lawId: "PEN",
+    section: "65.05",
+    title: "Sentence of conditional discharge",
+    chapter: "Penal Law",
+    blackletter:
+      "Except as otherwise required by section 60.05, the court may impose conditional discharge if neither the public interest nor the ends of justice would be served by imprisonment and probation supervision is not appropriate; for a felony the court must state its reasons on the record. The period is three years for a felony and one year for a misdemeanor or violation.",
+    practiceNotes:
+      "Conditional discharge avoids probation supervision but not conditions or the violation exposure during the period; calendar the period end and confirm conditions in writing.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/65.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pl-70-00",
+    lawId: "PEN",
+    section: "70.00",
+    title: "Sentence of imprisonment for felony",
+    chapter: "Penal Law",
+    blackletter:
+      "A felony sentence of imprisonment is generally an indeterminate sentence with a court-fixed maximum term (at least three years; for a class B felony not more than twenty-five years) and a minimum period of imprisonment of at least one year fixed under subdivision three, subject to the determinate-sentence and other exceptions in the section and section 70.80.",
+    practiceNotes:
+      "Quote both numbers in any plea advice: the minimum drives parole eligibility, the maximum drives exposure if parole is denied or revoked.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/70.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pl-70-02",
+    lawId: "PEN",
+    section: "70.02",
+    title: "Sentence of imprisonment for a violent felony offense",
+    chapter: "Penal Law",
+    blackletter:
+      "Defines class B, C, D, and E violent felony offenses by enumerated Penal Law sections and prescribes determinate terms of imprisonment for them, with ranges that turn on the class and on predicate violent-felony status under sections 70.04 and 70.08.",
+    practiceNotes:
+      "Violent-felony classification is list-driven: check whether the exact section of conviction is enumerated before advising on determinate exposure or predicate enhancement.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/70.02",
+    practice: ["criminal"],
+  },
+  {
+    id: "pl-70-06",
+    lawId: "PEN",
+    section: "70.06",
+    title: "Sentence of imprisonment for second felony offender",
+    chapter: "Penal Law",
+    blackletter:
+      "A second felony offender, other than a second violent felony offender under section 70.04, who stands convicted of a felony other than a class A-I felony after a predicate felony conviction must receive an indeterminate sentence with elevated maximum and minimum terms (for example, a class B felony maximum of at least nine and not more than twenty-five years; a class E felony maximum of at least three and not more than four years).",
+    practiceNotes:
+      "Predicate status turns on the prior conviction's date, sentence, and tolling; demand the predicate statement and test each element before conceding second-felony treatment.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/70.06",
+    practice: ["criminal"],
+  },
+  {
+    id: "pl-70-08",
+    lawId: "PEN",
+    section: "70.08",
+    title: "Sentence of imprisonment for persistent violent felony offender; criteria",
+    chapter: "Penal Law",
+    blackletter:
+      "A persistent violent felony offender is a person who stands convicted of a violent felony offense after having previously been subjected to two or more predicate violent felony convictions, and must be sentenced to an indeterminate term with the elevated minimum and maximum the section prescribes for the class.",
+    practiceNotes:
+      "Two qualifying predicate violent convictions are required; a non-violent or out-of-state predicate that is not the equivalent of a NY violent felony does not count.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/70.08",
+    practice: ["criminal"],
+  },
+  {
+    id: "pl-70-10",
+    lawId: "PEN",
+    section: "70.10",
+    title: "Sentence of imprisonment for persistent felony offender",
+    chapter: "Penal Law",
+    blackletter:
+      "A persistent felony offender, other than a persistent violent felony offender under section 70.08, is a person who stands convicted of a felony after two or more prior felony convictions; the court may impose the sentence authorized for a class A-I felony if it finds the defendant's history and character and the nature and circumstances of the criminal conduct indicate extended incarceration and lifetime supervision will best serve the public interest.",
+    practiceNotes:
+      "Unlike 70.08, persistent-felony sentencing is discretionary and requires stated findings; build the record against extended incarceration at the hearing.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/70.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pl-70-15",
+    lawId: "PEN",
+    section: "70.15",
+    title: "Sentences of imprisonment for misdemeanors and violation",
+    chapter: "Penal Law",
+    blackletter:
+      "A sentence of imprisonment for a class A misdemeanor is a definite sentence fixed by the court not exceeding three hundred sixty-four days; class B misdemeanor and violation terms are capped lower by the section, and references to one year or 365 days for a misdemeanor definite sentence are read as 364 days.",
+    practiceNotes:
+      "The 364-day cap matters beyond the jail term: it keeps a NY misdemeanor sentence under the one-year line used by some federal immigration consequences — still get immigration advice.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/70.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pl-70-20",
+    lawId: "PEN",
+    section: "70.20",
+    title: "Place of imprisonment",
+    chapter: "Penal Law",
+    blackletter:
+      "When an indeterminate or determinate sentence of imprisonment is imposed, the court commits the defendant to the custody of the state department of corrections and community supervision for the term of the sentence until released in accordance with law, subject to the section's exceptions.",
+    practiceNotes:
+      "Place of confinement follows sentence type; definite misdemeanor terms are ordinarily served locally, state terms in DOCCS custody.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/70.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pl-70-25",
+    lawId: "PEN",
+    section: "70.25",
+    title: "Concurrent and consecutive terms of imprisonment",
+    chapter: "Penal Law",
+    blackletter:
+      "When multiple sentences are imposed at the same time, or on a person subject to an undischarged term, they run concurrently or consecutively as the court directs, with statutory defaults if the court is silent. But where two or more offenses were committed through a single act or omission, or an act that itself constituted one offense and was a material element of the other, the sentences must run concurrently, subject to the section's exceptions.",
+    practiceNotes:
+      "The single-act/material-element rule is the main defense lever against stacking: map each count's act and elements before sentencing, not after.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/70.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pl-70-30",
+    lawId: "PEN",
+    section: "70.30",
+    title: "Calculation of terms of imprisonment",
+    chapter: "Penal Law",
+    blackletter:
+      "Governs how concurrent and consecutive indeterminate and determinate terms merge and are satisfied, caps aggregate consecutive terms, and provides jail-time credit: the term of a definite or determinate sentence, or the maximum term of an indeterminate sentence, is credited with and diminished by time spent in custody under the charge before sentence commenced, calculated from when custody under the charge began.",
+    practiceNotes:
+      "Audit the jail-credit calculation against custody records on every sentence; credit errors are common and correctable, but only if someone checks the dates.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/70.30",
+    practice: ["criminal"],
+  },
+  {
     id: "lab-190",
     lawId: "LAB",
     section: "190",
