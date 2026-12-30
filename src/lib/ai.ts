@@ -4,6 +4,7 @@ import { PERSONA, skillsPromptBlock } from "./skills";
 import { CRIMINAL_TEMPLATES, templateById } from "./templates";
 import { requireCriminalCenteredScope } from "./criminal-scope";
 import { counselJson } from "./ai-provider";
+import { authMiddleware } from "@/lib/auth/middleware";
 import type { PracticeArea, TriadResult } from "./types";
 
 type CounselInput = {
@@ -154,6 +155,7 @@ Primary scope: New York criminal law and criminal procedure. Use CPLR, DRL/FCA, 
 }
 
 export const runTriad = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
   .validator((input: CounselInput) => input)
   .handler(async ({ data }) => {
     requireCriminalCenteredScope(data.practice, data.criminalNexus ?? false);
@@ -201,6 +203,7 @@ export const runTriad = createServerFn({ method: "POST" })
   });
 
 export const speakCounsel = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
   .validator((input: { text: string }) => input)
   .handler(async ({ data }) => {
     const apiKey = process.env.XAI_API_KEY;

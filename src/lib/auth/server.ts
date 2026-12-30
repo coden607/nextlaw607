@@ -215,6 +215,18 @@ export const auth = betterAuth({
   // flicker-prevention guidance (gate on `isPending`; SSR the session).
   session: { cookieCache: { enabled: true, maxAge: 300 } },
 
+  // Public sign-up abuse controls: explicit rate limits on credential paths
+  // (Better Auth defaults are production-only; pin them so they cannot drift).
+  rateLimit: {
+    enabled: true,
+    window: 60,
+    max: 100,
+    customRules: {
+      "/sign-up/email": { window: 3600, max: 5 },
+      "/sign-in/email": { window: 900, max: 10 },
+    },
+  },
+
   // Local email/password — toggled only via `./email-password` (not a plugin).
   ...(emailAndPasswordEnabled ? { emailAndPassword: { enabled: true } } : {}),
 
