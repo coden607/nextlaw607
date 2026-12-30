@@ -5,7 +5,7 @@
  * a citation is good law — run each extracted citation through the
  * treatment check (treatment.ts) and verify before filing. Not legal advice.
  */
-export type MotionCitation = { cite: string; kind: "ny" | "us" | "statute"; index: number };
+export type MotionCitation = { cite: string; kind: "ny" | "us" | "federal" | "statute" | "short"; index: number; pin: string | null; form: "full" | "short" | "slip" };
 export type MotionScan = {
   citations: MotionCitation[];
   unfinished: { marker: string; index: number }[];
@@ -15,14 +15,24 @@ export type MotionScan = {
 const NY = /\b\d+\s+(?:NY3d|NY2d|NY|AD3d|AD2d|AD|Misc 3d|Misc 2d|Misc)\s+\d+\b/g;
 const US = /\b\d+\s+U\.?S\.?\s+\d+\b/g;
 const STATUTE = /\b(?:CPL|Penal Law|PL|CPLR|U\.?S\.?C\.?)\s*§?\s*[\d.]+(?:\([\w.]+\))*/g;
+const FEDERAL = /\b\d+\s+(?:F\.3d|F\.2d|F\. Supp\. 3d|F\. Supp\. 2d|F\. Supp\.|S\. Ct\.)\s+\d+\b/g;
+const SLIP = /\b\d{4}\s+NY Slip Op\s+\d+\b/g;
+const SHORT = /\b(?:Id\.|supra)(?:\s+at\s+[\d*]+)?/g;
+const PIN = /^\s*,?\s*(?:at\s+)?(\d[\d\-–]*)/;
 const MARKERS = ["TO BE VERIFIED", "TODO", "TBD", "[insert", "XXX", "Lorem"];
 const SECTIONS = ["notice of motion", "affirmation", "point", "conclusion", "certificate of service", "proposed order"];
 export function scanMotion(text: string): MotionScan {
   const citations: MotionCitation[] = [];
-  const collect = (re: RegExp, kind: MotionCitation["kind"]) => {
-    for (const m of text.matchAll(re)) citations.push({ cite: m[0], kind, index: m.index ?? 0 });
+  const collect = (re: RegExp, kind: MotionCitation["kind"], form: MotionCitation["form"] = "full") => {
+    for (const m of text.matchAll(re)) {
+      const index = m.index ?? 0;
+      const after = text.slice(index + m[0].length, index + m[0].length + 24);
+      const pin = kind === "statute" || kind === "short" ? null : (after.match(PIN)?.[1] ?? null);
+      citations.push({ cite: m[0], kind, index, pin, form });
+    }
   };
-  collect(NY, "ny"); collect(US, "us"); collect(STATUTE, "statute");
+  collect(NY, "ny"); collect(US, "us"); collect(FEDERAL, "federal");
+  collect(SLIP, "ny", "slip"); collect(STATUTE, "statute"); collect(SHORT, "short", "short");
   citations.sort((a, b) => a.index - b.index);
   const unfinished = MARKERS.flatMap((marker) =>
     [...text.matchAll(new RegExp(marker.replace(/[[\]]/g, "\\$&"), "gi"))].map((m) => ({ marker, index: m.index ?? 0 })));

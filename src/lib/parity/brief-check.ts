@@ -14,7 +14,9 @@ import type { CaseDoc, StatuteDoc } from "../types.ts";
 export type AuthorityStatus = "in-verified-bank" | "not-in-bank-verify-live";
 export type CheckedCitation = {
   cite: string;
-  kind: "ny" | "us" | "statute";
+  kind: "ny" | "us" | "federal" | "statute" | "short";
+  pin: string | null;
+  form: "full" | "short" | "slip";
   occurrences: number;
   context: string;
   status: AuthorityStatus;
@@ -36,7 +38,7 @@ export type BriefCheck = {
   warnings: string[];
   sections: { name: string; present: boolean }[];
   unfinishedCount: number;
-  summary: { total: number; inBank: number; notInBank: number; adverseSignals: number };
+  summary: { total: number; inBank: number; notInBank: number; adverseSignals: number; withPin: number; shortForm: number };
 };
 
 const norm = (s: string) =>
@@ -97,6 +99,8 @@ export function checkBrief(text: string): BriefCheck {
     byCite.set(key, {
       cite: c.cite,
       kind: c.kind,
+      pin: c.pin,
+      form: c.form,
       occurrences: 1,
       context,
       status: bank ? "in-verified-bank" : "not-in-bank-verify-live",
@@ -151,6 +155,8 @@ export function checkBrief(text: string): BriefCheck {
       inBank: citations.length - notInBank,
       notInBank,
       adverseSignals: adverse,
+      withPin: citations.filter((c) => c.pin).length,
+      shortForm: citations.filter((c) => c.form === "short").length,
     },
   };
 }

@@ -29,6 +29,7 @@ const NAV = [
   { to: "/triad", label: "Triad", icon: Users },
   { to: "/discovery", label: "Discovery", icon: FileSearch },
   { to: "/brief-check", label: "Brief Check", icon: FileSearch },
+  { to: "/ny-criminal-tools", label: "NY Criminal Tools", icon: Scale },
   { to: "/matters", label: "Matters", icon: Briefcase },
   { to: "/intake", label: "Intake", icon: Gavel },
   { to: "/playbook", label: "Playbook", icon: BookOpen },
