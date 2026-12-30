@@ -38,7 +38,7 @@ public sources only; no Lexis/Westlaw content.
 | Arguments | 40% | 40% | Defense/prosecution/bench templates from quoted sources |
 | Search/ranking | 20% | 24% | Bank substring + CL relevance/newest/oldest/most-cited with court + filed-date filters; no Boolean/facets/BM25 |
 | Provenance/pin cites | 35% | 48% | Source URLs + pin extraction; pin page-marker/subdivision checks and honest pin-unverifiable (#82, live-verified Dec 29); no snapshots |
-| Saved matters/trails | 25% | 40% | Local matters, server discovery sets on durable Neon Postgres, device-local research trails (#79); public email/password accounts (#84-#86); no server matters/trails yet |
+| Saved matters/trails | 25% | 40% | Local matters, server discovery sets on durable Neon Postgres, device-local research trails (#79); public email/password accounts (#84-#86); server matters/research trails/saved authorities implemented (user-scoped tables, ownership isolation, explicit local-to-account move, metadata-only trails, JSON export, account-deletion cascade, PGLite integration tests); score held at 40% until signed-in live create/reload/second-account check passes after deploy |
 | Alerts/dockets | 5% | 5% | Draft scaffold only, no lawful feed |
 | Export | 20% | 28% | Markdown/JSON + text table of authorities/report (#79); no DOCX/PDF yet |
 | Evals/tests | 25% | 38% | Unit tests + deterministic offline NY criminal eval gold sets 37/37 (citation 9/9, statute 9/9, Brief Check 8/8, CPL tools 5/5, ranking/department 6/6); still no 100-query/200-citation retrieval gold set |

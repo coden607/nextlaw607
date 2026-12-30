@@ -198,7 +198,21 @@ export const auth = betterAuth({
   user: {
     // Public sign-up must include self-service account deletion (cleanup /
     // privacy); Better Auth requires the account password to delete.
-    deleteUser: { enabled: true },
+    deleteUser: {
+      enabled: true,
+      // Cascade app data (matters/trails/authorities/discovery) with the
+      // account. Undefined-table errors are ignored so deletion still works
+      // against a database that predates a migration.
+      beforeDelete: async (user) => {
+        const { getSql } = await import("../db");
+        const { deleteAllUserData } = await import("../matters/core");
+        try {
+          await deleteAllUserData(await getSql(), user.id);
+        } catch (err) {
+          if ((err as { code?: string })?.code !== "42P01") throw err;
+        }
+      },
+    },
   },
 
   account: {
