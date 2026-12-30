@@ -38,7 +38,7 @@ type Claim = {
   tokens: Set<string>;
   dates: string[];
   times: string[];
-  quantities: { value: number; unit: string }[];
+  quantities: Quantity[];
   negated: boolean;
 };
 
@@ -61,32 +61,121 @@ function sentences(text: string): string[] {
 }
 
 const MONTHS: Record<string, string> = {
-  january: "01", february: "02", march: "03", april: "04", may: "05", june: "06",
-  july: "07", august: "08", september: "09", october: "10", november: "11", december: "12",
+  january: "01", jan: "01", february: "02", feb: "02", march: "03", mar: "03",
+  april: "04", apr: "04", may: "05", june: "06", jun: "06",
+  july: "07", jul: "07", august: "08", aug: "08", september: "09", sep: "09", sept: "09",
+  october: "10", oct: "10", november: "11", nov: "11", december: "12", dec: "12",
 };
+const MONTH_RE =
+  "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec";
+
+function validDate(y: string, mo: string, d: string): string | null {
+  const [yy, mm, dd] = [Number(y), Number(mo), Number(d)];
+  if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
+  const dt = new Date(Date.UTC(yy, mm - 1, dd));
+  if (dt.getUTCFullYear() !== yy || dt.getUTCMonth() !== mm - 1 || dt.getUTCDate() !== dd)
+    return null;
+  return `${y}-${mo.padStart(2, "0")}-${d.padStart(2, "0")}`;
+}
 
 export function extractDates(text: string): string[] {
   const out = new Set<string>();
-  for (const m of text.matchAll(/\b(20\d{2})-(\d{2})-(\d{2})\b/g)) out.add(`${m[1]}-${m[2]}-${m[3]}`);
+  const add = (v: string | null) => { if (v) out.add(v); };
+  for (const m of text.matchAll(/\b(20\d{2})-(\d{2})-(\d{2})\b/g)) add(validDate(m[1], m[2], m[3]));
   for (const m of text.matchAll(/\b(\d{1,2})[/-](\d{1,2})[/-](20\d{2})\b/g))
-    out.add(`${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`);
+    add(validDate(m[3], m[1], m[2]));
+  // Two-digit year as written in police paperwork (12/05/26) -> 20xx.
+  for (const m of text.matchAll(/\b(\d{1,2})\/(\d{1,2})\/(\d{2})\b/g))
+    add(validDate(`20${m[3]}`, m[1], m[2]));
   for (const m of text.matchAll(
-    /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d{2})\b/gi,
+    new RegExp(`\\b(${MONTH_RE})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(20\\d{2})\\b`, "gi"),
   ))
-    out.add(`${m[3]}-${MONTHS[m[1].toLowerCase()]}-${m[2].padStart(2, "0")}`);
+    add(validDate(m[3], MONTHS[m[1].toLowerCase()], m[2]));
+  // Day-month-year order (5 December 2026 / 5 Dec. 2026).
+  for (const m of text.matchAll(
+    new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_RE})\\.?\\s+(20\\d{2})\\b`, "gi"),
+  ))
+    add(validDate(m[3], MONTHS[m[2].toLowerCase()], m[1]));
   return [...out];
 }
 
 export function extractTimes(text: string): string[] {
   const out = new Set<string>();
-  for (const m of text.matchAll(/\b(\d{1,2}):(\d{2})\s*(a\.?m\.?|p\.?m\.?)?\b/gi)) {
+  // No trailing \\b: "9:30 p.m.," has no word boundary after the final period.
+  for (const m of text.matchAll(/\b(\d{1,2}):(\d{2})\s*(a\.?m\.?|p\.?m\.?)?/gi)) {
     let h = Number(m[1]);
+    const min = Number(m[2]);
     const ap = (m[3] ?? "").toLowerCase().replace(/\./g, "");
     if (ap === "pm" && h < 12) h += 12;
     if (ap === "am" && h === 12) h = 0;
-    if (h <= 23) out.add(`${String(h).padStart(2, "0")}:${m[2]}`);
+    if (h <= 23 && min <= 59) out.add(`${String(h).padStart(2, "0")}:${m[2]}`);
   }
+  // Military time as written in police paperwork: 2130 hours / 0930 hrs.
+  for (const m of text.matchAll(/\b([01]\d|2[0-3])([0-5]\d)\s*(?:hours|hrs)\b/gi))
+    out.add(`${m[1]}:${m[2]}`);
   return [...out];
+}
+
+
+const NUMBER_WORDS: Record<string, number> = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
+  nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14,
+  fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20,
+};
+// Canonical unit -> [dimension, factor to base unit] for cross-unit compare
+// (28 grams vs 1 ounce is the same weight, not a conflict; 28g vs 2oz is).
+const UNIT_CANON: Record<string, { unit: string; dim: string; toBase: number }> = {
+  gram: { unit: "grams", dim: "mass", toBase: 1 },
+  grams: { unit: "grams", dim: "mass", toBase: 1 },
+  ounce: { unit: "ounces", dim: "mass", toBase: 28.3495 },
+  ounces: { unit: "ounces", dim: "mass", toBase: 28.3495 },
+  oz: { unit: "ounces", dim: "mass", toBase: 28.3495 },
+  pound: { unit: "pounds", dim: "mass", toBase: 453.592 },
+  pounds: { unit: "pounds", dim: "mass", toBase: 453.592 },
+  lb: { unit: "pounds", dim: "mass", toBase: 453.592 },
+  lbs: { unit: "pounds", dim: "mass", toBase: 453.592 },
+  feet: { unit: "feet", dim: "length", toBase: 12 },
+  ft: { unit: "feet", dim: "length", toBase: 12 },
+  inch: { unit: "inches", dim: "length", toBase: 1 },
+  inches: { unit: "inches", dim: "length", toBase: 1 },
+  mile: { unit: "miles", dim: "distance", toBase: 1 },
+  miles: { unit: "miles", dim: "distance", toBase: 1 },
+  mph: { unit: "mph", dim: "speed", toBase: 1 },
+  dollar: { unit: "dollars", dim: "money", toBase: 1 },
+  dollars: { unit: "dollars", dim: "money", toBase: 1 },
+  bag: { unit: "bags", dim: "bags", toBase: 1 },
+  bags: { unit: "bags", dim: "bags", toBase: 1 },
+  pill: { unit: "pills", dim: "pills", toBase: 1 },
+  pills: { unit: "pills", dim: "pills", toBase: 1 },
+  round: { unit: "rounds", dim: "rounds", toBase: 1 },
+  rounds: { unit: "rounds", dim: "rounds", toBase: 1 },
+  shot: { unit: "shots", dim: "shots", toBase: 1 },
+  shots: { unit: "shots", dim: "shots", toBase: 1 },
+};
+type Quantity = { value: number; unit: string; dim: string; base: number };
+function extractQuantities(text: string): Quantity[] {
+  const out: Quantity[] = [];
+  const push = (value: number, rawUnit: string) => {
+    const c = UNIT_CANON[rawUnit.toLowerCase()];
+    if (c && Number.isFinite(value))
+      out.push({ value, unit: c.unit, dim: c.dim, base: value * c.toBase });
+  };
+  for (const m of text.matchAll(
+    /\b(\d+(?:\.\d+)?)\s*(grams?|ounces?|oz|pounds?|lbs?|feet|ft|inches|miles?|mph|dollars?|bags?|pills?|rounds?|shots?)\b/gi,
+  ))
+    push(Number(m[1]), m[2]);
+  // Spelled-out counts ("five bags" vs "seven bags").
+  for (const m of text.matchAll(
+    new RegExp(
+      `\\b(${Object.keys(NUMBER_WORDS).join("|")})\\s+(grams?|ounces?|pounds?|feet|inches|miles?|dollars?|bags?|pills?|rounds?|shots?)\\b`,
+      "gi",
+    ),
+  ))
+    push(NUMBER_WORDS[m[1].toLowerCase()], m[2]);
+  // Money written as $500 (canonicalized to dollars).
+  for (const m of text.matchAll(/\$\s?(\d[\d,]*(?:\.\d{2})?)\b/g))
+    push(Number(m[1].replace(/,/g, "")), "dollars");
+  return out;
 }
 
 function claimsFor(file: AnalyzedFile): Claim[] {
@@ -113,8 +202,7 @@ function claimsFor(file: AnalyzedFile): Claim[] {
         tokens,
         dates: extractDates(u.text),
         times: extractTimes(u.text),
-        quantities: [...u.text.matchAll(/\b(\d+(?:\.\d+)?)\s*(grams?|ounces?|oz|pounds?|lbs?|feet|ft|inches|miles?|mph|dollars?|\$|bags?|pills?|rounds?|shots?)\b/gi)]
-          .map((m) => ({ value: Number(m[1]), unit: m[2].toLowerCase() })),
+        quantities: extractQuantities(u.text),
         negated: /\b(not|never|no|didn't|did not|wasn't|was not|denied|denies)\b/i.test(u.text),
       });
     }
@@ -177,16 +265,29 @@ export function discrepancies(files: AnalyzedFile[], jurisdiction: string): Anal
           jurisdiction,
         ));
       };
-      const dateDiff = a.dates.find((d) => b.dates.length && !b.dates.includes(d));
-      if (dateDiff && a.dates.length && b.dates.length)
+      // Conflict only when the sets share no value: a report that mentions
+      // both the arrest date and the filing date does not contradict a
+      // source that mentions only the arrest date.
+      const dateDiff =
+        a.dates.length && b.dates.length && !a.dates.some((d) => b.dates.includes(d))
+          ? a.dates[0]
+          : undefined;
+      if (dateDiff)
         push("date", `Conflicting dates (${a.dates.join(", ")} vs ${b.dates.join(", ")})`,
           "Two sources describing what appears to be the same event give different dates. Date conflicts go to credibility, alibi, and speedy-trial clocks.");
-      const timeDiff = a.times.find((t) => b.times.length && !b.times.includes(t));
-      if (timeDiff && a.times.length && b.times.length && !dateDiff)
+      const timeDiff =
+        a.times.length && b.times.length && !a.times.some((t) => b.times.includes(t))
+          ? a.times[0]
+          : undefined;
+      if (timeDiff && !dateDiff)
         push("time", `Conflicting times (${a.times.join(", ")} vs ${b.times.join(", ")})`,
           "Same apparent event, different stated times. Time conflicts matter for alibi, identification, and suppression timelines.");
       for (const qa of a.quantities) {
-        const qb = b.quantities.find((q) => q.unit.replace(/s$/, "") === qa.unit.replace(/s$/, "") && q.value !== qa.value);
+        const qb = b.quantities.find(
+          (q) =>
+            q.dim === qa.dim &&
+            Math.abs(q.base - qa.base) > Math.max(0.02 * Math.max(q.base, qa.base), 0.01),
+        );
         if (qb) {
           push("qty", `Conflicting quantities (${qa.value} ${qa.unit} vs ${qb.value} ${qb.unit})`,
             "Quantity conflicts can change charge grade (e.g. weight thresholds) and impeach the author.");
