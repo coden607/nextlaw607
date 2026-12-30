@@ -114,11 +114,14 @@ function Research() {
     latestDateDecided: string | null; latestDaysAgo: number | null;
     opinions: SlipOpinion[]; criminalCount: number; truncated: boolean;
     fetchedAt: string; cached: boolean;
+    source: "official" | "courtlistener-fallback"; note: string;
   } | null>(null);
+  const [slipDept, setSlipDept] = useState<Department>(3);
   const [slipErr, setSlipErr] = useState<string | null>(null);
   const [slipBusy, setSlipBusy] = useState(false);
   const [slipCriminalOnly, setSlipCriminalOnly] = useState(true);
   async function loadSlip(dept: Department) {
+    setSlipDept(dept);
     setSlipBusy(true); setSlipErr(null);
     try {
       const res = await getSlipFeed({ data: { dept } });
@@ -488,7 +491,7 @@ function Research() {
           <div className="flex items-center gap-2">
             <label className="text-sm text-muted" htmlFor="slip-dept">Department</label>
             <select id="slip-dept" className="rounded-md border border-border bg-surface px-2 py-1 text-sm"
-              value={slip?.dept ?? 3} disabled={slipBusy}
+              value={slipDept} disabled={slipBusy}
               onChange={(e) => void loadSlip(Number(e.target.value) as Department)}>
               <option value={1}>1st Dept</option>
               <option value={2}>2d Dept</option>
@@ -496,7 +499,7 @@ function Research() {
               <option value={4}>4th Dept</option>
             </select>
             <Button variant="secondary" disabled={slipBusy}
-              onClick={() => void loadSlip((slip?.dept ?? 3) as Department)}>
+              onClick={() => void loadSlip(slipDept)}>
               {slipBusy ? "Loading…" : "Refresh"}
             </Button>
           </div>
@@ -509,8 +512,12 @@ function Research() {
         {slipErr ? <p role="alert" className="mt-3 text-sm text-warn">{slipErr}</p> : null}
         {slip ? (
           <>
+            {slip.note ? <p className="mt-3 text-sm text-warn">{slip.note}</p> : null}
             <p className="mt-3 font-mono text-xs text-subtle">
-              {slip.indexMonth ?? "Current month"} index · latest decided{" "}
+              {slip.source === "official"
+                ? `${slip.indexMonth ?? "Current month"} official index`
+                : "CourtListener fallback (lags slip opinions)"}{" "}
+              · latest decided{" "}
               {slip.latestDateDecided ?? "unknown"}
               {slip.latestDaysAgo != null
                 ? ` (${slip.latestDaysAgo === 0 ? "today" : `${slip.latestDaysAgo} day(s) ago`})`
