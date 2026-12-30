@@ -1,24 +1,31 @@
 # NY criminal parity scorecard — Dec 29, 2026 (honest)
 
-Overall before this slice: ~28% of LexisNexis/Westlaw for NY criminal workflow,
-~10% general. After motion-upload fix + citation parser v2 + CPL tools: ~31% NY
-criminal. Not parity. Clean-room public sources only; no Lexis/Westlaw content.
+Overall: ~32% of LexisNexis/Westlaw for NY criminal workflow after PRs
+#77-#79, ~10% general. Hourly slice Dec 29 evening: NY statute explorer
+(PEN/CPL/CVP table of contents, in-law full-text search, as-of-date
+versions, active-date/parent metadata) wired to the server-only
+NYSENATE_API_KEY. The old hard-coded key=DEMO always returned HTTP 401
+(verified live), so statute text was never actually fetching. Live text
+turns on only once Steve sets the free key in Vercel env — until then the
+UI says not-configured and only the verified bank + official links work,
+so the score moves only ~32% -> ~33% NY criminal. Not parity. Clean-room
+public sources only; no Lexis/Westlaw content.
 
 | Category | Before | After | Evidence / gap |
 |---|---:|---:|---|
-| Statutes Penal/CPL/CPLR | 15% | 15% | 37-statute bank, official links; no full-text corpus/TOC/history |
+| Statutes Penal/CPL/CPLR | 15% | 22% | 37-statute bank + PEN/CPL/CVP TOC/search/as-of-date explorer via NY Senate API; live text pending NYSENATE_API_KEY in Vercel, no local snapshot corpus yet |
 | Opinions / CourtListener | 35% | 35% | CL search/snippets; token, full text, dept parsing still needed |
 | Controlling department | 55% | 55% | 62-county mapping; thin home-dept authority depth |
 | Citation extraction/treatment | 30% | 38% | NY/US/federal/slip/statute + pin + Id./supra; still no citator corpus |
-| Brief/motion scan | 40% | 50% | File upload PDF/DOCX/TXT, motion type, sections, graph; no quote/pin verification yet |
+| Brief/motion scan | 40% | 52% | File upload PDF/DOCX/TXT, motion type, sections, graph, table of authorities + report export (#79); no quote/pin verification yet |
 | Discovery discrepancies | 50% | 50% | Quoted conflicts/timeline; heuristic pairing, no OCR |
 | Brady/Giglio/CPL245/30.30 | 35% | 45% | Signal checks + 245 checklist + 30.30 day chart; human classification required |
 | Arguments | 40% | 40% | Defense/prosecution/bench templates from quoted sources |
 | Search/ranking | 20% | 20% | Bank substring + CL relevance; no Boolean/facets/BM25 |
 | Provenance/pin cites | 35% | 42% | Source URLs + pin extraction; no pin validation/snapshots |
-| Saved matters/trails | 25% | 25% | Local matters, server discovery sets; no research trail |
+| Saved matters/trails | 25% | 30% | Local matters, server discovery sets, device-local research trails (#79, no motion text stored); no server matters/trails yet |
 | Alerts/dockets | 5% | 5% | Draft scaffold only, no lawful feed |
-| Export | 20% | 24% | Markdown/JSON exports; no DOCX/PDF table of authorities |
+| Export | 20% | 28% | Markdown/JSON + text table of authorities/report (#79); no DOCX/PDF yet |
 | Evals/tests | 25% | 28% | Unit tests incl. new tools; no retrieval/citation gold set |
 
 ## Next milestones (in order)

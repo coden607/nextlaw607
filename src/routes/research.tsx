@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Disclaimer } from "@/components/disclaimer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/input";
-import { fetchNyStatute, searchOpinions } from "@/lib/courtlistener";
+import { fetchNyLawTree, fetchNyStatute, nyStatuteReadiness, searchNyLaw, searchOpinions } from "@/lib/courtlistener";
+import { filterToc, NY_CRIMINAL_LAWS, type LawSearchHit, type LawTree } from "@/lib/parity/ny-statutes";
 import { searchCriminalCenteredCorpus } from "@/lib/corpus";
 import { PUBLIC_LEGAL_SOURCES, PUBLIC_SOURCE_KIND_LABEL } from "@/lib/public-sources";
 import type { ResearchHit } from "@/lib/types";
@@ -30,6 +31,17 @@ function Research() {
   const [section, setSection] = useState("30.30");
   const [statuteText, setStatuteText] = useState("");
   const [statuteErr, setStatuteErr] = useState<string | null>(null);
+  const [statuteMeta, setStatuteMeta] = useState("");
+  const [asOf, setAsOf] = useState("");
+  const [tree, setTree] = useState<LawTree | null>(null);
+  const [tocQ, setTocQ] = useState("");
+  const [lawTerm, setLawTerm] = useState("");
+  const [lawHits, setLawHits] = useState<LawSearchHit[]>([]);
+  const [statuteReady, setStatuteReady] = useState<string | null>(null);
+  useEffect(() => {
+    nyStatuteReadiness().then((r) => setStatuteReady(r.hasKey ? null : r.nextStep)).catch(() => setStatuteReady(null));
+  }, []);
+  const toc = useMemo(() => (tree ? filterToc(tree.toc, tocQ) : []), [tree, tocQ]);
 
   const corpus = useMemo(() => searchCriminalCenteredCorpus(q), [q]);
   const ingest = useMemo(() => parseIngest(paste), [paste]);
@@ -48,16 +60,37 @@ function Research() {
     }
   }
 
-  async function pullStatute() {
+  async function pullStatute(sectionOverride?: string) {
     setStatuteErr(null);
     const normalizedLaw = lawId.trim().toUpperCase();
-    const res = await fetchNyStatute({ data: { lawId: normalizedLaw, section } });
+    const target = sectionOverride ?? section;
+    if (sectionOverride) setSection(sectionOverride);
+    const res = await fetchNyStatute({ data: { lawId: normalizedLaw, section: target, date: asOf || undefined } });
     if (!res.ok) {
       setStatuteErr(res.error);
       setStatuteText("");
+      setStatuteMeta("");
       return;
     }
-    setStatuteText(res.text);
+    setStatuteText(res.text + (res.truncated ? "\n\n[Truncated in app — open the official page for the full section.]" : ""));
+    setStatuteMeta(
+      [res.title, res.activeDate ? `version active ${res.activeDate}` : "", asOf ? `as of ${asOf}` : "current",
+       res.parents.length ? res.parents.map((x) => x.title || x.locationId).join(" › ") : ""].filter(Boolean).join(" · "),
+    );
+  }
+
+  async function loadTree() {
+    setStatuteErr(null);
+    const res = await fetchNyLawTree({ data: { lawId: lawId.trim().toUpperCase(), date: asOf || undefined } });
+    if (!res.ok || !res.tree) { setStatuteErr(res.error); setTree(null); return; }
+    setTree(res.tree);
+  }
+
+  async function searchLaw() {
+    setStatuteErr(null);
+    const res = await searchNyLaw({ data: { lawId: lawId.trim().toUpperCase(), term: lawTerm } });
+    setLawHits(res.hits);
+    if (!res.ok || res.error) setStatuteErr(res.error);
   }
 
   return (
@@ -199,26 +232,89 @@ function Research() {
       </div>
 
       <section className="rounded-xl border border-border bg-surface p-5">
-        <h2 className="font-display text-xl">NY Senate pull</h2>
+        <h2 className="font-display text-xl">NY statute explorer — Penal / CPL / CPLR</h2>
         <p className="mt-1 text-sm text-muted">
-          Primary sources are CPL and PEN. Other New York codes remain available when they materially intersect a criminal matter — for example CVP (CPLR) for an applicable remedy such as habeas corpus.
+          Official full text, table of contents, in-law search, and as-of-date versions from NY Senate
+          Open Legislation. Clean-room public law only — no Lexis/Westlaw annotations. Verify the
+          active date before relying on wording.
         </p>
-        <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
-          <div>
-            <Label htmlFor="law">Law id</Label>
-            <Input id="law" className="mt-1" value={lawId} onChange={(e) => setLawId(e.target.value)} />
-          </div>
+        {statuteReady ? <p role="alert" className="mt-3 text-sm text-warn">{statuteReady}</p> : null}
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Choose law">
+          {NY_CRIMINAL_LAWS.map((law) => (
+            <Button key={law.lawId} className="min-h-11" variant={lawId === law.lawId ? "primary" : "secondary"}
+              onClick={() => { setLawId(law.lawId); setTree(null); setLawHits([]); }}>
+              {law.short} ({law.lawId})
+            </Button>
+          ))}
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_1fr_auto_auto]">
           <div>
             <Label htmlFor="sec">Section</Label>
             <Input id="sec" className="mt-1" value={section} onChange={(e) => setSection(e.target.value)} />
           </div>
-          <Button className="self-end" variant="secondary" onClick={() => void pullStatute()}>
-            Fetch
+          <div>
+            <Label htmlFor="asof">As of date (optional, version history)</Label>
+            <Input id="asof" type="date" className="mt-1" value={asOf} onChange={(e) => setAsOf(e.target.value)} />
+          </div>
+          <Button className="min-h-11 self-end" variant="secondary" onClick={() => void pullStatute()}>
+            Fetch section
+          </Button>
+          <Button className="min-h-11 self-end" variant="secondary" onClick={() => void loadTree()}>
+            Load table of contents
           </Button>
         </div>
-        {statuteErr ? <p className="mt-3 text-sm text-warn">{statuteErr}</p> : null}
+        <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
+          <div>
+            <Label htmlFor="lawterm">Full-text search inside {lawId}</Label>
+            <Input id="lawterm" className="mt-1" value={lawTerm} onChange={(e) => setLawTerm(e.target.value)}
+              placeholder="e.g. certificate of compliance" />
+          </div>
+          <Button className="min-h-11 self-end" variant="secondary" onClick={() => void searchLaw()}>
+            Search law
+          </Button>
+        </div>
+        {statuteErr ? <p role="alert" className="mt-3 text-sm text-warn">{statuteErr}</p> : null}
+        {lawHits.length ? (
+          <ul className="mt-4 grid gap-2">
+            {lawHits.map((h) => (
+              <li key={`${h.lawId}-${h.locationId}`} className="rounded-lg border border-border p-3 text-sm">
+                <button type="button" className="text-left text-accent underline-offset-4 hover:underline"
+                  onClick={() => void pullStatute(h.locationId)}>
+                  {h.lawId} {h.locationId} — {h.title || h.docType}
+                </button>
+                {h.activeDate ? <span className="text-subtle"> · active {h.activeDate}</span> : null}
+                {h.snippet ? <p className="mt-1 text-muted">{h.snippet}</p> : null}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {tree ? (
+          <div className="mt-4">
+            <p className="text-sm text-muted">
+              {tree.name} ({tree.lawId}) · {tree.sectionCount.toLocaleString()} sections
+              {tree.activeDate ? ` · current through ${tree.activeDate}` : ""}
+            </p>
+            <Input className="mt-2" value={tocQ} onChange={(e) => setTocQ(e.target.value)}
+              placeholder="Filter contents by section or title…" aria-label="Filter table of contents" />
+            <ul className="mt-3 grid max-h-96 gap-1 overflow-auto">
+              {toc.map((entry) => (
+                <li key={`${entry.locationId}-${entry.depth}`} style={{ paddingLeft: `${Math.min(entry.depth, 6) * 14}px` }}>
+                  {entry.docType === "SECTION" ? (
+                    <button type="button" className="min-h-11 text-left text-sm text-accent underline-offset-4 hover:underline"
+                      onClick={() => void pullStatute(entry.locationId)}>
+                      {entry.locationId} — {entry.title}{entry.repealed ? " (repealed)" : ""}
+                    </button>
+                  ) : (
+                    <span className="text-sm font-medium text-fg">{entry.docType} {entry.docLevelId} — {entry.title}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        {statuteMeta ? <p className="mt-4 font-mono text-xs text-subtle">{statuteMeta}</p> : null}
         {statuteText ? (
-          <pre className="mt-4 max-h-64 overflow-auto whitespace-pre-wrap font-mono text-xs leading-relaxed text-muted">
+          <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap font-mono text-xs leading-relaxed text-muted">
             {statuteText}
           </pre>
         ) : null}
