@@ -11,6 +11,7 @@ import {
   validateDocketAlertDraft,
 } from "@/lib/parity/brief-check";
 import { extractBriefFile, verifyBriefQuotes } from "@/lib/parity/brief-check-rpc";
+import { reviewDocument } from "@/lib/parity/doc-review";
 import type { QuoteVerification } from "@/lib/parity/quote-verify";
 import {
   buildBriefCheckReport,
@@ -62,6 +63,7 @@ function BriefCheckPage() {
     frequency: "daily" as const,
   });
   const result = useMemo(() => checkBrief(text), [text]);
+  const docReview = useMemo(() => reviewDocument(text), [text]);
   const [quoteResults, setQuoteResults] = useState<QuoteVerification[]>([]);
   const [quoteBusy, setQuoteBusy] = useState(false);
   const [quoteError, setQuoteError] = useState<string | null>(null);
@@ -221,6 +223,18 @@ function BriefCheckPage() {
               </li>
             ))}
           </ul>
+        </section>
+      ) : null}
+      {text.trim() ? (
+        <section className="rounded-xl border border-border bg-surface p-5">
+          <h2 className="font-display text-xl">Document deep review</h2>
+          <p className="mt-1 text-sm text-muted">Key terms, obligations, money/dates, and red-flag clauses from your own text. Signals only — not legal advice; no flag found does not prove a clause is safe.</p>
+          <p className="mt-3 text-sm">Defined terms: {docReview.definedTerms.join(", ") || "none found"}</p>
+          <p className="mt-2 text-sm">Money: {docReview.money.join(", ") || "none"} · Dates: {docReview.dates.join(", ") || "none"}</p>
+          <h3 className="mt-4 font-display">Obligations ({docReview.obligations.length})</h3>
+          <ul className="mt-2 grid gap-1 text-sm text-muted">{docReview.obligations.map((o, i) => <li key={i}>• {o}</li>)}</ul>
+          <h3 className="mt-4 font-display">Red flags ({docReview.redFlags.length})</h3>
+          <ul className="mt-2 grid gap-1 text-sm">{docReview.redFlags.map((f) => <li key={f.term} className="text-warn">{f.term}: {f.context}</li>)}</ul>
         </section>
       ) : null}
       {trails.length ? (
