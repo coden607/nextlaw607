@@ -10,7 +10,8 @@ import {
   searchStatuteIndex,
   validateDocketAlertDraft,
 } from "@/lib/parity/brief-check";
-import { extractBriefFile } from "@/lib/parity/brief-check-rpc";
+import { extractBriefFile, verifyBriefQuotes } from "@/lib/parity/brief-check-rpc";
+import type { QuoteVerification } from "@/lib/parity/quote-verify";
 import {
   buildBriefCheckReport,
   buildTableOfAuthorities,
@@ -32,7 +33,7 @@ function download(name: string, body: string, type = "text/plain") {
 export const Route = createFileRoute("/brief-check")({ component: BriefCheckPage });
 
 const SAMPLE =
-  "NOTICE OF MOTION\nPoint I — CPL 245.20 discovery was incomplete. Miranda v Arizona, 384 U.S. 436 controls. TO BE VERIFIED exhibit date.\nCONCLUSION";
+  "NOTICE OF MOTION\nPoint I — CPL 245.20 discovery was incomplete. The court held “the prosecution may not use statements stemming from custodial interrogation of the defendant” (384 U.S. 436, at 441). TO BE VERIFIED exhibit date.\nCONCLUSION";
 
 function BriefCheckPage() {
   const [text, setText] = useState("");
@@ -61,6 +62,38 @@ function BriefCheckPage() {
     frequency: "daily" as const,
   });
   const result = useMemo(() => checkBrief(text), [text]);
+  const [quoteResults, setQuoteResults] = useState<QuoteVerification[]>([]);
+  const [quoteBusy, setQuoteBusy] = useState(false);
+  const [quoteError, setQuoteError] = useState<string | null>(null);
+  const [quoteNotice, setQuoteNotice] = useState<string | null>(null);
+  useEffect(() => {
+    setQuoteResults([]);
+    setQuoteError(null);
+    setQuoteNotice(null);
+  }, [text]);
+  async function onVerifyQuotes() {
+    setQuoteBusy(true);
+    setQuoteError(null);
+    try {
+      const claims = result.citations.flatMap((c) =>
+        c.quotes.map((q) => ({
+          cite: c.cite,
+          kind: c.kind,
+          pin: c.pin,
+          sourceUrl: c.sourceUrl,
+          bankTitle: c.bankTitle,
+          quote: q.quote,
+        })),
+      );
+      const res = await verifyBriefQuotes({ data: { claims } });
+      setQuoteResults(res.results);
+      setQuoteNotice(res.notice);
+    } catch (e) {
+      setQuoteError(e instanceof Error ? e.message : "Quote verification failed.");
+    } finally {
+      setQuoteBusy(false);
+    }
+  }
   const [trails, setTrails] = useState<ResearchTrailEntry[]>([]);
   useEffect(() => {
     setTrails(parseTrails(window.localStorage.getItem(TRAIL_KEY)));
@@ -118,7 +151,7 @@ function BriefCheckPage() {
       <p className="font-mono text-xs text-subtle">
         {result.summary.total} unique citations · {result.summary.inBank} in verified bank ·{" "}
         {result.summary.notInBank} verify live · {result.unfinishedCount} unfinished ·{" "}
-        {result.summary.adverseSignals} adverse-context signals · {result.summary.withPin} with pin cite · {result.summary.shortForm} short-form
+        {result.summary.adverseSignals} adverse-context signals · {result.summary.withPin} with pin cite · {result.summary.shortForm} short-form · {result.summary.quoteClaims} quote claim(s)
       </p>
       {text.trim() ? <p className="text-xs text-muted">Sections: {result.sections.map((sec) => `${sec.present ? "✓" : "✗"} ${sec.name}`).join(" · ")}</p> : null}
       {text.trim() ? (
@@ -126,13 +159,69 @@ function BriefCheckPage() {
           <Button className="min-h-11" onClick={() => download("table-of-authorities.txt", buildTableOfAuthorities(result))}>
             Download table of authorities
           </Button>
-          <Button className="min-h-11" onClick={() => download("brief-check-report.md", buildBriefCheckReport(result, fileName ?? "Pasted motion"), "text/markdown")}>
+          <Button className="min-h-11" onClick={() => download("brief-check-report.md", buildBriefCheckReport(result, fileName ?? "Pasted motion", quoteResults), "text/markdown")}>
             Download check report
+          </Button>
+          <Button className="min-h-11" disabled={quoteBusy || !result.summary.quoteClaims} onClick={() => void onVerifyQuotes()}>
+            {quoteBusy ? "Verifying quotes…" : `Verify quotes & adverse signals (${result.summary.quoteClaims})`}
           </Button>
           <Button variant="ghost" className="min-h-11" onClick={saveTrail}>
             Save scan to research trail (this device only, no motion text)
           </Button>
         </div>
+      ) : null}
+      {quoteError ? <p role="alert" className="text-sm text-danger">{quoteError}</p> : null}
+      {quoteNotice ? <p className="text-sm text-muted">{quoteNotice}</p> : null}
+      {quoteResults.length ? (
+        <section className="rounded-xl border border-border bg-surface p-5">
+          <h2 className="font-display text-xl">Quote verification</h2>
+          <p className="mt-1 text-sm text-muted">
+            Exact / altered / near / not-found against fetched public source text. Not-found may mean
+            fabricated, misquoted, or wrong authority. Adverse hits are treatment-unchecked signals —
+            not Shepard&apos;s/KeyCite; no signal found does not prove good law.
+          </p>
+          <ul className="mt-4 grid gap-3">
+            {quoteResults.map((q, i) => (
+              <li key={`${q.cite}-${i}`} className="rounded-lg border border-border p-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-display">{q.cite}</span>
+                  <Badge>{q.status}</Badge>
+                  <Badge>{q.pinStatus}</Badge>
+                  <Badge>adverse: {q.adverseStatus}</Badge>
+                  {q.similarity !== null ? <Badge>similarity {q.similarity}</Badge> : null}
+                </div>
+                <p className="mt-2 text-sm">“{q.quote}”</p>
+                <p className="mt-2 text-sm text-muted">{q.reason}</p>
+                {q.matchedPassage ? <p className="mt-2 text-sm">Matched: “{q.matchedPassage}”</p> : null}
+                {q.diff ? (
+                  <p className="mt-2 text-xs text-muted">
+                    Diff — only in quote: {q.diff.onlyInQuote.join(", ") || "none"} · only in source:{" "}
+                    {q.diff.onlyInSource.join(", ") || "none"}
+                  </p>
+                ) : null}
+                <p className="mt-2 text-xs text-muted">Pin: {q.pin ?? "none"} — {q.pinReason}</p>
+                <p className="mt-2 text-xs text-muted">{q.adverseReason}</p>
+                {q.adverseSignals.map((signal, j) => (
+                  <p key={j} className="mt-2 text-xs text-warn">
+                    {signal.term} ({signal.label}) in{" "}
+                    <a href={signal.sourceUrl} target="_blank" rel="noreferrer" className="text-accent">
+                      {signal.sourceTitle}
+                    </a>
+                    : …{signal.context}…
+                  </p>
+                ))}
+                <div className="mt-3 flex flex-wrap gap-3 text-xs">
+                  <a href={q.sourceUrl} target="_blank" rel="noreferrer" className="text-accent">Source</a>
+                  {q.citingUrl ? (
+                    <a href={q.citingUrl} target="_blank" rel="noreferrer" className="text-accent">
+                      Citing cases (treatment-unchecked)
+                    </a>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       ) : null}
       {trails.length ? (
         <section className="rounded-xl border border-border bg-surface p-5">
@@ -171,6 +260,7 @@ function BriefCheckPage() {
                 {c.occurrences > 1 ? <Badge>×{c.occurrences}</Badge> : null}
                   {c.pin ? <Badge>pin {c.pin}</Badge> : null}
                   {c.form !== "full" ? <Badge>{c.form}-form</Badge> : null}
+                  {c.quotes.length ? <Badge>{c.quotes.length} quote claim(s)</Badge> : null}
               </div>
               {c.bankTitle ? <p className="mt-1 text-sm text-muted">{c.bankTitle}</p> : null}
               <p className="mt-2 text-xs leading-normal text-subtle">…{c.context}…</p>

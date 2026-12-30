@@ -4,6 +4,7 @@
  * motion text. Not Shepard's/KeyCite; verify every authority officially.
  */
 import type { BriefCheck } from "./brief-check.ts";
+import type { QuoteVerification } from "./quote-verify.ts";
 
 export type ResearchTrailEntry = {
   id: string;
@@ -33,7 +34,11 @@ export function buildTableOfAuthorities(result: BriefCheck): string {
   ].join("\n");
 }
 
-export function buildBriefCheckReport(result: BriefCheck, label: string): string {
+export function buildBriefCheckReport(
+  result: BriefCheck,
+  label: string,
+  quoteVerification: QuoteVerification[] = [],
+): string {
   return [
     `# Brief Check report — ${label}`,
     "",
@@ -46,6 +51,23 @@ export function buildBriefCheckReport(result: BriefCheck, label: string): string
     "",
     "## Warnings",
     ...(result.warnings.length ? result.warnings.map((w) => `- ${w}`) : ["- none"]),
+    "",
+    "## Quote verification",
+    "",
+    ...(quoteVerification.length
+      ? quoteVerification.flatMap((q) => [
+          `- ${q.cite}: **${q.status}** — ${q.reason}`,
+          `  - Quote: “${q.quote}”`,
+          ...(q.matchedPassage ? [`  - Matched passage: “${q.matchedPassage}”`] : []),
+          `  - Source: ${q.sourceUrl}`,
+          `  - Pin: ${q.pin ?? "none"} — ${q.pinStatus}: ${q.pinReason}`,
+          `  - Adverse scan: ${q.adverseStatus} — ${q.adverseReason}`,
+          ...q.adverseSignals.map(
+            (signal) =>
+              `    - ${signal.term} (${signal.label}) in ${signal.sourceTitle}: ${signal.sourceUrl} — “${signal.context}”`,
+          ),
+        ])
+      : ["- Not run. Quote verification has not checked quoted language against fetched source text."]),
     "",
     "## Table of authorities",
     "",
