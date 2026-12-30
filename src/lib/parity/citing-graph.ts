@@ -186,6 +186,21 @@ export async function recordCitingEdges(
   return { stored, created };
 }
 
+export type CitingGraphDepth2 = {
+  label: string;
+  /** Stored edges citing the depth-1 citing cases (capped list). */
+  total: number;
+  counts: Partial<Record<TreatmentSignal, number>>;
+  /** Depth-1 citing cases that themselves have stored citing edges. */
+  parentsChecked: number;
+  parentsTotal: number;
+  truncated: boolean;
+  edges: CitingEdge[];
+};
+
+export const CITING_GRAPH_DEPTH2_LABEL =
+  "Depth-2 stored citing graph (cases citing the citing cases) from past CourtListener checks only — a citing case with no depth-2 edges has simply not been checked itself, which is not proof it is good law; snippet-heuristic treatment, not Shepard's/KeyCite";
+
 export type CitingGraphSummary = {
   citedClusterId: number;
   label: string;
@@ -199,6 +214,7 @@ export type CitingGraphSummary = {
   /** Freshest last_seen_at across stored edges; null when graph is empty. */
   lastCheckedAt: string | null;
   edges: CitingEdge[];
+  depth2: CitingGraphDepth2;
 };
 
 /** Stored citing graph for one cluster, newest citing case first. */
@@ -210,6 +226,8 @@ export async function getCitingGraph(
     latestSignal: "unknown", status: "unknown",
     statusLabel: "No stored citing graph yet — this cluster has not been checked, which is not proof of good law or of no citing cases.",
     redFlags: [], lastCheckedAt: null, edges: [],
+    depth2: { label: CITING_GRAPH_DEPTH2_LABEL, total: 0, counts: {},
+      parentsChecked: 0, parentsTotal: 0, truncated: false, edges: [] },
   };
   if (!validClusterId(citedClusterId)) return empty;
   const rows = await sql<Row>`select * from citing_edges
@@ -221,11 +239,36 @@ export async function getCitingGraph(
   const counts: Partial<Record<TreatmentSignal, number>> = {};
   for (const e of edges) counts[e.signal] = (counts[e.signal] ?? 0) + 1;
   const rollup = goodLawStatus(edges);
+  // Depth-2: stored edges whose cited cluster is one of the depth-1 citing
+  // cases. Read-only over past checks; no new CourtListener call. Root and
+  // depth-1 clusters are excluded so cycles/back-edges cannot inflate it.
+  const parentIds = [...new Set(edges.map((e) => e.citingClusterId))];
+  const exclude = new Set([citedClusterId, ...parentIds]);
+  const depth2Edges: CitingEdge[] = [];
+  let parentsChecked = 0;
+  for (const parentId of parentIds.slice(0, 20)) {
+    const childRows = await sql<Row>`select * from citing_edges
+      where cited_cluster_id = ${parentId}
+      order by date_filed desc nulls last, last_seen_at desc limit 25`;
+    const childEdges = childRows.map(toEdge).filter((e) => !exclude.has(e.citingClusterId));
+    if (childEdges.length) parentsChecked += 1;
+    depth2Edges.push(...childEdges);
+  }
+  depth2Edges.sort((a, b) => (b.dateFiled ?? "").localeCompare(a.dateFiled ?? ""));
+  const depth2Counts: Partial<Record<TreatmentSignal, number>> = {};
+  for (const e of depth2Edges) depth2Counts[e.signal] = (depth2Counts[e.signal] ?? 0) + 1;
   return {
     citedClusterId, label: CITING_GRAPH_LABEL, total: edges.length, counts,
     latestSignal: edges[0].signal,
     status: rollup.status, statusLabel: rollup.label, redFlags: rollup.redFlags,
     lastCheckedAt: edges.map((e) => e.lastSeenAt).sort().at(-1) ?? null,
     edges,
+    depth2: {
+      label: CITING_GRAPH_DEPTH2_LABEL,
+      total: depth2Edges.length, counts: depth2Counts,
+      parentsChecked, parentsTotal: parentIds.length,
+      truncated: parentIds.length > 20 || depth2Edges.length > 25,
+      edges: depth2Edges.slice(0, 25),
+    },
   };
 }
