@@ -71,6 +71,19 @@ export type ResearchHit = {
   snippet: string;
   url: string;
   citeCount: number;
+  /** CourtListener cluster id, when the hit carries one. */
+  clusterId?: number | null;
+  courtId?: string | null;
+  docketNumber?: string | null;
+  /** CourtListener publication status, when present in metadata. */
+  status?: string | null;
+  /** Court level key from parity/opinion-search classifyCourt. */
+  level?: string;
+  levelLabel?: string;
+  /** Appellate Division department from metadata only; null = not in metadata. */
+  department?: 1 | 2 | 3 | 4 | null;
+  /** Raw citing-cases search link — treatment unchecked, not Shepard's/KeyCite. */
+  citingUrl?: string | null;
 };
 
 export type StatuteDoc = {
