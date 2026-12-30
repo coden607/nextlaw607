@@ -1,7 +1,7 @@
 # NY criminal parity scorecard — Dec 29, 2026 (honest)
 
 Overall: ~37% of LexisNexis/Westlaw for NY criminal workflow after PRs
-#82-#97 + statute snapshot FTS (Postgres full-text search shipped in code
+#82-#98 + full citing-context treatment (Postgres full-text search shipped in code
 Dec 30, pending live signed-in corpus search in production, so overall
 held),
 ~10% general. Dec 30, 2026 ~03:10 EST live verification on
@@ -42,7 +42,7 @@ public sources only; no Lexis/Westlaw content.
 | Statutes Penal/CPL/CPLR | 15% | 29% | 37-statute bank + PEN/CPL/CVP TOC/search/as-of-date explorer via NY Senate API; versioned snapshot store shipped in code (server-fetch-only writes of official text, SHA-256 hash dedup, history, line diff) with PGLite tests; live-verified Dec 30: official CPL 245.20 text fetched in production and saved as first snapshot (30,494 chars); corpus fills only as sections are fetched; bounded batch ingestion shipped in code Dec 30 (official TOC stored as coverage denominator, signed-in batches of 10 missing-then-oldest sections, failure deprioritization, honest coverage % — null until TOC stored, PGLite tests), pending signed-in live batch in production; no background job, corpus still near-empty until batches run; Postgres FTS over snapshots shipped in code Dec 30 (migration 0011: english stemming + quoted phrase/-exclusion via websearch_to_tsquery, unstemmed prefix union for partial words, title/section weighted over body, ts_rank_cd ranking, ts_headline snippets, GIN indexes, PGLite tests) — not BM25, pending live corpus search after deploy |
 | Opinions / CourtListener | 35% | 40% | CL search + court presets/date/sort filters, dept parsing from metadata only (null = not in metadata), full-text reader + find-in-opinion, citing-cases link treatment-unchecked; live search verified Dec 30 in production (153 hits for CPL 245.20 discovery) — token live-valid |
 | Controlling department | 55% | 55% | 62-county mapping; thin home-dept authority depth |
-| Citation extraction/treatment | 30% | 41% | NY/US/federal/slip/statute + pin + Id./supra; persisted CourtListener citing graph (server-fetch-only writes, deduped edges, snippet-heuristic signal/confidence, department from metadata, freshness via last-checked; empty = not checked, not good law); depth-2 expansion shipped in code (stored edges citing the citing cases, cycle/back-edge excluded, parents-checked ratio, honest not-checked-itself label, PGLite tests) — corpus starts empty and fills only as treatment checks run after deploy; still no licensed citator corpus, not Shepard's/KeyCite |
+| Citation extraction/treatment | 30% | 42% | NY/US/federal/slip/statute + pin + Id./supra; persisted CourtListener citing graph (server-fetch-only writes, deduped edges, snippet-heuristic signal/confidence, department from metadata, freshness via last-checked; empty = not checked, not good law); depth-2 expansion shipped in code (stored edges citing the citing cases, cycle/back-edge excluded, parents-checked ratio, honest not-checked-itself label, PGLite tests) — corpus starts empty and fills only as treatment checks run after deploy; full citing-context classification shipped in code Dec 30 (weak snippet signals upgraded by reading full citing opinion text from CourtListener opinions API, mention windows around citation/short-name needles with reporter-punctuation variants, strongest signal wins, excerpt shown, max 5 full-text reads per check, failures keep snippet; PGLite-free unit tests) pending signed-in live treatment check; still no licensed citator corpus, not Shepard's/KeyCite |
 | Brief/motion scan | 40% | 60% | File upload PDF/DOCX/TXT, motion type, sections, graph, table of authorities + report export (#79); quote exact/altered/near/not-found + fabricated-quote flagging + adverse signals (#82); document deep review defined terms/obligations/money-dates/red-flag signals (#87) |
 | Discovery discrepancies | 50% | 50% | Quoted conflicts/timeline; heuristic pairing, no OCR |
 | Brady/Giglio/CPL245/30.30 | 35% | 45% | Signal checks + 245 checklist + 30.30 day chart; human classification required |
@@ -58,8 +58,9 @@ public sources only; no Lexis/Westlaw content.
 1. NY Senate full PEN/CPL/CVP ingestion: TOC denominator + bounded signed-in
    batch ingest + Postgres FTS over snapshots shipped in code; next run
    live batches until coverage is material, history/effective dates.
-2. CourtListener citing graph persisted + depth-2 expansion shipped;
-   next: treatment over full citing context (not just search snippets).
+2. CourtListener citing graph persisted + depth-2 expansion + full
+   citing-context treatment shipped in code; next: signed-in live
+   verification, then slip-opinion freshness feed.
 3. Expand Brief Check quote/pin gold fixtures and pagination coverage
    (#82 shipped exact/altered/near/not-found, fabricated-quote flagging,
    honest pin-unverifiable, treatment-unchecked adverse signals).

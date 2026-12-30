@@ -194,6 +194,163 @@ export function classifyTreatment(contextText: string): TreatmentClassification 
   return { signal: "unknown", confidence: "low", matchedPhrase: null };
 }
 
+/* ---------------- full citing-context classification ---------------- */
+
+/** Strength order when several mention windows disagree: dispositive /
+ * negative history beats positive treatment, which beats a bare cite. */
+const SIGNAL_PRIORITY: Record<TreatmentSignal, number> = {
+  overruled: 90,
+  reversed: 85,
+  vacated: 80,
+  modified: 70,
+  criticized: 65,
+  distinguished: 60,
+  affirmed: 50,
+  followed: 45,
+  cited: 10,
+  unknown: 0,
+};
+
+export function treatmentSignalPriority(signal: TreatmentSignal): number {
+  return SIGNAL_PRIORITY[signal] ?? 0;
+}
+
+/**
+ * Short-name needle for locating mentions of a cited case in a citing
+ * opinion: "People v. De Bour" -> "De Bour". Returns null when the short
+ * name is too generic to search safely (e.g. "People v Bay" -> "Bay",
+ * a common word); the citation needle still applies then.
+ */
+export function shortCaseNameNeedle(caseName: string): string | null {
+  const cleaned = (caseName ?? "").replace(/\s+/g, " ").trim();
+  const vs = cleaned.split(/\s+v\.?\s+/i);
+  const tail = (vs.length > 1 ? vs[vs.length - 1] : cleaned)
+    .replace(/[,;].*$/, "")
+    .replace(/\bet al\.?$/i, "")
+    .trim();
+  if (!tail) return null;
+  if (tail.includes(" ")) return tail.length >= 5 ? tail : null;
+  return tail.length >= 4 ? tail : null;
+}
+
+function needlePattern(needle: string): RegExp | null {
+  const trimmed = needle.replace(/\s+/g, " ").trim();
+  if (trimmed.length < 3) return null;
+  // Tolerate reporter punctuation/spacing variants: "40 NY2d 210" must
+  // match "40 N.Y.2d 210" and vice versa. Periods become optional and
+  // spaces flexible; everything else is literal.
+  const source = trimmed
+    .split("")
+    .map((ch) => {
+      if (ch === " ") return "\\s+";
+      if (ch === ".") return "\\.?";
+      return ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    })
+    .join("");
+  return new RegExp(`(?<![A-Za-z0-9])${source}(?![A-Za-z0-9])`, "gi");
+}
+
+/**
+ * Windows of full opinion text around mentions of the cited case
+ * (citation and/or short-name needles). Overlapping windows merge;
+ * capped so a much-cited case cannot blow up classification. Empty
+ * result means the needles were not located — not that the case is
+ * untreated (citation format may differ).
+ */
+export function extractCitationContexts(
+  fullText: string,
+  needles: string[],
+  options: { windowChars?: number; maxContexts?: number } = {},
+): string[] {
+  const text = fullText ?? "";
+  if (!text.trim()) return [];
+  const windowChars = options.windowChars ?? 700;
+  const maxContexts = options.maxContexts ?? 8;
+  const spans: [number, number][] = [];
+  for (const needle of needles) {
+    const pattern = needlePattern(needle);
+    if (!pattern) continue;
+    let match: RegExpExecArray | null;
+    while ((match = pattern.exec(text)) !== null) {
+      spans.push([
+        Math.max(0, match.index - windowChars),
+        Math.min(text.length, match.index + match[0].length + windowChars),
+      ]);
+      if (spans.length > 200) break;
+    }
+  }
+  if (!spans.length) return [];
+  spans.sort((a, b) => a[0] - b[0]);
+  const merged: [number, number][] = [spans[0]];
+  for (const span of spans.slice(1)) {
+    const last = merged[merged.length - 1];
+    if (span[0] <= last[1]) last[1] = Math.max(last[1], span[1]);
+    else merged.push(span);
+  }
+  return merged
+    .slice(0, maxContexts)
+    .map(([start, end]) => text.slice(start, end).replace(/\s+/g, " ").trim());
+}
+
+export type FullTextTreatment = TreatmentClassification & {
+  /** Mention windows found and classified (0 = needles not located). */
+  contextsChecked: number;
+  /** Window that produced the winning signal, trimmed for display. */
+  contextExcerpt: string | null;
+};
+
+/**
+ * Classify treatment from the FULL citing opinion: extract windows
+ * around mentions of the cited case and classify each, strongest
+ * signal wins. This reads far more context than a search snippet, but
+ * it is still a keyword heuristic over mention windows — treatment
+ * words in a window may concern another case, and it is not a
+ * citator. No located mention yields "unknown", never "good".
+ */
+export function classifyTreatmentInFullText(
+  fullText: string,
+  needles: string[],
+  options: { windowChars?: number; maxContexts?: number } = {},
+): FullTextTreatment {
+  const contexts = extractCitationContexts(fullText, needles, options);
+  if (!contexts.length) {
+    return {
+      signal: "unknown",
+      confidence: "low",
+      matchedPhrase: null,
+      contextsChecked: 0,
+      contextExcerpt: null,
+    };
+  }
+  let best: (TreatmentClassification & { context: string }) | null = null;
+  for (const context of contexts) {
+    const classification = classifyTreatment(context);
+    if (
+      !best ||
+      treatmentSignalPriority(classification.signal) >
+        treatmentSignalPriority(best.signal)
+    ) {
+      best = { ...classification, context };
+    }
+  }
+  const winner = best as TreatmentClassification & { context: string };
+  let excerpt = winner.context;
+  if (excerpt.length > 600) {
+    const at = winner.matchedPhrase
+      ? excerpt.toLowerCase().indexOf(winner.matchedPhrase.toLowerCase())
+      : -1;
+    const start = at > 250 ? at - 250 : 0;
+    excerpt = `${start > 0 ? "…" : ""}${excerpt.slice(start, start + 600).trim()}…`;
+  }
+  return {
+    signal: winner.signal,
+    confidence: winner.confidence,
+    matchedPhrase: winner.matchedPhrase,
+    contextsChecked: contexts.length,
+    contextExcerpt: excerpt,
+  };
+}
+
 export type TreatmentEvent = {
   signal?: TreatmentSignal;
   /** Citing context text; classified when signal is absent. */
