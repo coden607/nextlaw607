@@ -28,3 +28,21 @@ test("extracts dotted Bluebook-style NY reporters with pins", () => {
   assert.ok(r.citations.some((c) => c.cite === "90 F.4th 100" && c.kind === "federal"));
   assert.ok(r.citations.some((c) => c.form === "short" && c.pin === "216"));
 });
+test("parallel regional cites extract and volume is never a pin", () => {
+  const r = scanMotion("People v A, 35 NY3d 123, 123 NE3d 456 (2020); People v B, 220 AD3d 456, 140 NYS3d 789 (3d Dept 2023).");
+  assert.equal(r.citations.length, 4);
+  assert.ok(r.citations.every((c) => c.pin === null));
+  assert.ok(r.citations.some((c) => c.cite === "123 NE3d 456"));
+});
+test("written law beyond CPL/Penal extracts: VTL, USC title, NYCRR, rules, constitutions", () => {
+  const r = scanMotion("VTL 1192(2); 42 U.S.C. § 1983; 22 NYCRR 200.5; Fed. R. Crim. P. 16(a)(1); NY Const, art I, § 12; U.S. Const. amend. XIV, § 1.");
+  assert.equal(r.citations.filter((c) => c.kind === "statute").length, 6);
+  assert.ok(r.citations.some((c) => c.cite === "42 U.S.C. § 1983"));
+});
+test("WL/LEXIS forms are other-kind, star pins kept", () => {
+  const r = scanMotion("2023 WL 1234567, at *4; 2023 NY Misc LEXIS 1234; Id. at *5; Smith, supra note 3, at 131.");
+  assert.ok(r.citations.some((c) => c.kind === "other" && c.pin === "*4"));
+  assert.ok(r.citations.some((c) => c.cite.includes("LEXIS")));
+  assert.ok(r.citations.some((c) => c.pin === "*5"));
+  assert.ok(r.citations.some((c) => c.pin === "131"));
+});

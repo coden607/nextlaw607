@@ -74,6 +74,137 @@ const toc: TocEntry[] = [
   { locationId: "30.30", title: "Speedy trial", docType: "SECTION", docLevelId: "1", depth: 2, repealed: false, activeDate: "2026-01-01" },
 ];
 
+
+// 200 labeled citations (Dec 30): reporter matrix (every NY/regional/
+// federal reporter form NY criminal briefs use, dotted + undotted, with
+// pin, without pin, and short form) + hand-labeled written-law, slip,
+// parallel-cite, short-form, and negative (false-positive guard) cases.
+// Matrix permutations are labeled as such; they test extraction recall
+// across forms, not 200 distinct real cases. Synthetic cites only.
+const REPORTERS: { vol: number; rep: string; page: number; kind: string; ny: boolean }[] = [
+  { vol: 35, rep: "NY3d", page: 123, kind: "ny", ny: true },
+  { vol: 40, rep: "NY2d", page: 210, kind: "ny", ny: true },
+  { vol: 300, rep: "NY", page: 456, kind: "ny", ny: true },
+  { vol: 220, rep: "AD3d", page: 456, kind: "ny", ny: true },
+  { vol: 201, rep: "AD2d", page: 1234, kind: "ny", ny: true },
+  { vol: 250, rep: "AD", page: 789, kind: "ny", ny: true },
+  { vol: 78, rep: "Misc 3d", page: 789, kind: "ny", ny: true },
+  { vol: 60, rep: "Misc 2d", page: 321, kind: "ny", ny: true },
+  { vol: 150, rep: "Misc", page: 654, kind: "ny", ny: true },
+  { vol: 41, rep: "N.Y.3d", page: 200, kind: "ny", ny: true },
+  { vol: 40, rep: "N.Y.2d", page: 210, kind: "ny", ny: true },
+  { vol: 220, rep: "A.D.3d", page: 456, kind: "ny", ny: true },
+  { vol: 201, rep: "A.D.2d", page: 1234, kind: "ny", ny: true },
+  { vol: 78, rep: "Misc.3d", page: 789, kind: "ny", ny: true },
+  { vol: 60, rep: "Misc.2d", page: 321, kind: "ny", ny: true },
+  { vol: 123, rep: "NE3d", page: 456, kind: "ny", ny: true },
+  { vol: 352, rep: "NE2d", page: 456, kind: "ny", ny: true },
+  { vol: 100, rep: "NE", page: 222, kind: "ny", ny: true },
+  { vol: 140, rep: "NYS3d", page: 789, kind: "ny", ny: true },
+  { vol: 386, rep: "NYS2d", page: 123, kind: "ny", ny: true },
+  { vol: 200, rep: "NYS", page: 333, kind: "ny", ny: true },
+  { vol: 123, rep: "N.E.3d", page: 456, kind: "ny", ny: true },
+  { vol: 140, rep: "N.Y.S.3d", page: 789, kind: "ny", ny: true },
+  { vol: 384, rep: "U.S.", page: 436, kind: "us", ny: false },
+  { vol: 143, rep: "S. Ct.", page: 1234, kind: "federal", ny: false },
+  { vol: 143, rep: "S Ct", page: 1234, kind: "federal", ny: false },
+  { vol: 216, rep: "L. Ed. 2d", page: 456, kind: "federal", ny: false },
+  { vol: 90, rep: "F.4th", page: 100, kind: "federal", ny: false },
+  { vol: 123, rep: "F.3d", page: 456, kind: "federal", ny: false },
+  { vol: 800, rep: "F.2d", page: 123, kind: "federal", ny: false },
+  { vol: 90, rep: "F4th", page: 100, kind: "federal", ny: false },
+  { vol: 600, rep: "F. Supp. 3d", page: 100, kind: "federal", ny: false },
+  { vol: 600, rep: "F Supp 3d", page: 100, kind: "federal", ny: false },
+];
+const CITATION_MATRIX: GoldCase[] = REPORTERS.flatMap((r, i) => {
+  const full = `${r.vol} ${r.rep} ${r.page}`;
+  const cases: GoldCase[] = [
+    { id: `cite-matrix-${i}-pin`, category: "citation-parsing", detail: `${full} + pin`, run: () => { const c = cite(`People v X, ${full}, ${r.page + 7} (2023).`, full); return c?.kind === r.kind && c.pin === String(r.page + 7); } },
+    { id: `cite-matrix-${i}-nopin`, category: "citation-parsing", detail: `${full} no pin invented`, run: () => { const c = cite(`People v X, ${full} (2023).`, full); return c?.kind === r.kind && c.pin === null; } },
+  ];
+  if (r.ny) cases.push({ id: `cite-matrix-${i}-short`, category: "citation-parsing", detail: `${r.vol} ${r.rep} at pin short form`, run: () => { const c = cite(`X, ${r.vol} ${r.rep} at ${r.page + 7}.`, `${r.vol} ${r.rep}`); return c?.form === "short" && c.pin === String(r.page + 7); } });
+  return cases;
+});
+const WRITTEN_LAW: [string, string][] = [
+  ["CPL 245.20 (1) (a)", "245.20"], ["CPL 440.10 (1) (h)", "440.10"],
+  ["CPL 30.30 (1) (a)", "30.30"], ["CPL 710.20", "710.20"],
+  ["Penal Law § 125.25 [1] [a]", "125.25"], ["Penal Law 265.03(3)", "265.03"],
+  ["PL 120.05", "120.05"], ["CPLR 3212 (b)", "3212"], ["CPLR 3016", "3016"],
+  ["Vehicle and Traffic Law § 1192 (2)", "1192"], ["VTL 1192(2)", "1192"],
+  ["VTL 511 (1) (a)", "511"], ["Executive Law § 296", "296"],
+  ["Correction Law § 752", "752"], ["Family Court Act § 842", "842"],
+  ["General Business Law § 349", "349"], ["Civil Rights Law § 79", "79"],
+  ["42 U.S.C. § 1983", "42 U.S.C."], ["18 U.S.C. § 922(g)(1)", "922"],
+  ["28 U.S.C. § 2254", "2254"], ["22 NYCRR 200.5", "NYCRR"],
+  ["19 NYCRR 1200.5", "1200.5"], ["18 NYCRR 352.5", "352.5"],
+  ["Fed. R. Crim. P. 16(a)(1)", "Crim"], ["Fed. R. Civ. P. 56", "Civ"],
+  ["NY Const, art I, § 12", "Const"], ["U.S. Const. amend. XIV, § 1", "amend"],
+  ["U.S. Const. amend. IV", "amend"],
+];
+const CITATION_HAND: GoldCase[] = [
+  ...WRITTEN_LAW.map(([text, needle], i): GoldCase => ({
+    id: `cite-law-${i}`, category: "citation-parsing", detail: `written law: ${text}`,
+    run: () => cite(`${text} applies.`, needle)?.kind === "statute",
+  })),
+  { id: "cite-parallel-ne3d", category: "citation-parsing", detail: "parallel NE3d extracted, volume not pin", run: () => { const cs = checkBrief("People v A, 35 NY3d 123, 123 NE3d 456 (2020).").citations; return cs.length === 2 && cs[0].pin === null && cs[1].cite.includes("NE3d"); } },
+  { id: "cite-parallel-nys3d", category: "citation-parsing", detail: "parallel NYS3d extracted, volume not pin", run: () => { const cs = checkBrief("People v B, 220 AD3d 456, 140 NYS3d 789 (3d Dept 2023).").citations; return cs.length === 2 && cs[0].pin === null; } },
+  { id: "cite-parallel-triple", category: "citation-parsing", detail: "NY2d + NYS2d + NE2d all extracted", run: () => checkBrief("People v C, 40 NY2d 210, 386 NYS2d 123, 352 NE2d 456 (1976).").citations.length === 3 },
+  { id: "cite-parallel-us", category: "citation-parsing", detail: "U.S. + S. Ct. + L. Ed. 2d, no volume-as-pin", run: () => { const cs = checkBrief("600 U.S. 123, 143 S. Ct. 1234, 216 L. Ed. 2d 456.").citations; return cs.length === 3 && cs.every((c) => c.pin === null); } },
+  { id: "cite-wl-star-pin", category: "citation-parsing", detail: "WL cite + star pin, kind other not guessed", run: () => { const c = cite("2023 WL 1234567, at *4.", "WL"); return c?.kind === "other" && c.pin === "*4"; } },
+  { id: "cite-lexis-form", category: "citation-parsing", detail: "LEXIS-form cite extracted as other", run: () => cite("2023 NY Misc LEXIS 1234.", "LEXIS")?.kind === "other" },
+  { id: "cite-slip-unpub", category: "citation-parsing", detail: "slip op (U) suffix kept", run: () => cite("2024 NY Slip Op 01234(U).", "01234(U)")?.form === "slip" },
+  { id: "cite-misc-unpub", category: "citation-parsing", detail: "Misc 3d (U) suffix kept", run: () => cite("78 Misc 3d 789(U) (Sup Ct 2023).", "789(U)")?.kind === "ny" },
+  { id: "cite-misc-a", category: "citation-parsing", detail: "Misc 3d (A) suffix kept", run: () => cite("78 Misc 3d 1201(A) (Crim Ct 2023).", "1201(A)")?.kind === "ny" },
+  { id: "cite-slip-star-pin", category: "citation-parsing", detail: "slip op star pin", run: () => cite("2024 NY Slip Op 04567, *2.", "Slip Op")?.pin === "*2" },
+  { id: "cite-id-star-pin", category: "citation-parsing", detail: "Id. at *5 star pin kept", run: () => cite("Id. at *5.", "Id.")?.pin === "*5" },
+  { id: "cite-id-lower", category: "citation-parsing", detail: "lowercase id. at pin", run: () => cite("id. at 131.", "id.")?.pin === "131" },
+  { id: "cite-supra-note", category: "citation-parsing", detail: "supra note N, at pin", run: () => cite("Smith, supra note 3, at 131.", "supra")?.pin === "131" },
+  { id: "cite-star-pin-full", category: "citation-parsing", detail: "full cite star pin", run: () => cite("35 NY3d 123, *130.", "35 NY3d")?.pin === "*130" },
+  { id: "cite-usc-not-bank", category: "citation-parsing", detail: "42 U.S.C. section number never bank-matched", run: () => cite("42 U.S.C. § 1983.", "1983")?.status === "not-in-bank-verify-live" },
+  { id: "cite-vtl-not-bank", category: "citation-parsing", detail: "VTL section never bank-matched to CPL/PEN", run: () => cite("VTL 245.20.", "VTL")?.status === "not-in-bank-verify-live" },
+  { id: "cite-statute-no-trailing-dot", category: "citation-parsing", detail: "statute cite excludes sentence period", run: () => cite("CPL 245.20.", "245.20")?.cite === "CPL 245.20" },
+  // Negatives: numbers that are not citations must extract nothing.
+  ...[
+    "The hearing was on December 5, 2026 at 9:30 a.m.",
+    "Bail was set at $5,000 cash or $10,000 bond.",
+    "The defendant is 35 years old and lives at 123 Main Street.",
+    "Indictment No. 70334-26 was filed in 2026.",
+    "Officer Reed recovered 5 bags weighing 28 grams.",
+    "The phone number is 607-484-7605.",
+    "About 90 percent of cases plead out.",
+    "Page 123 of the transcript, line 45.",
+    "The car was traveling 65 miles per hour in a 30 zone.",
+    "Exhibit 12 was marked for identification.",
+  ].map((text, i): GoldCase => ({
+    id: `cite-negative-${i}`, category: "citation-parsing", detail: `no false citation: ${text.slice(0, 40)}`,
+    run: () => checkBrief(text).citations.length === 0,
+  })),
+];
+
+
+const CITATION_EXTRA: GoldCase[] = [
+  ...["210.40", "245.45", "245.50", "245.75", "170.30", "180.80", "190.50", "200.60", "250.10", "310.30", "330.30", "380.50", "420.10", "450.10", "470.15", "500.10"].map((sec, i): GoldCase => ({
+    id: `cite-cpl-${i}`, category: "citation-parsing", detail: `CPL ${sec} statute cite`,
+    run: () => cite(`CPL ${sec} governs.`, sec)?.kind === "statute",
+  })),
+  ...["120.05", "130.35", "140.25", "160.15", "190.65", "215.51", "220.39", "270.25"].map((sec, i): GoldCase => ({
+    id: `cite-pen-${i}`, category: "citation-parsing", detail: `Penal Law ${sec} statute cite`,
+    run: () => cite(`Penal Law § ${sec} defines the offense.`, sec)?.kind === "statute",
+  })),
+  ...["1st", "2d", "3d", "4th"].map((dept, i): GoldCase => ({
+    id: `cite-ad-dept-${i}`, category: "citation-parsing", detail: `AD3d ${dept} Dept parenthetical + pin`,
+    run: () => cite(`People v X, 220 AD3d 456, 460 (${dept} Dept 2023).`, "220 AD3d")?.pin === "460",
+  })),
+  ...[2019, 2021, 2024, 2026].map((yr, i): GoldCase => ({
+    id: `cite-slip-yr-${i}`, category: "citation-parsing", detail: `${yr} slip op form`,
+    run: () => cite(`${yr} NY Slip Op 01234.`, "Slip Op")?.form === "slip",
+  })),
+  { id: "cite-id-no-pin", category: "citation-parsing", detail: "bare Id. short form", run: () => cite("Id.", "Id.")?.form === "short" },
+  { id: "cite-id-range", category: "citation-parsing", detail: "Id. at pin range", run: () => cite("Id. at 130-132.", "Id.")?.pin === "130-132" },
+  { id: "cite-supra-no-pin", category: "citation-parsing", detail: "bare supra short form", run: () => cite("Smith, supra.", "supra")?.form === "short" },
+  { id: "cite-pin-endash", category: "citation-parsing", detail: "pin range with en dash", run: () => cite("35 NY3d 123, 130\u2013132 (2020).", "35 NY3d")?.pin === "130\u2013132" },
+];
+
 export const GOLD_CASES: GoldCase[] = [
   // Citation parsing
   { id: "cite-ny3d-pin", category: "citation-parsing", detail: "NY3d full cite + pin", run: () => cite("People v A, 35 NY3d 123, 130 (2020).", "35 NY3d 123")?.pin === "130" },
@@ -221,6 +352,9 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "disc-spelled-bags", category: "discovery-discrepancies", detail: "five bags vs seven bags conflict", run: () => discrepancies([{ id: "a", name: "a.txt", docClass: "discovery", content: "The officer recovered five bags of powder from the center console of the vehicle that night.", segments: [] }, { id: "b", name: "b.txt", docClass: "discovery", content: "The officer recovered seven bags of powder from the center console of the vehicle that night.", segments: [] }], "NY").some((f) => /Conflicting quantities/.test(f.title)) },
   { id: "disc-grams-ounce-equiv", category: "discovery-discrepancies", detail: "28 grams ~= 1 ounce, no false conflict", run: () => !discrepancies([{ id: "a", name: "a.txt", docClass: "discovery", content: "The lab weighed the seized powder at 28 grams after drying the sample in the laboratory.", segments: [] }, { id: "b", name: "b.txt", docClass: "discovery", content: "The lab weighed the seized powder at 1 ounces after drying the sample in the laboratory.", segments: [] }], "NY").some((f) => /Conflicting quantities/.test(f.title)) },
   { id: "disc-money", category: "discovery-discrepancies", detail: "$500 vs 600 dollars conflict", run: () => discrepancies([{ id: "a", name: "a.txt", docClass: "discovery", content: "The informant handed the defendant $500 in marked bills inside the parking lot that evening.", segments: [] }, { id: "b", name: "b.txt", docClass: "discovery", content: "The informant handed the defendant 600 dollars in marked bills inside the parking lot that evening.", segments: [] }], "NY").some((f) => /Conflicting quantities/.test(f.title)) },
+  ...CITATION_MATRIX,
+  ...CITATION_HAND,
+  ...CITATION_EXTRA,
 ];
 
 
