@@ -1,16 +1,19 @@
 # NY criminal parity scorecard — Dec 29, 2026 (honest)
 
-Overall: ~34% of LexisNexis/Westlaw for NY criminal workflow after PR #81,
+Overall: ~35% of LexisNexis/Westlaw for NY criminal workflow after PR #82,
 ~10% general. PR #81 opinion-filters/reader slice was live-verified
 Dec 29, 2026 (https://nextlaw607.vercel.app/research HTTP 200 with court
 presets, date/sort filters, department parsing from metadata only,
 full-text reader with find-in-opinion, citing-cases link labeled
 treatment-unchecked — not Shepard's/KeyCite): Opinions 35% -> 38%,
 Search/ranking 20% -> 24%, overall ~33% -> ~34% NY criminal.
-Brief Check quote/pin verification slice in this PR is pending live
-verification: if production verifies, Brief/motion scan 52% -> ~58%,
-Provenance/pin cites 42% -> ~48%, overall ~34% -> ~35% NY criminal.
-Until then those projected numbers are claims to check, not results. Live search/full text still need COURTLISTENER_API_TOKEN in
+Brief Check quote/pin verification slice (PR #82, merge ffec845) was
+live-verified Dec 29, 2026 (https://nextlaw607.vercel.app/brief-check
+and https://nextlaw607.vercel.app/research HTTP 200; production
+brief-check asset contains Verify quotes / Quote Verification /
+treatment-unchecked adverse-signal UI): Brief/motion scan 52% -> ~58%,
+Provenance/pin cites 42% -> ~48%, Evals/tests 28% -> 30%,
+overall ~34% -> ~35% NY criminal. Live search/full text still need COURTLISTENER_API_TOKEN in
 Vercel env; without it the API returns 401 and the UI says
 not-configured (public-page reader fallback may still work). Hourly slice Dec 29 evening: NY statute explorer
 (PEN/CPL/CVP table of contents, in-law full-text search, as-of-date
@@ -28,25 +31,25 @@ public sources only; no Lexis/Westlaw content.
 | Opinions / CourtListener | 35% | 38% | CL search + court presets/date/sort filters, dept parsing from metadata only (null = not in metadata), full-text reader + find-in-opinion, citing-cases link treatment-unchecked; live text pending COURTLISTENER_API_TOKEN |
 | Controlling department | 55% | 55% | 62-county mapping; thin home-dept authority depth |
 | Citation extraction/treatment | 30% | 38% | NY/US/federal/slip/statute + pin + Id./supra; still no citator corpus |
-| Brief/motion scan | 40% | 58% (pending live verify) | File upload PDF/DOCX/TXT, motion type, sections, graph, table of authorities + report export (#79); quote exact/altered/near/not-found + fabricated-quote flagging + adverse signals in this PR, pending live verify |
+| Brief/motion scan | 40% | 58% | File upload PDF/DOCX/TXT, motion type, sections, graph, table of authorities + report export (#79); quote exact/altered/near/not-found + fabricated-quote flagging + adverse signals (#82, live-verified Dec 29) |
 | Discovery discrepancies | 50% | 50% | Quoted conflicts/timeline; heuristic pairing, no OCR |
 | Brady/Giglio/CPL245/30.30 | 35% | 45% | Signal checks + 245 checklist + 30.30 day chart; human classification required |
 | Arguments | 40% | 40% | Defense/prosecution/bench templates from quoted sources |
 | Search/ranking | 20% | 24% | Bank substring + CL relevance/newest/oldest/most-cited with court + filed-date filters; no Boolean/facets/BM25 |
-| Provenance/pin cites | 35% | 48% (pending live verify) | Source URLs + pin extraction; pin page-marker/subdivision checks and honest pin-unverifiable in this PR, pending live verify; no snapshots |
+| Provenance/pin cites | 35% | 48% | Source URLs + pin extraction; pin page-marker/subdivision checks and honest pin-unverifiable (#82, live-verified Dec 29); no snapshots |
 | Saved matters/trails | 25% | 30% | Local matters, server discovery sets, device-local research trails (#79, no motion text stored); no server matters/trails yet |
 | Alerts/dockets | 5% | 5% | Draft scaffold only, no lawful feed |
 | Export | 20% | 28% | Markdown/JSON + text table of authorities/report (#79); no DOCX/PDF yet |
-| Evals/tests | 25% | 30% (pending live verify) | Unit tests incl. quote/pin/adverse gold-seed fixtures in this PR; no full retrieval/citation gold set yet |
+| Evals/tests | 25% | 30% | Unit tests incl. quote/pin/adverse gold-seed fixtures (#82); no full retrieval/citation gold set yet |
 
 ## Next milestones (in order)
 1. NY Senate Open Legislation full PEN/CPL/CVP ingestion with Steve's API key,
    versioned snapshots, TOC, FTS/BM25, history/effective dates.
 2. CourtListener token in Vercel (turns live search/API full text on);
    persisted citing graph, treatment over full context.
-3. Brief Check quote + pin verification against fetched opinion text and
-   adverse-authority signals per citation (this PR; live verify, then
-   expand gold fixtures and pagination coverage).
+3. Expand Brief Check quote/pin gold fixtures and pagination coverage
+   (#82 shipped exact/altered/near/not-found, fabricated-quote flagging,
+   honest pin-unverifiable, treatment-unchecked adverse signals).
 4. Server matters/research trails/saved authorities; DOCX/PDF export with
    table of authorities.
 5. Eval gold sets: 100 research queries, 200 labeled citations, discrepancy
