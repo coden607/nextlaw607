@@ -243,6 +243,140 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/245.50",
     practice: ["criminal"],
   },
+  // Core CPL motion sections added Dec 30, 2026: titles and operative
+  // grounds verified against the official NY Senate text for each section
+  // (officialUrl below) the same day. Blackletter is a paraphrase summary,
+  // not the statute -- open the official text before filing.
+  {
+    id: "cpl-30-20",
+    lawId: "CPL",
+    section: "30.20",
+    title: "Speedy trial; in general",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After a criminal action is commenced, the defendant is entitled to a speedy trial, and criminal trials take preference over civil cases; a defendant held in the sheriff's custody gets preference over other criminal actions where practicable.",
+    practiceNotes:
+      "The general right; the readiness clock with day limits is CPL 30.30. Plead both distinctly -- 30.20 is not a day-count rule.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/30.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-170-30",
+    lawId: "CPL",
+    section: "170.30",
+    title: "Motion to dismiss information, simplified information, prosecutor's information or misdemeanor complaint",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After arraignment on an information or misdemeanor complaint, the local criminal court may dismiss the instrument or a count where it is defective (CPL 170.35), the defendant has immunity, a previous prosecution bars it (CPL 40.20), it is untimely (CPL 30.10), speedy trial was denied, another jurisdictional or legal impediment exists, or dismissal in furtherance of justice is required (CPL 170.40). Grounds the defendant can raise together should be raised together.",
+    practiceNotes:
+      "Local-court counterpart to CPL 210.20 (indictments). Calendar the CPL 255.20 period; speedy-trial ground before trial or plea.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/170.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-170-40",
+    lawId: "CPL",
+    section: "170.40",
+    title: "Motion to dismiss information or misdemeanor complaint in furtherance of justice",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An information or misdemeanor complaint may be dismissed in the interest of justice where a compelling factor clearly shows conviction or prosecution would result in injustice, weighing the statutory factors: seriousness and circumstances, harm, evidence of guilt, defendant's history and condition, law-enforcement misconduct, purpose and effect of sentence, community safety, public confidence, complainant attitude where appropriate, and any other relevant fact. The court must state its reasons on the record.",
+    practiceNotes:
+      "Clayton motion: address every applicable 170.40(1) factor individually and collectively; a bare hardship claim without the factor analysis is routinely denied.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/170.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-210-20",
+    lawId: "CPL",
+    section: "210.20",
+    title: "Motion to dismiss or reduce indictment",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After arraignment on an indictment, the superior court may dismiss the indictment or a count where it is defective (CPL 210.25), the grand jury evidence was not legally sufficient, the grand jury proceeding was defective (CPL 210.35), the defendant has immunity, a previous prosecution bars it, it is untimely, speedy trial was denied, another jurisdictional or legal impediment exists, or dismissal in the interest of justice is required (CPL 210.40). Legally insufficient counts may be reduced to the most serious lesser included offense the evidence supports.",
+    practiceNotes:
+      "Raise every available ground in one motion (subdivision 3); later motions on omitted grounds may be summarily denied. Ask for grand jury minutes inspection with the motion.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/210.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-210-35",
+    lawId: "CPL",
+    section: "210.35",
+    title: "Motion to dismiss indictment; defective grand jury proceeding",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A grand jury proceeding is defective where the grand jury was illegally constituted, fewer than sixteen grand jurors were present, fewer than twelve concurred in the indictment, the defendant was denied the CPL 190.50 opportunity to appear and testify, or the proceeding otherwise failed to conform to Article 190 so that its integrity was impaired and prejudice may result.",
+    practiceNotes:
+      "The 190.50 notice/testify ground is fact-specific: attach the notice, the defendant's response, and any waiver. Integrity-impairment claims need prejudice, not a bare irregularity.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/210.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-245-10",
+    lawId: "CPL",
+    section: "245.10",
+    title: "Timing of discovery",
+    chapter: "Criminal Procedure Law Article 245",
+    blackletter:
+      "The prosecution must perform initial automatic discovery as soon as practicable and within 20 calendar days after arraignment if the defendant is in custody, or 35 calendar days if not, with a limited stay for exceptionally voluminous material or material not in the prosecution's actual possession despite diligent good-faith efforts. Supplemental discovery is due as soon as practicable and at least 15 calendar days before the first scheduled trial date. Defense discovery is due within 30 calendar days after service of the certificate of compliance.",
+    practiceNotes:
+      "Date-stamp arraignment, custody status, and each disclosure; late disclosure analysis runs through CPL 245.80 remedies and the CPL 245.50 certificate, not silence.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/245.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-245-80",
+    lawId: "CPL",
+    section: "245.80",
+    title: "Remedies or sanctions for non-compliance",
+    chapter: "Criminal Procedure Law Article 245",
+    blackletter:
+      "For belated discovery disclosure the court must impose a remedy or sanction appropriate and proportionate to the prejudice, and the entitled party gets reasonable time to prepare regardless of prejudice. For lost or destroyed discoverable material, the sanction is proportionate to how the material reasonably could have helped. Available sanctions include a further discovery order, continuance, reopened hearing, adverse-inference instruction, preclusion, exclusion, mistrial, and dismissal where proportionate after considering other remedies.",
+    practiceNotes:
+      "Tie the requested sanction to specific prejudice from the specific late or lost item; ask for the least drastic effective remedy in the alternative so the court has a proportionate option.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/245.80",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-255-20",
+    lawId: "CPL",
+    section: "255.20",
+    title: "Pre-trial motions; procedure",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Pre-trial motions must be served or filed within 45 days after arraignment and before trial, or within additional time the court fixes on application made before judgment, with extensions tied to specified late disclosures and notices. Motions should be combined in one set of papers returnable the same date where practicable. The court must entertain a late motion on grounds the defendant could not with due diligence have known, or for other good cause; other late motions may be summarily denied or entertained in the interest of justice for good cause.",
+    practiceNotes:
+      "Calendar 45 days from arraignment at intake, and plead due-diligence/good-cause facts in the motion itself if filing late -- do not leave timeliness to inference.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/255.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-440-10",
+    lawId: "CPL",
+    section: "440.10",
+    title: "Motion to vacate judgment",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After judgment, the sentencing court may vacate it on enumerated grounds including lack of jurisdiction, duress or fraud, false material evidence known to be false, material evidence obtained in violation of constitutional rights, incapacity during the proceedings, improper prejudicial off-record conduct, newly discovered evidence meeting the statutory test, qualifying forensic DNA results, and violation of a state or federal constitutional right. The court must or may deny the motion where the issue was or could have been decided on appeal or a prior motion, subject to statutory exceptions including ineffective assistance of counsel.",
+    practiceNotes:
+      "Plead the exact 440.10(1) paragraph, attach sworn facts outside the record, and confront the subdivision 2 and 3 procedural bars head-on; record-based claims belong on direct appeal.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/440.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-440-20",
+    lawId: "CPL",
+    section: "440.20",
+    title: "Motion to set aside sentence; by defendant",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After judgment, the court may set aside the sentence on the defendant's motion where it was unauthorized, illegally imposed, or otherwise invalid as a matter of law. The court must deny the motion where the ground was previously determined on the merits on appeal, absent a retroactively effective change in controlling law, and may deny it where previously determined on a prior motion, subject to interest-of-justice discretion. Setting aside the sentence does not affect the conviction; the court must resentence in accordance with law.",
+    practiceNotes:
+      "Sentence illegality only -- a discretionary harshness claim is not a 440.20 ground. Show the sentencing statute and the arithmetic that makes the sentence unauthorized.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/440.20",
+    practice: ["criminal"],
+  },
   {
     id: "pl-10-00",
     lawId: "PEN",
@@ -462,6 +596,32 @@ export const STATUTES: StatuteDoc[] = [
     practiceNotes:
       "Do not sleep on the motion deadline. Mapp/Dunaway/Huntley/Wade hearings are fact-finding opportunities — subpoena the officers and body-worn camera footage early.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/710.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-710-30",
+    lawId: "CPL",
+    section: "710.30",
+    title: "Motion to suppress evidence; notice to defendant of intention to offer evidence",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Where the People intend to offer a defendant's statement to a public servant, or identification testimony from a witness who previously identified the defendant or a reproduction of the defendant, they must serve notice specifying the evidence within 15 days after arraignment and before trial, unless the court permits later notice for good cause. Without the required notice, the specified evidence may not be received at trial unless the defendant moved to suppress it and the motion was denied.",
+    practiceNotes:
+      "Check the notice date against arraignment on every case; a late or missing 710.30 notice is a preclusion argument, and the notice triggers the suppression-motion opportunity.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/710.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-710-60",
+    lawId: "CPL",
+    section: "710.60",
+    title: "Motion to suppress evidence; procedure",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A pre-trial suppression motion must be in writing on reasonable notice, state its grounds, and contain sworn allegations of fact supporting them, on personal knowledge or on information and belief with sources stated. The court must summarily grant it where the People concede the supporting facts or stipulate the evidence will not be offered, and may summarily deny it where no legal ground is alleged or the sworn facts do not support the ground as a matter of law. Otherwise the court must hold a hearing and set forth findings of fact, conclusions of law, and reasons on the record.",
+    practiceNotes:
+      "Bare boilerplate gets summarily denied: swear specific facts (who, where, what was seized or said) for each 710.20 ground pleaded.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/710.60",
     practice: ["criminal"],
   },
   {

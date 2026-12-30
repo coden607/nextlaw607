@@ -325,7 +325,7 @@ export const GOLD_CASES: GoldCase[] = [
   // phrase bonus, and term coverage (Dec 30) -- multi-word concept queries
   // are gold-encoded below. Still a small bank, not BM25/full-text.
   { id: "retr-stat-discovery", category: "retrieval-queries", detail: "discovery -> CPL 245.20 first", run: () => searchStatuteIndex("discovery")[0]?.section === "245.20" },
-  { id: "retr-stat-speedy", category: "retrieval-queries", detail: "speedy trial -> CPL 30.30 first", run: () => searchStatuteIndex("speedy trial")[0]?.section === "30.30" },
+  { id: "retr-stat-speedy", category: "retrieval-queries", detail: "speedy trial -> CPL 30.20 general right first, 30.30 second", run: () => searchStatuteIndex("speedy trial")[0]?.section === "30.20" && searchStatuteIndex("speedy trial")[1]?.section === "30.30" },
   { id: "retr-stat-section-exact", category: "retrieval-queries", detail: "245.20 exact section first", run: () => searchStatuteIndex("245.20")[0]?.section === "245.20" },
   { id: "retr-stat-3030-exact", category: "retrieval-queries", detail: "30.30 exact section first", run: () => searchStatuteIndex("30.30")[0]?.section === "30.30" },
   { id: "retr-stat-suppression", category: "retrieval-queries", detail: "suppression -> CPL 710.20 first", run: () => searchStatuteIndex("suppression")[0]?.section === "710.20" },
@@ -341,14 +341,24 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-case-certificate", category: "retrieval-queries", detail: "certificate of compliance -> People v. Bay first", run: () => searchCaseIndex("certificate of compliance")[0]?.name === "People v. Bay" },
   { id: "retr-empty-query", category: "retrieval-queries", detail: "empty query returns bank head, not crash", run: () => searchStatuteIndex("").length > 0 && searchCaseIndex("").length > 0 },
   // Boolean connectors over the bank (Dec 30): NOT/-term previously ignored.
-  { id: "retr-bool-and", category: "retrieval-queries", detail: "discovery AND compliance -> only CPL 245.50", run: () => searchStatuteIndex("discovery AND compliance").map((s) => s.section).join() === "245.50" },
+  { id: "retr-bool-and", category: "retrieval-queries", detail: "discovery AND compliance -> 245.50,245.80,245.10", run: () => searchStatuteIndex("discovery AND compliance").map((s) => s.section).join() === "245.50,245.80,245.10" },
   { id: "retr-bool-not", category: "retrieval-queries", detail: "discovery NOT compliance -> 245.20 first, 245.50 excluded", run: () => searchStatuteIndex("discovery NOT compliance")[0]?.section === "245.20" && !searchStatuteIndex("discovery NOT compliance").some((s) => s.section === "245.50") },
   { id: "retr-bool-minus", category: "retrieval-queries", detail: "discovery -compliance excludes 245.50", run: () => !searchStatuteIndex("discovery -compliance").some((s) => s.section === "245.50") },
   { id: "retr-bool-phrase", category: "retrieval-queries", detail: "quoted phrase exact, reversed phrase no hit", run: () => searchStatuteIndex('"certificate of compliance"')[0]?.section === "245.50" && searchStatuteIndex('"compliance of certificate"').length === 0 },
   { id: "retr-bool-or", category: "retrieval-queries", detail: "suppression OR habeas unions both", run: () => { const s = searchStatuteIndex("suppression OR habeas").map((x) => x.section); return s.includes("710.20") && s.some((x) => x.includes("70")); } },
-  { id: "retr-bool-parens", category: "retrieval-queries", detail: "(speedy OR discovery) AND trial -> 30.30, 245.50", run: () => searchStatuteIndex("(speedy OR discovery) AND trial").map((s) => s.section).join() === "30.30,245.50" },
+  { id: "retr-bool-parens", category: "retrieval-queries", detail: "(speedy OR discovery) AND trial -> 30.30,30.20,245.10,245.50,170.30,210.20", run: () => searchStatuteIndex("(speedy OR discovery) AND trial").map((s) => s.section).join() === "30.30,30.20,245.10,245.50,170.30,210.20" },
   { id: "retr-bool-excluded-exact", category: "retrieval-queries", detail: "245.20 NOT discovery -> no re-added exact section", run: () => searchStatuteIndex("245.20 NOT discovery").length === 0 },
   { id: "retr-bool-malformed", category: "retrieval-queries", detail: "malformed Boolean falls back to plain, not empty/crash", run: () => searchStatuteIndex("discovery AND").length > 0 && searchStatuteIndex("((discovery").length > 0 },
+  // CPL bank expansion (Dec 30): 12 core motion sections added, titles
+  // verified against official NY Senate text; top-hit expectations below.
+  { id: "retr-cpl-vacate", category: "retrieval-queries", detail: "motion to vacate judgment -> CPL 440.10 first", run: () => searchStatuteIndex("motion to vacate judgment")[0]?.section === "440.10" },
+  { id: "retr-cpl-new-evidence", category: "retrieval-queries", detail: "newly discovered evidence -> CPL 440.10 first", run: () => searchStatuteIndex("newly discovered evidence")[0]?.section === "440.10" },
+  { id: "retr-cpl-set-aside", category: "retrieval-queries", detail: "set aside sentence -> CPL 440.20 first", run: () => searchStatuteIndex("set aside sentence")[0]?.section === "440.20" },
+  { id: "retr-cpl-grand-jury", category: "retrieval-queries", detail: "grand jury defective -> CPL 210.35 first", run: () => searchStatuteIndex("grand jury defective")[0]?.section === "210.35" },
+  { id: "retr-cpl-discovery-timing", category: "retrieval-queries", detail: "timing of discovery -> CPL 245.10 first", run: () => searchStatuteIndex("timing of discovery")[0]?.section === "245.10" },
+  { id: "retr-cpl-discovery-sanctions", category: "retrieval-queries", detail: "discovery sanctions -> CPL 245.80 first", run: () => searchStatuteIndex("discovery sanctions")[0]?.section === "245.80" },
+  { id: "retr-cpl-clayton", category: "retrieval-queries", detail: "Clayton motion -> CPL 170.40 first", run: () => searchStatuteIndex("Clayton motion")[0]?.section === "170.40" },
+  { id: "retr-cpl-440-exact", category: "retrieval-queries", detail: "440.10 exact section first", run: () => searchStatuteIndex("440.10")[0]?.section === "440.10" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

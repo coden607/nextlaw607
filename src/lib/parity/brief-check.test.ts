@@ -51,7 +51,8 @@ test("bank concept ranking: stopwords/IDF/phrase beat substring ties", () => {
   assert.equal(searchStatuteIndex("certificate of compliance")[0]?.section, "245.50");
   assert.equal(searchStatuteIndex("statement of readiness")[0]?.section, "245.50");
   assert.equal(searchStatuteIndex("automatic discovery")[0]?.section, "245.20");
-  assert.equal(searchStatuteIndex("speedy trial")[0]?.section, "30.30");
+  assert.equal(searchStatuteIndex("speedy trial")[0]?.section, "30.20"); // general right first, 30.30 readiness clock second
+  assert.equal(searchStatuteIndex("speedy trial")[1]?.section, "30.30");
   assert.equal(searchCaseIndex("certificate of compliance")[0]?.name, "People v. Bay");
   // Exact section still leads even with concept words around it.
   assert.equal(searchStatuteIndex("CPL 245.50 discovery")[0]?.section, "245.50");
@@ -62,8 +63,9 @@ test("bank concept ranking: stopwords/IDF/phrase beat substring ties", () => {
 test("bank Boolean connectors: AND/OR/NOT/quotes/-term/parens actually filter", () => {
   assert.equal(bankQueryMode("discovery NOT compliance"), "boolean");
   assert.equal(bankQueryMode("certificate of compliance"), "plain");
-  // AND requires both concepts: only CPL 245.50 carries both.
-  assert.deepEqual(searchStatuteIndex("discovery AND compliance").map((s) => s.section), ["245.50"]);
+  // AND requires both concepts: 245.50 leads, 245.80/245.10 also carry both
+  // since the Dec 30 CPL bank expansion.
+  assert.deepEqual(searchStatuteIndex("discovery AND compliance").map((s) => s.section), ["245.50", "245.80", "245.10"]);
   // NOT / -term exclude: 245.50 must be gone, 245.20 leads. Previously
   // exclusions were ignored and 245.50 ranked first.
   for (const q of ["discovery NOT compliance", "discovery -compliance"]) {
@@ -72,14 +74,14 @@ test("bank Boolean connectors: AND/OR/NOT/quotes/-term/parens actually filter", 
     assert.equal(hits.some((s) => s.section === "245.50"), false, q);
   }
   // Quoted phrase is exact-phrase, not loose terms.
-  assert.deepEqual(searchStatuteIndex('"certificate of compliance"').map((s) => s.section), ["245.50"]);
+  assert.deepEqual(searchStatuteIndex('"certificate of compliance"').map((s) => s.section), ["245.50", "245.10"]);
   assert.equal(searchStatuteIndex('"compliance of certificate"').length, 0);
   // OR unions; parentheses group before AND.
   const orHits = searchStatuteIndex("suppression OR habeas").map((s) => s.section);
   assert.ok(orHits.includes("710.20") && orHits.some((s) => s.includes("70")));
   assert.deepEqual(
     searchStatuteIndex("(speedy OR discovery) AND trial").map((s) => s.section),
-    ["30.30", "245.50"],
+    ["30.30", "30.20", "245.10", "245.50", "170.30", "210.20"],
   );
   // Exact-section lead never re-adds an excluded section.
   assert.equal(searchStatuteIndex("245.20 NOT discovery").length, 0);
@@ -101,4 +103,27 @@ test("bank Boolean connectors: AND/OR/NOT/quotes/-term/parens actually filter", 
     bank.caseFacets.reduce((sum, f) => sum + f.count, 0),
     bank.caseTotal,
   );
+});
+
+test("CPL bank expansion Dec 30: core motion sections resolve and rank", () => {
+  // Titles/grounds verified against official NY Senate text Dec 30, 2026.
+  const top: [string, string][] = [
+    ["motion to vacate judgment", "440.10"],
+    ["newly discovered evidence", "440.10"],
+    ["set aside sentence", "440.20"],
+    ["grand jury defective", "210.35"],
+    ["timing of discovery", "245.10"],
+    ["discovery sanctions", "245.80"],
+    ["dismiss in furtherance of justice", "170.40"],
+    ["Clayton motion", "170.40"],
+    ["440.10", "440.10"],
+    ["255.20", "255.20"],
+  ];
+  for (const [q, section] of top) {
+    assert.equal(searchStatuteIndex(q)[0]?.section, section, q);
+  }
+  // Dismiss-indictment grounds section is in the top hits (210.35 title
+  // phrase leads; 210.20 must be right behind it, never absent).
+  assert.ok(searchStatuteIndex("dismiss indictment", 3).some((x) => x.section === "210.20"));
+  assert.ok(searchStatuteIndex("pre-trial motions 45 days", 3).some((x) => x.section === "255.20"));
 });
