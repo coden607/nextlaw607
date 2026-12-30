@@ -1,6 +1,7 @@
 # NY criminal parity scorecard — Dec 29, 2026 (honest)
 
-Overall: ~35% of LexisNexis/Westlaw for NY criminal workflow after PR #82,
+Overall: ~36% of LexisNexis/Westlaw for NY criminal workflow after PRs
+#82-#87 + eval gold sets,
 ~10% general. PR #81 opinion-filters/reader slice was live-verified
 Dec 29, 2026 (https://nextlaw607.vercel.app/research HTTP 200 with court
 presets, date/sort filters, department parsing from metadata only,
@@ -31,16 +32,16 @@ public sources only; no Lexis/Westlaw content.
 | Opinions / CourtListener | 35% | 38% | CL search + court presets/date/sort filters, dept parsing from metadata only (null = not in metadata), full-text reader + find-in-opinion, citing-cases link treatment-unchecked; live text pending COURTLISTENER_API_TOKEN |
 | Controlling department | 55% | 55% | 62-county mapping; thin home-dept authority depth |
 | Citation extraction/treatment | 30% | 38% | NY/US/federal/slip/statute + pin + Id./supra; still no citator corpus |
-| Brief/motion scan | 40% | 58% | File upload PDF/DOCX/TXT, motion type, sections, graph, table of authorities + report export (#79); quote exact/altered/near/not-found + fabricated-quote flagging + adverse signals (#82, live-verified Dec 29) |
+| Brief/motion scan | 40% | 60% | File upload PDF/DOCX/TXT, motion type, sections, graph, table of authorities + report export (#79); quote exact/altered/near/not-found + fabricated-quote flagging + adverse signals (#82); document deep review defined terms/obligations/money-dates/red-flag signals (#87) |
 | Discovery discrepancies | 50% | 50% | Quoted conflicts/timeline; heuristic pairing, no OCR |
 | Brady/Giglio/CPL245/30.30 | 35% | 45% | Signal checks + 245 checklist + 30.30 day chart; human classification required |
 | Arguments | 40% | 40% | Defense/prosecution/bench templates from quoted sources |
 | Search/ranking | 20% | 24% | Bank substring + CL relevance/newest/oldest/most-cited with court + filed-date filters; no Boolean/facets/BM25 |
 | Provenance/pin cites | 35% | 48% | Source URLs + pin extraction; pin page-marker/subdivision checks and honest pin-unverifiable (#82, live-verified Dec 29); no snapshots |
-| Saved matters/trails | 25% | 30% | Local matters, server discovery sets, device-local research trails (#79, no motion text stored); no server matters/trails yet |
+| Saved matters/trails | 25% | 40% | Local matters, server discovery sets on durable Neon Postgres, device-local research trails (#79); public email/password accounts (#84-#86); no server matters/trails yet |
 | Alerts/dockets | 5% | 5% | Draft scaffold only, no lawful feed |
 | Export | 20% | 28% | Markdown/JSON + text table of authorities/report (#79); no DOCX/PDF yet |
-| Evals/tests | 25% | 30% | Unit tests incl. quote/pin/adverse gold-seed fixtures (#82); no full retrieval/citation gold set yet |
+| Evals/tests | 25% | 38% | Unit tests + deterministic offline NY criminal eval gold sets 37/37 (citation 9/9, statute 9/9, Brief Check 8/8, CPL tools 5/5, ranking/department 6/6); still no 100-query/200-citation retrieval gold set |
 
 ## Next milestones (in order)
 1. NY Senate Open Legislation full PEN/CPL/CVP ingestion with Steve's API key,
@@ -52,24 +53,32 @@ public sources only; no Lexis/Westlaw content.
    honest pin-unverifiable, treatment-unchecked adverse signals).
 4. Server matters/research trails/saved authorities; DOCX/PDF export with
    table of authorities.
-5. Eval gold sets: 100 research queries, 200 labeled citations, discrepancy
-   fixtures; publish recall/precision before claiming gains.
+5. Expand eval gold sets from 37 seed cases to 100 research queries, 200
+   labeled citations, discrepancy fixtures; publish recall/precision
+   before claiming gains.
 6. Slip-opinion freshness feed (nycourts.gov) + saved-search alerts.
    Dockets remain blocked: NY eCourts no public API, PACER fee-based.
 
-## Blockers Steve must clear
-- CourtListener API token, NY Senate Open Legislation key, FreeLLMAPI key/host
-  pasted into Vercel env (never chat).
-- DATABASE_URL for durable production storage; embedded PGLite is ephemeral.
+## Blockers / verification still needed
+- CourtListener and NY Senate keys are present by env name in Vercel
+  (`COURTLISTENER_API_KEY` alias accepted, `NYSENATE_API_KEY`); live
+  validity/rate limits still need a signed-in Research/statute check.
+  Keys belong in Vercel env only, never chat.
 - Editorial/legal review for authority depth; licensed citator/headnotes/
   annotations cannot be reproduced clean-room.
 
-Production auth/storage note (Dec 29 retest): Vercel runtime did not inherit
-the build-time `VITE_AUTH_ENABLED=false`, so server functions demanded a
-Better Auth session whose tables were never migrated. Fix in this branch:
-server auth defaults to the shipped client flag (explicit
-`VITE_AUTH_ENABLED=true` + GROK_AUTH_*/BETTER_AUTH_*/DATABASE_URL required to
-enable; enabling auth later must also copy `migrations/auth/0001_auth.sql`
-into `migrations/`). Until durable DATABASE_URL + real auth are
-configured, Discovery storage is embedded PGLite, ephemeral, shared dev-user —
-labeled as such in the UI, not a private vault.
+Production auth/storage/domain note (Dec 29 night, corrected): Better Auth
+email/password + /login shipped (#84), public-signup safeguards and
+unauthenticated-LLM-spend closure (#85), shipped auth flag on (#86), and
+trusted origins for canonical + tau (#87). Free Neon Postgres is connected
+to the real Vercel project `nextlaw607` (`DATABASE_URL` present by name,
+Production+Preview); the canonical domain
+https://nextlaw607.vercel.app was moved off the env-less duplicate project
+`nextlaw607-ztrn` onto that real project, and
+https://nextlaw607-tau.vercel.app remains a Production alias of the same
+project. https://nextlaw.vercel.app is a third party's site, not Steve's.
+Live disposable sign-up + session read succeeded Dec 29 night on
+https://nextlaw607.vercel.app; account self-deletion is enabled in this
+slice so disposable/public accounts can be removed with their password.
+Discovery storage is durable Postgres scoped per signed-in account, not
+the old ephemeral shared dev-user PGLite.

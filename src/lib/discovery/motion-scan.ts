@@ -18,6 +18,7 @@ const STATUTE = /\b(?:CPL|Penal Law|PL|CPLR|U\.?S\.?C\.?)\s*§?\s*[\d.]+(?:\([\w
 const FEDERAL = /\b\d+\s+(?:F\.3d|F\.2d|F\. Supp\. 3d|F\. Supp\. 2d|F\. Supp\.|S\. Ct\.)\s+\d+\b/g;
 const SLIP = /\b\d{4}\s+NY Slip Op\s+\d+\b/g;
 const SHORT = /\b(?:Id\.|supra)(?:\s+at\s+[\d*]+)?/g;
+const SHORT_REPORTER = /\b\d+\s+(?:NY3d|NY2d|NY|AD3d|AD2d|AD|Misc 3d|Misc 2d|Misc)\s+at\s+\d[\d\-–]*/g;
 const PIN = /^\s*,?\s*(?:at\s+)?(\d[\d\-–]*)/;
 const MARKERS = ["TO BE VERIFIED", "TODO", "TBD", "[insert", "XXX", "Lorem"];
 const SECTIONS = ["notice of motion", "affirmation", "point", "conclusion", "certificate of service", "proposed order"];
@@ -27,12 +28,13 @@ export function scanMotion(text: string): MotionScan {
     for (const m of text.matchAll(re)) {
       const index = m.index ?? 0;
       const after = text.slice(index + m[0].length, index + m[0].length + 24);
-      const pin = kind === "statute" || kind === "short" ? null : (after.match(PIN)?.[1] ?? null);
+      const shortPin = m[0].match(/\bat\s+(\d[\d\-–]*)/)?.[1] ?? null;
+      const pin = kind === "statute" ? null : (kind === "short" || form === "short") ? shortPin : (after.match(PIN)?.[1] ?? null);
       citations.push({ cite: m[0], kind, index, pin, form });
     }
   };
   collect(NY, "ny"); collect(US, "us"); collect(FEDERAL, "federal");
-  collect(SLIP, "ny", "slip"); collect(STATUTE, "statute"); collect(SHORT, "short", "short");
+  collect(SLIP, "ny", "slip"); collect(STATUTE, "statute"); collect(SHORT, "short", "short"); collect(SHORT_REPORTER, "ny", "short");
   citations.sort((a, b) => a.index - b.index);
   const unfinished = MARKERS.flatMap((marker) =>
     [...text.matchAll(new RegExp(marker.replace(/[[\]]/g, "\\$&"), "gi"))].map((m) => ({ marker, index: m.index ?? 0 })));
