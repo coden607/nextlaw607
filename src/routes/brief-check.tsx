@@ -13,6 +13,7 @@ import {
 import { extractBriefFile, verifyBriefQuotes } from "@/lib/parity/brief-check-rpc";
 import { reviewDocument } from "@/lib/parity/doc-review";
 import { buildDocxFromReport, DOCX_MIME } from "@/lib/parity/docx-export";
+import { buildPdfFromReport, PDF_MIME } from "@/lib/parity/pdf-export";
 import type { QuoteVerification } from "@/lib/parity/quote-verify";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
@@ -211,6 +212,9 @@ function BriefCheckPage() {
           </Button>
           <Button className="min-h-11" onClick={() => download("brief-check-report.docx", buildDocxFromReport(buildBriefCheckReport(result, fileName ?? "Pasted motion", quoteResults)), DOCX_MIME)}>
             Download report (.docx)
+          </Button>
+          <Button className="min-h-11" onClick={() => download("brief-check-report.pdf", buildPdfFromReport(buildBriefCheckReport(result, fileName ?? "Pasted motion", quoteResults)), PDF_MIME)}>
+            Download report (.pdf)
           </Button>
           <Button className="min-h-11" disabled={quoteBusy || !result.summary.quoteClaims} onClick={() => void onVerifyQuotes()}>
             {quoteBusy ? "Verifying quotes…" : `Verify quotes & adverse signals (${result.summary.quoteClaims})`}
