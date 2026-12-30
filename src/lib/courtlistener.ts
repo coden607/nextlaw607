@@ -1,4 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
+import {
+  normalizeLawId,
+  normalizeSection,
+  nySenateReadiness,
+  officialLawUrl,
+  parseLawDocument,
+  parseLawSearch,
+  parseLawTree,
+} from "./parity/ny-statutes.ts";
 import type { ResearchHit } from "./types";
 
 const NY_COURTS = "ny,nyappdiv,nysupct,ca2";
@@ -82,50 +91,105 @@ export const searchOpinions = createServerFn({ method: "POST" })
     }
   });
 
+/* ---- NY Senate Open Legislation (official PEN/CPL/CVP text) ----
+ * The API requires a free key; the old hard-coded key=DEMO returns 401.
+ * Key is server-only env, never sent to the client or logged. Without it
+ * every call returns notConfigured with the exact setup step. */
+
+function nySenateKey(): string | null {
+  return (
+    process.env.NYSENATE_API_KEY?.trim() ||
+    process.env.NY_SENATE_API_KEY?.trim() ||
+    process.env.NYS_LEGISLATION_API_KEY?.trim() ||
+    null
+  );
+}
+
+const NOT_CONFIGURED =
+  "NY Senate statute text is not configured yet: set NYSENATE_API_KEY in Vercel env (free key from https://legislation.nysenate.gov/register, never paste it in chat) and redeploy. The verified bank and official nysenate.gov links still work; no statute text is invented.";
+
+async function nySenateGet(path: string, params: Record<string, string> = {}) {
+  const key = nySenateKey();
+  if (!key) return { configured: false as const, body: null, status: 0 };
+  const url = new URL(`https://legislation.nysenate.gov/api/3/${path}`);
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+  url.searchParams.set("key", key);
+  const res = await fetch(url.toString(), {
+    headers: { Accept: "application/json", "User-Agent": "NextLaw607/1.0 (NY criminal research)" },
+  });
+  const body: unknown = await res.json().catch(() => null);
+  return { configured: true as const, body, status: res.status };
+}
+
+export const nyStatuteReadiness = createServerFn({ method: "GET" }).handler(async () =>
+  nySenateReadiness(process.env),
+);
+
 export const fetchNyStatute = createServerFn({ method: "POST" })
-  .validator((input: { lawId: string; section: string }) => input)
+  .validator((input: { lawId: string; section: string; date?: string }) => input)
   .handler(async ({ data }) => {
-    const lawId = data.lawId.toUpperCase();
-    const section = data.section.replace(/^§\s*/, "");
-    const url = `https://legislation.nysenate.gov/api/3/laws/${encodeURIComponent(lawId)}/${encodeURIComponent(section)}?key=DEMO`;
+    const lawId = normalizeLawId(data.lawId);
+    const section = normalizeSection(data.section);
+    if (!lawId || !section) {
+      return { ok: false as const, notConfigured: false, error: "Enter a law (PEN, CPL, or CVP/CPLR) and a section like 245.20.", text: "", title: "", url: "https://www.nysenate.gov/legislation", activeDate: null, parents: [], prev: null, next: null, truncated: false };
+    }
+    const url = officialLawUrl(lawId, section);
+    const fail = (error: string, notConfigured = false) => ({ ok: false as const, notConfigured, error, text: "", title: "", url, activeDate: null, parents: [], prev: null, next: null, truncated: false });
     try {
-      const res = await fetch(url, {
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) {
-        return {
-          ok: false as const,
-          error: `NY Senate Open Legislation ${res.status}. Use the verified bank and nysenate.gov links.`,
-          text: "",
-          url: `https://www.nysenate.gov/legislation/laws/${lawId}/${section}`,
-        };
-      }
-      const body = (await res.json()) as {
-        result?: { text?: string; title?: string; lawId?: string; locationId?: string };
-        message?: string;
-        success?: boolean;
-      };
-      const text = body.result?.text ?? "";
-      if (!text) {
-        return {
-          ok: false as const,
-          error: "No text in the Senate response. Open the official page.",
-          text: "",
-          url: `https://www.nysenate.gov/legislation/laws/${lawId}/${section}`,
-        };
-      }
+      const params: Record<string, string> = {};
+      if (data.date && /^\d{4}-\d{2}-\d{2}$/.test(data.date)) params.date = data.date;
+      const { configured, body, status } = await nySenateGet(`laws/${lawId}/${encodeURIComponent(section)}`, params);
+      if (!configured) return fail(NOT_CONFIGURED, true);
+      const doc = parseLawDocument(body);
+      if (!doc) return fail(`NY Senate returned no text for ${lawId} ${section} (HTTP ${status}). Open the official page to verify.`);
+      const LIMIT = 60000;
       return {
         ok: true as const,
-        text: text.slice(0, 8000),
-        title: body.result?.title ?? `${lawId} § ${section}`,
-        url: `https://www.nysenate.gov/legislation/laws/${lawId}/${section}`,
+        notConfigured: false,
+        error: "",
+        text: doc.text.slice(0, LIMIT),
+        truncated: doc.text.length > LIMIT,
+        title: doc.title || `${lawId} § ${section}`,
+        url: doc.officialUrl,
+        activeDate: doc.activeDate,
+        parents: doc.parents,
+        prev: doc.prev,
+        next: doc.next,
       };
     } catch {
-      return {
-        ok: false as const,
-        error: "NY Senate API unreachable.",
-        text: "",
-        url: `https://www.nysenate.gov/legislation/laws/${lawId}/${section}`,
-      };
+      return fail("NY Senate API unreachable. Open the official page; no text was invented.");
+    }
+  });
+
+export const fetchNyLawTree = createServerFn({ method: "POST" })
+  .validator((input: { lawId: string; date?: string }) => input)
+  .handler(async ({ data }) => {
+    const lawId = normalizeLawId(data.lawId) ?? "CPL";
+    try {
+      const params: Record<string, string> = {};
+      if (data.date && /^\d{4}-\d{2}-\d{2}$/.test(data.date)) params.date = data.date;
+      const { configured, body, status } = await nySenateGet(`laws/${lawId}`, params);
+      if (!configured) return { ok: false as const, notConfigured: true, error: NOT_CONFIGURED, tree: null };
+      const tree = parseLawTree(body, lawId);
+      if (!tree) return { ok: false as const, notConfigured: false, error: `NY Senate returned no table of contents for ${lawId} (HTTP ${status}).`, tree: null };
+      return { ok: true as const, notConfigured: false, error: "", tree };
+    } catch {
+      return { ok: false as const, notConfigured: false, error: "NY Senate API unreachable.", tree: null };
+    }
+  });
+
+export const searchNyLaw = createServerFn({ method: "POST" })
+  .validator((input: { lawId: string; term: string }) => input)
+  .handler(async ({ data }) => {
+    const lawId = normalizeLawId(data.lawId) ?? "CPL";
+    const term = data.term.trim().slice(0, 200);
+    if (!term) return { ok: false as const, notConfigured: false, error: "Enter a search term.", hits: [] };
+    try {
+      const { configured, body, status } = await nySenateGet(`laws/${lawId}/search`, { term, limit: "25" });
+      if (!configured) return { ok: false as const, notConfigured: true, error: NOT_CONFIGURED, hits: [] };
+      const hits = parseLawSearch(body);
+      return { ok: true as const, notConfigured: false, error: hits.length ? "" : `No ${lawId} hits for that term (HTTP ${status}).`, hits };
+    } catch {
+      return { ok: false as const, notConfigured: false, error: "NY Senate API unreachable.", hits: [] };
     }
   });
