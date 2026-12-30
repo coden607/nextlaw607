@@ -1105,6 +1105,16 @@ function Discovery() {
                   {treatment.retrievedAt ? ` · retrieved ${new Date(treatment.retrievedAt).toLocaleString()}` : ""}
                   {" "}· {treatment.note}
                 </p>
+                {treatment.graph && (
+                  <p className="mt-1 text-xs text-subtle">
+                    Stored citing graph: {treatment.graph.total} edge(s)
+                    {Object.entries(treatment.graph.counts).map(([signal, n]) => ` · ${signal} ×${n}`).join("")}
+                    {treatment.graph.lastCheckedAt
+                      ? ` · last checked ${new Date(treatment.graph.lastCheckedAt).toLocaleString()}`
+                      : ""}
+                    {" "}· {treatment.graph.label}.
+                  </p>
+                )}
                 <ul className="mt-2 flex flex-col gap-1">
                   {treatment.timeline.map((t, i) => (
                     <li key={i} className="text-xs leading-normal text-muted">
