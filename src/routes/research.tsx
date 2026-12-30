@@ -22,6 +22,8 @@ import type { SavedSearch } from "@/lib/parity/saved-searches";
 import {
   checkMySavedSearch, createMySavedSearch, deleteMySavedSearch, listMySavedSearches,
 } from "@/lib/parity/saved-searches-rpc";
+import { getSlipFeed } from "@/lib/parity/slip-feed-rpc";
+import type { SlipOpinion } from "@/lib/parity/slip-feed";
 import { PUBLIC_LEGAL_SOURCES, PUBLIC_SOURCE_KIND_LABEL } from "@/lib/public-sources";
 import type { ResearchHit } from "@/lib/types";
 
@@ -107,6 +109,28 @@ function Research() {
   const [savedErr, setSavedErr] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const [checkingId, setCheckingId] = useState<string | null>(null);
+  const [slip, setSlip] = useState<{
+    dept: number; sourceUrl: string; indexMonth: string | null;
+    latestDateDecided: string | null; latestDaysAgo: number | null;
+    opinions: SlipOpinion[]; criminalCount: number; truncated: boolean;
+    fetchedAt: string; cached: boolean;
+  } | null>(null);
+  const [slipErr, setSlipErr] = useState<string | null>(null);
+  const [slipBusy, setSlipBusy] = useState(false);
+  const [slipCriminalOnly, setSlipCriminalOnly] = useState(true);
+  async function loadSlip(dept: Department) {
+    setSlipBusy(true); setSlipErr(null);
+    try {
+      const res = await getSlipFeed({ data: { dept } });
+      if (!res.ok) { setSlip(null); setSlipErr(res.error); return; }
+      setSlip(res);
+    } catch (e) {
+      setSlipErr(e instanceof Error ? e.message : "Could not load the slip-opinion index.");
+    } finally {
+      setSlipBusy(false);
+    }
+  }
+  useEffect(() => { void loadSlip(3); }, []);
   useEffect(() => {
     if (!signedIn) { setSavedSearches(null); return; }
     listMySavedSearches()
@@ -443,6 +467,89 @@ function Research() {
               ))}
             </ul>
           )
+        ) : null}
+      </section>
+
+      <section className="rounded-xl border border-border bg-surface p-5" aria-label="NY slip opinions official index">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="font-display text-xl">NY slip opinions — official index</h2>
+            <p className="mt-1 max-w-2xl text-sm text-muted">
+              Freshest Appellate Division decisions straight from the Law
+              Reporting Bureau current-month slip index — faster than
+              CourtListener. Slip opinions are uncorrected and subject to
+              revision before Official Reports publication. Current month
+              only: absence here is not proof nothing was decided.
+              &ldquo;Criminal signal&rdquo; is a caption/docket heuristic
+              (People caption or indictment/SCI docket), not a subject
+              classification — turn it off to see everything.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <label className="text-sm text-muted" htmlFor="slip-dept">Department</label>
+            <select id="slip-dept" className="rounded-md border border-border bg-surface px-2 py-1 text-sm"
+              value={slip?.dept ?? 3} disabled={slipBusy}
+              onChange={(e) => void loadSlip(Number(e.target.value) as Department)}>
+              <option value={1}>1st Dept</option>
+              <option value={2}>2d Dept</option>
+              <option value={3}>3d Dept (Broome)</option>
+              <option value={4}>4th Dept</option>
+            </select>
+            <Button variant="secondary" disabled={slipBusy}
+              onClick={() => void loadSlip((slip?.dept ?? 3) as Department)}>
+              {slipBusy ? "Loading…" : "Refresh"}
+            </Button>
+          </div>
+        </div>
+        <label className="mt-3 flex items-center gap-2 text-sm text-muted">
+          <input type="checkbox" checked={slipCriminalOnly}
+            onChange={(e) => setSlipCriminalOnly(e.target.checked)} />
+          Criminal-signal only{slip ? ` (${slip.criminalCount} of ${slip.opinions.length} this month)` : ""}
+        </label>
+        {slipErr ? <p role="alert" className="mt-3 text-sm text-warn">{slipErr}</p> : null}
+        {slip ? (
+          <>
+            <p className="mt-3 font-mono text-xs text-subtle">
+              {slip.indexMonth ?? "Current month"} index · latest decided{" "}
+              {slip.latestDateDecided ?? "unknown"}
+              {slip.latestDaysAgo != null
+                ? ` (${slip.latestDaysAgo === 0 ? "today" : `${slip.latestDaysAgo} day(s) ago`})`
+                : ""}{" "}
+              · fetched {new Date(slip.fetchedAt).toLocaleString()}
+              {slip.cached ? " (cached up to 15 min)" : ""}
+              {slip.truncated ? " · list truncated" : ""} ·{" "}
+              <a href={slip.sourceUrl} target="_blank" rel="noreferrer"
+                className="text-accent underline-offset-4 hover:underline">
+                official index
+              </a>
+            </p>
+            <ul className="mt-3 space-y-2 text-sm">
+              {slip.opinions
+                .filter((o) => !slipCriminalOnly || o.criminalSignal)
+                .slice(0, 40)
+                .map((o) => (
+                  <li key={o.slipOp} className="flex flex-wrap items-baseline gap-x-2">
+                    <a href={o.url} target="_blank" rel="noreferrer"
+                      className="text-accent underline-offset-4 hover:underline">
+                      {o.title}
+                    </a>
+                    <span className="text-subtle">
+                      {o.slipOp}{o.dateDecided ? ` · ${o.dateDecided}` : ""}
+                      {o.judge ? ` · ${o.judge}` : ""}
+                      {o.criminalSignal ? ` · criminal signal: ${o.criminalSignalReason}` : ""}
+                    </span>
+                  </li>
+                ))}
+            </ul>
+            {slip.opinions.filter((o) => !slipCriminalOnly || o.criminalSignal).length === 0 ? (
+              <p className="mt-3 text-sm text-muted">
+                No {slipCriminalOnly ? "criminal-signal " : ""}opinions in this
+                month&rsquo;s index yet — that is not proof nothing was decided.
+              </p>
+            ) : null}
+          </>
+        ) : slipBusy ? (
+          <p className="mt-3 text-sm text-muted">Loading official slip index…</p>
         ) : null}
       </section>
 

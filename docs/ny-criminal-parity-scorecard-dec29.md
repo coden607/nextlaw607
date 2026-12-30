@@ -50,7 +50,7 @@ public sources only; no Lexis/Westlaw content.
 | Search/ranking | 20% | 24% | Bank substring + CL relevance/newest/oldest/most-cited with court + filed-date filters; no Boolean/facets/BM25 |
 | Provenance/pin cites | 35% | 48% | Source URLs + pin extraction; pin page-marker/subdivision checks and honest pin-unverifiable (#82, live-verified Dec 29); statute snapshots now store hash + active-date metadata, but corpus is empty until post-deploy fetches, so no score move yet |
 | Saved matters/trails | 25% | 40% | Local matters, server discovery sets on durable Neon Postgres, device-local research trails (#79); public email/password accounts (#84-#86); server matters/research trails/saved authorities implemented (user-scoped tables, ownership isolation, explicit local-to-account move, metadata-only trails, JSON export, account-deletion cascade, PGLite integration tests); score held at 40% until signed-in live create/reload/second-account check passes after deploy |
-| Alerts/dockets | 5% | 12% | Saved searches with in-app new-opinion alerts shipped in code (per-account, baseline first check, cluster-id diff, check-on-tap against CourtListener newest-first, failed fetch records nothing, PGLite ownership/cap tests); no background job/email/push, no slip-opinion feed, dockets still blocked (no lawful feed); score pending deploy + signed-in live check |
+| Alerts/dockets | 5% | 16% | Saved searches with in-app new-opinion alerts shipped in code (per-account, baseline first check, cluster-id diff, check-on-tap against CourtListener newest-first, failed fetch records nothing, PGLite ownership/cap tests); official slip-opinion freshness feed shipped in code Dec 30 (Law Reporting Bureau current-month AD index per department, server fetch of fixed allowlisted nycourts.gov URLs only, 15-min cache, criminal-signal caption/docket heuristic labeled as heuristic, latest-decided freshness, uncorrected/subject-to-revision + current-month-only labels, parser tests); no background job/email/push, dockets still blocked (no lawful feed); score pending live verification of each department index after deploy |
 | Export | 20% | 38% | Markdown/JSON + text table of authorities/report (#79); DOCX report export with table of authorities (dependency-free stored-ZIP writer, XML-escaped, CRC-tested); PDF report export (dependency-free PDF 1.4 writer, Helvetica/Helvetica-Bold, wrapped/paginated, xref-offset tested, WinAnsi-safe mapping); DOCX/PDF pending live click-through |
 | Evals/tests | 25% | 38% | Unit tests + deterministic offline NY criminal eval gold sets 37/37 (citation 9/9, statute 9/9, Brief Check 8/8, CPL tools 5/5, ranking/department 6/6); still no 100-query/200-citation retrieval gold set |
 
@@ -68,10 +68,10 @@ public sources only; no Lexis/Westlaw content.
 5. Expand eval gold sets from 37 seed cases to 100 research queries, 200
    labeled citations, discrepancy fixtures; publish recall/precision
    before claiming gains.
-6. Saved-search in-app alerts shipped (check-on-tap); next: slip-opinion
-   freshness feed (nycourts.gov) + email/push delivery if a lawful sender
-   is configured. Dockets remain blocked: NY eCourts no public API,
-   PACER fee-based.
+6. Saved-search in-app alerts + official slip-opinion freshness feed
+   shipped in code; next: live-verify each department index, then
+   email/push delivery if a lawful sender is configured. Dockets remain
+   blocked: NY eCourts no public API, PACER fee-based.
 
 ## Blockers / verification still needed
 - CourtListener and NY Senate keys are live-valid in Vercel production
