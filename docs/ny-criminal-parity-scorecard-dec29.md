@@ -40,7 +40,7 @@ public sources only; no Lexis/Westlaw content.
 | Statutes Penal/CPL/CPLR | 15% | 26% | 37-statute bank + PEN/CPL/CVP TOC/search/as-of-date explorer via NY Senate API; versioned snapshot store shipped in code (server-fetch-only writes of official text, SHA-256 hash dedup, history, scored-substring snapshot search — not FTS/BM25, line diff) with PGLite tests; live-verified Dec 30: official CPL 245.20 text fetched in production and saved as first snapshot (30,494 chars); corpus fills only as sections are fetched, full PEN/CPL/CVP ingestion not done |
 | Opinions / CourtListener | 35% | 40% | CL search + court presets/date/sort filters, dept parsing from metadata only (null = not in metadata), full-text reader + find-in-opinion, citing-cases link treatment-unchecked; live search verified Dec 30 in production (153 hits for CPL 245.20 discovery) — token live-valid |
 | Controlling department | 55% | 55% | 62-county mapping; thin home-dept authority depth |
-| Citation extraction/treatment | 30% | 40% | NY/US/federal/slip/statute + pin + Id./supra; persisted CourtListener citing graph (server-fetch-only writes, deduped edges, snippet-heuristic signal/confidence, department from metadata, freshness via last-checked; empty = not checked, not good law) — corpus starts empty and fills only as treatment checks run after deploy; still no licensed citator corpus, not Shepard's/KeyCite |
+| Citation extraction/treatment | 30% | 41% | NY/US/federal/slip/statute + pin + Id./supra; persisted CourtListener citing graph (server-fetch-only writes, deduped edges, snippet-heuristic signal/confidence, department from metadata, freshness via last-checked; empty = not checked, not good law); depth-2 expansion shipped in code (stored edges citing the citing cases, cycle/back-edge excluded, parents-checked ratio, honest not-checked-itself label, PGLite tests) — corpus starts empty and fills only as treatment checks run after deploy; still no licensed citator corpus, not Shepard's/KeyCite |
 | Brief/motion scan | 40% | 60% | File upload PDF/DOCX/TXT, motion type, sections, graph, table of authorities + report export (#79); quote exact/altered/near/not-found + fabricated-quote flagging + adverse signals (#82); document deep review defined terms/obligations/money-dates/red-flag signals (#87) |
 | Discovery discrepancies | 50% | 50% | Quoted conflicts/timeline; heuristic pairing, no OCR |
 | Brady/Giglio/CPL245/30.30 | 35% | 45% | Signal checks + 245 checklist + 30.30 day chart; human classification required |
@@ -55,8 +55,8 @@ public sources only; no Lexis/Westlaw content.
 ## Next milestones (in order)
 1. NY Senate Open Legislation full PEN/CPL/CVP ingestion with Steve's API key,
    versioned snapshots, TOC, FTS/BM25, history/effective dates.
-2. CourtListener citing graph persisted (this slice); next: treatment over
-   full citing context (not just search snippets), graph depth-2 expansion.
+2. CourtListener citing graph persisted + depth-2 expansion shipped;
+   next: treatment over full citing context (not just search snippets).
 3. Expand Brief Check quote/pin gold fixtures and pagination coverage
    (#82 shipped exact/altered/near/not-found, fabricated-quote flagging,
    honest pin-unverifiable, treatment-unchecked adverse signals).

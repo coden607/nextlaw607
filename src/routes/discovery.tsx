@@ -1115,6 +1115,17 @@ function Discovery() {
                     {" "}· {treatment.graph.label}.
                   </p>
                 )}
+                {treatment.graph && treatment.graph.total > 0 && (
+                  <p className="mt-1 text-xs text-subtle">
+                    Depth-2 (cases citing those citing cases, stored checks only):{" "}
+                    {treatment.graph.depth2.total} edge(s) across{" "}
+                    {treatment.graph.depth2.parentsChecked}/{treatment.graph.depth2.parentsTotal}{" "}
+                    citing case(s) themselves checked
+                    {Object.entries(treatment.graph.depth2.counts).map(([signal, n]) => ` · ${signal} ×${n}`).join("")}
+                    {treatment.graph.depth2.truncated ? " · list truncated" : ""}
+                    {" "}· {treatment.graph.depth2.label}.
+                  </p>
+                )}
                 <ul className="mt-2 flex flex-col gap-1">
                   {treatment.timeline.map((t, i) => (
                     <li key={i} className="text-xs leading-normal text-muted">
