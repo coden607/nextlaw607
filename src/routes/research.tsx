@@ -17,6 +17,11 @@ import {
   type Department,
 } from "@/lib/parity/opinion-search";
 import { searchCriminalCenteredCorpus } from "@/lib/corpus";
+import { useCurrentUserState } from "@/lib/auth/use-current-user";
+import type { SavedSearch } from "@/lib/parity/saved-searches";
+import {
+  checkMySavedSearch, createMySavedSearch, deleteMySavedSearch, listMySavedSearches,
+} from "@/lib/parity/saved-searches-rpc";
 import { PUBLIC_LEGAL_SOURCES, PUBLIC_SOURCE_KIND_LABEL } from "@/lib/public-sources";
 import type { ResearchHit } from "@/lib/types";
 
@@ -77,6 +82,58 @@ function Research() {
   const [diffPick, setDiffPick] = useState<string[]>([]);
   const [snapDiff, setSnapDiff] = useState<{ added: number; removed: number; unchanged: number; truncated: boolean; lines: { kind: string; text: string }[] } | null>(null);
   const [snapErr, setSnapErr] = useState<string | null>(null);
+  const { user } = useCurrentUserState();
+  const signedIn = Boolean(user && !user.isDevFallback);
+  const [savedSearches, setSavedSearches] = useState<SavedSearch[] | null>(null);
+  const [savedErr, setSavedErr] = useState<string | null>(null);
+  const [savedNotice, setSavedNotice] = useState<string | null>(null);
+  const [checkingId, setCheckingId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!signedIn) { setSavedSearches(null); return; }
+    listMySavedSearches()
+      .then((r) => setSavedSearches(r.savedSearches))
+      .catch((e) => setSavedErr(e instanceof Error ? e.message : "Could not load saved searches."));
+  }, [signedIn]);
+
+  async function saveCurrentSearch() {
+    setSavedErr(null); setSavedNotice(null);
+    try {
+      const created = await createMySavedSearch({ data: { query: q, presetId } });
+      setSavedSearches((prev) => [created, ...(prev ?? [])]);
+      setSavedNotice(`Saved "${created.label}". Tap Check now to set its baseline.`);
+    } catch (e) {
+      setSavedErr(e instanceof Error ? e.message : "Could not save this search.");
+    }
+  }
+
+  async function checkSaved(id: string) {
+    setSavedErr(null); setSavedNotice(null); setCheckingId(id);
+    try {
+      const res = await checkMySavedSearch({ data: { id } });
+      if (!res.ok || !res.result) { setSavedErr(res.error); return; }
+      const { savedSearch, baseline, newHits, checkedHits } = res.result;
+      setSavedSearches((prev) => (prev ?? []).map((x) => (x.id === id ? savedSearch : x)));
+      setSavedNotice(baseline
+        ? `Baseline set from ${checkedHits} current hit(s) — future checks report only opinions not seen before.`
+        : newHits.length
+          ? `${newHits.length} new opinion(s) since your last check.`
+          : "No new opinions since your last check (CourtListener coverage lags slip opinions).");
+    } catch (e) {
+      setSavedErr(e instanceof Error ? e.message : "Check failed.");
+    } finally {
+      setCheckingId(null);
+    }
+  }
+
+  async function removeSaved(id: string) {
+    setSavedErr(null);
+    try {
+      await deleteMySavedSearch({ data: { id } });
+      setSavedSearches((prev) => (prev ?? []).filter((x) => x.id !== id));
+    } catch (e) {
+      setSavedErr(e instanceof Error ? e.message : "Delete failed.");
+    }
+  }
   useEffect(() => {
     nyStatuteReadiness().then((r) => setStatuteReady(r.hasKey ? null : r.nextStep)).catch(() => setStatuteReady(null));
   }, []);
@@ -296,6 +353,79 @@ function Research() {
           {filedAfter || filedBefore ? ` · filed ${filedAfter || "…"} to ${filedBefore || "…"}` : ""}
         </p>
       ) : null}
+
+      <section className="rounded-xl border border-border bg-surface p-5" aria-label="Saved searches and new-opinion alerts">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="font-display text-xl">Saved searches &amp; new-opinion alerts</h2>
+            <p className="mt-1 max-w-2xl text-sm text-muted">
+              Save this query to your account, then tap Check now anytime to see
+              opinions that appeared since your last check. In-app only: no
+              background job, email, or push, and CourtListener lags slip
+              opinions — no new hits is not proof nothing was decided. First
+              check sets the baseline.
+            </p>
+          </div>
+          {signedIn ? (
+            <Button variant="secondary" onClick={() => void saveCurrentSearch()}>
+              Save current search
+            </Button>
+          ) : (
+            <a href="/login" className="text-sm text-accent underline-offset-4 hover:underline">
+              Sign in to save searches
+            </a>
+          )}
+        </div>
+        {savedNotice ? <p className="mt-3 text-sm text-muted">{savedNotice}</p> : null}
+        {savedErr ? <p role="alert" className="mt-3 text-sm text-warn">{savedErr}</p> : null}
+        {signedIn ? (
+          savedSearches === null ? (
+            <p className="mt-3 text-sm text-muted">Loading saved searches…</p>
+          ) : savedSearches.length === 0 ? (
+            <p className="mt-3 text-sm text-muted">No saved searches yet.</p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {savedSearches.map((s) => (
+                <li key={s.id} className="rounded-lg border border-border p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-display text-base">{s.label}</span>
+                    <span className="flex gap-2">
+                      <Button variant="secondary" disabled={checkingId === s.id}
+                        onClick={() => void checkSaved(s.id)}>
+                        {checkingId === s.id ? "Checking…" : "Check now"}
+                      </Button>
+                      <Button variant="secondary" onClick={() => void removeSaved(s.id)}>
+                        Delete
+                      </Button>
+                    </span>
+                  </div>
+                  <p className="mt-1 font-mono text-xs text-subtle">
+                    {s.query} · {presetById(s.presetId).label} ·{" "}
+                    {s.lastCheckedAt
+                      ? `last checked ${new Date(s.lastCheckedAt).toLocaleString()} · ${s.lastNewCount} new at last check`
+                      : "never checked — first check sets the baseline"}
+                  </p>
+                  {s.lastNew.length ? (
+                    <ul className="mt-2 space-y-1 text-sm">
+                      {s.lastNew.map((h) => (
+                        <li key={h.clusterId}>
+                          <a href={h.url} target="_blank" rel="noreferrer"
+                            className="text-accent underline-offset-4 hover:underline">
+                            {h.caseName}
+                          </a>{" "}
+                          <span className="text-subtle">
+                            {h.citations.join(", ")}{h.dateFiled ? ` · filed ${h.dateFiled}` : ""} · {h.court}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          )
+        ) : null}
+      </section>
 
       <section className="rounded-xl border border-border bg-surface p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">

@@ -13,7 +13,7 @@ let sql: Sql;
 before(async () => {
   const pg = new PGlite();
   await pg.waitReady;
-  for (const f of ["0002_discovery.sql", "0006_server_matters.sql"]) {
+  for (const f of ["0002_discovery.sql", "0006_server_matters.sql", "0009_saved_searches.sql"]) {
     await pg.exec(readFileSync(new URL(`../../../migrations/${f}`, import.meta.url), "utf8"));
   }
   const run = async (text: string, params: unknown[]) => (await pg.query(text, params)).rows;
