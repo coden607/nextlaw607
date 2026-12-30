@@ -41,3 +41,13 @@ criminal. Not parity. Clean-room public sources only; no Lexis/Westlaw content.
 - DATABASE_URL for durable production storage; embedded PGLite is ephemeral.
 - Editorial/legal review for authority depth; licensed citator/headnotes/
   annotations cannot be reproduced clean-room.
+
+Production auth/storage note (Dec 29 retest): Vercel runtime did not inherit
+the build-time `VITE_AUTH_ENABLED=false`, so server functions demanded a
+Better Auth session whose tables were never migrated. Fix in this branch:
+server auth defaults to the shipped client flag (explicit
+`VITE_AUTH_ENABLED=true` + GROK_AUTH_*/BETTER_AUTH_*/DATABASE_URL required to
+enable; enabling auth later must also copy `migrations/auth/0001_auth.sql`
+into `migrations/`). Until durable DATABASE_URL + real auth are
+configured, Discovery storage is embedded PGLite, ephemeral, shared dev-user —
+labeled as such in the UI, not a private vault.

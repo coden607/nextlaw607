@@ -18,6 +18,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { randomUUID } from "node:crypto";
 import { dbSource, getSql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
+import { serverAuthEnabled } from "@/lib/auth/auth-enabled.server";
 import {
   base64ByteLength,
   chunkCountForSize,
@@ -88,7 +89,7 @@ export const getDiscoveryStorageStatus = createServerFn({ method: "GET" })
   .handler(async () => ({
     backend: dbSource,
     durable: dbSource === "neon",
-    authEnabled: process.env.VITE_AUTH_ENABLED !== "false",
+    authEnabled: serverAuthEnabled(),
     label:
       dbSource === "neon"
         ? "Durable Postgres (DATABASE_URL configured)"

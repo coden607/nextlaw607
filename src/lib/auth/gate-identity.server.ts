@@ -1,3 +1,4 @@
+import { serverAuthEnabled } from "./auth-enabled.server.ts";
 import {
   importJWK,
   jwtVerify,
@@ -31,7 +32,7 @@ function env(key: string): string | undefined {
 }
 
 export function gateIdentityEnabled(): boolean {
-  return env("VITE_AUTH_ENABLED") !== "false";
+  return serverAuthEnabled();
 }
 
 export function gateTokenAudience(): string {
