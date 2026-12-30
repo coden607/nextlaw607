@@ -14,5 +14,5 @@ test("NY criminal eval gold sets pass with per-category rates", () => {
     [],
     `gold failures are product gaps, fix code not expectations: ${JSON.stringify(failures)}`,
   );
-  assert.ok(report.total >= 35, "gold set must stay substantive");
+  assert.ok(report.total >= 100, "gold set must stay at 100+ labeled cases");
 });
