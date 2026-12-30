@@ -116,3 +116,18 @@ test("counselJson reports NO_AI unconfigured and honest error when all fail", as
     /Counsel AI error: FreeLLMAPI API error 401/,
   );
 });
+
+test("direct provider keys incl numbered rotation are picked up in order", () => {
+  const providers = counselProviders({
+    OPENROUTER_KEY: "or-1",
+    OPENROUTER_KEY_2: "or-2",
+    CEREBRAS_KEY: "cb-1",
+    GOOGLE_KEY: "g-1",
+    XAI_API_KEY: "xai-1",
+  });
+  assert.deepEqual(
+    providers.map((p) => p.name),
+    ["OpenRouter", "OpenRouter", "Cerebras", "Google", "xAI"],
+  );
+  assert.equal(providers[0]?.endpoint, "https://openrouter.ai/api/v1/chat/completions");
+});

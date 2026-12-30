@@ -62,7 +62,7 @@ export const verifyBriefQuotes = createServerFn({ method: "POST" })
   .validator((input: { claims: BriefQuoteClaimInput[] }) => input)
   .handler(async ({ data }): Promise<{ results: QuoteVerification[]; notice: string }> => {
     const claims = (data.claims ?? []).slice(0, 25);
-    const token = process.env.COURTLISTENER_API_TOKEN?.trim() || undefined;
+    const token = (process.env.COURTLISTENER_API_TOKEN?.trim() || process.env.COURTLISTENER_API_KEY?.trim()) || undefined;
     const results: QuoteVerification[] = [];
 
     for (const claim of claims) {

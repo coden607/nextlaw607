@@ -38,7 +38,7 @@ export const CASELAW_TREATMENT_LABEL =
   "citation-treatment analysis from public sources — not Shepard's/KeyCite, verify before filing";
 
 function courtListenerToken(): string | undefined {
-  return process.env.COURTLISTENER_API_TOKEN?.trim() || undefined;
+  return (process.env.COURTLISTENER_API_TOKEN?.trim() || process.env.COURTLISTENER_API_KEY?.trim()) || undefined;
 }
 
 function clean(value: string | undefined, max: number): string {

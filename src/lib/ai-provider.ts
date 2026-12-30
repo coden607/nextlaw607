@@ -1,7 +1,7 @@
 export type CounselEnv = Record<string, string | undefined>;
 
 export type CounselProvider = {
-  name: "FreeLLMAPI" | "xAI";
+  name: string;
   apiKey: string;
   endpoint: string;
   model: string;
@@ -63,13 +63,33 @@ export function counselProviders(env: CounselEnv): CounselProvider[] {
     });
   }
 
+  // Direct provider keys (Steve's Vercel env names). Each numbered key is a
+  // separate fallback entry, so a rate-limited key rotates to the next.
+  // Model per provider is overridable via <PROVIDER>_MODEL.
+  const direct: { name: string; keyBase: string; endpoint: string; model: string }[] = [
+    { name: "OpenRouter", keyBase: "OPENROUTER_KEY", endpoint: "https://openrouter.ai/api/v1/chat/completions", model: "openrouter/free" },
+    { name: "Cerebras", keyBase: "CEREBRAS_KEY", endpoint: "https://api.cerebras.ai/v1/chat/completions", model: "llama-3.3-70b" },
+    { name: "Mistral", keyBase: "MISTRAL_KEY", endpoint: "https://api.mistral.ai/v1/chat/completions", model: "mistral-small-latest" },
+    { name: "NVIDIA", keyBase: "NVIDIA_KEY", endpoint: "https://integrate.api.nvidia.com/v1/chat/completions", model: "meta/llama-3.3-70b-instruct" },
+    { name: "HuggingFace", keyBase: "HUGGINGFACE_KEY", endpoint: "https://router.huggingface.co/v1/chat/completions", model: "meta-llama/Llama-3.3-70B-Instruct" },
+    { name: "Google", keyBase: "GOOGLE_KEY", endpoint: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", model: "gemini-2.5-flash" },
+    { name: "Ollama", keyBase: "OLLAMA_KEY", endpoint: "https://ollama.com/v1/chat/completions", model: "gpt-oss:20b" },
+  ];
+  for (const d of direct) {
+    const model = clean(env[`${d.keyBase.replace(/_KEY$/, "")}_MODEL`]) || d.model;
+    for (let i = 1; i <= 8; i += 1) {
+      const key = clean(env[i === 1 ? d.keyBase : `${d.keyBase}_${i}`]);
+      if (key) providers.push({ name: d.name, apiKey: key, endpoint: d.endpoint, model });
+    }
+  }
+
   const xaiApiKey = clean(env.XAI_API_KEY);
   if (xaiApiKey) {
     providers.push({
       name: "xAI",
       apiKey: xaiApiKey,
       endpoint: XAI_ENDPOINT,
-      model: XAI_MODEL,
+      model: clean(env.XAI_MODEL) || XAI_MODEL,
     });
   }
   return providers;

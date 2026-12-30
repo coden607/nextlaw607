@@ -661,6 +661,15 @@ function Discovery() {
           className="rounded-lg border border-danger bg-surface px-4 py-3 text-sm text-danger"
         >
           {error}
+          {/unauthorized/i.test(error) && (
+            <>
+              {" "}
+              <a href="/login" className="underline">
+                Sign in or create your account
+              </a>{" "}
+              to reach your private discovery sets.
+            </>
+          )}
         </p>
       )}
       {notice && (
