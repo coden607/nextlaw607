@@ -359,6 +359,17 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-cpl-discovery-sanctions", category: "retrieval-queries", detail: "discovery sanctions -> CPL 245.80 first", run: () => searchStatuteIndex("discovery sanctions")[0]?.section === "245.80" },
   { id: "retr-cpl-clayton", category: "retrieval-queries", detail: "Clayton motion -> CPL 170.40 first", run: () => searchStatuteIndex("Clayton motion")[0]?.section === "170.40" },
   { id: "retr-cpl-440-exact", category: "retrieval-queries", detail: "440.10 exact section first", run: () => searchStatuteIndex("440.10")[0]?.section === "440.10" },
+  // PEN sentencing bank expansion (Dec 30 evening): 12 sentencing sections
+  // added (60.05, 65.00, 65.05, 70.00, 70.02, 70.06, 70.08, 70.10, 70.15,
+  // 70.20, 70.25, 70.30), titles verified against official NY Senate text.
+  { id: "retr-pen-second-felony", category: "retrieval-queries", detail: "second felony offender -> PEN 70.06 first", run: () => searchStatuteIndex("second felony offender")[0]?.section === "70.06" },
+  { id: "retr-pen-persistent-violent", category: "retrieval-queries", detail: "persistent violent felony offender -> PEN 70.08 first", run: () => searchStatuteIndex("persistent violent felony offender")[0]?.section === "70.08" },
+  { id: "retr-pen-concurrent", category: "retrieval-queries", detail: "concurrent consecutive sentences -> PEN 70.25 first", run: () => searchStatuteIndex("concurrent consecutive sentences")[0]?.section === "70.25" },
+  { id: "retr-pen-jail-credit", category: "retrieval-queries", detail: "jail time credit -> PEN 70.30 first", run: () => searchStatuteIndex("jail time credit")[0]?.section === "70.30" },
+  { id: "retr-pen-conditional-discharge", category: "retrieval-queries", detail: "conditional discharge -> PEN 65.05 first", run: () => searchStatuteIndex("conditional discharge")[0]?.section === "65.05" },
+  { id: "retr-pen-probation", category: "retrieval-queries", detail: "sentence of probation -> PEN 65.00 first", run: () => searchStatuteIndex("sentence of probation")[0]?.section === "65.00" },
+  { id: "retr-pen-violent-felony", category: "retrieval-queries", detail: "violent felony offense sentence -> PEN 70.02 first", run: () => searchStatuteIndex("violent felony offense sentence")[0]?.section === "70.02" },
+  { id: "retr-pen-7006-exact", category: "retrieval-queries", detail: "70.06 exact section first", run: () => searchStatuteIndex("70.06")[0]?.section === "70.06" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
