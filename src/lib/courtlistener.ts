@@ -19,8 +19,11 @@ import {
 } from "./parity/opinion-search.ts";
 import type { ResearchHit } from "./types";
 import {
-  diffSnapshots, getSnapshot, listSnapshotHistory, recordSnapshot, searchSnapshots,
+  diffSnapshots, getSnapshot, INGEST_BATCH_CAP, listSnapshotHistory,
+  markSectionAttempt, nextSectionsToIngest, recordSnapshot, recordTocSections,
+  searchSnapshots, snapshotCoverage,
 } from "./parity/statute-snapshots.ts";
+import { authMiddleware } from "./auth/middleware.ts";
 
 type CLSearch = {
   q: string;
@@ -299,6 +302,14 @@ export const fetchNyLawTree = createServerFn({ method: "POST" })
       if (!configured) return { ok: false as const, notConfigured: true, error: NOT_CONFIGURED, tree: null };
       const tree = parseLawTree(body, lawId);
       if (!tree) return { ok: false as const, notConfigured: false, error: `NY Senate returned no table of contents for ${lawId} (HTTP ${status}).`, tree: null };
+      // Corpus index: only a current (no as-of date) official TOC updates
+      // the coverage denominator. Best-effort; never fails the TOC fetch.
+      if (!data.date) {
+        try {
+          const { getSql } = await import("./db");
+          await recordTocSections(await getSql(), tree.lawId, tree.toc);
+        } catch { /* index refresh is best-effort */ }
+      }
       return { ok: true as const, notConfigured: false, error: "", tree };
     } catch {
       return { ok: false as const, notConfigured: false, error: "NY Senate API unreachable.", tree: null };
@@ -393,5 +404,90 @@ export const diffStatuteSnapshots = createServerFn({ method: "POST" })
         error: err instanceof Error ? err.message : "Diff unavailable right now.",
         older: null, newer: null, diff: null,
       };
+    }
+  });
+
+/* ---- Corpus coverage + bounded batch ingestion ----
+ * Coverage is a public read of stored counts (denominator = stored
+ * official TOC sections; null pct until a TOC is stored). Ingestion is
+ * signed-in only (protects the shared NY Senate quota from anonymous
+ * loops), capped at INGEST_BATCH_CAP sections per tap, sequential, with
+ * a per-process cooldown. Text still enters only via recordSnapshot
+ * after a server fetch of official NY Senate text — no client write. */
+
+export const getStatuteCoverage = createServerFn({ method: "GET" }).handler(async () => {
+  try {
+    const { getSql } = await import("./db");
+    return { ok: true as const, error: "", coverage: await snapshotCoverage(await getSql()) };
+  } catch {
+    return { ok: false as const, error: "Corpus coverage unavailable right now.", coverage: [] };
+  }
+});
+
+let lastIngestAt = 0;
+const INGEST_COOLDOWN_MS = 20_000;
+
+export const ingestStatuteBatch = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator((input: { lawId: string }) => input)
+  .handler(async ({ data }) => {
+    const lawId = normalizeLawId(data.lawId);
+    const empty = { attempted: 0, created: 0, refreshed: 0, failed: 0, sections: [] as string[] };
+    if (!lawId || !["PEN", "CPL", "CVP"].includes(lawId)) {
+      return { ok: false as const, notConfigured: false, error: "Choose PEN, CPL, or CVP/CPLR.", ...empty, coverage: [] };
+    }
+    if (!nySenateKey()) {
+      return { ok: false as const, notConfigured: true, error: NOT_CONFIGURED, ...empty, coverage: [] };
+    }
+    const now = Date.now();
+    if (now - lastIngestAt < INGEST_COOLDOWN_MS) {
+      return { ok: false as const, notConfigured: false, error: "Ingestion is cooling down to protect the shared NY Senate quota — wait a few seconds and tap again. Nothing was fetched.", ...empty, coverage: [] };
+    }
+    lastIngestAt = now;
+    try {
+      const { getSql } = await import("./db");
+      const sql = await getSql();
+      let queue = await nextSectionsToIngest(sql, lawId, INGEST_BATCH_CAP);
+      if (!queue.length) {
+        // No stored TOC yet: fetch + record the official TOC first, then queue.
+        const { body } = await nySenateGet(`laws/${lawId}`);
+        const tree = parseLawTree(body, lawId);
+        if (tree) await recordTocSections(sql, tree.lawId, tree.toc);
+        queue = await nextSectionsToIngest(sql, lawId, INGEST_BATCH_CAP);
+      }
+      if (!queue.length) {
+        return { ok: false as const, notConfigured: false, error: `No ${lawId} sections are queued — load the ${lawId} table of contents above first so the official section list is stored.`, ...empty, coverage: await snapshotCoverage(sql) };
+      }
+      let created = 0;
+      let refreshed = 0;
+      let failed = 0;
+      const sections: string[] = [];
+      for (const candidate of queue) {
+        try {
+          const { body, status } = await nySenateGet(
+            `laws/${lawId}/${encodeURIComponent(candidate.section)}`);
+          const doc = parseLawDocument(body);
+          if (!doc || !doc.text) throw new Error(`NY Senate returned no text (HTTP ${status}).`);
+          const recorded = await recordSnapshot(sql, `snap_${crypto.randomUUID()}`, {
+            lawId: doc.lawId || lawId, section: doc.locationId || candidate.section,
+            title: doc.title, activeDate: doc.activeDate, text: doc.text,
+          });
+          if (!recorded) throw new Error("Section text was not snapshot-eligible (empty or over the storage cap).");
+          if (recorded.created) created += 1; else refreshed += 1;
+          sections.push(`${lawId} ${candidate.section}`);
+          await markSectionAttempt(sql, lawId, candidate.section, null);
+        } catch (err) {
+          failed += 1;
+          await markSectionAttempt(sql, lawId, candidate.section,
+            err instanceof Error ? err.message : "Ingest failed.").catch(() => {});
+        }
+      }
+      return {
+        ok: true as const, notConfigured: false, error: "",
+        attempted: queue.length, created, refreshed, failed, sections,
+        coverage: await snapshotCoverage(sql),
+      };
+    } catch {
+      return { ok: false as const, notConfigured: false, error: "Batch ingestion failed before completing — coverage below may be stale; no text was invented.", ...empty, coverage: [] };
     }
   });

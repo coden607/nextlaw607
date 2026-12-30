@@ -4,7 +4,7 @@ import { Disclaimer } from "@/components/disclaimer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/input";
-import { diffStatuteSnapshots, fetchNyLawTree, fetchNyStatute, fetchOpinionFullText, getStatuteSnapshot, listStatuteSnapshots, nyStatuteReadiness, searchNyLaw, searchOpinions, searchStatuteSnapshots } from "@/lib/courtlistener";
+import { diffStatuteSnapshots, fetchNyLawTree, fetchNyStatute, fetchOpinionFullText, getStatuteCoverage, getStatuteSnapshot, ingestStatuteBatch, listStatuteSnapshots, nyStatuteReadiness, searchNyLaw, searchOpinions, searchStatuteSnapshots } from "@/lib/courtlistener";
 import { filterToc, NY_CRIMINAL_LAWS, type LawSearchHit, type LawTree } from "@/lib/parity/ny-statutes";
 import {
   CITING_CASES_LABEL,
@@ -82,6 +82,25 @@ function Research() {
   const [diffPick, setDiffPick] = useState<string[]>([]);
   const [snapDiff, setSnapDiff] = useState<{ added: number; removed: number; unchanged: number; truncated: boolean; lines: { kind: string; text: string }[] } | null>(null);
   const [snapErr, setSnapErr] = useState<string | null>(null);
+  const [coverage, setCoverage] = useState<{ lawId: string; tocSections: number; ingestedSections: number; snapshotVersions: number; coveragePct: number | null }[]>([]);
+  const [ingestBusy, setIngestBusy] = useState(false);
+  const [ingestNote, setIngestNote] = useState<string | null>(null);
+  useEffect(() => {
+    getStatuteCoverage().then((r) => { if (r.ok) setCoverage(r.coverage); }).catch(() => {});
+  }, []);
+  async function ingestBatch() {
+    setIngestBusy(true); setIngestNote(null); setSnapErr(null);
+    try {
+      const res = await ingestStatuteBatch({ data: { lawId: lawId.trim().toUpperCase() } });
+      if (res.coverage.length) setCoverage(res.coverage);
+      if (!res.ok) { setSnapErr(res.error); return; }
+      setIngestNote(`Ingested ${res.sections.join(", ") || "nothing"} — ${res.created} new version(s), ${res.refreshed} unchanged, ${res.failed} failed. Tap again for the next batch.`);
+    } catch (e) {
+      setSnapErr(e instanceof Error ? e.message : "Batch ingestion failed.");
+    } finally {
+      setIngestBusy(false);
+    }
+  }
   const { user } = useCurrentUserState();
   const signedIn = Boolean(user && !user.isDevFallback);
   const [savedSearches, setSavedSearches] = useState<SavedSearch[] | null>(null);
@@ -742,11 +761,31 @@ function Research() {
             and not the whole law until sections are fetched). Active date is NY Senate version
             metadata, not an effective date; nysenate.gov remains the official source.
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          {coverage.length ? (
+            <p className="mt-3 text-xs leading-normal text-muted">
+              Corpus coverage (stored sections / official TOC sections):{" "}
+              {coverage.map((c) => c.coveragePct === null
+                ? `${c.lawId} unknown yet (${c.snapshotVersions} version(s) stored; load its table of contents to set the denominator)`
+                : `${c.lawId} ${c.ingestedSections}/${c.tocSections} (${c.coveragePct}%)`).join(" · ")}
+              . Ingestion fetches official NY Senate text server-side in bounded batches of 10
+              missing sections first, then oldest-seen refresh checks — it is not instant full-law
+              ingestion and there is no background job.
+            </p>
+          ) : null}
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             <Button className="min-h-11" variant="secondary" onClick={() => void loadSnapshots()}>
               Load snapshots for {lawId} {section}
             </Button>
+            {signedIn ? (
+              <Button className="min-h-11" variant="secondary" disabled={ingestBusy}
+                onClick={() => void ingestBatch()}>
+                {ingestBusy ? "Ingesting…" : `Ingest next 10 ${lawId} sections`}
+              </Button>
+            ) : (
+              <span className="text-xs text-subtle">Sign in to ingest statute batches (protects the shared NY Senate quota).</span>
+            )}
           </div>
+          {ingestNote ? <p className="mt-2 text-xs text-subtle">{ingestNote}</p> : null}
           <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
             <div>
               <Label htmlFor="snapq">Search stored snapshots in {lawId}</Label>

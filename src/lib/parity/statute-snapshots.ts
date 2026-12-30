@@ -268,3 +268,177 @@ export async function diffSnapshots(
   const { text: _newerText, ...newerMeta } = newer;
   return { older: olderMeta, newer: newerMeta, diff: diffLines(older.text, newer.text) };
 }
+
+/* ---- Corpus index + bounded ingestion queue (migration 0010) ----
+ * The TOC index is the coverage denominator. It is written only by the
+ * server TOC fetch; the ingest queue below only *selects* sections — the
+ * actual text still enters solely through recordSnapshot after a server
+ * NY Senate fetch. Batch size is capped so one tap cannot burn the shared
+ * API quota or run unbounded. */
+
+export const INGEST_BATCH_CAP = 10;
+const TOC_ENTRY_CAP = 5000;
+
+export type TocSectionInput = {
+  locationId: string;
+  title?: string;
+  docType?: string;
+  repealed?: boolean;
+  activeDate?: string | null;
+};
+
+/**
+ * Upsert SECTION entries from a server-fetched official TOC. Non-section
+ * nodes, junk sections, and non-catalog laws are skipped. Existing rows
+ * keep their ingest history; rows missing from this tree are NOT deleted
+ * (an as-of-date tree must not erase known sections). Returns rows stored.
+ */
+export async function recordTocSections(
+  sql: Sql, rawLawId: string, entries: readonly TocSectionInput[],
+): Promise<number> {
+  const lawId = normalizeLawId(rawLawId);
+  if (!lawId || !SNAPSHOT_LAWS.has(lawId)) return 0;
+  let order = 0;
+  let stored = 0;
+  for (const entry of entries.slice(0, TOC_ENTRY_CAP)) {
+    if (entry.docType && entry.docType !== "SECTION") continue;
+    const section = normalizeSection(entry.locationId ?? "");
+    if (!section) continue;
+    order += 1;
+    const activeDate =
+      entry.activeDate && /^\d{4}-\d{2}-\d{2}$/.test(entry.activeDate) ? entry.activeDate : null;
+    await sql`insert into statute_corpus_sections
+        (law_id, section, title, repealed, toc_order, toc_active_date)
+      values (${lawId}, ${section}, ${(entry.title ?? "").trim().slice(0, 300)},
+        ${Boolean(entry.repealed)}, ${order}, ${activeDate})
+      on conflict (law_id, section) do update set
+        title = case when excluded.title <> '' then excluded.title
+                     else statute_corpus_sections.title end,
+        repealed = excluded.repealed,
+        toc_order = excluded.toc_order,
+        toc_active_date = coalesce(excluded.toc_active_date,
+                                   statute_corpus_sections.toc_active_date),
+        toc_seen_at = now()`;
+    stored += 1;
+  }
+  return stored;
+}
+
+export type LawCoverage = {
+  lawId: string;
+  /** Non-repealed SECTION rows in the stored official TOC (denominator). */
+  tocSections: number;
+  repealedSections: number;
+  /** Distinct TOC sections with at least one stored snapshot version. */
+  ingestedSections: number;
+  snapshotVersions: number;
+  /** ingested/toc as 0-100, or null when no TOC is stored yet (unknown). */
+  coveragePct: number | null;
+  lastIngestedAt: string | null;
+};
+
+/** Honest per-law coverage; pct is null (not 0) until a TOC is stored. */
+export async function snapshotCoverage(sql: Sql): Promise<LawCoverage[]> {
+  const rows = await sql<{
+    law_id: string; toc_sections: number; repealed_sections: number;
+    ingested_sections: number; snapshot_versions: number;
+    last_ingested_at: string | null;
+  }>`select c.law_id,
+      count(distinct c.section) filter (where not c.repealed)::int as toc_sections,
+      count(distinct c.section) filter (where c.repealed)::int as repealed_sections,
+      count(distinct s.section) filter (where not c.repealed)::int as ingested_sections,
+      count(s.id)::int as snapshot_versions,
+      max(c.last_ingested_at) as last_ingested_at
+    from statute_corpus_sections c
+    left join statute_snapshots s
+      on s.law_id = c.law_id and s.section = c.section
+    group by c.law_id`;
+  const byLaw = new Map(rows.map((r) => [r.law_id, r]));
+  // Snapshot-only laws (fetched before any TOC was stored) still report
+  // their version count with an unknown denominator.
+  const snapOnly = await sql<{ law_id: string; n: number }>`
+    select law_id, count(*)::int as n from statute_snapshots group by law_id`;
+  const snapByLaw = new Map(snapOnly.map((r) => [r.law_id, Number(r.n)]));
+  return ["PEN", "CPL", "CVP"].map((lawId) => {
+    const r = byLaw.get(lawId);
+    const tocSections = Number(r?.toc_sections ?? 0);
+    const ingestedSections = Number(r?.ingested_sections ?? 0);
+    return {
+      lawId,
+      tocSections,
+      repealedSections: Number(r?.repealed_sections ?? 0),
+      ingestedSections,
+      snapshotVersions: Math.max(Number(r?.snapshot_versions ?? 0), snapByLaw.get(lawId) ?? 0),
+      coveragePct: tocSections > 0
+        ? Math.round((ingestedSections / tocSections) * 1000) / 10
+        : null,
+      lastIngestedAt: r?.last_ingested_at ? String(r.last_ingested_at) : null,
+    };
+  });
+}
+
+export type IngestCandidate = {
+  lawId: string;
+  section: string;
+  title: string;
+  /** missing = no snapshot yet; refresh = oldest-seen stored version. */
+  reason: "missing" | "refresh";
+};
+
+/**
+ * Next bounded batch for one law: missing sections first in TOC order
+ * (sections that failed within the last day go last so one bad section
+ * cannot block the queue), then oldest-seen sections as refresh checks
+ * so amendments surface. Repealed sections are never queued.
+ */
+export async function nextSectionsToIngest(
+  sql: Sql, rawLawId: string, limit = INGEST_BATCH_CAP,
+): Promise<IngestCandidate[]> {
+  const lawId = normalizeLawId(rawLawId);
+  if (!lawId || !SNAPSHOT_LAWS.has(lawId)) return [];
+  const cap = Math.max(1, Math.min(INGEST_BATCH_CAP, Math.floor(limit) || INGEST_BATCH_CAP));
+  const missing = await sql<{ section: string; title: string }>`
+    select c.section, c.title from statute_corpus_sections c
+    where c.law_id = ${lawId} and not c.repealed
+      and not exists (select 1 from statute_snapshots s
+                      where s.law_id = c.law_id and s.section = c.section)
+    order by (c.last_error is not null
+              and c.last_attempt_at > now() - interval '1 day') asc,
+             c.toc_order asc, c.section asc
+    limit ${cap}`;
+  const out: IngestCandidate[] = missing.map((r) => ({
+    lawId, section: r.section, title: r.title, reason: "missing" as const,
+  }));
+  if (out.length < cap) {
+    const stale = await sql<{ section: string; title: string }>`
+      select c.section, c.title,
+        (select max(s.last_seen_at) from statute_snapshots s
+         where s.law_id = c.law_id and s.section = c.section) as seen
+      from statute_corpus_sections c
+      where c.law_id = ${lawId} and not c.repealed
+        and exists (select 1 from statute_snapshots s
+                    where s.law_id = c.law_id and s.section = c.section)
+      order by seen asc nulls first, c.toc_order asc
+      limit ${cap - out.length}`;
+    for (const r of stale) out.push({ lawId, section: r.section, title: r.title, reason: "refresh" });
+  }
+  return out;
+}
+
+/** Record a batch-ingest attempt outcome for one corpus section. */
+export async function markSectionAttempt(
+  sql: Sql, rawLawId: string, rawSection: string, error: string | null,
+): Promise<void> {
+  const lawId = normalizeLawId(rawLawId);
+  const section = normalizeSection(rawSection);
+  if (!lawId || !section) return;
+  if (error) {
+    await sql`update statute_corpus_sections
+      set last_attempt_at = now(), last_error = ${error.slice(0, 300)}
+      where law_id = ${lawId} and section = ${section}`;
+  } else {
+    await sql`update statute_corpus_sections
+      set last_attempt_at = now(), last_ingested_at = now(), last_error = null
+      where law_id = ${lawId} and section = ${section}`;
+  }
+}

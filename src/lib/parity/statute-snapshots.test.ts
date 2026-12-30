@@ -5,7 +5,8 @@ import { PGlite } from "@electric-sql/pglite";
 import type { Sql } from "../db.ts";
 import {
   diffLines, diffSnapshots, getSnapshot, hashSnapshotText, listSnapshotHistory,
-  recordSnapshot, searchSnapshots, validateSnapshotInput,
+  markSectionAttempt, nextSectionsToIngest, recordSnapshot, recordTocSections,
+  searchSnapshots, snapshotCoverage, validateSnapshotInput,
 } from "./statute-snapshots.ts";
 
 let sql: Sql;
@@ -13,6 +14,7 @@ before(async () => {
   const pg = new PGlite();
   await pg.waitReady;
   await pg.exec(readFileSync(new URL("../../../migrations/0007_statute_snapshots.sql", import.meta.url), "utf8"));
+  await pg.exec(readFileSync(new URL("../../../migrations/0010_statute_corpus.sql", import.meta.url), "utf8"));
   const run = async (text: string, params: unknown[]) => (await pg.query(text, params)).rows;
   sql = Object.assign(
     async (strings: TemplateStringsArray, ...values: unknown[]) => {
@@ -102,5 +104,65 @@ describe("statute snapshots", () => {
     await assert.rejects(() => diffSnapshots(sql, "snap_1", "snap_pen"), /different sections/);
     const same = diffLines("a\nb", "a\nb");
     assert.deepEqual([same.added, same.removed, same.unchanged], [0, 0, 2]);
+  });
+});
+
+describe("statute corpus index + ingestion queue", () => {
+  it("coverage pct is null until a TOC is stored, then honest math", async () => {
+    const before = await snapshotCoverage(sql);
+    const cplBefore = before.find((c) => c.lawId === "CPL");
+    assert.equal(cplBefore?.coveragePct, null); // unknown, not 0%
+    assert.ok((cplBefore?.snapshotVersions ?? 0) >= 2); // 245.20 v1+v2
+
+    const stored = await recordTocSections(sql, "CPL", [
+      { locationId: "-CH40", title: "Article 245", docType: "ARTICLE" },
+      { locationId: "245.10", title: "Initial discovery", docType: "SECTION" },
+      { locationId: "245.20", title: "Discovery", docType: "SECTION" },
+      { locationId: "245.25", title: "Repealed thing", docType: "SECTION", repealed: true },
+      { locationId: "junk section!", title: "Junk", docType: "SECTION" },
+      { locationId: "245.30", title: "Protective orders", docType: "SECTION" },
+    ]);
+    assert.equal(stored, 4); // article + junk skipped
+    // Non-catalog law stores nothing.
+    assert.equal(await recordTocSections(sql, "XXX", [
+      { locationId: "1", docType: "SECTION" },
+    ]), 0);
+
+    const cpl = (await snapshotCoverage(sql)).find((c) => c.lawId === "CPL");
+    assert.equal(cpl?.tocSections, 3); // repealed excluded from denominator
+    assert.equal(cpl?.repealedSections, 1);
+    assert.equal(cpl?.ingestedSections, 1); // only 245.20 snapshotted
+    assert.equal(cpl?.coveragePct, 33.3);
+  });
+
+  it("queue is missing-first in TOC order, capped, repealed excluded", async () => {
+    const queue = await nextSectionsToIngest(sql, "CPL", 10);
+    assert.deepEqual(queue.map((q) => q.section), ["245.10", "245.30", "245.20"]);
+    assert.deepEqual(queue.map((q) => q.reason), ["missing", "missing", "refresh"]);
+    const capped = await nextSectionsToIngest(sql, "CPL", 999);
+    assert.ok(capped.length <= 10);
+    assert.deepEqual(await nextSectionsToIngest(sql, "XXX"), []);
+  });
+
+  it("recent failures deprioritize; success clears error and stamps ingest", async () => {
+    await markSectionAttempt(sql, "CPL", "245.10", "NY Senate returned no text (HTTP 500).");
+    const queue = await nextSectionsToIngest(sql, "CPL", 10);
+    assert.equal(queue[0].section, "245.30"); // failed section no longer blocks
+    await recordSnapshot(sql, "snap_24510", {
+      lawId: "CPL", section: "245.10", title: "Initial discovery",
+      activeDate: "2026-01-01", text: "Initial discovery text.",
+    });
+    await markSectionAttempt(sql, "CPL", "245.10", null);
+    const cpl = (await snapshotCoverage(sql)).find((c) => c.lawId === "CPL");
+    assert.equal(cpl?.ingestedSections, 2);
+    assert.equal(cpl?.coveragePct, 66.7);
+    assert.ok(cpl?.lastIngestedAt);
+    // TOC refresh upserts without erasing ingest history or known sections.
+    await recordTocSections(sql, "CPL", [
+      { locationId: "245.20", title: "Discovery (renamed)", docType: "SECTION" },
+    ]);
+    const after = (await snapshotCoverage(sql)).find((c) => c.lawId === "CPL");
+    assert.equal(after?.tocSections, 3);
+    assert.ok(after?.lastIngestedAt);
   });
 });
