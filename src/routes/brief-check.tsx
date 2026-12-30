@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Disclaimer } from "@/components/disclaimer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,23 @@ import {
   validateDocketAlertDraft,
 } from "@/lib/parity/brief-check";
 import { extractBriefFile } from "@/lib/parity/brief-check-rpc";
+import {
+  buildBriefCheckReport,
+  buildTableOfAuthorities,
+  makeTrailEntry,
+  parseTrails,
+  type ResearchTrailEntry,
+} from "@/lib/parity/research-trail";
+
+const TRAIL_KEY = "nextlaw607.brief-check-trails.v1";
+function download(name: string, body: string, type = "text/plain") {
+  const blob = new Blob([body], { type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
 
 export const Route = createFileRoute("/brief-check")({ component: BriefCheckPage });
 
@@ -44,6 +61,21 @@ function BriefCheckPage() {
     frequency: "daily" as const,
   });
   const result = useMemo(() => checkBrief(text), [text]);
+  const [trails, setTrails] = useState<ResearchTrailEntry[]>([]);
+  useEffect(() => {
+    setTrails(parseTrails(window.localStorage.getItem(TRAIL_KEY)));
+  }, []);
+  function saveTrail() {
+    const entry = makeTrailEntry(result, fileName ?? "Pasted motion scan");
+    const next = [entry, ...trails].slice(0, 50);
+    setTrails(next);
+    window.localStorage.setItem(TRAIL_KEY, JSON.stringify(next));
+  }
+  function deleteTrail(id: string) {
+    const next = trails.filter((t) => t.id !== id);
+    setTrails(next);
+    window.localStorage.setItem(TRAIL_KEY, JSON.stringify(next));
+  }
   const statutes = useMemo(() => searchStatuteIndex(statuteQ), [statuteQ]);
   const cases = useMemo(() => searchCaseIndex(statuteQ), [statuteQ]);
   const docketCheck = useMemo(() => validateDocketAlertDraft(docket), [docket]);
@@ -89,6 +121,34 @@ function BriefCheckPage() {
         {result.summary.adverseSignals} adverse-context signals · {result.summary.withPin} with pin cite · {result.summary.shortForm} short-form
       </p>
       {text.trim() ? <p className="text-xs text-muted">Sections: {result.sections.map((sec) => `${sec.present ? "✓" : "✗"} ${sec.name}`).join(" · ")}</p> : null}
+      {text.trim() ? (
+        <div className="flex flex-wrap gap-2">
+          <Button className="min-h-11" onClick={() => download("table-of-authorities.txt", buildTableOfAuthorities(result))}>
+            Download table of authorities
+          </Button>
+          <Button className="min-h-11" onClick={() => download("brief-check-report.md", buildBriefCheckReport(result, fileName ?? "Pasted motion"), "text/markdown")}>
+            Download check report
+          </Button>
+          <Button variant="ghost" className="min-h-11" onClick={saveTrail}>
+            Save scan to research trail (this device only, no motion text)
+          </Button>
+        </div>
+      ) : null}
+      {trails.length ? (
+        <section className="rounded-xl border border-border bg-surface p-5">
+          <h2 className="font-display text-xl">Research trail (this device only)</h2>
+          <p className="mt-1 text-sm text-muted">Saved scan metadata only — motion text is never stored here.</p>
+          <ul className="mt-3 grid gap-2">
+            {trails.map((t) => (
+              <li key={t.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-border p-3 text-sm">
+                <span>{new Date(t.savedAt).toLocaleString()} — {t.label}</span>
+                <span className="text-muted">{t.summary.total} citations · {t.summary.notInBank} verify live · {t.unfinishedCount} unfinished</span>
+                <Button variant="ghost" className="min-h-11" onClick={() => deleteTrail(t.id)}>Delete</Button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {result.warnings.map((w) => (
         <p key={w} className="text-sm text-warn">
           {w}
