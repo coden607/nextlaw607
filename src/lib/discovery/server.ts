@@ -19,6 +19,7 @@ import { randomUUID } from "node:crypto";
 import { dbSource, getSql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import { serverAuthEnabled } from "@/lib/auth/auth-enabled.server";
+import { counselProviders } from "@/lib/ai-provider";
 import {
   base64ByteLength,
   chunkCountForSize,
@@ -85,11 +86,14 @@ async function requireOwnedSet(userId: string, setId: string): Promise<SetRow> {
 
 /** Honest storage/auth status for the upload page (no secrets, no user data). */
 export const getDiscoveryStorageStatus = createServerFn({ method: "GET" })
-  .middleware([authMiddleware])
   .handler(async () => ({
     backend: dbSource,
     durable: dbSource === "neon",
     authEnabled: serverAuthEnabled(),
+    // Provider names/count only — never keys. Lets the UI prove LLM keys
+    // are wired without spending a model call.
+    counselProviders: [...new Set(counselProviders(process.env).map((p) => p.name))],
+    counselKeyCount: counselProviders(process.env).length,
     label:
       dbSource === "neon"
         ? "Durable Postgres (DATABASE_URL configured)"

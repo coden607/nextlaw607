@@ -56,12 +56,13 @@ test("non-.sql entries are dropped (readdir also yields the auth/ directory)", (
   assert.deepEqual(pendingMigrations(["auth", "README.md"], []), []);
 });
 
-test("the auth schema ships outside the globbed directory", () => {
+test("the auth schema is copied into the globbed directory (sign-in on)", () => {
   const migrationsDir = join(projectRoot(), "migrations");
-  // App migrations (e.g. discovery) legitimately live in the globbed
-  // directory; the auth schema must not — it is opt-in via migrations/auth/.
+  // Sign-in is on for durable per-account storage, so the Better Auth schema
+  // copy lives in the globbed directory and applies first (0001), ahead of
+  // the discovery migrations. The source stays in migrations/auth/.
   const pending = pendingMigrations(readdirSync(migrationsDir), []);
-  assert.ok(!pending.some((m) => m.name === AUTH_MIGRATION));
+  assert.equal(pending[0]?.name, AUTH_MIGRATION);
   assert.ok(readdirSync(join(migrationsDir, "auth")).includes("0001_auth.sql"));
 });
 

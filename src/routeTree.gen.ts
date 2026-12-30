@@ -15,12 +15,14 @@ import { Route as DiscoveryRouteImport } from './routes/discovery'
 import { Route as DraftRouteImport } from './routes/draft'
 import { Route as DraftsRouteImport } from './routes/drafts'
 import { Route as IntakeRouteImport } from './routes/intake'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as MattersRouteImport } from './routes/matters'
 import { Route as NyCriminalToolsRouteImport } from './routes/ny-criminal-tools'
 import { Route as PlaybookRouteImport } from './routes/playbook'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as StackRouteImport } from './routes/stack'
 import { Route as TriadRouteImport } from './routes/triad'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -50,6 +52,11 @@ const DraftsRoute = DraftsRouteImport.update({
 const IntakeRoute = IntakeRouteImport.update({
   id: '/intake',
   path: '/intake',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MattersRoute = MattersRouteImport.update({
@@ -82,6 +89,11 @@ const TriadRoute = TriadRouteImport.update({
   path: '/triad',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -90,12 +102,14 @@ export interface FileRoutesByFullPath {
   '/draft': typeof DraftRoute
   '/drafts': typeof DraftsRoute
   '/intake': typeof IntakeRoute
+  '/login': typeof LoginRoute
   '/matters': typeof MattersRoute
   '/ny-criminal-tools': typeof NyCriminalToolsRoute
   '/playbook': typeof PlaybookRoute
   '/research': typeof ResearchRoute
   '/stack': typeof StackRoute
   '/triad': typeof TriadRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -104,12 +118,14 @@ export interface FileRoutesByTo {
   '/draft': typeof DraftRoute
   '/drafts': typeof DraftsRoute
   '/intake': typeof IntakeRoute
+  '/login': typeof LoginRoute
   '/matters': typeof MattersRoute
   '/ny-criminal-tools': typeof NyCriminalToolsRoute
   '/playbook': typeof PlaybookRoute
   '/research': typeof ResearchRoute
   '/stack': typeof StackRoute
   '/triad': typeof TriadRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -119,12 +135,14 @@ export interface FileRoutesById {
   '/draft': typeof DraftRoute
   '/drafts': typeof DraftsRoute
   '/intake': typeof IntakeRoute
+  '/login': typeof LoginRoute
   '/matters': typeof MattersRoute
   '/ny-criminal-tools': typeof NyCriminalToolsRoute
   '/playbook': typeof PlaybookRoute
   '/research': typeof ResearchRoute
   '/stack': typeof StackRoute
   '/triad': typeof TriadRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -135,12 +153,14 @@ export interface FileRouteTypes {
     | '/draft'
     | '/drafts'
     | '/intake'
+    | '/login'
     | '/matters'
     | '/ny-criminal-tools'
     | '/playbook'
     | '/research'
     | '/stack'
     | '/triad'
+    | '/api/auth/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -149,12 +169,14 @@ export interface FileRouteTypes {
     | '/draft'
     | '/drafts'
     | '/intake'
+    | '/login'
     | '/matters'
     | '/ny-criminal-tools'
     | '/playbook'
     | '/research'
     | '/stack'
     | '/triad'
+    | '/api/auth/$'
   id:
     | '__root__'
     | '/'
@@ -163,12 +185,14 @@ export interface FileRouteTypes {
     | '/draft'
     | '/drafts'
     | '/intake'
+    | '/login'
     | '/matters'
     | '/ny-criminal-tools'
     | '/playbook'
     | '/research'
     | '/stack'
     | '/triad'
+    | '/api/auth/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -178,12 +202,14 @@ export interface RootRouteChildren {
   DraftRoute: typeof DraftRoute
   DraftsRoute: typeof DraftsRoute
   IntakeRoute: typeof IntakeRoute
+  LoginRoute: typeof LoginRoute
   MattersRoute: typeof MattersRoute
   NyCriminalToolsRoute: typeof NyCriminalToolsRoute
   PlaybookRoute: typeof PlaybookRoute
   ResearchRoute: typeof ResearchRoute
   StackRoute: typeof StackRoute
   TriadRoute: typeof TriadRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -230,6 +256,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IntakeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/matters': {
       id: '/matters'
       path: '/matters'
@@ -272,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TriadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -282,12 +322,14 @@ const rootRouteChildren: RootRouteChildren = {
   DraftRoute: DraftRoute,
   DraftsRoute: DraftsRoute,
   IntakeRoute: IntakeRoute,
+  LoginRoute: LoginRoute,
   MattersRoute: MattersRoute,
   NyCriminalToolsRoute: NyCriminalToolsRoute,
   PlaybookRoute: PlaybookRoute,
   ResearchRoute: ResearchRoute,
   StackRoute: StackRoute,
   TriadRoute: TriadRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

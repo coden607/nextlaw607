@@ -44,7 +44,7 @@ function courtListenerHeaders(): Record<string, string> {
     Accept: "application/json",
     "User-Agent": "NextLaw607/1.0 (NY criminal research; educational)",
   };
-  const token = process.env.COURTLISTENER_API_TOKEN?.trim();
+  const token = (process.env.COURTLISTENER_API_TOKEN?.trim() || process.env.COURTLISTENER_API_KEY?.trim());
   if (token) headers.Authorization = `Token ${token}`;
   return headers;
 }
@@ -146,7 +146,7 @@ export const fetchOpinionFullText = createServerFn({ method: "POST" })
       truncated: text.length > LIMIT,
     });
 
-    const token = process.env.COURTLISTENER_API_TOKEN?.trim();
+    const token = (process.env.COURTLISTENER_API_TOKEN?.trim() || process.env.COURTLISTENER_API_KEY?.trim());
     const clusterId =
       typeof data.clusterId === "number" && Number.isInteger(data.clusterId) && data.clusterId > 0
         ? data.clusterId

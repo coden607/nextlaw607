@@ -12,6 +12,7 @@ import {
   Scale,
   Search,
   Terminal,
+  UserRound,
   Users,
   X,
 } from "lucide-react";
@@ -34,6 +35,7 @@ const NAV = [
   { to: "/intake", label: "Intake", icon: Gavel },
   { to: "/playbook", label: "Playbook", icon: BookOpen },
   { to: "/stack", label: "Stack", icon: Terminal },
+  { to: "/login", label: "Account", icon: UserRound },
 ] as const;
 
 const PRIMARY = NAV.slice(0, 4);
