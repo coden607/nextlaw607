@@ -1,7 +1,7 @@
 # NY criminal parity scorecard — Dec 29, 2026 (honest)
 
 Overall: ~37% of LexisNexis/Westlaw for NY criminal workflow after PRs
-#82-#101 (statute batch ingestion + Postgres FTS, full citing-context
+#82-#102 (statute batch ingestion + Postgres FTS, full citing-context
 treatment, slip-opinion freshness feed with CourtListener fallback
 live-verified Dec 30; signed-in corpus/treatment verification still
 pending, so overall held),
@@ -40,7 +40,7 @@ public sources only; no Lexis/Westlaw content.
 
 | Category | Before | After | Evidence / gap |
 |---|---:|---:|---|
-| Statutes Penal/CPL/CPLR | 15% | 29% | 37-statute bank + PEN/CPL/CVP TOC/search/as-of-date explorer via NY Senate API; versioned snapshot store shipped in code (server-fetch-only writes of official text, SHA-256 hash dedup, history, line diff) with PGLite tests; live-verified Dec 30: official CPL 245.20 text fetched in production and saved as first snapshot (30,494 chars); corpus fills only as sections are fetched; bounded batch ingestion shipped in code Dec 30 (official TOC stored as coverage denominator, signed-in batches of 10 missing-then-oldest sections, failure deprioritization, honest coverage % — null until TOC stored, PGLite tests), pending signed-in live batch in production; no background job, corpus still near-empty until batches run; Postgres FTS over snapshots shipped in code Dec 30 (migration 0011: english stemming + quoted phrase/-exclusion via websearch_to_tsquery, unstemmed prefix union for partial words, title/section weighted over body, ts_rank_cd ranking, ts_headline snippets, GIN indexes, PGLite tests) — not BM25, pending live corpus search after deploy |
+| Statutes Penal/CPL/CPLR | 15% | 29% | 38-statute bank (CPL 245.50 certificates of compliance added Dec 30, title verified against official NY Senate text) + PEN/CPL/CVP TOC/search/as-of-date explorer via NY Senate API; versioned snapshot store shipped in code (server-fetch-only writes of official text, SHA-256 hash dedup, history, line diff) with PGLite tests; live-verified Dec 30: official CPL 245.20 text fetched in production and saved as first snapshot (30,494 chars); corpus fills only as sections are fetched; bounded batch ingestion shipped in code Dec 30 (official TOC stored as coverage denominator, signed-in batches of 10 missing-then-oldest sections, failure deprioritization, honest coverage % — null until TOC stored, PGLite tests), pending signed-in live batch in production; no background job, corpus still near-empty until batches run; Postgres FTS over snapshots shipped in code Dec 30 (migration 0011: english stemming + quoted phrase/-exclusion via websearch_to_tsquery, unstemmed prefix union for partial words, title/section weighted over body, ts_rank_cd ranking, ts_headline snippets, GIN indexes, PGLite tests) — not BM25, pending live corpus search after deploy |
 | Opinions / CourtListener | 35% | 40% | CL search + court presets/date/sort filters, dept parsing from metadata only (null = not in metadata), full-text reader + find-in-opinion, citing-cases link treatment-unchecked; live search verified Dec 30 in production (153 hits for CPL 245.20 discovery) — token live-valid |
 | Controlling department | 55% | 55% | 62-county mapping; thin home-dept authority depth |
 | Citation extraction/treatment | 30% | 42% | NY/US/federal/slip/statute + pin + Id./supra; persisted CourtListener citing graph (server-fetch-only writes, deduped edges, snippet-heuristic signal/confidence, department from metadata, freshness via last-checked; empty = not checked, not good law); depth-2 expansion shipped in code (stored edges citing the citing cases, cycle/back-edge excluded, parents-checked ratio, honest not-checked-itself label, PGLite tests) — corpus starts empty and fills only as treatment checks run after deploy; full citing-context classification shipped in code Dec 30 (weak snippet signals upgraded by reading full citing opinion text from CourtListener opinions API, mention windows around citation/short-name needles with reporter-punctuation variants, strongest signal wins, excerpt shown, max 5 full-text reads per check, failures keep snippet; PGLite-free unit tests) pending signed-in live treatment check; still no licensed citator corpus, not Shepard's/KeyCite |
@@ -48,12 +48,12 @@ public sources only; no Lexis/Westlaw content.
 | Discovery discrepancies | 50% | 50% | Quoted conflicts/timeline; heuristic pairing, no OCR |
 | Brady/Giglio/CPL245/30.30 | 35% | 45% | Signal checks + 245 checklist + 30.30 day chart; human classification required |
 | Arguments | 40% | 40% | Defense/prosecution/bench templates from quoted sources |
-| Search/ranking | 20% | 24% | Bank substring + CL relevance/newest/oldest/most-cited with court + filed-date filters; no Boolean/facets/BM25 |
+| Search/ranking | 20% | 26% | Verified-bank concept ranking fixed Dec 30: field/IDF-weighted token match, stopwords dropped, light stemming, phrase bonus, term coverage, exact-section lead, practice notes indexed -- "certificate of compliance"/"statement of readiness" now rank CPL 245.50 first (previously unrelated DOM/FCT sections tied on "of"), gold-encoded; CL relevance/newest/oldest/most-cited with court + filed-date filters; still no Boolean/facets/BM25 over bank, bank is only 38 statutes |
 | Provenance/pin cites | 35% | 48% | Source URLs + pin extraction; pin page-marker/subdivision checks and honest pin-unverifiable (#82, live-verified Dec 29); statute snapshots now store hash + active-date metadata, but corpus is empty until post-deploy fetches, so no score move yet |
 | Saved matters/trails | 25% | 40% | Local matters, server discovery sets on durable Neon Postgres, device-local research trails (#79); public email/password accounts (#84-#86); server matters/research trails/saved authorities implemented (user-scoped tables, ownership isolation, explicit local-to-account move, metadata-only trails, JSON export, account-deletion cascade, PGLite integration tests); score held at 40% until signed-in live create/reload/second-account check passes after deploy |
 | Alerts/dockets | 5% | 16% | Saved searches with in-app new-opinion alerts shipped in code (per-account, baseline first check, cluster-id diff, check-on-tap against CourtListener newest-first, failed fetch records nothing, PGLite ownership/cap tests); official slip-opinion freshness feed shipped Dec 30 (Law Reporting Bureau current-month AD index per department, server fetch of fixed allowlisted nycourts.gov URLs only, 15-min cache, criminal-signal caption/docket heuristic labeled as heuristic, latest-decided freshness, uncorrected/subject-to-revision + current-month-only labels, parser tests); live verification Dec 30 found nycourts.gov returns HTTP 403 to the production server fetch for every department, so a labeled CourtListener newest-first fallback (lags slip opinions, all departments, official link kept) was added and live-verified Dec 30 (latest decided 2026-12-29, criminal-signal 3 of 20, matching official index); no background job/email/push, dockets still blocked (no lawful feed) |
 | Export | 20% | 38% | Markdown/JSON + text table of authorities/report (#79); DOCX report export with table of authorities (dependency-free stored-ZIP writer, XML-escaped, CRC-tested); PDF report export (dependency-free PDF 1.4 writer, Helvetica/Helvetica-Bold, wrapped/paginated, xref-offset tested, WinAnsi-safe mapping); DOCX/PDF pending live click-through |
-| Evals/tests | 25% | 42% | Unit tests + deterministic offline NY criminal eval gold sets 103/103 (citation 25/25, statute 18/18, Brief Check 13/13, CPL tools 11/11, ranking/department 26/26, retrieval queries 10/10 labeled top-hit over verified bank); expansion exposed and fixed dotted-reporter extraction gap; still no 200-citation labeled set, and multi-word concept queries (e.g. "certificate of compliance") can rank unrelated bank sections first — not gold-encoded until ranking improves |
+| Evals/tests | 25% | 43% | Unit tests + deterministic offline NY criminal eval gold sets 109/109 (citation 25/25, statute 18/18, Brief Check 13/13, CPL tools 11/11, ranking/department 26/26, retrieval queries 16/16 labeled top-hit over verified bank incl. multi-word concept queries); still no 200-citation labeled set |
 
 ## Next milestones (in order)
 1. NY Senate full PEN/CPL/CVP ingestion: TOC denominator + bounded signed-in
@@ -66,10 +66,10 @@ public sources only; no Lexis/Westlaw content.
    (#82 shipped exact/altered/near/not-found, fabricated-quote flagging,
    honest pin-unverifiable, treatment-unchecked adverse signals).
 4. Server matters/research trails/saved authorities; DOCX + PDF export shipped.
-5. Eval gold sets expanded 37 -> 103 labeled cases Dec 30 (incl. 10
-   retrieval top-hit queries); next: 200 labeled citations, discrepancy
-   fixtures, bank ranking fix for multi-word concept queries; publish
-   recall/precision before claiming gains.
+5. Eval gold sets expanded 37 -> 109 labeled cases Dec 30 (incl. 16
+   retrieval top-hit queries; bank concept-ranking fix shipped); next:
+   200 labeled citations, discrepancy fixtures; publish recall/precision
+   before claiming gains.
 6. Saved-search in-app alerts + official slip-opinion freshness feed
    shipped in code; next: live-verify each department index, then
    email/push delivery if a lawful sender is configured. Dockets remain

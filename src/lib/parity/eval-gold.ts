@@ -188,9 +188,9 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "rank-home-unknown", category: "ranking-department", detail: "unknown dept relation honest", run: () => homeDepartmentRelation(null, 3).relation === "unknown" },
 
   // Retrieval queries: labeled top-hit expectations over the verified bank.
-  // Bank substring ranking only — known gap: multi-word concept queries
-  // (e.g. "certificate of compliance") can rank unrelated sections first;
-  // those are NOT gold-encoded until ranking improves.
+  // Field/IDF-weighted token ranking with stopwords dropped, light stemming,
+  // phrase bonus, and term coverage (Dec 30) -- multi-word concept queries
+  // are gold-encoded below. Still a small bank, not BM25/full-text.
   { id: "retr-stat-discovery", category: "retrieval-queries", detail: "discovery -> CPL 245.20 first", run: () => searchStatuteIndex("discovery")[0]?.section === "245.20" },
   { id: "retr-stat-speedy", category: "retrieval-queries", detail: "speedy trial -> CPL 30.30 first", run: () => searchStatuteIndex("speedy trial")[0]?.section === "30.30" },
   { id: "retr-stat-section-exact", category: "retrieval-queries", detail: "245.20 exact section first", run: () => searchStatuteIndex("245.20")[0]?.section === "245.20" },
@@ -200,6 +200,12 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-case-huntley", category: "retrieval-queries", detail: "Huntley -> People v. Huntley first", run: () => searchCaseIndex("Huntley")[0]?.name === "People v. Huntley" },
   { id: "retr-case-miranda", category: "retrieval-queries", detail: "Miranda -> Miranda v. Arizona first", run: () => searchCaseIndex("Miranda")[0]?.name === "Miranda v. Arizona" },
   { id: "retr-case-discovery", category: "retrieval-queries", detail: "discovery -> People v. Bay in bank results", run: () => searchCaseIndex("discovery").some((c) => c.name === "People v. Bay") },
+  { id: "retr-stat-certificate", category: "retrieval-queries", detail: "certificate of compliance -> CPL 245.50 first", run: () => searchStatuteIndex("certificate of compliance")[0]?.section === "245.50" },
+  { id: "retr-stat-readiness", category: "retrieval-queries", detail: "statement of readiness -> CPL 245.50 first", run: () => searchStatuteIndex("statement of readiness")[0]?.section === "245.50" },
+  { id: "retr-stat-auto-discovery", category: "retrieval-queries", detail: "automatic discovery -> CPL 245.20 first", run: () => searchStatuteIndex("automatic discovery")[0]?.section === "245.20" },
+  { id: "retr-stat-suppression-hearing", category: "retrieval-queries", detail: "suppression hearing -> CPL 710.20/710.40 first", run: () => ["710.20", "710.40"].includes(searchStatuteIndex("suppression hearing")[0]?.section ?? "") },
+  { id: "retr-stat-habeas", category: "retrieval-queries", detail: "habeas corpus -> section 70 first", run: () => searchStatuteIndex("habeas corpus")[0]?.section === "70" },
+  { id: "retr-case-certificate", category: "retrieval-queries", detail: "certificate of compliance -> People v. Bay first", run: () => searchCaseIndex("certificate of compliance")[0]?.name === "People v. Bay" },
   { id: "retr-empty-query", category: "retrieval-queries", detail: "empty query returns bank head, not crash", run: () => searchStatuteIndex("").length > 0 && searchCaseIndex("").length > 0 },
 ];
 

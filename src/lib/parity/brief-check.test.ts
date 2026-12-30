@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   checkBrief,
   courtListenerReadiness,
+  searchCaseIndex,
   searchStatuteIndex,
   validateDocketAlertDraft,
 } from "./brief-check.ts";
@@ -42,4 +43,16 @@ test("docket scaffold is honest no feed", () => {
     validateDocketAlertDraft({ court: "", docketNumber: "", caption: "", frequency: "daily" }).ok,
     false,
   );
+});
+
+test("bank concept ranking: stopwords/IDF/phrase beat substring ties", () => {
+  assert.equal(searchStatuteIndex("certificate of compliance")[0]?.section, "245.50");
+  assert.equal(searchStatuteIndex("statement of readiness")[0]?.section, "245.50");
+  assert.equal(searchStatuteIndex("automatic discovery")[0]?.section, "245.20");
+  assert.equal(searchStatuteIndex("speedy trial")[0]?.section, "30.30");
+  assert.equal(searchCaseIndex("certificate of compliance")[0]?.name, "People v. Bay");
+  // Exact section still leads even with concept words around it.
+  assert.equal(searchStatuteIndex("CPL 245.50 discovery")[0]?.section, "245.50");
+  // A concept absent from the bank returns no invented hit for its rare term.
+  assert.equal(searchStatuteIndex("xylophone compliance").some((x) => x.title.toLowerCase().includes("xylophone")), false);
 });

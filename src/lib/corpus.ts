@@ -231,6 +231,19 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "cpl-245-50",
+    lawId: "CPL",
+    section: "245.50",
+    title: "Certificates of compliance; readiness for trial",
+    chapter: "Criminal Procedure Law Article 245",
+    blackletter:
+      "When the prosecution has exercised due diligence and acted in good faith in making reasonable inquiries and efforts to obtain and provide the discovery required by CPL 245.20(1), it shall serve and file a certificate of compliance stating that all known material subject to discovery has been disclosed and identifying the items provided. Absent an individualized finding of special circumstances, the prosecution is not deemed ready for trial for CPL 30.30 purposes until a valid certificate is filed. Supplemental certificates must explain delayed disclosure.",
+    practiceNotes:
+      "Challenge an improper certificate of compliance / statement of readiness promptly; check the current text for the challenge window and totality-of-efforts test (People v. Bay). Silence or a missing item is never compliance by itself.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/245.50",
+    practice: ["criminal"],
+  },
+  {
     id: "pl-10-00",
     lawId: "PEN",
     section: "10.00",
