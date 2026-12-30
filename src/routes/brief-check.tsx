@@ -13,6 +13,10 @@ import {
 import { extractBriefFile, verifyBriefQuotes } from "@/lib/parity/brief-check-rpc";
 import { reviewDocument } from "@/lib/parity/doc-review";
 import type { QuoteVerification } from "@/lib/parity/quote-verify";
+import { useCurrentUserState } from "@/lib/auth/use-current-user";
+import {
+  createSavedAuthority, createServerTrail, deleteServerTrail, listServerTrails,
+} from "@/lib/matters/rpc";
 import {
   buildBriefCheckReport,
   buildTableOfAuthorities,
@@ -96,20 +100,60 @@ function BriefCheckPage() {
       setQuoteBusy(false);
     }
   }
+  const { user } = useCurrentUserState();
+  const signedIn = Boolean(user && !user.isDevFallback);
   const [trails, setTrails] = useState<ResearchTrailEntry[]>([]);
+  const [trailSource, setTrailSource] = useState<"account" | "device">("device");
+  const [trailNotice, setTrailNotice] = useState<string | null>(null);
   useEffect(() => {
-    setTrails(parseTrails(window.localStorage.getItem(TRAIL_KEY)));
-  }, []);
-  function saveTrail() {
+    if (signedIn) {
+      void listServerTrails().then((rows) => {
+        setTrailSource("account");
+        setTrails(rows.map((r) => ({
+          id: r.id, savedAt: r.createdAt, label: r.label,
+          summary: r.summary as ResearchTrailEntry["summary"],
+          unfinishedCount: r.unfinishedCount,
+          sections: r.sections as ResearchTrailEntry["sections"],
+          citations: r.citations,
+        })));
+      }).catch(() => {
+        setTrailSource("device");
+        setTrails(parseTrails(window.localStorage.getItem(TRAIL_KEY)));
+      });
+    } else {
+      setTrailSource("device");
+      setTrails(parseTrails(window.localStorage.getItem(TRAIL_KEY)));
+    }
+  }, [signedIn]);
+  async function saveTrail() {
     const entry = makeTrailEntry(result, fileName ?? "Pasted motion scan");
+    if (signedIn) {
+      try {
+        const saved = await createServerTrail({ data: {
+          label: entry.label, summary: entry.summary,
+          unfinishedCount: entry.unfinishedCount, sections: entry.sections,
+          citations: entry.citations,
+        } });
+        setTrailSource("account");
+        setTrails([{ ...entry, id: saved.id, savedAt: saved.createdAt }, ...trails].slice(0, 50));
+        setTrailNotice("Saved to your account research trail (scan metadata only, no motion text).");
+        return;
+      } catch (e) {
+        setTrailNotice(e instanceof Error ? e.message : "Account save failed; saved on this device instead.");
+      }
+    }
     const next = [entry, ...trails].slice(0, 50);
     setTrails(next);
     window.localStorage.setItem(TRAIL_KEY, JSON.stringify(next));
+    if (!signedIn) setTrailNotice("Saved on this device only. Sign in to save trails to your account.");
   }
-  function deleteTrail(id: string) {
+  async function deleteTrail(id: string) {
+    if (trailSource === "account") {
+      await deleteServerTrail({ data: { id } }).catch(() => undefined);
+    }
     const next = trails.filter((t) => t.id !== id);
     setTrails(next);
-    window.localStorage.setItem(TRAIL_KEY, JSON.stringify(next));
+    if (trailSource === "device") window.localStorage.setItem(TRAIL_KEY, JSON.stringify(next));
   }
   const statutes = useMemo(() => searchStatuteIndex(statuteQ), [statuteQ]);
   const cases = useMemo(() => searchCaseIndex(statuteQ), [statuteQ]);
@@ -167,11 +211,12 @@ function BriefCheckPage() {
           <Button className="min-h-11" disabled={quoteBusy || !result.summary.quoteClaims} onClick={() => void onVerifyQuotes()}>
             {quoteBusy ? "Verifying quotes…" : `Verify quotes & adverse signals (${result.summary.quoteClaims})`}
           </Button>
-          <Button variant="ghost" className="min-h-11" onClick={saveTrail}>
-            Save scan to research trail (this device only, no motion text)
+          <Button variant="ghost" className="min-h-11" onClick={() => void saveTrail()}>
+            Save scan to research trail ({signedIn ? "your account" : "this device only"}, no motion text)
           </Button>
         </div>
       ) : null}
+      {trailNotice ? <p className="text-sm text-muted">{trailNotice}</p> : null}
       {quoteError ? <p role="alert" className="text-sm text-danger">{quoteError}</p> : null}
       {quoteNotice ? <p className="text-sm text-muted">{quoteNotice}</p> : null}
       {quoteResults.length ? (
@@ -239,14 +284,14 @@ function BriefCheckPage() {
       ) : null}
       {trails.length ? (
         <section className="rounded-xl border border-border bg-surface p-5">
-          <h2 className="font-display text-xl">Research trail (this device only)</h2>
+          <h2 className="font-display text-xl">Research trail ({trailSource === "account" ? "your account" : "this device only"})</h2>
           <p className="mt-1 text-sm text-muted">Saved scan metadata only — motion text is never stored here.</p>
           <ul className="mt-3 grid gap-2">
             {trails.map((t) => (
               <li key={t.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-border p-3 text-sm">
                 <span>{new Date(t.savedAt).toLocaleString()} — {t.label}</span>
                 <span className="text-muted">{t.summary.total} citations · {t.summary.notInBank} verify live · {t.unfinishedCount} unfinished</span>
-                <Button variant="ghost" className="min-h-11" onClick={() => deleteTrail(t.id)}>Delete</Button>
+                <Button variant="ghost" className="min-h-11" onClick={() => void deleteTrail(t.id)}>Delete</Button>
               </li>
             ))}
           </ul>
@@ -285,6 +330,15 @@ function BriefCheckPage() {
                 <Link to="/research" search={{ q: c.researchQuery }} className="text-accent">
                   Research this cite
                 </Link>
+                {signedIn ? (
+                  <button type="button" className="text-accent"
+                    onClick={() => void createSavedAuthority({ data: {
+                      cite: c.bankTitle ?? c.cite, pin: c.pin, sourceUrl: c.sourceUrl,
+                    } }).then(() => setTrailNotice(`Saved authority: ${c.bankTitle ?? c.cite}`))
+                      .catch((e: unknown) => setTrailNotice(e instanceof Error ? e.message : "Save failed."))}>
+                    Save authority
+                  </button>
+                ) : null}
               </div>
             </li>
           ))}
