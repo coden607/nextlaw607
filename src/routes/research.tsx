@@ -4,7 +4,7 @@ import { Disclaimer } from "@/components/disclaimer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/input";
-import { fetchNyLawTree, fetchNyStatute, fetchOpinionFullText, nyStatuteReadiness, searchNyLaw, searchOpinions } from "@/lib/courtlistener";
+import { diffStatuteSnapshots, fetchNyLawTree, fetchNyStatute, fetchOpinionFullText, getStatuteSnapshot, listStatuteSnapshots, nyStatuteReadiness, searchNyLaw, searchOpinions, searchStatuteSnapshots } from "@/lib/courtlistener";
 import { filterToc, NY_CRIMINAL_LAWS, type LawSearchHit, type LawTree } from "@/lib/parity/ny-statutes";
 import {
   CITING_CASES_LABEL,
@@ -21,6 +21,12 @@ import { PUBLIC_LEGAL_SOURCES, PUBLIC_SOURCE_KIND_LABEL } from "@/lib/public-sou
 import type { ResearchHit } from "@/lib/types";
 
 type ResearchSearch = { q?: string };
+
+type SnapshotMetaUi = {
+  id: string; lawId: string; section: string; title: string;
+  activeDate: string | null; contentHash: string; sourceUrl: string;
+  charCount: number; fetchedAt: string; lastSeenAt: string;
+};
 
 export const Route = createFileRoute("/research")({
   validateSearch: (s: Record<string, unknown>): ResearchSearch => ({
@@ -64,6 +70,13 @@ function Research() {
   const [readerBusy, setReaderBusy] = useState<string | null>(null);
   const [readerErr, setReaderErr] = useState<string | null>(null);
   const [findTerm, setFindTerm] = useState("");
+  const [snapNote, setSnapNote] = useState("");
+  const [snapshots, setSnapshots] = useState<SnapshotMetaUi[]>([]);
+  const [snapQ, setSnapQ] = useState("");
+  const [snapHits, setSnapHits] = useState<(SnapshotMetaUi & { score: number; snippet: string })[]>([]);
+  const [diffPick, setDiffPick] = useState<string[]>([]);
+  const [snapDiff, setSnapDiff] = useState<{ added: number; removed: number; unchanged: number; truncated: boolean; lines: { kind: string; text: string }[] } | null>(null);
+  const [snapErr, setSnapErr] = useState<string | null>(null);
   useEffect(() => {
     nyStatuteReadiness().then((r) => setStatuteReady(r.hasKey ? null : r.nextStep)).catch(() => setStatuteReady(null));
   }, []);
@@ -138,6 +151,11 @@ function Research() {
       return;
     }
     setStatuteText(res.text + (res.truncated ? "\n\n[Truncated in app — open the official page for the full section.]" : ""));
+    setSnapNote(res.snapshot
+      ? res.snapshot.created
+        ? "Saved as a new versioned snapshot of the official text (hash-deduped)."
+        : "Identical official text already snapshotted — no duplicate version created."
+      : "");
     setStatuteMeta(
       [res.title, res.activeDate ? `version active ${res.activeDate}` : "", asOf ? `as of ${asOf}` : "current",
        res.parents.length ? res.parents.map((x) => x.title || x.locationId).join(" › ") : ""].filter(Boolean).join(" · "),
@@ -149,6 +167,42 @@ function Research() {
     const res = await fetchNyLawTree({ data: { lawId: lawId.trim().toUpperCase(), date: asOf || undefined } });
     if (!res.ok || !res.tree) { setStatuteErr(res.error); setTree(null); return; }
     setTree(res.tree);
+  }
+
+  async function loadSnapshots() {
+    setSnapErr(null);
+    const res = await listStatuteSnapshots({ data: { lawId: lawId.trim().toUpperCase(), section } });
+    setSnapshots(res.snapshots);
+    setDiffPick([]);
+    setSnapDiff(null);
+    if (!res.ok) setSnapErr(res.error);
+    else if (!res.snapshots.length) setSnapErr("No snapshots yet for this section — fetch the section above and the official text is snapshotted automatically.");
+  }
+
+  async function viewSnapshot(id: string) {
+    const res = await getStatuteSnapshot({ data: { id } });
+    if (!res.ok || !res.snapshot) { setSnapErr(res.error); return; }
+    setStatuteText(res.snapshot.text);
+    setStatuteMeta(`${res.snapshot.lawId} ${res.snapshot.section} snapshot · version active ${res.snapshot.activeDate ?? "unknown"} · fetched ${res.snapshot.fetchedAt.slice(0, 10)} · hash ${res.snapshot.contentHash.slice(0, 12)}…`);
+  }
+
+  async function searchSnapshotsUi() {
+    setSnapErr(null);
+    const res = await searchStatuteSnapshots({ data: { q: snapQ, lawId: lawId.trim().toUpperCase() } });
+    setSnapHits(res.hits);
+    if (!res.ok) setSnapErr(res.error);
+    else if (!res.hits.length) setSnapErr("No stored snapshots match — the snapshot corpus only contains sections fetched so far.");
+  }
+
+  async function runDiff() {
+    if (diffPick.length !== 2) return;
+    const [a, b] = diffPick;
+    const older = snapshots.find((x) => x.id === a);
+    const newer = snapshots.find((x) => x.id === b);
+    const [olderId, newerId] = older && newer && older.fetchedAt > newer.fetchedAt ? [b, a] : [a, b];
+    const res = await diffStatuteSnapshots({ data: { olderId, newerId } });
+    if (!res.ok || !res.diff) { setSnapErr(res.error); setSnapDiff(null); return; }
+    setSnapDiff(res.diff);
   }
 
   async function searchLaw() {
@@ -548,6 +602,94 @@ function Research() {
             {statuteText}
           </pre>
         ) : null}
+        {snapNote ? <p className="mt-2 text-xs text-subtle">{snapNote}</p> : null}
+        <div className="mt-5 border-t border-border pt-4">
+          <h3 className="font-display text-base">Snapshot history — stored official versions</h3>
+          <p className="mt-1 text-xs leading-normal text-muted">
+            Every section fetched above is stored server-side as a hash-deduped version of the
+            official NY Senate text, so amendments become visible over time. Snapshot search is
+            deterministic scored-substring matching over stored sections only (not full-text/BM25,
+            and not the whole law until sections are fetched). Active date is NY Senate version
+            metadata, not an effective date; nysenate.gov remains the official source.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button className="min-h-11" variant="secondary" onClick={() => void loadSnapshots()}>
+              Load snapshots for {lawId} {section}
+            </Button>
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-[1fr_auto]">
+            <div>
+              <Label htmlFor="snapq">Search stored snapshots in {lawId}</Label>
+              <Input id="snapq" className="mt-1" value={snapQ} onChange={(e) => setSnapQ(e.target.value)}
+                placeholder="e.g. certificate of compliance" />
+            </div>
+            <Button className="min-h-11 self-end" variant="secondary" onClick={() => void searchSnapshotsUi()}>
+              Search snapshots
+            </Button>
+          </div>
+          {snapErr ? <p role="alert" className="mt-3 text-sm text-warn">{snapErr}</p> : null}
+          {snapHits.length ? (
+            <ul className="mt-3 grid gap-2">
+              {snapHits.map((h) => (
+                <li key={h.id} className="rounded-lg border border-border p-3 text-sm">
+                  <button type="button" className="text-left text-accent underline-offset-4 hover:underline"
+                    onClick={() => void viewSnapshot(h.id)}>
+                    {h.lawId} {h.section} — {h.title || "snapshot"}
+                  </button>
+                  <span className="text-subtle"> · score {h.score}{h.activeDate ? ` · active ${h.activeDate}` : ""}</span>
+                  {h.snippet ? <p className="mt-1 text-muted">{h.snippet}</p> : null}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {snapshots.length ? (
+            <ul className="mt-3 grid gap-2">
+              {snapshots.map((snap) => (
+                <li key={snap.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-border p-3 text-sm">
+                  <label className="flex min-h-11 items-center gap-2">
+                    <input type="checkbox" checked={diffPick.includes(snap.id)}
+                      onChange={(e) => setDiffPick((prev) =>
+                        e.target.checked ? [...prev, snap.id].slice(-2) : prev.filter((x) => x !== snap.id))} />
+                    <span>Diff</span>
+                  </label>
+                  <span className="text-muted">
+                    {snap.lawId} {snap.section} · active {snap.activeDate ?? "unknown"} · fetched{" "}
+                    {snap.fetchedAt.slice(0, 10)} · {snap.charCount.toLocaleString()} chars · hash{" "}
+                    {snap.contentHash.slice(0, 12)}…
+                  </span>
+                  <Button type="button" size="sm" variant="secondary" onClick={() => void viewSnapshot(snap.id)}>
+                    View text
+                  </Button>
+                  <a href={snap.sourceUrl} target="_blank" rel="noreferrer"
+                    className="text-xs text-accent underline-offset-4 hover:underline">
+                    Official source
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {snapshots.length >= 2 ? (
+            <Button className="mt-3 min-h-11" variant="secondary" disabled={diffPick.length !== 2}
+              onClick={() => void runDiff()}>
+              Diff two selected versions
+            </Button>
+          ) : null}
+          {snapDiff ? (
+            <div className="mt-3">
+              <p className="text-sm text-muted">
+                {snapDiff.added} added · {snapDiff.removed} removed · {snapDiff.unchanged} unchanged lines
+                {snapDiff.truncated ? " (line list capped)" : ""}
+              </p>
+              <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap font-mono text-xs leading-relaxed">
+                {snapDiff.lines.filter((l) => l.kind !== "same").map((l, i) => (
+                  <span key={i} className={l.kind === "added" ? "text-accent" : "text-warn"}>
+                    {l.kind === "added" ? "+ " : "- "}{l.text}{"\n"}
+                  </span>
+                ))}
+              </pre>
+            </div>
+          ) : null}
+        </div>
       </section>
 
       <section className="rounded-xl border border-border bg-surface p-5">

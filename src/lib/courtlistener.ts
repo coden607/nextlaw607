@@ -18,6 +18,9 @@ import {
   type RawOpinionHit,
 } from "./parity/opinion-search.ts";
 import type { ResearchHit } from "./types";
+import {
+  diffSnapshots, getSnapshot, listSnapshotHistory, recordSnapshot, searchSnapshots,
+} from "./parity/statute-snapshots.ts";
 
 type CLSearch = {
   q: string;
@@ -236,10 +239,10 @@ export const fetchNyStatute = createServerFn({ method: "POST" })
     const lawId = normalizeLawId(data.lawId);
     const section = normalizeSection(data.section);
     if (!lawId || !section) {
-      return { ok: false as const, notConfigured: false, error: "Enter a law (PEN, CPL, or CVP/CPLR) and a section like 245.20.", text: "", title: "", url: "https://www.nysenate.gov/legislation", activeDate: null, parents: [], prev: null, next: null, truncated: false };
+      return { ok: false as const, notConfigured: false, error: "Enter a law (PEN, CPL, or CVP/CPLR) and a section like 245.20.", text: "", title: "", url: "https://www.nysenate.gov/legislation", activeDate: null, parents: [], prev: null, next: null, truncated: false, snapshot: null };
     }
     const url = officialLawUrl(lawId, section);
-    const fail = (error: string, notConfigured = false) => ({ ok: false as const, notConfigured, error, text: "", title: "", url, activeDate: null, parents: [], prev: null, next: null, truncated: false });
+    const fail = (error: string, notConfigured = false) => ({ ok: false as const, notConfigured, error, text: "", title: "", url, activeDate: null, parents: [], prev: null, next: null, truncated: false, snapshot: null });
     try {
       const params: Record<string, string> = {};
       if (data.date && /^\d{4}-\d{2}-\d{2}$/.test(data.date)) params.date = data.date;
@@ -248,6 +251,24 @@ export const fetchNyStatute = createServerFn({ method: "POST" })
       const doc = parseLawDocument(body);
       if (!doc) return fail(`NY Senate returned no text for ${lawId} ${section} (HTTP ${status}). Open the official page to verify.`);
       const LIMIT = 60000;
+      // Versioned snapshot: only this server fetch path writes, and only
+      // official NY Senate text it just parsed (PEN/CPL/CVP, hash-deduped).
+      // Best-effort — a snapshot failure never fails the statute fetch.
+      let snapshot: { id: string; created: boolean; activeDate: string | null } | null = null;
+      if (snapshotWriteAllowed()) {
+        try {
+          const { getSql } = await import("./db");
+          const recorded = await recordSnapshot(await getSql(), `snap_${crypto.randomUUID()}`, {
+            lawId: doc.lawId || lawId, section: doc.locationId || section,
+            title: doc.title, activeDate: doc.activeDate, text: doc.text,
+          });
+          if (recorded) {
+            snapshot = { id: recorded.snapshot.id, created: recorded.created, activeDate: recorded.snapshot.activeDate };
+          }
+        } catch {
+          snapshot = null;
+        }
+      }
       return {
         ok: true as const,
         notConfigured: false,
@@ -260,6 +281,7 @@ export const fetchNyStatute = createServerFn({ method: "POST" })
         parents: doc.parents,
         prev: doc.prev,
         next: doc.next,
+        snapshot,
       };
     } catch {
       return fail("NY Senate API unreachable. Open the official page; no text was invented.");
@@ -296,5 +318,80 @@ export const searchNyLaw = createServerFn({ method: "POST" })
       return { ok: true as const, notConfigured: false, error: hits.length ? "" : `No ${lawId} hits for that term (HTTP ${status}).`, hits };
     } catch {
       return { ok: false as const, notConfigured: false, error: "NY Senate API unreachable.", hits: [] };
+    }
+  });
+
+/* ---- Statute snapshot reads (public law text; capped, read-only) ----
+ * Writes happen only inside fetchNyStatute above. These reads expose the
+ * stored version history / scored-substring search / line diff. Search is
+ * deterministic substring scoring, not FTS/BM25 — labeled so in the UI. */
+
+// Per-process write budget: dedup already bounds distinct rows, this bounds
+// write churn from anonymous fetch loops. Fetch still works when exhausted.
+let snapshotWriteWindowStart = 0;
+let snapshotWritesInWindow = 0;
+function snapshotWriteAllowed(): boolean {
+  const now = Date.now();
+  if (now - snapshotWriteWindowStart > 60_000) {
+    snapshotWriteWindowStart = now;
+    snapshotWritesInWindow = 0;
+  }
+  snapshotWritesInWindow += 1;
+  return snapshotWritesInWindow <= 60;
+}
+
+export const listStatuteSnapshots = createServerFn({ method: "POST" })
+  .validator((input: { lawId: string; section: string }) => input)
+  .handler(async ({ data }) => {
+    try {
+      const { getSql } = await import("./db");
+      const snapshots = await listSnapshotHistory(await getSql(), data.lawId, data.section);
+      return { ok: true as const, error: "", snapshots };
+    } catch {
+      return { ok: false as const, error: "Snapshot history unavailable right now.", snapshots: [] };
+    }
+  });
+
+export const getStatuteSnapshot = createServerFn({ method: "POST" })
+  .validator((input: { id: string }) => input)
+  .handler(async ({ data }) => {
+    try {
+      const { getSql } = await import("./db");
+      const snapshot = await getSnapshot(await getSql(), data.id);
+      return snapshot
+        ? { ok: true as const, error: "", snapshot }
+        : { ok: false as const, error: "Snapshot not found.", snapshot: null };
+    } catch {
+      return { ok: false as const, error: "Snapshot unavailable right now.", snapshot: null };
+    }
+  });
+
+export const searchStatuteSnapshots = createServerFn({ method: "POST" })
+  .validator((input: { q: string; lawId?: string }) => input)
+  .handler(async ({ data }) => {
+    try {
+      const { getSql } = await import("./db");
+      const hits = await searchSnapshots(await getSql(), data.q, data.lawId);
+      return { ok: true as const, error: "", hits };
+    } catch {
+      return { ok: false as const, error: "Snapshot search unavailable right now.", hits: [] };
+    }
+  });
+
+export const diffStatuteSnapshots = createServerFn({ method: "POST" })
+  .validator((input: { olderId: string; newerId: string }) => input)
+  .handler(async ({ data }) => {
+    try {
+      const { getSql } = await import("./db");
+      const result = await diffSnapshots(await getSql(), data.olderId, data.newerId);
+      return result
+        ? { ok: true as const, error: "", ...result }
+        : { ok: false as const, error: "One of those snapshots was not found.", older: null, newer: null, diff: null };
+    } catch (err) {
+      return {
+        ok: false as const,
+        error: err instanceof Error ? err.message : "Diff unavailable right now.",
+        older: null, newer: null, diff: null,
+      };
     }
   });
