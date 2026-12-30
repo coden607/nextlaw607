@@ -16,6 +16,7 @@ import { Route as DraftRouteImport } from './routes/draft'
 import { Route as DraftsRouteImport } from './routes/drafts'
 import { Route as IntakeRouteImport } from './routes/intake'
 import { Route as MattersRouteImport } from './routes/matters'
+import { Route as NyCriminalToolsRouteImport } from './routes/ny-criminal-tools'
 import { Route as PlaybookRouteImport } from './routes/playbook'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as StackRouteImport } from './routes/stack'
@@ -56,6 +57,11 @@ const MattersRoute = MattersRouteImport.update({
   path: '/matters',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NyCriminalToolsRoute = NyCriminalToolsRouteImport.update({
+  id: '/ny-criminal-tools',
+  path: '/ny-criminal-tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlaybookRoute = PlaybookRouteImport.update({
   id: '/playbook',
   path: '/playbook',
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/drafts': typeof DraftsRoute
   '/intake': typeof IntakeRoute
   '/matters': typeof MattersRoute
+  '/ny-criminal-tools': typeof NyCriminalToolsRoute
   '/playbook': typeof PlaybookRoute
   '/research': typeof ResearchRoute
   '/stack': typeof StackRoute
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/drafts': typeof DraftsRoute
   '/intake': typeof IntakeRoute
   '/matters': typeof MattersRoute
+  '/ny-criminal-tools': typeof NyCriminalToolsRoute
   '/playbook': typeof PlaybookRoute
   '/research': typeof ResearchRoute
   '/stack': typeof StackRoute
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/drafts': typeof DraftsRoute
   '/intake': typeof IntakeRoute
   '/matters': typeof MattersRoute
+  '/ny-criminal-tools': typeof NyCriminalToolsRoute
   '/playbook': typeof PlaybookRoute
   '/research': typeof ResearchRoute
   '/stack': typeof StackRoute
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/drafts'
     | '/intake'
     | '/matters'
+    | '/ny-criminal-tools'
     | '/playbook'
     | '/research'
     | '/stack'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/drafts'
     | '/intake'
     | '/matters'
+    | '/ny-criminal-tools'
     | '/playbook'
     | '/research'
     | '/stack'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/drafts'
     | '/intake'
     | '/matters'
+    | '/ny-criminal-tools'
     | '/playbook'
     | '/research'
     | '/stack'
@@ -167,6 +179,7 @@ export interface RootRouteChildren {
   DraftsRoute: typeof DraftsRoute
   IntakeRoute: typeof IntakeRoute
   MattersRoute: typeof MattersRoute
+  NyCriminalToolsRoute: typeof NyCriminalToolsRoute
   PlaybookRoute: typeof PlaybookRoute
   ResearchRoute: typeof ResearchRoute
   StackRoute: typeof StackRoute
@@ -224,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MattersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ny-criminal-tools': {
+      id: '/ny-criminal-tools'
+      path: '/ny-criminal-tools'
+      fullPath: '/ny-criminal-tools'
+      preLoaderRoute: typeof NyCriminalToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/playbook': {
       id: '/playbook'
       path: '/playbook'
@@ -263,6 +283,7 @@ const rootRouteChildren: RootRouteChildren = {
   DraftsRoute: DraftsRoute,
   IntakeRoute: IntakeRoute,
   MattersRoute: MattersRoute,
+  NyCriminalToolsRoute: NyCriminalToolsRoute,
   PlaybookRoute: PlaybookRoute,
   ResearchRoute: ResearchRoute,
   StackRoute: StackRoute,

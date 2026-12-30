@@ -86,7 +86,7 @@ function BriefCheckPage() {
       <p className="font-mono text-xs text-subtle">
         {result.summary.total} unique citations · {result.summary.inBank} in verified bank ·{" "}
         {result.summary.notInBank} verify live · {result.unfinishedCount} unfinished ·{" "}
-        {result.summary.adverseSignals} adverse-context signals
+        {result.summary.adverseSignals} adverse-context signals · {result.summary.withPin} with pin cite · {result.summary.shortForm} short-form
       </p>
       {text.trim() ? <p className="text-xs text-muted">Sections: {result.sections.map((sec) => `${sec.present ? "✓" : "✗"} ${sec.name}`).join(" · ")}</p> : null}
       {result.warnings.map((w) => (
@@ -109,6 +109,8 @@ function BriefCheckPage() {
                   Treatment in brief: {c.treatmentInBrief} ({c.treatmentConfidence})
                 </Badge>
                 {c.occurrences > 1 ? <Badge>×{c.occurrences}</Badge> : null}
+                  {c.pin ? <Badge>pin {c.pin}</Badge> : null}
+                  {c.form !== "full" ? <Badge>{c.form}-form</Badge> : null}
               </div>
               {c.bankTitle ? <p className="mt-1 text-sm text-muted">{c.bankTitle}</p> : null}
               <p className="mt-2 text-xs leading-normal text-subtle">…{c.context}…</p>
