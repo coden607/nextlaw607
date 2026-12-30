@@ -42,6 +42,7 @@ import {
   presetById,
   validateDateRange,
 } from "./opinion-search.ts";
+import { discrepancies, extractDates, extractTimes } from "../discovery/analyze.ts";
 import {
   cannotVerifyQuote,
   scanAdverseSignals,
@@ -54,7 +55,8 @@ export type GoldCategory =
   | "brief-check"
   | "cpl-tools"
   | "ranking-department"
-  | "retrieval-queries";
+  | "retrieval-queries"
+  | "discovery-discrepancies";
 
 export type GoldCase = {
   id: string;
@@ -207,7 +209,20 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-stat-habeas", category: "retrieval-queries", detail: "habeas corpus -> section 70 first", run: () => searchStatuteIndex("habeas corpus")[0]?.section === "70" },
   { id: "retr-case-certificate", category: "retrieval-queries", detail: "certificate of compliance -> People v. Bay first", run: () => searchCaseIndex("certificate of compliance")[0]?.name === "People v. Bay" },
   { id: "retr-empty-query", category: "retrieval-queries", detail: "empty query returns bank head, not crash", run: () => searchStatuteIndex("").length > 0 && searchCaseIndex("").length > 0 },
+  // Discovery discrepancy fixtures (Dec 30): formats as written in police
+  // paperwork; false-conflict guards are as important as detection.
+  { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
+  { id: "disc-day-month", category: "discovery-discrepancies", detail: "5 December 2026 parsed", run: () => extractDates("on 5 December 2026")[0] === "2026-12-05" },
+  { id: "disc-two-digit-year", category: "discovery-discrepancies", detail: "12/05/26 parsed as 2026", run: () => extractDates("on 12/05/26")[0] === "2026-12-05" },
+  { id: "disc-impossible-date", category: "discovery-discrepancies", detail: "Feb 30 rejected, not normalized", run: () => extractDates("on February 30, 2026").length === 0 },
+  { id: "disc-military-time", category: "discovery-discrepancies", detail: "2130 hours = 21:30", run: () => extractTimes("at 2130 hours")[0] === "21:30" },
+  { id: "disc-pm-periods", category: "discovery-discrepancies", detail: "9:30 p.m. parsed", run: () => extractTimes("at 9:30 p.m.,")[0] === "21:30" },
+  { id: "disc-shared-date", category: "discovery-discrepancies", detail: "shared arrest date + extra filing date = no conflict", run: () => !discrepancies([{ id: "a", name: "a.txt", docClass: "discovery", content: "Officer Reed arrested the defendant outside the store on December 5, 2026 and filed the report December 6, 2026.", segments: [] }, { id: "b", name: "b.txt", docClass: "discovery", content: "Officer Reed arrested the defendant outside the store on December 5, 2026 during the evening shift.", segments: [] }], "NY").some((f) => /Conflicting dates/.test(f.title)) },
+  { id: "disc-spelled-bags", category: "discovery-discrepancies", detail: "five bags vs seven bags conflict", run: () => discrepancies([{ id: "a", name: "a.txt", docClass: "discovery", content: "The officer recovered five bags of powder from the center console of the vehicle that night.", segments: [] }, { id: "b", name: "b.txt", docClass: "discovery", content: "The officer recovered seven bags of powder from the center console of the vehicle that night.", segments: [] }], "NY").some((f) => /Conflicting quantities/.test(f.title)) },
+  { id: "disc-grams-ounce-equiv", category: "discovery-discrepancies", detail: "28 grams ~= 1 ounce, no false conflict", run: () => !discrepancies([{ id: "a", name: "a.txt", docClass: "discovery", content: "The lab weighed the seized powder at 28 grams after drying the sample in the laboratory.", segments: [] }, { id: "b", name: "b.txt", docClass: "discovery", content: "The lab weighed the seized powder at 1 ounces after drying the sample in the laboratory.", segments: [] }], "NY").some((f) => /Conflicting quantities/.test(f.title)) },
+  { id: "disc-money", category: "discovery-discrepancies", detail: "$500 vs 600 dollars conflict", run: () => discrepancies([{ id: "a", name: "a.txt", docClass: "discovery", content: "The informant handed the defendant $500 in marked bills inside the parking lot that evening.", segments: [] }, { id: "b", name: "b.txt", docClass: "discovery", content: "The informant handed the defendant 600 dollars in marked bills inside the parking lot that evening.", segments: [] }], "NY").some((f) => /Conflicting quantities/.test(f.title)) },
 ];
+
 
 export function runEvalGold() {
   const results = GOLD_CASES.map((c) => {

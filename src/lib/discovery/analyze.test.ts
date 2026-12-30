@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { deterministicAnalysis, quoteInCorpus, reportMarkdown, type AnalyzedFile } from "./analyze.ts";
+import { deterministicAnalysis, discrepancies, extractDates, extractTimes, quoteInCorpus, reportMarkdown, type AnalyzedFile } from "./analyze.ts";
 
 const seg = (text: string, page = 1) => [{ start: null, end: null, page, text }];
 
@@ -89,4 +89,69 @@ test("report includes authorities table + timeline", () => {
   assert.match(md, /## Authorities table/);
   assert.match(md, /## Timeline/);
   assert.match(md, /2026-03-0[34]/);
+});
+
+
+const pair = (a: string, b: string) =>
+  discrepancies(
+    [
+      { id: "a", name: "a.txt", docClass: "discovery", content: a, segments: [] },
+      { id: "b", name: "b.txt", docClass: "discovery", content: b, segments: [] },
+    ],
+    "NY",
+  ).map((f) => f.title);
+
+test("date formats in police paperwork: abbreviated month, day-month, 2-digit year", () => {
+  assert.deepEqual(extractDates("on Dec 5, 2026"), ["2026-12-05"]);
+  assert.deepEqual(extractDates("on 5 December 2026"), ["2026-12-05"]);
+  assert.deepEqual(extractDates("on 12/05/26"), ["2026-12-05"]);
+  assert.deepEqual(extractDates("on February 30, 2026"), [], "impossible date rejected");
+  assert.ok(pair(
+    "Officer Reed arrested the defendant outside the store on Dec 5, 2026 during the evening shift.",
+    "Officer Reed arrested the defendant outside the store on Dec 6, 2026 during the evening shift.",
+  ).some((t) => /Conflicting dates/.test(t)));
+});
+
+test("shared date is not a conflict (arrest date + filing date vs arrest date)", () => {
+  assert.ok(!pair(
+    "Officer Reed arrested the defendant outside the store on December 5, 2026 and filed the report December 6, 2026.",
+    "Officer Reed arrested the defendant outside the store on December 5, 2026 during the evening shift.",
+  ).some((t) => /Conflicting dates/.test(t)));
+});
+
+test("times: p.m. with periods and military hours", () => {
+  assert.deepEqual(extractTimes("at 9:30 p.m.,"), ["21:30"]);
+  assert.deepEqual(extractTimes("at 2130 hours"), ["21:30"]);
+  assert.deepEqual(extractTimes("at 25:99"), [], "impossible time rejected");
+  assert.ok(pair(
+    "Officer Reed stopped the vehicle on Main Street at 2130 hours and detained the driver there.",
+    "Officer Reed stopped the vehicle on Main Street at 10:30 PM and detained the driver there.",
+  ).some((t) => /Conflicting times/.test(t)));
+  assert.ok(!pair(
+    "Officer Reed stopped the vehicle on Main Street at 2130 hours and detained the driver there.",
+    "Officer Reed stopped the vehicle on Main Street at 9:30 p.m. and detained the driver there.",
+  ).some((t) => /Conflicting times/.test(t)), "2130 hours == 9:30 p.m., no false conflict");
+});
+
+test("quantities: spelled counts, unit aliases, money, cross-unit equivalence", () => {
+  assert.ok(pair(
+    "The officer recovered five bags of powder from the center console of the vehicle that night.",
+    "The officer recovered seven bags of powder from the center console of the vehicle that night.",
+  ).some((t) => /Conflicting quantities \(5 bags vs 7 bags\)/.test(t)));
+  assert.ok(pair(
+    "The officer seized the package weighing 2 lbs from the trunk of the vehicle during the search.",
+    "The officer seized the package weighing 3 pounds from the trunk of the vehicle during the search.",
+  ).some((t) => /Conflicting quantities/.test(t)));
+  assert.ok(pair(
+    "The informant handed the defendant $500 in marked bills inside the parking lot that evening.",
+    "The informant handed the defendant 600 dollars in marked bills inside the parking lot that evening.",
+  ).some((t) => /Conflicting quantities \(500 dollars vs 600 dollars\)/.test(t)));
+  assert.ok(!pair(
+    "The lab weighed the seized powder at 28 grams after drying the sample in the laboratory.",
+    "The lab weighed the seized powder at 1 ounces after drying the sample in the laboratory.",
+  ).some((t) => /Conflicting quantities/.test(t)), "28g ~= 1oz, no false conflict");
+  assert.ok(pair(
+    "The lab weighed the seized powder at 28 grams after drying the sample in the laboratory.",
+    "The lab weighed the seized powder at 2 ounces after drying the sample in the laboratory.",
+  ).some((t) => /Conflicting quantities/.test(t)), "28g vs 2oz is a real conflict");
 });
