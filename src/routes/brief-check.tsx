@@ -12,6 +12,7 @@ import {
 } from "@/lib/parity/brief-check";
 import { extractBriefFile, verifyBriefQuotes } from "@/lib/parity/brief-check-rpc";
 import { reviewDocument } from "@/lib/parity/doc-review";
+import { buildDocxFromReport, DOCX_MIME } from "@/lib/parity/docx-export";
 import type { QuoteVerification } from "@/lib/parity/quote-verify";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
@@ -26,8 +27,8 @@ import {
 } from "@/lib/parity/research-trail";
 
 const TRAIL_KEY = "nextlaw607.brief-check-trails.v1";
-function download(name: string, body: string, type = "text/plain") {
-  const blob = new Blob([body], { type });
+function download(name: string, body: string | Uint8Array, type = "text/plain") {
+  const blob = new Blob([body as BlobPart], { type });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = name;
@@ -207,6 +208,9 @@ function BriefCheckPage() {
           </Button>
           <Button className="min-h-11" onClick={() => download("brief-check-report.md", buildBriefCheckReport(result, fileName ?? "Pasted motion", quoteResults), "text/markdown")}>
             Download check report
+          </Button>
+          <Button className="min-h-11" onClick={() => download("brief-check-report.docx", buildDocxFromReport(buildBriefCheckReport(result, fileName ?? "Pasted motion", quoteResults)), DOCX_MIME)}>
+            Download report (.docx)
           </Button>
           <Button className="min-h-11" disabled={quoteBusy || !result.summary.quoteClaims} onClick={() => void onVerifyQuotes()}>
             {quoteBusy ? "Verifying quotes…" : `Verify quotes & adverse signals (${result.summary.quoteClaims})`}

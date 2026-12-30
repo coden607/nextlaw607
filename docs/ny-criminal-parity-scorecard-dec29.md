@@ -49,7 +49,7 @@ public sources only; no Lexis/Westlaw content.
 | Provenance/pin cites | 35% | 48% | Source URLs + pin extraction; pin page-marker/subdivision checks and honest pin-unverifiable (#82, live-verified Dec 29); statute snapshots now store hash + active-date metadata, but corpus is empty until post-deploy fetches, so no score move yet |
 | Saved matters/trails | 25% | 40% | Local matters, server discovery sets on durable Neon Postgres, device-local research trails (#79); public email/password accounts (#84-#86); server matters/research trails/saved authorities implemented (user-scoped tables, ownership isolation, explicit local-to-account move, metadata-only trails, JSON export, account-deletion cascade, PGLite integration tests); score held at 40% until signed-in live create/reload/second-account check passes after deploy |
 | Alerts/dockets | 5% | 12% | Saved searches with in-app new-opinion alerts shipped in code (per-account, baseline first check, cluster-id diff, check-on-tap against CourtListener newest-first, failed fetch records nothing, PGLite ownership/cap tests); no background job/email/push, no slip-opinion feed, dockets still blocked (no lawful feed); score pending deploy + signed-in live check |
-| Export | 20% | 28% | Markdown/JSON + text table of authorities/report (#79); no DOCX/PDF yet |
+| Export | 20% | 34% | Markdown/JSON + text table of authorities/report (#79); DOCX report export with table of authorities (dependency-free stored-ZIP writer, XML-escaped, CRC-tested); no PDF yet, DOCX pending live click-through |
 | Evals/tests | 25% | 38% | Unit tests + deterministic offline NY criminal eval gold sets 37/37 (citation 9/9, statute 9/9, Brief Check 8/8, CPL tools 5/5, ranking/department 6/6); still no 100-query/200-citation retrieval gold set |
 
 ## Next milestones (in order)
@@ -60,8 +60,8 @@ public sources only; no Lexis/Westlaw content.
 3. Expand Brief Check quote/pin gold fixtures and pagination coverage
    (#82 shipped exact/altered/near/not-found, fabricated-quote flagging,
    honest pin-unverifiable, treatment-unchecked adverse signals).
-4. Server matters/research trails/saved authorities; DOCX/PDF export with
-   table of authorities.
+4. Server matters/research trails/saved authorities; DOCX export shipped,
+   PDF export still to do.
 5. Expand eval gold sets from 37 seed cases to 100 research queries, 200
    labeled citations, discrepancy fixtures; publish recall/precision
    before claiming gains.
