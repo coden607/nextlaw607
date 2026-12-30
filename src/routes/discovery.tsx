@@ -11,6 +11,7 @@ import {
   deleteDiscoverySet,
   finalizeDiscoveryFile,
   getDiscoverySet,
+  getDiscoveryStorageStatus,
   listDiscoverySets,
   uploadDiscoveryChunk,
 } from "@/lib/discovery/server";
@@ -56,6 +57,7 @@ import {
 } from "@/lib/discovery/cloud-rpc";
 import type { AnalysisResult, DocClass } from "@/lib/discovery/analysis-types";
 import { useCounsel } from "@/lib/store";
+import { checkBrief } from "@/lib/parity/brief-check";
 import { cn } from "@/lib/cn";
 
 export const Route = createFileRoute("/discovery")({ component: Discovery });
@@ -191,6 +193,7 @@ function Discovery() {
   const [treatment, setTreatment] = useState<CheckTreatmentResult | null>(null);
   const [caselawBusy, setCaselawBusy] = useState(false);
   const [sourceStatus, setSourceStatus] = useState<Awaited<ReturnType<typeof getCaselawSourceStatus>> | null>(null);
+  const [storageStatus, setStorageStatus] = useState<Awaited<ReturnType<typeof getDiscoveryStorageStatus>> | null>(null);
 
   async function refreshSets(selectId?: string) {
     const list = await listDiscoverySets();
@@ -209,6 +212,7 @@ function Discovery() {
     );
     getCloudImportStatus().then(setCloudStatus).catch(() => setCloudStatus(null));
     getCaselawSourceStatus().then(setSourceStatus).catch(() => setSourceStatus(null));
+    getDiscoveryStorageStatus().then(setStorageStatus).catch(() => setStorageStatus(null));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -621,8 +625,12 @@ function Discovery() {
           </li>
           <li>
             <strong className="text-fg">What stays:</strong> the extracted text or transcript, plus
-            file names and sizes — in this app&apos;s own database, under your signed-in account
-            only. Nothing is shared with another user, and nothing is used for training.
+            file names and sizes — in this app&apos;s own database
+            {storageStatus?.authEnabled
+              ? ", scoped to your signed-in account."
+              : ". Sign-in is currently disabled on this deployment, so do not treat this as a private account vault."}{" "}
+            Nothing is used for training.
+            {storageStatus ? <> Storage: <strong className="text-fg">{storageStatus.label}</strong></> : null}
           </li>
           <li>
             <strong className="text-fg">Transcription and analysis</strong> send text to the xAI
@@ -670,7 +678,7 @@ function Discovery() {
                   id="dsc-title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. People v. Rivera — discovery"
+                  placeholder="e.g. People v. Smith — discovery / motion"
                   className="mt-1"
                 />
               </div>
@@ -824,6 +832,7 @@ function Discovery() {
                           it.id === item.id ? { ...it, docClass: e.target.value as DocClass } : it))}
                         className="h-11 rounded-md border border-border bg-surface px-2 text-xs text-fg">
                         <option value="discovery">Discovery</option>
+                        <option value="motion">Motion / brief</option>
                         <option value="minutes">Court minutes</option>
                         <option value="grand_jury_minutes">Grand jury minutes</option>
                       </select>
@@ -972,6 +981,7 @@ function Discovery() {
             <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Document type">
               {([
                 ["discovery", "Discovery"],
+                ["motion", "Motion / brief"],
                 ["minutes", "Court minutes / transcript"],
                 ["grand_jury_minutes", "Grand jury minutes"],
               ] as [DocClass, string][]).map(([value, label]) => (
@@ -983,6 +993,7 @@ function Discovery() {
               ))}
             </div>
             <p className="mt-2 text-xs leading-normal text-subtle">
+              Motions/briefs get a motion scan below (citations, unfinished markers, sections).
               Minutes are cross-checked against the paperwork — testimony vs reports, objections
               preserved or not, rulings — with page/line cites. Only upload grand jury minutes you
               lawfully possess.
@@ -1105,6 +1116,35 @@ function Discovery() {
               </div>
             )}
           </article>
+
+          {detail && detail.files.some((f) => f.docClass === "motion" && detail.texts[f.id]) && (
+            <article className="rounded-xl border border-border bg-surface p-5">
+              <h2 className="font-display text-lg">Motion scan</h2>
+              <p className="mt-1 text-sm leading-normal text-muted">
+                Citation extraction, verified-bank matching, unfinished markers, and section
+                checks for each motion/brief. Not Shepard&apos;s/KeyCite; verify every authority.
+              </p>
+              <ul className="mt-3 flex flex-col gap-3">
+                {detail.files.filter((f) => f.docClass === "motion" && detail.texts[f.id]).map((f) => {
+                  const scan = checkBrief(detail.texts[f.id].content);
+                  return (
+                    <li key={f.id} className="rounded-lg border border-border bg-elevated p-3">
+                      <p className="text-sm text-fg">{f.name}</p>
+                      <p className="mt-1 font-mono text-xs text-subtle">
+                        {scan.summary.total} unique citations · {scan.summary.inBank} in verified bank ·{" "}
+                        {scan.summary.notInBank} verify live · {scan.unfinishedCount} unfinished ·{" "}
+                        {scan.summary.adverseSignals} adverse-context signals
+                      </p>
+                      <p className="mt-2 text-xs text-muted">
+                        Sections: {scan.sections.map((sec) => `${sec.present ? "✓" : "✗"} ${sec.name}`).join(" · ")}
+                      </p>
+                      {scan.warnings.map((w) => <p key={w} className="mt-1 text-xs text-warn">{w}</p>)}
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
+          )}
 
           {detail && (
             <article className="rounded-xl border border-border bg-surface p-5">

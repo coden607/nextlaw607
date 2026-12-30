@@ -16,7 +16,7 @@
  */
 import { createServerFn } from "@tanstack/react-start";
 import { randomUUID } from "node:crypto";
-import { getSql } from "@/lib/db";
+import { dbSource, getSql } from "@/lib/db";
 import { authMiddleware } from "@/lib/auth/middleware";
 import {
   base64ByteLength,
@@ -81,6 +81,19 @@ async function requireOwnedSet(userId: string, setId: string): Promise<SetRow> {
   }
   return rows[0];
 }
+
+/** Honest storage/auth status for the upload page (no secrets, no user data). */
+export const getDiscoveryStorageStatus = createServerFn({ method: "GET" })
+  .middleware([authMiddleware])
+  .handler(async () => ({
+    backend: dbSource,
+    durable: dbSource === "neon",
+    authEnabled: process.env.VITE_AUTH_ENABLED !== "false",
+    label:
+      dbSource === "neon"
+        ? "Durable Postgres (DATABASE_URL configured)"
+        : "Embedded PGLite on this server instance — ephemeral: data can reset when the instance restarts. Set DATABASE_URL for durable storage.",
+  }));
 
 export const createDiscoverySet = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
@@ -257,7 +270,7 @@ export const uploadDiscoveryChunk = createServerFn({ method: "POST" })
       if (data.index !== 0) {
         throw new Error("Upload must start with chunk 0.");
       }
-      const docClass = ["discovery", "minutes", "grand_jury_minutes"].includes(data.docClass ?? "")
+      const docClass = ["discovery", "minutes", "grand_jury_minutes", "motion"].includes(data.docClass ?? "")
         ? (data.docClass as string)
         : "discovery";
       await sql`insert into discovery_files

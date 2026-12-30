@@ -1,7 +1,7 @@
 /** Shared types for discovery/minutes analysis (PR2, stacked on PR #68). Pure module. */
 import type { FindingSeverity, FindingSource } from "./types";
 
-export type DocClass = "discovery" | "minutes" | "grand_jury_minutes";
+export type DocClass = "discovery" | "minutes" | "grand_jury_minutes" | "motion";
 
 export type DefenseCategory =
   | "missing_elements"
