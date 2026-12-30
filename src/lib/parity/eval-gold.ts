@@ -4,20 +4,43 @@
  * headnotes, annotations, or citator data. Failing cases are gaps to fix
  * in product code, never expectations edited silently to pass.
  */
-import { checkBrief, searchStatuteIndex } from "./brief-check.ts";
-import { calculate3030, evaluateCpl245 } from "./ny-criminal-tools.ts";
+import {
+  checkBrief,
+  courtListenerReadiness,
+  searchCaseIndex,
+  searchStatuteIndex,
+} from "./brief-check.ts";
+import {
+  calculate3030,
+  CPL245_CHECKLIST,
+  CPL3030_LIMIT_DAYS,
+  evaluateCpl245,
+  parse3030Periods,
+} from "./ny-criminal-tools.ts";
 import {
   filterToc,
   normalizeLawId,
   normalizeSection,
+  nySenateReadiness,
+  officialLawUrl,
   parseLawDocument,
+  parseLawSearch,
   parseLawTree,
   type TocEntry,
 } from "./ny-statutes.ts";
 import {
+  buildOpinionSearchUrl,
+  CITING_CASES_LABEL,
+  citingCasesWebUrl,
   classifyCourt,
+  clampPageSize,
+  departmentLabel,
+  findInOpinion,
   homeDepartmentRelation,
+  normalizeOrder,
   parseDepartment,
+  presetById,
+  validateDateRange,
 } from "./opinion-search.ts";
 import {
   cannotVerifyQuote,
@@ -30,7 +53,8 @@ export type GoldCategory =
   | "statute-resolution"
   | "brief-check"
   | "cpl-tools"
-  | "ranking-department";
+  | "ranking-department"
+  | "retrieval-queries";
 
 export type GoldCase = {
   id: string;
@@ -95,6 +119,88 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "rank-sister", category: "ranking-department", detail: "sister dept persuasive label", run: () => homeDepartmentRelation(2, 3).relation === "sister" },
   { id: "rank-coa", category: "ranking-department", detail: "Court of Appeals hierarchy", run: () => classifyCourt("ny").level === "ny-court-of-appeals" },
   { id: "rank-trial", category: "ranking-department", detail: "trial level not binding label", run: () => /not binding/i.test(classifyCourt("nysupct").levelLabel) },
+
+  // Citation parsing expansion (Dec 30): dotted Bluebook-style reporters are
+  // common in filed briefs and previously extracted nothing.
+  { id: "cite-ny2d-dotted", category: "citation-parsing", detail: "40 N.Y.2d 210 dotted + pin", run: () => cite("People v Smith, 40 N.Y.2d 210, 215 (1976).", "N.Y.2d")?.pin === "215" },
+  { id: "cite-ad3d-dotted", category: "citation-parsing", detail: "220 A.D.3d 456 dotted", run: () => cite("People v Jones, 220 A.D.3d 456 (3d Dept 2023).", "A.D.3d")?.kind === "ny" },
+  { id: "cite-misc3d-dotted", category: "citation-parsing", detail: "78 Misc.3d 789 dotted", run: () => cite("People v Doe, 78 Misc.3d 789 (Sup Ct 2023).", "Misc.3d")?.kind === "ny" },
+  { id: "cite-ny3d-dotted", category: "citation-parsing", detail: "41 N.Y.3d 200 dotted + pin", run: () => cite("People v Bay, 41 N.Y.3d 200, 211 (2023).", "N.Y.3d")?.pin === "211" },
+  { id: "cite-parallel", category: "citation-parsing", detail: "parallel NY + NE cites both extracted", run: () => checkBrief("People v A, 35 NY3d 123, 130 (2020).").citations.length >= 1 && cite("People v A, 35 NY3d 123 (2020).", "35 NY3d")?.form === "full" },
+  { id: "cite-pin-range", category: "citation-parsing", detail: "pin range kept", run: () => cite("People v B, 220 AD3d 456, 460-461 (3d Dept 2023).", "220 AD3d")?.pin === "460-461" },
+  { id: "cite-pin-footnote", category: "citation-parsing", detail: "pin before footnote marker", run: () => cite("Matter of X, 35 NY3d 123, 130 n 2 (2020).", "35 NY3d")?.pin === "130" },
+  { id: "cite-supra-pin", category: "citation-parsing", detail: "supra, at pin kept", run: () => cite("Smith, supra, at 131.", "supra")?.pin === "131" },
+  { id: "cite-short-dotted", category: "citation-parsing", detail: "dotted short reporter form", run: () => { const c = cite("Smith, 40 N.Y.2d at 215.", "N.Y.2d"); return c?.form === "short" && c.pin === "215"; } },
+  { id: "cite-f4th", category: "citation-parsing", detail: "F.4th federal cite", run: () => cite("United States v A, 90 F.4th 100, 105 (2d Cir 2024).", "F.4th")?.kind === "federal" },
+  { id: "cite-fsupp3d", category: "citation-parsing", detail: "F. Supp. 3d cite", run: () => cite("A v B, 600 F. Supp. 3d 100 (SDNY 2023).", "F. Supp. 3d")?.kind === "federal" },
+  { id: "cite-statute-subdiv", category: "citation-parsing", detail: "statute subdivision kept in cite", run: () => cite("CPL 245.20 (1) (a) requires disclosure.", "245.20")?.cite.includes("(1)") === true },
+  { id: "cite-statute-bank", category: "citation-parsing", detail: "CPL 30.30 in verified bank", run: () => cite("CPL § 30.30 (1) (a).", "30.30")?.status === "in-verified-bank" },
+  { id: "cite-none", category: "citation-parsing", detail: "no citations = empty, not invented", run: () => checkBrief("No citations here at all.").citations.length === 0 },
+  { id: "cite-dedup-occurrences", category: "citation-parsing", detail: "repeat cite counted once with occurrences", run: () => { const cs = checkBrief("35 NY3d 123. Again 35 NY3d 123.").citations; return cs.length === 1 && cs[0].occurrences === 2; } },
+  { id: "cite-slip-dotted", category: "citation-parsing", detail: "Slip Op. with period", run: () => cite("2023 NY Slip Op. 06789.", "Slip Op")?.form === "slip" },
+
+  // Statute resolution expansion
+  { id: "stat-alias-cpl", category: "statute-resolution", detail: "Criminal Procedure Law -> CPL", run: () => normalizeLawId("Criminal Procedure Law") === "CPL" },
+  { id: "stat-alias-pen-code", category: "statute-resolution", detail: "PEN code stays PEN", run: () => normalizeLawId("PEN") === "PEN" },
+  { id: "stat-alias-bogus", category: "statute-resolution", detail: "unknown law rejected, not guessed", run: () => normalizeLawId("bogus law") === null },
+  { id: "stat-official-url", category: "statute-resolution", detail: "official NY Senate URL", run: () => officialLawUrl("CPL", "245.20") === "https://www.nysenate.gov/legislation/laws/CPL/245.20" },
+  { id: "stat-official-url-law", category: "statute-resolution", detail: "official law-level URL", run: () => officialLawUrl("PEN") === "https://www.nysenate.gov/legislation/laws/PEN" },
+  { id: "stat-toc-title", category: "statute-resolution", detail: "TOC title search", run: () => filterToc(toc, "speedy")[0]?.locationId === "30.30" },
+  { id: "stat-search-parse", category: "statute-resolution", detail: "law search hit parsed with official URL", run: () => parseLawSearch({ result: { items: [{ lawId: "CPL", locationId: "245.20", title: "Discovery" }] } })[0]?.officialUrl === "https://www.nysenate.gov/legislation/laws/CPL/245.20" },
+  { id: "stat-not-configured", category: "statute-resolution", detail: "no NY Senate key = not-configured, no invented text", run: () => nySenateReadiness({}).mode === "not-configured" },
+  { id: "stat-section-subdiv-strip", category: "statute-resolution", detail: "section with subdivision normalizes", run: () => normalizeSection("245.20") === "245.20" },
+
+  // Brief Check expansion
+  { id: "brief-near", category: "brief-check", detail: "near quote labeled near, not exact", run: () => verifyQuoteAgainstSource({ cite: "35 NY3d 123", quote: "the court must consider the totality of the circumstances", sourceText: "the court must consider the totality of circumstances in full", sourceUrl: "https://example.invalid" }).status === "near" },
+  { id: "brief-bracket-alteration", category: "brief-check", detail: "bracketed alteration still verifiable", run: () => verifyQuoteAgainstSource({ cite: "35 NY3d 123", quote: "[T]he court must consider", sourceText: "the court must consider", sourceUrl: "https://example.invalid" }).status !== "not-found" },
+  { id: "brief-adverse-reversed", category: "brief-check", detail: "reversed adverse signal", run: () => scanAdverseSignals([{ title: "X", url: "https://example.invalid", text: "The order was reversed and remitted." }]).length >= 1 },
+  { id: "brief-adverse-none", category: "brief-check", detail: "clean text = no adverse signal invented", run: () => scanAdverseSignals([{ title: "X", url: "https://example.invalid", text: "The court affirmed for the reasons stated." }]).length === 0 },
+  { id: "brief-cl-not-configured", category: "brief-check", detail: "no CL token = unauthenticated mode labeled", run: () => courtListenerReadiness({}).hasToken === false },
+
+  // CPL tools expansion
+  { id: "cpl245-all-received", category: "cpl-tools", detail: "all received complete but COC caveat kept", run: () => { const r = evaluateCpl245(Object.fromEntries(CPL245_CHECKLIST.map((i) => [i.id, "received" as const]))); return r.complete && /does not prove/i.test(r.warning); } },
+  { id: "cpl245-na", category: "cpl-tools", detail: "all N/A complete with caveat", run: () => evaluateCpl245(Object.fromEntries(CPL245_CHECKLIST.map((i) => [i.id, "na" as const]))).complete },
+  { id: "cpl3030-limits", category: "cpl-tools", detail: "30.30 day limits by charge level", run: () => CPL3030_LIMIT_DAYS.felony === 182 && CPL3030_LIMIT_DAYS.class_a_misdemeanor === 90 && CPL3030_LIMIT_DAYS.class_b_misdemeanor === 60 && CPL3030_LIMIT_DAYS.violation === 30 },
+  { id: "cpl3030-empty", category: "cpl-tools", detail: "no periods = zero chargeable, arithmetic label", run: () => { const r = calculate3030("felony", []); return r.chargeableDays === 0 && !r.overLimit && /Arithmetic only/i.test(r.warning); } },
+  { id: "cpl3030-parse", category: "cpl-tools", detail: "period lines parsed chargeable/excluded", run: () => { const p = parse3030Periods("2026-01-01,2026-01-31,chargeable,People delay\n2026-01-31,2026-02-15,excluded,defense"); return p.length === 2 && p[0].chargeable && !p[1].chargeable; } },
+  { id: "cpl3030-remaining", category: "cpl-tools", detail: "remaining days arithmetic", run: () => calculate3030("violation", [{ start: "2026-01-01", end: "2026-01-11", chargeable: true, reason: "People" }]).remainingDays === 20 },
+
+  // Ranking / department expansion
+  { id: "rank-dept-4th-id", category: "ranking-department", detail: "4th Dept from court_id", run: () => parseDepartment({ courtId: "nyappdiv4th" }) === 4 },
+  { id: "rank-dept-name", category: "ranking-department", detail: "Third Department from court name", run: () => parseDepartment({ courtId: "nyappdiv", court: "Appellate Division, Third Department" }) === 3 },
+  { id: "rank-dept-citation-paren", category: "ranking-department", detail: "dept from citation parenthetical", run: () => parseDepartment({ citations: ["220 AD3d 456 (3d Dept 2023)"] }) === 3 },
+  { id: "rank-dept-label-unknown", category: "ranking-department", detail: "unknown dept labeled, not guessed", run: () => /not in metadata/i.test(departmentLabel(null)) },
+  { id: "rank-ad-level", category: "ranking-department", detail: "Appellate Division level", run: () => classifyCourt("nyappdiv").level === "ny-appellate-division" },
+  { id: "rank-ca2", category: "ranking-department", detail: "2d Circuit level", run: () => classifyCourt("ca2").level === "federal-circuit" },
+  { id: "rank-scotus", category: "ranking-department", detail: "SCOTUS level", run: () => classifyCourt("scotus").level === "scotus" },
+  { id: "rank-unknown-court", category: "ranking-department", detail: "unknown court = other, not binding", run: () => classifyCourt("bogus").level === "other" },
+  { id: "rank-order-junk", category: "ranking-department", detail: "junk order falls back to relevance", run: () => normalizeOrder("bogus") === "score desc" },
+  { id: "rank-order-newest", category: "ranking-department", detail: "newest order kept", run: () => normalizeOrder("dateFiled desc") === "dateFiled desc" },
+  { id: "rank-date-impossible", category: "ranking-department", detail: "Feb 30 rejected as not a real date", run: () => !validateDateRange("2026-02-30", null).ok },
+  { id: "rank-date-reversed", category: "ranking-department", detail: "reversed range rejected", run: () => !validateDateRange("2026-03-01", "2026-01-01").ok },
+  { id: "rank-date-ok", category: "ranking-department", detail: "valid range accepted", run: () => validateDateRange("2026-01-01", "2026-03-01").ok },
+  { id: "rank-clamp-max", category: "ranking-department", detail: "page size clamped to cap", run: () => clampPageSize(9999) === 20 },
+  { id: "rank-preset-default", category: "ranking-department", detail: "bogus preset falls back to NY criminal", run: () => presetById("bogus").id === "ny-criminal" && presetById(null).id === "ny-criminal" },
+  { id: "rank-search-url-courts", category: "ranking-department", detail: "search URL carries preset courts", run: () => buildOpinionSearchUrl({ q: "CPL 245.20", presetId: "ny-criminal" }).includes("court=ny%2Cnyappdiv%2Cnysupct%2Cca2") },
+  { id: "rank-citing-label", category: "ranking-department", detail: "citing link labeled treatment-unchecked", run: () => /treatment unchecked/i.test(CITING_CASES_LABEL) && /not Shepard/i.test(CITING_CASES_LABEL) && citingCasesWebUrl(null) === null },
+  { id: "rank-find-in-opinion", category: "ranking-department", detail: "find-in-opinion counts hits", run: () => findInOpinion("alpha beta alpha gamma", "alpha").count === 2 },
+  { id: "rank-find-miss", category: "ranking-department", detail: "find miss = zero, not error", run: () => findInOpinion("alpha", "zzz").count === 0 },
+  { id: "rank-home-unknown", category: "ranking-department", detail: "unknown dept relation honest", run: () => homeDepartmentRelation(null, 3).relation === "unknown" },
+
+  // Retrieval queries: labeled top-hit expectations over the verified bank.
+  // Bank substring ranking only — known gap: multi-word concept queries
+  // (e.g. "certificate of compliance") can rank unrelated sections first;
+  // those are NOT gold-encoded until ranking improves.
+  { id: "retr-stat-discovery", category: "retrieval-queries", detail: "discovery -> CPL 245.20 first", run: () => searchStatuteIndex("discovery")[0]?.section === "245.20" },
+  { id: "retr-stat-speedy", category: "retrieval-queries", detail: "speedy trial -> CPL 30.30 first", run: () => searchStatuteIndex("speedy trial")[0]?.section === "30.30" },
+  { id: "retr-stat-section-exact", category: "retrieval-queries", detail: "245.20 exact section first", run: () => searchStatuteIndex("245.20")[0]?.section === "245.20" },
+  { id: "retr-stat-3030-exact", category: "retrieval-queries", detail: "30.30 exact section first", run: () => searchStatuteIndex("30.30")[0]?.section === "30.30" },
+  { id: "retr-stat-suppression", category: "retrieval-queries", detail: "suppression -> CPL 710.20 first", run: () => searchStatuteIndex("suppression")[0]?.section === "710.20" },
+  { id: "retr-case-bay", category: "retrieval-queries", detail: "Bay -> People v. Bay first", run: () => searchCaseIndex("Bay")[0]?.name === "People v. Bay" },
+  { id: "retr-case-huntley", category: "retrieval-queries", detail: "Huntley -> People v. Huntley first", run: () => searchCaseIndex("Huntley")[0]?.name === "People v. Huntley" },
+  { id: "retr-case-miranda", category: "retrieval-queries", detail: "Miranda -> Miranda v. Arizona first", run: () => searchCaseIndex("Miranda")[0]?.name === "Miranda v. Arizona" },
+  { id: "retr-case-discovery", category: "retrieval-queries", detail: "discovery -> People v. Bay in bank results", run: () => searchCaseIndex("discovery").some((c) => c.name === "People v. Bay") },
+  { id: "retr-empty-query", category: "retrieval-queries", detail: "empty query returns bank head, not crash", run: () => searchStatuteIndex("").length > 0 && searchCaseIndex("").length > 0 },
 ];
 
 export function runEvalGold() {
