@@ -52,7 +52,10 @@ function Login() {
         </h1>
         <p className="mt-3 text-sm leading-normal text-muted">
           Your discovery sets and motion scans are stored in NextLaw607&apos;s durable
-          database, scoped to your account only. Sign in to reach them.
+          database, scoped to your account only. Sign in to reach them. NextLaw607 is
+          a research and drafting aid, not a lawyer and not legal advice; verify every
+          citation before relying on it. Do not upload material you are not authorized
+          to share with this service.
         </p>
       </header>
 
