@@ -8,30 +8,46 @@ import {
   parseLawSearch,
   parseLawTree,
 } from "./parity/ny-statutes.ts";
+import { fetchOpinionText } from "./discovery/caselaw.server.ts";
+import {
+  buildOpinionSearchUrl,
+  enrichOpinionHit,
+  extractOpinionText,
+  parseClusterSubOpinions,
+  validateDateRange,
+  type RawOpinionHit,
+} from "./parity/opinion-search.ts";
 import type { ResearchHit } from "./types";
-
-const NY_COURTS = "ny,nyappdiv,nysupct,ca2";
 
 type CLSearch = {
   q: string;
   courts?: string;
   type?: "o" | "r" | "oa";
+  /** Court preset id from parity/opinion-search COURT_PRESETS. */
+  presetId?: string;
+  filedAfter?: string;
+  filedBefore?: string;
+  orderBy?: string;
+  pageSize?: number;
 };
 
 type CLRaw = {
   count?: number;
-  results?: Array<{
-    absolute_url?: string;
-    caseName?: string;
-    citation?: string[];
-    court?: string;
-    dateFiled?: string;
-    snippet?: string;
-    citeCount?: number;
-    cluster_id?: number;
-    docketNumber?: string;
-  }>;
+  results?: RawOpinionHit[];
 };
+
+const CL_NOT_CONFIGURED =
+  "CourtListener opinion search is not configured yet: the API requires a free token — set COURTLISTENER_API_TOKEN in Vercel env (free token from https://www.courtlistener.com, never paste it in chat) and redeploy. No hits are invented; the verified bank still works.";
+
+function courtListenerHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    "User-Agent": "NextLaw607/1.0 (NY criminal research; educational)",
+  };
+  const token = process.env.COURTLISTENER_API_TOKEN?.trim();
+  if (token) headers.Authorization = `Token ${token}`;
+  return headers;
+}
 
 export const searchOpinions = createServerFn({ method: "POST" })
   .validator((input: CLSearch) => input)
@@ -39,30 +55,30 @@ export const searchOpinions = createServerFn({ method: "POST" })
     const q = data.q.trim();
     if (!q) return { ok: false as const, error: "Enter a query.", hits: [] as ResearchHit[], count: 0 };
 
-    const url = new URL("https://www.courtlistener.com/api/rest/v4/search/");
-    url.searchParams.set("q", q);
-    url.searchParams.set("type", data.type ?? "o");
-    url.searchParams.set("court", data.courts ?? NY_COURTS);
-    url.searchParams.set("order_by", "score desc");
-    url.searchParams.set("page_size", "8");
+    const range = validateDateRange(data.filedAfter, data.filedBefore);
+    if (!range.ok) {
+      return { ok: false as const, error: range.error, hits: [] as ResearchHit[], count: 0 };
+    }
 
-    const headers: Record<string, string> = {
-      Accept: "application/json",
-      "User-Agent": "NextLaw607/1.0 (General Counsel terminal; educational research)",
-    };
-    const token = process.env.COURTLISTENER_API_TOKEN;
-    if (token) headers.Authorization = `Token ${token}`;
+    const url = buildOpinionSearchUrl({
+      q,
+      presetId: data.presetId,
+      courts: data.courts,
+      filedAfter: range.filedAfter,
+      filedBefore: range.filedBefore,
+      orderBy: data.orderBy,
+      pageSize: data.pageSize,
+    });
 
     try {
-      const res = await fetch(url.toString(), { headers });
+      const res = await fetch(url, { headers: courtListenerHeaders() });
       if (!res.ok) {
         return {
           ok: false as const,
-          error: `CourtListener ${res.status}. ${
+          error:
             res.status === 401 || res.status === 403
-              ? "A Free Law Project token raises the rate limit; unauthenticated search is throttled."
-              : "The research gateway is busy."
-          }`,
+              ? `CourtListener ${res.status}. ${CL_NOT_CONFIGURED}`
+              : `CourtListener ${res.status}. The research gateway is busy.`,
           hits: [] as ResearchHit[],
           count: 0,
         };
@@ -70,15 +86,18 @@ export const searchOpinions = createServerFn({ method: "POST" })
       const body = (await res.json()) as CLRaw;
       const hits: ResearchHit[] = (body.results ?? []).map((r, i) => ({
         id: String(r.cluster_id ?? i),
-        caseName: r.caseName ?? "Untitled",
-        citations: r.citation ?? [],
+        caseName: r.caseName ?? r.case_name ?? "Untitled",
+        citations: Array.isArray(r.citation) ? r.citation.map(String) : r.citation ? [String(r.citation)] : [],
         court: r.court ?? "",
-        dateFiled: r.dateFiled ?? "",
+        dateFiled: r.dateFiled ?? r.date_filed ?? "",
         snippet: (r.snippet ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
         url: r.absolute_url
-          ? `https://www.courtlistener.com${r.absolute_url}`
+          ? r.absolute_url.startsWith("http")
+            ? r.absolute_url
+            : `https://www.courtlistener.com${r.absolute_url}`
           : "https://www.courtlistener.com/",
-        citeCount: r.citeCount ?? 0,
+        citeCount: r.citeCount ?? r.cite_count ?? 0,
+        ...enrichOpinionHit(r),
       }));
       return { ok: true as const, hits, count: body.count ?? hits.length };
     } catch {
@@ -88,6 +107,92 @@ export const searchOpinions = createServerFn({ method: "POST" })
         hits: [] as ResearchHit[],
         count: 0,
       };
+    }
+  });
+
+/**
+ * Full opinion text for the reader. With a token: cluster -> sub_opinions
+ * (max 3) API plain_text. Without one (or if the API path yields too
+ * little): the public CourtListener page via the discovery allowlist
+ * fetcher. Under 500 chars is an honest error — text is never invented.
+ */
+export const fetchOpinionFullText = createServerFn({ method: "POST" })
+  .validator((input: { clusterId?: number | null; url: string }) => input)
+  .handler(async ({ data }) => {
+    const fail = (error: string) => ({
+      ok: false as const,
+      error,
+      text: "",
+      source: "",
+      url: data.url,
+      truncated: false,
+    });
+    let parsed: URL;
+    try {
+      parsed = new URL(data.url);
+    } catch {
+      return fail("That opinion link is not a valid URL.");
+    }
+    if (parsed.protocol !== "https:" || parsed.hostname !== "www.courtlistener.com") {
+      return fail("Full-text reader only opens https://www.courtlistener.com opinion pages.");
+    }
+    const LIMIT = 150_000;
+    const finish = (text: string, source: string) => ({
+      ok: true as const,
+      error: "",
+      text: text.slice(0, LIMIT),
+      source,
+      url: data.url,
+      truncated: text.length > LIMIT,
+    });
+
+    const token = process.env.COURTLISTENER_API_TOKEN?.trim();
+    const clusterId =
+      typeof data.clusterId === "number" && Number.isInteger(data.clusterId) && data.clusterId > 0
+        ? data.clusterId
+        : null;
+    if (token && clusterId) {
+      try {
+        const headers = courtListenerHeaders();
+        const clusterRes = await fetch(
+          `https://www.courtlistener.com/api/rest/v4/clusters/${clusterId}/`,
+          { headers },
+        );
+        if (clusterRes.ok) {
+          const subUrls = parseClusterSubOpinions(await clusterRes.json()).slice(0, 3);
+          const parts: string[] = [];
+          for (const subUrl of subUrls) {
+            const subRes = await fetch(subUrl, { headers });
+            if (!subRes.ok) continue;
+            const text = extractOpinionText(await subRes.json());
+            if (text) parts.push(text);
+          }
+          const joined = parts.join("\n\n---\n\n");
+          if (joined.length >= 500) {
+            return finish(joined, "CourtListener API plain text (Free Law Project)");
+          }
+        }
+      } catch {
+        // fall through to the public page
+      }
+    }
+
+    try {
+      const page = await fetchOpinionText(data.url);
+      if (page.linkOnly || page.text.trim().length < 500) {
+        return fail(
+          token
+            ? "Could not extract at least 500 characters of opinion text from CourtListener for this hit. Open the opinion on CourtListener and read it there — no text was invented."
+            : `Could not extract at least 500 characters of opinion text from the public page. ${CL_NOT_CONFIGURED} Open the opinion on CourtListener and read it there.`,
+        );
+      }
+      return finish(page.text.trim(), "Public CourtListener opinion page (Free Law Project)");
+    } catch {
+      return fail(
+        token
+          ? "Could not fetch the opinion text from CourtListener. Open the opinion on CourtListener and read it there — no text was invented."
+          : `Could not fetch the opinion text. ${CL_NOT_CONFIGURED} Open the opinion on CourtListener and read it there.`,
+      );
     }
   });
 

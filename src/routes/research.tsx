@@ -4,8 +4,18 @@ import { Disclaimer } from "@/components/disclaimer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/input";
-import { fetchNyLawTree, fetchNyStatute, nyStatuteReadiness, searchNyLaw, searchOpinions } from "@/lib/courtlistener";
+import { fetchNyLawTree, fetchNyStatute, fetchOpinionFullText, nyStatuteReadiness, searchNyLaw, searchOpinions } from "@/lib/courtlistener";
 import { filterToc, NY_CRIMINAL_LAWS, type LawSearchHit, type LawTree } from "@/lib/parity/ny-statutes";
+import {
+  CITING_CASES_LABEL,
+  COURT_PRESETS,
+  departmentLabel,
+  findInOpinion,
+  homeDepartmentRelation,
+  ORDER_OPTIONS,
+  presetById,
+  type Department,
+} from "@/lib/parity/opinion-search";
 import { searchCriminalCenteredCorpus } from "@/lib/corpus";
 import { PUBLIC_LEGAL_SOURCES, PUBLIC_SOURCE_KIND_LABEL } from "@/lib/public-sources";
 import type { ResearchHit } from "@/lib/types";
@@ -38,6 +48,22 @@ function Research() {
   const [lawTerm, setLawTerm] = useState("");
   const [lawHits, setLawHits] = useState<LawSearchHit[]>([]);
   const [statuteReady, setStatuteReady] = useState<string | null>(null);
+  const [presetId, setPresetId] = useState("ny-criminal");
+  const [orderBy, setOrderBy] = useState("score desc");
+  const [filedAfter, setFiledAfter] = useState("");
+  const [filedBefore, setFiledBefore] = useState("");
+  // Broome County is in the 3d Department; reader can change home dept.
+  const [homeDept, setHomeDept] = useState<Department>(3);
+  const [reader, setReader] = useState<{
+    title: string;
+    url: string;
+    text: string;
+    source: string;
+    truncated: boolean;
+  } | null>(null);
+  const [readerBusy, setReaderBusy] = useState<string | null>(null);
+  const [readerErr, setReaderErr] = useState<string | null>(null);
+  const [findTerm, setFindTerm] = useState("");
   useEffect(() => {
     nyStatuteReadiness().then((r) => setStatuteReady(r.hasKey ? null : r.nextStep)).catch(() => setStatuteReady(null));
   }, []);
@@ -51,7 +77,16 @@ function Research() {
     setBusy(true);
     setError(null);
     try {
-      const res = await searchOpinions({ data: { q } });
+      const res = await searchOpinions({
+        data: {
+          q,
+          presetId,
+          orderBy,
+          filedAfter: filedAfter || undefined,
+          filedBefore: filedBefore || undefined,
+          pageSize: 12,
+        },
+      });
       setHits(res.hits);
       setCount(res.count);
       if (!res.ok) setError(res.error);
@@ -59,6 +94,36 @@ function Research() {
       setBusy(false);
     }
   }
+
+  async function readOpinion(hit: ResearchHit) {
+    setReaderBusy(hit.id);
+    setReaderErr(null);
+    try {
+      const res = await fetchOpinionFullText({
+        data: { clusterId: hit.clusterId ?? null, url: hit.url },
+      });
+      if (!res.ok) {
+        setReader(null);
+        setReaderErr(`${hit.caseName}: ${res.error}`);
+        return;
+      }
+      setReader({
+        title: hit.caseName,
+        url: res.url,
+        text: res.text,
+        source: res.source,
+        truncated: res.truncated,
+      });
+      setFindTerm("");
+    } finally {
+      setReaderBusy(null);
+    }
+  }
+
+  const find = useMemo(
+    () => (reader && findTerm.trim() ? findInOpinion(reader.text, findTerm) : null),
+    [reader, findTerm],
+  );
 
   async function pullStatute(sectionOverride?: string) {
     setStatuteErr(null);
@@ -105,20 +170,77 @@ function Research() {
         </p>
       </header>
 
-      <form onSubmit={runSearch} className="flex flex-col gap-3 md:flex-row">
-        <Input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="CPL 30.30, Article 245, Huntley, Mapp, Dunaway, sentencing…"
-          aria-label="Research query"
-        />
-        <Button type="submit" disabled={busy} className="md:w-40">
-          {busy ? "Searching…" : "Search NY"}
-        </Button>
+      <form onSubmit={runSearch} className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 md:flex-row">
+          <Input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="CPL 30.30, Article 245, Huntley, Mapp, Dunaway, sentencing…"
+            aria-label="Research query"
+          />
+          <Button type="submit" disabled={busy} className="md:w-40">
+            {busy ? "Searching…" : "Search opinions"}
+          </Button>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div>
+            <Label htmlFor="court-preset">Courts</Label>
+            <select
+              id="court-preset"
+              value={presetId}
+              onChange={(e) => setPresetId(e.target.value)}
+              className="mt-1 h-11 w-full rounded-md border border-border bg-elevated px-3 text-sm text-fg"
+            >
+              {COURT_PRESETS.map((p) => (
+                <option key={p.id} value={p.id}>{p.label}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <Label htmlFor="order-by">Sort</Label>
+            <select
+              id="order-by"
+              value={orderBy}
+              onChange={(e) => setOrderBy(e.target.value)}
+              className="mt-1 h-11 w-full rounded-md border border-border bg-elevated px-3 text-sm text-fg"
+            >
+              {ORDER_OPTIONS.map((o) => (
+                <option key={o.id} value={o.id}>{o.label}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <Label htmlFor="filed-after">Filed after</Label>
+            <Input id="filed-after" type="date" className="mt-1" value={filedAfter}
+              onChange={(e) => setFiledAfter(e.target.value)} />
+          </div>
+          <div>
+            <Label htmlFor="filed-before">Filed before</Label>
+            <Input id="filed-before" type="date" className="mt-1" value={filedBefore}
+              onChange={(e) => setFiledBefore(e.target.value)} />
+          </div>
+          <div>
+            <Label htmlFor="home-dept">Home department</Label>
+            <select
+              id="home-dept"
+              value={homeDept}
+              onChange={(e) => setHomeDept(Number(e.target.value) as Department)}
+              className="mt-1 h-11 w-full rounded-md border border-border bg-elevated px-3 text-sm text-fg"
+            >
+              <option value={1}>1st Dept (NY/Bronx)</option>
+              <option value={2}>2d Dept (Kings/Queens/LI/Hudson)</option>
+              <option value={3}>3d Dept (Broome/Albany)</option>
+              <option value={4}>4th Dept (Erie/Monroe/Onondaga)</option>
+            </select>
+          </div>
+        </div>
       </form>
-      {error ? <p className="text-sm text-warn">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-warn">{error}</p> : null}
       {count != null ? (
-        <p className="font-mono text-xs text-subtle">{count.toLocaleString()} hits · NY / AD / Supreme / 2d Cir.</p>
+        <p className="font-mono text-xs text-subtle">
+          {count.toLocaleString()} hits · {presetById(presetId).label}
+          {filedAfter || filedBefore ? ` · filed ${filedAfter || "…"} to ${filedBefore || "…"}` : ""}
+        </p>
       ) : null}
 
       <section className="rounded-xl border border-border bg-surface p-5">
@@ -173,27 +295,69 @@ function Research() {
           <ul className="mt-3 space-y-3">
             {hits.length === 0 ? (
               <li className="rounded-xl border border-border bg-surface p-4 text-sm text-muted">
-                Run a search to pull CourtListener clusters. Unauthenticated
-                traffic is rate-limited; a token lifts the cap.
+                Run a search to pull CourtListener clusters. The API requires a
+                free token (COURTLISTENER_API_TOKEN in Vercel env); without it
+                search reports not-configured instead of inventing hits.
               </li>
             ) : (
-              hits.map((h) => (
-                <li key={h.id} className="rounded-xl border border-border bg-surface p-4">
-                  <a
-                    href={h.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-display text-lg leading-snug text-fg hover:text-accent"
-                  >
-                    {h.caseName}
-                  </a>
-                  <p className="mt-1 font-mono text-[11px] text-muted">
-                    {h.citations[0] ?? "Unreported"} · {h.court} · {h.dateFiled}
-                    {h.citeCount ? ` · cited ${h.citeCount}` : ""}
-                  </p>
-                  <p className="mt-2 text-sm leading-normal text-muted">{h.snippet}</p>
-                </li>
-              ))
+              hits.map((h) => {
+                const relation =
+                  h.level === "ny-appellate-division"
+                    ? homeDepartmentRelation(h.department ?? null, homeDept)
+                    : null;
+                return (
+                  <li key={h.id} className="rounded-xl border border-border bg-surface p-4">
+                    <a
+                      href={h.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-display text-lg leading-snug text-fg hover:text-accent"
+                    >
+                      {h.caseName}
+                    </a>
+                    <p className="mt-1 font-mono text-[11px] text-muted">
+                      {h.citations[0] ?? "Unreported"} · {h.court} · {h.dateFiled}
+                      {h.citeCount ? ` · cited ${h.citeCount}` : ""}
+                      {h.docketNumber ? ` · docket ${h.docketNumber}` : ""}
+                      {h.status ? ` · ${h.status}` : ""}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {h.levelLabel ? <Badge>{h.levelLabel}</Badge> : null}
+                      {h.level === "ny-appellate-division" ? (
+                        <Badge tone={h.department ? "accent" : "warn"}>
+                          {departmentLabel(h.department ?? null)}
+                        </Badge>
+                      ) : null}
+                    </div>
+                    {relation ? (
+                      <p className="mt-2 text-xs leading-normal text-subtle">{relation.label}</p>
+                    ) : null}
+                    <p className="mt-2 text-sm leading-normal text-muted">{h.snippet}</p>
+                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="secondary"
+                        disabled={readerBusy === h.id}
+                        onClick={() => void readOpinion(h)}
+                      >
+                        {readerBusy === h.id ? "Loading opinion…" : "Read full opinion"}
+                      </Button>
+                      {h.citingUrl ? (
+                        <a
+                          href={h.citingUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-xs text-accent underline-offset-4 hover:underline"
+                          title={CITING_CASES_LABEL}
+                        >
+                          Citing cases (treatment unchecked)
+                        </a>
+                      ) : null}
+                    </div>
+                  </li>
+                );
+              })
             )}
           </ul>
         </section>
@@ -230,6 +394,72 @@ function Research() {
           </ul>
         </section>
       </div>
+
+      {readerErr ? (
+        <p role="alert" className="rounded-xl border border-border bg-surface p-4 text-sm text-warn">
+          {readerErr}
+        </p>
+      ) : null}
+      {reader ? (
+        <section className="rounded-xl border border-border bg-surface p-5" aria-label="Opinion reader">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="font-display text-xl">{reader.title}</h2>
+              <p className="mt-1 text-xs text-subtle">
+                {reader.source} · {reader.text.length.toLocaleString()} characters
+                {reader.truncated ? " · truncated in app — open the source for the rest" : ""}
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <a
+                href={reader.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-9 items-center rounded-sm border border-border bg-elevated px-3 text-sm text-fg hover:bg-surface"
+              >
+                Open on CourtListener
+              </a>
+              <Button type="button" size="sm" variant="ghost" onClick={() => setReader(null)}>
+                Close reader
+              </Button>
+            </div>
+          </div>
+          <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
+            <div>
+              <Label htmlFor="find-in-opinion">Find in opinion</Label>
+              <Input
+                id="find-in-opinion"
+                className="mt-1"
+                value={findTerm}
+                onChange={(e) => setFindTerm(e.target.value)}
+                placeholder="e.g. certificate of compliance"
+              />
+            </div>
+            {find ? (
+              <p className="text-sm text-muted">
+                {find.count.toLocaleString()} match{find.count === 1 ? "" : "es"}
+              </p>
+            ) : null}
+          </div>
+          {find && find.contexts.length ? (
+            <ul className="mt-3 grid gap-2">
+              {find.contexts.map((context, i) => (
+                <li key={i} className="rounded-lg border border-border p-3 text-sm text-muted">
+                  {context}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <pre className="mt-4 max-h-[32rem] overflow-auto whitespace-pre-wrap font-mono text-xs leading-relaxed text-muted">
+            {reader.text}
+          </pre>
+          <p className="mt-3 text-xs leading-normal text-subtle">
+            Full text is the public opinion as published by the Free Law Project — no
+            headnotes or citator treatment. Verify pin cites against the official
+            reporter before filing. {CITING_CASES_LABEL}.
+          </p>
+        </section>
+      ) : null}
 
       <section className="rounded-xl border border-border bg-surface p-5">
         <h2 className="font-display text-xl">NY statute explorer — Penal / CPL / CPLR</h2>
