@@ -340,6 +340,15 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-stat-habeas", category: "retrieval-queries", detail: "habeas corpus -> section 70 first", run: () => searchStatuteIndex("habeas corpus")[0]?.section === "70" },
   { id: "retr-case-certificate", category: "retrieval-queries", detail: "certificate of compliance -> People v. Bay first", run: () => searchCaseIndex("certificate of compliance")[0]?.name === "People v. Bay" },
   { id: "retr-empty-query", category: "retrieval-queries", detail: "empty query returns bank head, not crash", run: () => searchStatuteIndex("").length > 0 && searchCaseIndex("").length > 0 },
+  // Boolean connectors over the bank (Dec 30): NOT/-term previously ignored.
+  { id: "retr-bool-and", category: "retrieval-queries", detail: "discovery AND compliance -> only CPL 245.50", run: () => searchStatuteIndex("discovery AND compliance").map((s) => s.section).join() === "245.50" },
+  { id: "retr-bool-not", category: "retrieval-queries", detail: "discovery NOT compliance -> 245.20 first, 245.50 excluded", run: () => searchStatuteIndex("discovery NOT compliance")[0]?.section === "245.20" && !searchStatuteIndex("discovery NOT compliance").some((s) => s.section === "245.50") },
+  { id: "retr-bool-minus", category: "retrieval-queries", detail: "discovery -compliance excludes 245.50", run: () => !searchStatuteIndex("discovery -compliance").some((s) => s.section === "245.50") },
+  { id: "retr-bool-phrase", category: "retrieval-queries", detail: "quoted phrase exact, reversed phrase no hit", run: () => searchStatuteIndex('"certificate of compliance"')[0]?.section === "245.50" && searchStatuteIndex('"compliance of certificate"').length === 0 },
+  { id: "retr-bool-or", category: "retrieval-queries", detail: "suppression OR habeas unions both", run: () => { const s = searchStatuteIndex("suppression OR habeas").map((x) => x.section); return s.includes("710.20") && s.some((x) => x.includes("70")); } },
+  { id: "retr-bool-parens", category: "retrieval-queries", detail: "(speedy OR discovery) AND trial -> 30.30, 245.50", run: () => searchStatuteIndex("(speedy OR discovery) AND trial").map((s) => s.section).join() === "30.30,245.50" },
+  { id: "retr-bool-excluded-exact", category: "retrieval-queries", detail: "245.20 NOT discovery -> no re-added exact section", run: () => searchStatuteIndex("245.20 NOT discovery").length === 0 },
+  { id: "retr-bool-malformed", category: "retrieval-queries", detail: "malformed Boolean falls back to plain, not empty/crash", run: () => searchStatuteIndex("discovery AND").length > 0 && searchStatuteIndex("((discovery").length > 0 },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

@@ -16,7 +16,7 @@ import {
   presetById,
   type Department,
 } from "@/lib/parity/opinion-search";
-import { searchCriminalCenteredCorpus } from "@/lib/corpus";
+import { searchBank } from "@/lib/parity/brief-check";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import type { SavedSearch } from "@/lib/parity/saved-searches";
 import {
@@ -185,7 +185,12 @@ function Research() {
   }, []);
   const toc = useMemo(() => (tree ? filterToc(tree.toc, tocQ) : []), [tree, tocQ]);
 
-  const corpus = useMemo(() => searchCriminalCenteredCorpus(q), [q]);
+  const bank = useMemo(() => searchBank(q, 100), [q]);
+  const [bankLaw, setBankLaw] = useState<string | null>(null);
+  const [bankCourt, setBankCourt] = useState<string | null>(null);
+  useEffect(() => { setBankLaw(null); setBankCourt(null); }, [q]);
+  const bankStatutes = bank.statutes.filter((s) => !bankLaw || s.lawId === bankLaw).slice(0, 5);
+  const bankCases = bank.cases.filter((c) => !bankCourt || c.court === bankCourt).slice(0, 5);
   const ingest = useMemo(() => parseIngest(paste), [paste]);
 
   async function runSearch(e?: React.FormEvent) {
@@ -681,8 +686,40 @@ function Research() {
 
         <section>
           <h2 className="font-display text-xl">Verified bank</h2>
+          <p className="mt-1 text-xs leading-normal text-subtle">
+            Ranked over the small verified bank only ({bank.statuteTotal} statute
+            {bank.statuteTotal === 1 ? "" : "s"}, {bank.caseTotal} case
+            {bank.caseTotal === 1 ? "" : "s"} match
+            {bank.mode === "boolean" ? " your Boolean query" : ""}). Connectors work here:
+            AND, OR, NOT, &quot;quoted phrase&quot;, -term, (parentheses). A miss means
+            not in the bank, never that the law does not exist.
+          </p>
+          {bank.statuteFacets.length > 1 ? (
+            <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Filter bank statutes by law">
+              <Button type="button" size="sm" variant={bankLaw === null ? "primary" : "secondary"} onClick={() => setBankLaw(null)}>
+                All laws
+              </Button>
+              {bank.statuteFacets.map((f) => (
+                <Button key={f.lawId} type="button" size="sm" variant={bankLaw === f.lawId ? "primary" : "secondary"} onClick={() => setBankLaw(f.lawId)}>
+                  {f.lawId} ({f.count})
+                </Button>
+              ))}
+            </div>
+          ) : null}
+          {bank.caseFacets.length > 1 ? (
+            <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Filter bank cases by court">
+              <Button type="button" size="sm" variant={bankCourt === null ? "primary" : "secondary"} onClick={() => setBankCourt(null)}>
+                All courts
+              </Button>
+              {bank.caseFacets.map((f) => (
+                <Button key={f.court} type="button" size="sm" variant={bankCourt === f.court ? "primary" : "secondary"} onClick={() => setBankCourt(f.court)}>
+                  {f.court} ({f.count})
+                </Button>
+              ))}
+            </div>
+          ) : null}
           <ul className="mt-3 space-y-3">
-            {corpus.statutes.slice(0, 5).map((s) => (
+            {bankStatutes.map((s) => (
               <li key={s.id} className="rounded-xl border border-border bg-surface p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge>
@@ -701,7 +738,7 @@ function Research() {
                 </a>
               </li>
             ))}
-            {corpus.cases.slice(0, 5).map((c) => (
+            {bankCases.map((c) => (
               <li key={c.id} className="rounded-xl border border-border bg-surface p-4">
                 <p className="font-display text-base">{c.name}</p>
                 <p className="font-mono text-[11px] text-muted">{c.bluebook}</p>
@@ -709,6 +746,12 @@ function Research() {
               </li>
             ))}
           </ul>
+          {bankStatutes.length === 0 && bankCases.length === 0 ? (
+            <p className="mt-3 text-sm text-muted">
+              No verified-bank match for this query. That is a bank gap, not proof the
+              authority does not exist — use the live search and statute explorer above.
+            </p>
+          ) : null}
         </section>
       </div>
 

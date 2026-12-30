@@ -1,8 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  bankQueryMode,
   checkBrief,
   courtListenerReadiness,
+  searchBank,
   searchCaseIndex,
   searchStatuteIndex,
   validateDocketAlertDraft,
@@ -55,4 +57,48 @@ test("bank concept ranking: stopwords/IDF/phrase beat substring ties", () => {
   assert.equal(searchStatuteIndex("CPL 245.50 discovery")[0]?.section, "245.50");
   // A concept absent from the bank returns no invented hit for its rare term.
   assert.equal(searchStatuteIndex("xylophone compliance").some((x) => x.title.toLowerCase().includes("xylophone")), false);
+});
+
+test("bank Boolean connectors: AND/OR/NOT/quotes/-term/parens actually filter", () => {
+  assert.equal(bankQueryMode("discovery NOT compliance"), "boolean");
+  assert.equal(bankQueryMode("certificate of compliance"), "plain");
+  // AND requires both concepts: only CPL 245.50 carries both.
+  assert.deepEqual(searchStatuteIndex("discovery AND compliance").map((s) => s.section), ["245.50"]);
+  // NOT / -term exclude: 245.50 must be gone, 245.20 leads. Previously
+  // exclusions were ignored and 245.50 ranked first.
+  for (const q of ["discovery NOT compliance", "discovery -compliance"]) {
+    const hits = searchStatuteIndex(q);
+    assert.equal(hits[0]?.section, "245.20", q);
+    assert.equal(hits.some((s) => s.section === "245.50"), false, q);
+  }
+  // Quoted phrase is exact-phrase, not loose terms.
+  assert.deepEqual(searchStatuteIndex('"certificate of compliance"').map((s) => s.section), ["245.50"]);
+  assert.equal(searchStatuteIndex('"compliance of certificate"').length, 0);
+  // OR unions; parentheses group before AND.
+  const orHits = searchStatuteIndex("suppression OR habeas").map((s) => s.section);
+  assert.ok(orHits.includes("710.20") && orHits.some((s) => s.includes("70")));
+  assert.deepEqual(
+    searchStatuteIndex("(speedy OR discovery) AND trial").map((s) => s.section),
+    ["30.30", "245.50"],
+  );
+  // Exact-section lead never re-adds an excluded section.
+  assert.equal(searchStatuteIndex("245.20 NOT discovery").length, 0);
+  // Malformed / positive-less Boolean falls back to plain ranking, no crash.
+  for (const q of ["NOT compliance", "discovery AND", "((discovery", '"discovery']) {
+    assert.equal(bankQueryMode(q), "plain", q);
+    assert.ok(searchStatuteIndex(q).length > 0, q);
+  }
+  // Facets count every match, beyond the returned page.
+  const bank = searchBank("discovery NOT compliance", 1);
+  assert.equal(bank.mode, "boolean");
+  assert.equal(bank.statutes.length, 1);
+  assert.ok(bank.statuteTotal > 1);
+  assert.equal(
+    bank.statuteFacets.reduce((sum, f) => sum + f.count, 0),
+    bank.statuteTotal,
+  );
+  assert.equal(
+    bank.caseFacets.reduce((sum, f) => sum + f.count, 0),
+    bank.caseTotal,
+  );
 });
