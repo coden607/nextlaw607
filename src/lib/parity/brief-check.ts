@@ -15,7 +15,7 @@ import type { CaseDoc, StatuteDoc } from "../types.ts";
 export type AuthorityStatus = "in-verified-bank" | "not-in-bank-verify-live";
 export type CheckedCitation = {
   cite: string;
-  kind: "ny" | "us" | "federal" | "statute" | "short";
+  kind: "ny" | "us" | "federal" | "statute" | "short" | "other";
   pin: string | null;
   form: "full" | "short" | "slip";
   occurrences: number;
@@ -68,10 +68,11 @@ function bankMatch(cite: string, kind: string): { title: string; url: string; id
         : /cpl/i.test(cite)
           ? "CPL"
           : null;
+    if (!law) return null;
     const s = STATUTES.find(
       (x) =>
         x.section === sec &&
-        (!law || x.lawId === law || x.chapter.toLowerCase().includes(law.toLowerCase())),
+        (x.lawId === law || x.chapter.toLowerCase().includes(law.toLowerCase())),
     );
     return s
       ? { title: `${s.chapter} § ${s.section} — ${s.title}`, url: s.officialUrl, id: s.id }
