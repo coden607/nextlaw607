@@ -280,13 +280,15 @@ export async function deleteAuthority(sql: Sql, userId: string, id: string) {
 }
 
 export async function exportAccountData(sql: Sql, userId: string) {
-  const [matters, trails, authorities] = await Promise.all([
+  const { listSavedSearches } = await import("../parity/saved-searches.ts");
+  const [matters, trails, authorities, savedSearches] = await Promise.all([
     listMatters(sql, userId), listTrails(sql, userId), listAuthorities(sql, userId),
+    listSavedSearches(sql, userId),
   ]);
   return {
     exportedAt: new Date().toISOString(),
     note: "NextLaw607 account export. Research trails are scan metadata only; no motion text is stored.",
-    matters, researchTrails: trails, savedAuthorities: authorities,
+    matters, researchTrails: trails, savedAuthorities: authorities, savedSearches,
   };
 }
 
@@ -296,4 +298,7 @@ export async function deleteAllUserData(sql: Sql, userId: string) {
   await sql`delete from research_trails where user_id = ${userId}`;
   await sql`delete from matters where user_id = ${userId}`;
   await sql`delete from discovery_sets where user_id = ${userId}`;
+  // Last: newest table, so a pre-migration DB still cascades the rest
+  // before any undefined-table error reaches the auth beforeDelete hook.
+  await sql`delete from saved_searches where user_id = ${userId}`;
 }

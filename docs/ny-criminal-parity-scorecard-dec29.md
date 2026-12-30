@@ -1,8 +1,17 @@
 # NY criminal parity scorecard — Dec 29, 2026 (honest)
 
-Overall: ~36% of LexisNexis/Westlaw for NY criminal workflow after PRs
-#82-#87 + eval gold sets,
-~10% general. PR #81 opinion-filters/reader slice was live-verified
+Overall: ~37% of LexisNexis/Westlaw for NY criminal workflow after PRs
+#82-#92 + saved-search alerts,
+~10% general. Dec 30, 2026 ~03:10 EST live verification on
+https://nextlaw607.vercel.app (production deployment of f6c5161/PR #92
+succeeded 02:22 EST, ending the #87-#92 deployment lag): CourtListener
+search returned real hits signed-out ("CPL 245.20 discovery", 153 hits,
+People v Bay leading) and the NY Senate explorer returned official
+CPL 245.20 text, saved as the first versioned snapshot (30,494 chars,
+hash-deduped) — both API keys are live-valid in Vercel. Signed-in server
+matters persistence/isolation is still NOT live-verified (disposable
+account creation needs a password set by Steve; detached run cannot),
+so Saved matters/trails stays held at 40%. PR #81 opinion-filters/reader slice was live-verified
 Dec 29, 2026 (https://nextlaw607.vercel.app/research HTTP 200 with court
 presets, date/sort filters, department parsing from metadata only,
 full-text reader with find-in-opinion, citing-cases link labeled
@@ -28,8 +37,8 @@ public sources only; no Lexis/Westlaw content.
 
 | Category | Before | After | Evidence / gap |
 |---|---:|---:|---|
-| Statutes Penal/CPL/CPLR | 15% | 24% | 37-statute bank + PEN/CPL/CVP TOC/search/as-of-date explorer via NY Senate API; versioned snapshot store shipped in code (server-fetch-only writes of official text, SHA-256 hash dedup, history, scored-substring snapshot search — not FTS/BM25, line diff) with PGLite tests; corpus starts empty and fills only as sections are fetched after deploy, live text still needs key-validity check |
-| Opinions / CourtListener | 35% | 38% | CL search + court presets/date/sort filters, dept parsing from metadata only (null = not in metadata), full-text reader + find-in-opinion, citing-cases link treatment-unchecked; live text pending COURTLISTENER_API_TOKEN |
+| Statutes Penal/CPL/CPLR | 15% | 26% | 37-statute bank + PEN/CPL/CVP TOC/search/as-of-date explorer via NY Senate API; versioned snapshot store shipped in code (server-fetch-only writes of official text, SHA-256 hash dedup, history, scored-substring snapshot search — not FTS/BM25, line diff) with PGLite tests; live-verified Dec 30: official CPL 245.20 text fetched in production and saved as first snapshot (30,494 chars); corpus fills only as sections are fetched, full PEN/CPL/CVP ingestion not done |
+| Opinions / CourtListener | 35% | 40% | CL search + court presets/date/sort filters, dept parsing from metadata only (null = not in metadata), full-text reader + find-in-opinion, citing-cases link treatment-unchecked; live search verified Dec 30 in production (153 hits for CPL 245.20 discovery) — token live-valid |
 | Controlling department | 55% | 55% | 62-county mapping; thin home-dept authority depth |
 | Citation extraction/treatment | 30% | 40% | NY/US/federal/slip/statute + pin + Id./supra; persisted CourtListener citing graph (server-fetch-only writes, deduped edges, snippet-heuristic signal/confidence, department from metadata, freshness via last-checked; empty = not checked, not good law) — corpus starts empty and fills only as treatment checks run after deploy; still no licensed citator corpus, not Shepard's/KeyCite |
 | Brief/motion scan | 40% | 60% | File upload PDF/DOCX/TXT, motion type, sections, graph, table of authorities + report export (#79); quote exact/altered/near/not-found + fabricated-quote flagging + adverse signals (#82); document deep review defined terms/obligations/money-dates/red-flag signals (#87) |
@@ -39,7 +48,7 @@ public sources only; no Lexis/Westlaw content.
 | Search/ranking | 20% | 24% | Bank substring + CL relevance/newest/oldest/most-cited with court + filed-date filters; no Boolean/facets/BM25 |
 | Provenance/pin cites | 35% | 48% | Source URLs + pin extraction; pin page-marker/subdivision checks and honest pin-unverifiable (#82, live-verified Dec 29); statute snapshots now store hash + active-date metadata, but corpus is empty until post-deploy fetches, so no score move yet |
 | Saved matters/trails | 25% | 40% | Local matters, server discovery sets on durable Neon Postgres, device-local research trails (#79); public email/password accounts (#84-#86); server matters/research trails/saved authorities implemented (user-scoped tables, ownership isolation, explicit local-to-account move, metadata-only trails, JSON export, account-deletion cascade, PGLite integration tests); score held at 40% until signed-in live create/reload/second-account check passes after deploy |
-| Alerts/dockets | 5% | 5% | Draft scaffold only, no lawful feed |
+| Alerts/dockets | 5% | 12% | Saved searches with in-app new-opinion alerts shipped in code (per-account, baseline first check, cluster-id diff, check-on-tap against CourtListener newest-first, failed fetch records nothing, PGLite ownership/cap tests); no background job/email/push, no slip-opinion feed, dockets still blocked (no lawful feed); score pending deploy + signed-in live check |
 | Export | 20% | 28% | Markdown/JSON + text table of authorities/report (#79); no DOCX/PDF yet |
 | Evals/tests | 25% | 38% | Unit tests + deterministic offline NY criminal eval gold sets 37/37 (citation 9/9, statute 9/9, Brief Check 8/8, CPL tools 5/5, ranking/department 6/6); still no 100-query/200-citation retrieval gold set |
 
@@ -56,21 +65,22 @@ public sources only; no Lexis/Westlaw content.
 5. Expand eval gold sets from 37 seed cases to 100 research queries, 200
    labeled citations, discrepancy fixtures; publish recall/precision
    before claiming gains.
-6. Slip-opinion freshness feed (nycourts.gov) + saved-search alerts.
-   Dockets remain blocked: NY eCourts no public API, PACER fee-based.
+6. Saved-search in-app alerts shipped (check-on-tap); next: slip-opinion
+   freshness feed (nycourts.gov) + email/push delivery if a lawful sender
+   is configured. Dockets remain blocked: NY eCourts no public API,
+   PACER fee-based.
 
 ## Blockers / verification still needed
-- CourtListener and NY Senate keys are present by env name in Vercel
-  (`COURTLISTENER_API_KEY` alias accepted, `NYSENATE_API_KEY`); live
-  validity/rate limits still need a signed-in Research/statute check.
-  Keys belong in Vercel env only, never chat.
-- Deployment lag verified Dec 30, 2026 ~01:10 EST via Vercel API: newest
-  READY production deployment of project `nextlaw607` is PR #86
-  (f2abd8f); PRs #87-#90 are merged to main but not yet deployed
-  (deployment rate limit). Server matters/trails (#89) therefore could
-  not be signed-in live-verified this run and stay held at 40%; overall
-  stays ~36% NY criminal / ~10% general until a production deploy lands
-  and the signed-in create/reload/second-account check passes.
+- CourtListener and NY Senate keys are live-valid in Vercel production
+  (verified Dec 30, 2026 ~03:10 EST: real search hits + official statute
+  text + snapshot saved). Keys belong in Vercel env only, never chat.
+- Production deployed f6c5161 (PR #92) Dec 30, 2026 02:22 EST, so
+  #89-#92 are live. Remaining verification: signed-in create/reload/
+  second-account isolation for server matters (#89), a signed-in
+  treatment check to seed the citing graph (#92), and a signed-in
+  saved-search baseline/new check — all need an account password set
+  by Steve (or his go-ahead for a disposable test account), so those
+  category scores stay held until then.
 - Editorial/legal review for authority depth; licensed citator/headnotes/
   annotations cannot be reproduced clean-room.
 
