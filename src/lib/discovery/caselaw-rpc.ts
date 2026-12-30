@@ -33,6 +33,7 @@ import {
   type CourtListenerHit,
 } from "./caselaw.server.ts";
 import { classifyTreatment, goodLawStatus } from "./treatment.ts";
+import type { CitingGraphSummary } from "../parity/citing-graph.ts";
 
 export const CASELAW_TREATMENT_LABEL =
   "citation-treatment analysis from public sources — not Shepard's/KeyCite, verify before filing";
@@ -327,6 +328,8 @@ export type CheckTreatmentResult = {
     url: string;
   } | null;
   citingCount: number;
+  /** Persisted citing graph after this check; null when storage unavailable. */
+  graph: CitingGraphSummary | null;
   timeline: TreatmentTimelineEntry[];
   evidenceLinks: CaselawSourceLink[];
   retrievedAt: string | null;
@@ -357,6 +360,7 @@ export const checkTreatment = createServerFn({ method: "POST" })
       redFlags: [],
       resolvedCase: null,
       citingCount: 0,
+      graph: null,
       timeline: [],
       evidenceLinks,
       retrievedAt: null,
@@ -426,6 +430,39 @@ export const checkTreatment = createServerFn({ method: "POST" })
         }));
       const status = goodLawStatus(classified.map((c) => c.classification));
 
+      // Persist citing edges (server fetch path only; no client write
+      // endpoint). Best-effort — storage failure never fails the check,
+      // and graph stays null so the UI cannot claim it was stored.
+      let graph: CitingGraphSummary | null = null;
+      try {
+        const [{ getSql }, citingGraph] = await Promise.all([
+          import("../db.ts"),
+          import("../parity/citing-graph.ts"),
+        ]);
+        const sql = await getSql();
+        await citingGraph.recordCitingEdges(
+          sql,
+          clusterId,
+          classified.map(({ hit, classification }) => ({
+            citingClusterId: hit.clusterId,
+            caseName: hit.caseName,
+            citations: hit.citations,
+            court: hit.court,
+            courtId: hit.courtId,
+            dateFiled: hit.dateFiled,
+            url: hit.url,
+            snippet: hit.snippet,
+            signal: classification.signal,
+            confidence: classification.confidence,
+            matchedPhrase: classification.matchedPhrase,
+          })),
+          () => `edge_${crypto.randomUUID()}`,
+        );
+        graph = await citingGraph.getCitingGraph(sql, clusterId);
+      } catch {
+        graph = null;
+      }
+
       return {
         citation,
         normalizedCitation,
@@ -437,6 +474,7 @@ export const checkTreatment = createServerFn({ method: "POST" })
         redFlags: status.redFlags,
         resolvedCase,
         citingCount: citing.count,
+        graph,
         timeline,
         evidenceLinks: [
           {
@@ -464,5 +502,28 @@ export const checkTreatment = createServerFn({ method: "POST" })
       };
     } catch (err) {
       return unknown(errorMessage(err));
+    }
+  });
+
+/**
+ * Stored citing graph for a cluster, without a new CourtListener call.
+ * Empty = not checked yet (never "no citing cases"); freshness is the
+ * graph's lastCheckedAt. Auth-gated like the other caselaw functions.
+ */
+export const getStoredCitingGraph = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator((input: { clusterId: number }) => input)
+  .handler(async ({ data }): Promise<{ graph: CitingGraphSummary | null; error: string | null }> => {
+    if (!Number.isInteger(data.clusterId) || data.clusterId <= 0) {
+      return { graph: null, error: "A positive CourtListener cluster id is required." };
+    }
+    try {
+      const [{ getSql }, citingGraph] = await Promise.all([
+        import("../db.ts"),
+        import("../parity/citing-graph.ts"),
+      ]);
+      return { graph: await citingGraph.getCitingGraph(await getSql(), data.clusterId), error: null };
+    } catch {
+      return { graph: null, error: "Stored citing graph unavailable right now." };
     }
   });
