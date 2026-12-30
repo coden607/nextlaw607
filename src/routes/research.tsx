@@ -635,7 +635,7 @@ function Research() {
                 className="mt-1"
                 value={findTerm}
                 onChange={(e) => setFindTerm(e.target.value)}
-                placeholder="e.g. certificate of compliance"
+                placeholder='e.g. "certificate of compliance" -supplemental'
               />
             </div>
             {find ? (
@@ -700,7 +700,7 @@ function Research() {
           <div>
             <Label htmlFor="lawterm">Full-text search inside {lawId}</Label>
             <Input id="lawterm" className="mt-1" value={lawTerm} onChange={(e) => setLawTerm(e.target.value)}
-              placeholder="e.g. certificate of compliance" />
+              placeholder='e.g. "certificate of compliance" -supplemental' />
           </div>
           <Button className="min-h-11 self-end" variant="secondary" onClick={() => void searchLaw()}>
             Search law
@@ -757,8 +757,9 @@ function Research() {
           <p className="mt-1 text-xs leading-normal text-muted">
             Every section fetched above is stored server-side as a hash-deduped version of the
             official NY Senate text, so amendments become visible over time. Snapshot search is
-            deterministic scored-substring matching over stored sections only (not full-text/BM25,
-            and not the whole law until sections are fetched). Active date is NY Senate version
+            Postgres full-text search (stemming, quoted phrases, -exclusion; ranked, not BM25)
+            over stored sections only — a miss means the section is not stored yet, not that the
+            term is absent from the law. Active date is NY Senate version
             metadata, not an effective date; nysenate.gov remains the official source.
           </p>
           {coverage.length ? (
@@ -790,7 +791,7 @@ function Research() {
             <div>
               <Label htmlFor="snapq">Search stored snapshots in {lawId}</Label>
               <Input id="snapq" className="mt-1" value={snapQ} onChange={(e) => setSnapQ(e.target.value)}
-                placeholder="e.g. certificate of compliance" />
+                placeholder='e.g. "certificate of compliance" -supplemental' />
             </div>
             <Button className="min-h-11 self-end" variant="secondary" onClick={() => void searchSnapshotsUi()}>
               Search snapshots
@@ -805,7 +806,7 @@ function Research() {
                     onClick={() => void viewSnapshot(h.id)}>
                     {h.lawId} {h.section} — {h.title || "snapshot"}
                   </button>
-                  <span className="text-subtle"> · score {h.score}{h.activeDate ? ` · active ${h.activeDate}` : ""}</span>
+                  <span className="text-subtle"> · rank {h.score}{h.activeDate ? ` · active ${h.activeDate}` : ""}</span>
                   {h.snippet ? <p className="mt-1 text-muted">{h.snippet}</p> : null}
                 </li>
               ))}

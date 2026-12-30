@@ -334,8 +334,8 @@ export const searchNyLaw = createServerFn({ method: "POST" })
 
 /* ---- Statute snapshot reads (public law text; capped, read-only) ----
  * Writes happen only inside fetchNyStatute above. These reads expose the
- * stored version history / scored-substring search / line diff. Search is
- * deterministic substring scoring, not FTS/BM25 — labeled so in the UI. */
+ * stored version history / full-text search / line diff. Search is
+ * Postgres FTS (ts_rank_cd), not BM25 — labeled so in the UI. */
 
 // Per-process write budget: dedup already bounds distinct rows, this bounds
 // write churn from anonymous fetch loops. Fetch still works when exhausted.

@@ -15,6 +15,7 @@ before(async () => {
   await pg.waitReady;
   await pg.exec(readFileSync(new URL("../../../migrations/0007_statute_snapshots.sql", import.meta.url), "utf8"));
   await pg.exec(readFileSync(new URL("../../../migrations/0010_statute_corpus.sql", import.meta.url), "utf8"));
+  await pg.exec(readFileSync(new URL("../../../migrations/0011_statute_snapshot_fts.sql", import.meta.url), "utf8"));
   const run = async (text: string, params: unknown[]) => (await pg.query(text, params)).rows;
   sql = Object.assign(
     async (strings: TemplateStringsArray, ...values: unknown[]) => {
@@ -74,23 +75,39 @@ describe("statute snapshots", () => {
     assert.equal(await recordSnapshot(sql, "snap_x", { lawId: "XXX", section: "1", text: "fake" }), null);
   });
 
-  it("search ranks phrase/title hits deterministically with snippets", async () => {
+  it("FTS search: stemming, prefix, phrase, exclusion, law scope, ranking", async () => {
     await recordSnapshot(sql, "snap_pen", {
       lawId: "PEN", section: "125.25", title: "Murder in the second degree",
       activeDate: "2026-01-01", text: "A person is guilty of murder when he intends to cause death.",
     });
+    await recordSnapshot(sql, "snap_body_murder", {
+      lawId: "PEN", section: "125.27", title: "Aggravated offense",
+      activeDate: "2026-01-01",
+      text: "This section mentions murder once in passing among many other words about sentencing and procedure and courts.",
+    });
     const hits = await searchSnapshots(sql, "certificate of compliance");
     assert.ok(hits.length >= 2);
     assert.equal(hits[0].section, "245.20");
-    assert.ok(hits[0].score > 10); // exact-phrase bonus
+    assert.ok(hits[0].score > 0 && hits[0].score <= 1); // ts_rank_cd normalized
     assert.match(hits[0].snippet, /certificate of compliance/i);
+    // English stemming: "disclosing" finds "disclose" in the stored text.
+    assert.ok((await searchSnapshots(sql, "disclosing")).some((h) => h.section === "245.20"));
+    // Prefix union: partial word still finds the section.
+    assert.ok((await searchSnapshots(sql, "certificat")).some((h) => h.section === "245.20"));
+    // Quoted phrase requires the phrase; exclusion is never broadened
+    // by the prefix union (v2 has "Supplemental", v1 does not).
+    const excl = await searchSnapshots(sql, "certificate -supplemental");
+    assert.deepEqual(excl.map((h) => h.id), ["snap_1"]);
+    // Title-weighted hit outranks a body-only mention.
     const scoped = await searchSnapshots(sql, "murder", "PEN");
-    assert.equal(scoped.length, 1);
-    assert.equal(scoped[0].lawId, "PEN");
+    assert.equal(scoped[0].section, "125.25");
+    assert.ok(scoped.some((h) => h.section === "125.27"));
     assert.equal((await searchSnapshots(sql, "murder", "CPL")).length, 0);
     assert.equal((await searchSnapshots(sql, "  ")).length, 0);
-    // LIKE wildcards in the query are escaped, not pattern magic.
+    // Operator/wildcard junk never becomes tsquery syntax or a match-all.
     assert.equal((await searchSnapshots(sql, "%")).length, 0);
+    assert.equal((await searchSnapshots(sql, "'; drop table statute_snapshots; --")).length, 0);
+    assert.ok((await searchSnapshots(sql, "murder", "PEN")).length >= 1); // table intact
   });
 
   it("diff shows added/removed lines and rejects cross-section diffs", async () => {

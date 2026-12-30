@@ -10,8 +10,10 @@
  *
  * Honest labels: `activeDate` is NY Senate metadata (version current
  * through), not an effective date; `fetchedAt` is when we retrieved it.
- * Search ranking is deterministic scored substring matching over stored
- * snapshots — it is not Postgres FTS/BM25 and is labeled as such in the UI.
+ * Search is Postgres FTS (migration 0011: english stemming, weighted
+ * title/section over body, ts_rank_cd) over stored snapshots only — it
+ * is not BM25, and a miss means "not in the stored corpus", never
+ * "not in the law". Labeled as such in the UI.
  * Clean-room public law only; no Lexis/Westlaw content or annotations.
  */
 import type { Sql } from "../db.ts";
@@ -144,62 +146,70 @@ export async function getSnapshot(sql: Sql, id: string): Promise<Snapshot | null
 
 export type SnapshotSearchHit = SnapshotMeta & { score: number; snippet: string };
 
-function countOccurrences(haystack: string, needle: string): number {
-  let n = 0;
-  let i = haystack.indexOf(needle);
-  while (i !== -1 && n < 50) {
-    n += 1;
-    i = haystack.indexOf(needle, i + needle.length);
-  }
-  return n;
-}
-
 /**
- * Deterministic scored-substring search over stored snapshots (NOT FTS/BM25).
- * SQL narrows to rows containing any term (newest 200), then JS ranks:
- * exact phrase +10, title term +5 each, body occurrences capped at 10/term.
- * Ties break by law, section, then newest fetch — fully deterministic.
+ * Postgres full-text search over stored snapshots (migration 0011).
+ *
+ * Query handling: `websearch_to_tsquery` gives users quoted phrases,
+ * OR, and -exclusion with english stemming (disclosing matches
+ * disclose/disclosure). For plain word queries we ALSO union a prefix
+ * tsquery (certificat:* matches certificate) so partial words still
+ * find text, as substring search used to; the prefix union is skipped
+ * when the query uses websearch operators, so an exclusion or phrase
+ * can never be silently broadened. Prefix terms are built only from
+ * strictly sanitized [a-z0-9] tokens — user input never reaches
+ * to_tsquery raw.
+ *
+ * Ranking is ts_rank_cd (cover density, title/section weighted A over
+ * body B, normalized 0-1) with deterministic tie-breaks. This is
+ * Postgres FTS, not BM25. Snippets come from ts_headline with no
+ * markup injected; title/section-only matches fall back to the
+ * opening text. A miss means the section is not in the stored corpus
+ * yet — never that the term is absent from the law.
  */
 export async function searchSnapshots(
   sql: Sql, rawQuery: string, rawLawId?: string, limit = 25,
 ): Promise<SnapshotSearchHit[]> {
-  const query = rawQuery.trim().slice(0, 200).toLowerCase();
-  const terms = [...new Set(query.split(/[^a-z0-9.]+/).filter((t) => t.length >= 2))].slice(0, 8);
-  if (!terms.length) return [];
+  const query = rawQuery.trim().slice(0, 200);
+  if (!/[a-z0-9]/i.test(query)) return [];
   const lawId = rawLawId ? normalizeLawId(rawLawId) : null;
-  const patterns = terms.map((t) => `%${t.replace(/[%_\\]/g, "\\$&")}%`);
-  const rows = await sql.query<Row>(
-    `select *, length(text) as char_count from statute_snapshots
-     where (${patterns.map((_, i) => `lower(text) like $${i + 1} or lower(title) like $${i + 1}`).join(" or ")})
-       ${lawId ? `and law_id = $${patterns.length + 1}` : ""}
-     order by fetched_at desc limit 200`,
-    lawId ? [...patterns, lawId] : patterns,
+  const usesOperators = /["]|\bor\b|(^|\s)-\S/i.test(query);
+  const prefixTerms = usesOperators
+    ? []
+    : [...new Set(query.toLowerCase().split(/[^a-z0-9]+/)
+        .filter((t) => t.length >= 3))].slice(0, 8);
+  const prefixQuery = prefixTerms.length
+    ? prefixTerms.map((t) => `${t}:*`).join(" & ")
+    : null;
+  const cap = Math.max(1, Math.min(25, limit));
+  const rows = await sql.query<Row & { rank: number; snippet: string }>(
+    `with q as (
+       select websearch_to_tsquery('english', $1) as web,
+              case when $2::text is null then ''::tsquery
+                   else to_tsquery('simple', $2) end as pre
+     )
+     select s.id, s.law_id, s.section, s.title, s.active_date,
+       s.content_hash, s.source_url, length(s.text) as char_count,
+       s.fetched_at, s.last_seen_at,
+       greatest(ts_rank_cd(s.search_tsv, q.web, 32),
+                ts_rank_cd(s.search_tsv_simple, q.pre, 32)) as rank,
+       ts_headline('english', s.text, q.web || q.pre,
+         'StartSel="", StopSel="", MaxWords=35, MinWords=15, ShortWord=3, '
+         || 'MaxFragments=1, FragmentDelimiter= … ') as snippet,
+       left(s.text, 240) as opening
+     from statute_snapshots s, q
+     where (s.search_tsv @@ q.web or s.search_tsv_simple @@ q.pre)
+       ${lawId ? "and s.law_id = $3" : ""}
+     order by rank desc, s.law_id asc, s.section asc, s.fetched_at desc
+     limit ${cap}`,
+    lawId ? [query, prefixQuery, lawId] : [query, prefixQuery],
   );
-  const hits: SnapshotSearchHit[] = [];
-  for (const row of rows) {
-    const text = (row.text ?? "").toLowerCase();
-    const title = row.title.toLowerCase();
-    let score = 0;
-    if (query.length >= 3 && text.includes(query)) score += 10;
-    for (const term of terms) {
-      if (title.includes(term)) score += 5;
-      score += Math.min(10, countOccurrences(text, term));
-    }
-    if (score <= 0) continue;
-    const firstTerm = terms.find((t) => text.includes(t));
-    const at = firstTerm ? text.indexOf(firstTerm) : 0;
-    const snippet = (row.text ?? "")
-      .slice(Math.max(0, at - 80), at + 160)
+  return rows.map((row) => ({
+    ...toMeta(row),
+    score: Math.round(Number(row.rank ?? 0) * 10000) / 10000,
+    snippet: (row.snippet?.trim() ? row.snippet : (row as { opening?: string }).opening ?? "")
       .replace(/\s+/g, " ")
-      .trim();
-    hits.push({ ...toMeta(row), score, snippet });
-  }
-  hits.sort((a, b) =>
-    b.score - a.score ||
-    a.lawId.localeCompare(b.lawId) ||
-    a.section.localeCompare(b.section) ||
-    b.fetchedAt.localeCompare(a.fetchedAt));
-  return hits.slice(0, Math.max(1, Math.min(25, limit)));
+      .trim(),
+  }));
 }
 
 export type DiffLine = { kind: "same" | "added" | "removed"; text: string };
