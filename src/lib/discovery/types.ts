@@ -36,7 +36,7 @@ export type DiscoveryFileRow = {
   name: string;
   mimeType: string;
   kind: DiscoveryKind;
-  docClass: "discovery" | "minutes" | "grand_jury_minutes";
+  docClass: "discovery" | "minutes" | "grand_jury_minutes" | "motion";
   sizeBytes: number;
   status: DiscoveryFileStatus;
   error: string | null;

@@ -29,7 +29,7 @@ function id(prefix: string) {
 
 const DEMO_MATTER: Matter = {
   id: "mat_demo607",
-  caption: "People v. Rivera — suppression workup",
+  caption: "DEMO — People v. Rivera — suppression workup (sample, not a real matter)",
   practice: "criminal",
   parties: [
     { role: "Defendant", name: "Alex Rivera" },
@@ -39,7 +39,7 @@ const DEMO_MATTER: Matter = {
     "Demo criminal matter involving a street stop, search, arrest, and custodial questioning. Dates, charges, discovery status, and hearing posture must be confirmed from the record before use.",
   objectives:
     "Map suppression issues, CPL Article 245 discovery, CPL 30.30 timing, preservation, and verified controlling authority.",
-  county: "New York",
+  county: "Broome",
   status: "intake",
   createdAt: now(),
   updatedAt: now(),
@@ -93,6 +93,11 @@ export const useCounsel = create<CounselState>()(
       name: "nextlaw607",
       onRehydrateStorage: () => (state) => {
         if (!state) return;
+        // Relabel the bundled sample in older persisted stores so it is never
+        // mistaken for a real matter, and align its county with Discovery.
+        state.matters = state.matters.map((m) =>
+          m.id === DEMO_MATTER.id ? { ...m, caption: DEMO_MATTER.caption, county: DEMO_MATTER.county } : m,
+        );
         state.matters = state.matters.filter((m) => isPrimaryCriminalPractice(m.practice));
         const allowedIds = new Set(state.matters.map((m) => m.id));
         state.drafts = state.drafts.filter((d) => allowedIds.has(d.matterId));
@@ -117,7 +122,7 @@ export function newMatter(partial: Partial<Matter> & { practice: PracticeArea })
     parties: partial.parties ?? [],
     facts: partial.facts ?? "",
     objectives: partial.objectives ?? "",
-    county: partial.county ?? "New York",
+    county: partial.county ?? "Broome",
     status: partial.status ?? "intake",
     createdAt: t,
     updatedAt: t,

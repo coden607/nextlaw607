@@ -98,7 +98,7 @@ function claimsFor(file: AnalyzedFile): Claim[] {
     // Minutes: keep line numbers so cites are page/line.
     const lines = seg.text.split(/\n/);
     const units =
-      file.docClass !== "discovery" && lines.length > 3
+      (file.docClass === "minutes" || file.docClass === "grand_jury_minutes") && lines.length > 3
         ? lines.map((text, i) => ({ text: text.trim(), line: i + 1 })).filter((u) => u.text.length >= 25)
         : sentences(seg.text).map((text) => ({ text, line: undefined as number | undefined }));
     for (const u of units) {
@@ -161,7 +161,8 @@ export function discrepancies(files: AnalyzedFile[], jurisdiction: string): Anal
       if (a.file.id === b.file.id && a.locator === b.locator) continue;
       const shared = overlap(a, b);
       if (shared < 4) continue;
-      const minutesInvolved = a.file.docClass !== "discovery" || b.file.docClass !== "discovery";
+      const isMinutes = (c: Claim) => c.file.docClass === "minutes" || c.file.docClass === "grand_jury_minutes";
+      const minutesInvolved = isMinutes(a) || isMinutes(b);
       const push = (kind: string, title: string, why: string) => {
         const key = `${kind}|${a.quote.slice(0, 60)}|${b.quote.slice(0, 60)}`;
         if (seen.has(key)) return;
@@ -247,7 +248,7 @@ function editDistance(a: string, b: string): number {
 /** Objections preserved / rulings / unpreserved issues in minutes. */
 export function minutesFindings(files: AnalyzedFile[], jurisdiction: string): AnalysisFinding[] {
   const out: AnalysisFinding[] = [];
-  for (const file of files.filter((f) => f.docClass !== "discovery")) {
+  for (const file of files.filter((f) => f.docClass === "minutes" || f.docClass === "grand_jury_minutes")) {
     const lines = file.content.split(/\n/);
     lines.forEach((line, i) => {
       const loc = `line ${i + 1}`;

@@ -40,6 +40,12 @@ describe("classifyDocClass", () => {
     assert.equal(classifyDocClass("trial transcript day 2.pdf"), "minutes");
   });
 
+  it("detects motions and briefs", () => {
+    assert.equal(classifyDocClass("Blanford_Perfected_Final_Motion.docx"), "motion");
+    assert.equal(classifyDocClass("omnibus-motion.pdf"), "motion");
+    assert.equal(classifyDocClass("memorandum of law.docx"), "motion");
+  });
+
   it("defaults everything else to discovery", () => {
     assert.equal(classifyDocClass("arrest-report.pdf"), "discovery");
     assert.equal(classifyDocClass("bodycam-2026-01-01.mp4"), "discovery");

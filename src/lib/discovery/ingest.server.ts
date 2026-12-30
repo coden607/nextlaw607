@@ -67,7 +67,7 @@ export function sha256Hex(bytes: Uint8Array): string {
 }
 
 function normalizeDocClass(docClass: string | undefined): string {
-  return ["discovery", "minutes", "grand_jury_minutes"].includes(docClass ?? "")
+  return ["discovery", "minutes", "grand_jury_minutes", "motion"].includes(docClass ?? "")
     ? (docClass as string)
     : "discovery";
 }

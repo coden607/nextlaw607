@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Disclaimer } from "@/components/disclaimer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import {
   searchStatuteIndex,
   validateDocketAlertDraft,
 } from "@/lib/parity/brief-check";
+import { extractBriefFile } from "@/lib/parity/brief-check-rpc";
 
 export const Route = createFileRoute("/brief-check")({ component: BriefCheckPage });
 
@@ -17,7 +18,24 @@ const SAMPLE =
   "NOTICE OF MOTION\nPoint I — CPL 245.20 discovery was incomplete. Miranda v Arizona, 384 U.S. 436 controls. TO BE VERIFIED exhibit date.\nCONCLUSION";
 
 function BriefCheckPage() {
-  const [text, setText] = useState(SAMPLE);
+  const [text, setText] = useState("");
+  const [fileName, setFileName] = useState<string | null>(null);
+  const [fileBusy, setFileBusy] = useState(false);
+  const [fileError, setFileError] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  async function onFile(file: File | undefined) {
+    if (!file) return;
+    setFileBusy(true); setFileError(null);
+    try {
+      const buf = new Uint8Array(await file.arrayBuffer());
+      let binary = "";
+      for (let i = 0; i < buf.length; i += 0x8000) binary += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+      const res = await extractBriefFile({ data: { name: file.name, base64: btoa(binary) } });
+      setText(res.text); setFileName(`${res.name} (${Math.round(res.sizeBytes / 1024)} KB) — extracted, original not stored`);
+    } catch (e) {
+      setFileError(e instanceof Error ? e.message : "Could not extract that file.");
+    } finally { setFileBusy(false); }
+  }
   const [statuteQ, setStatuteQ] = useState("245 discovery");
   const [docket, setDocket] = useState({
     court: "",
@@ -38,13 +56,27 @@ function BriefCheckPage() {
           Check a motion before you file it
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-normal text-muted">
-          Paste a drafted motion/brief. NextLaw extracts citations, matches them against its
+          Upload a PDF/DOCX/TXT motion or brief, or paste its text. NextLaw extracts citations, matches them against its
           verified bank with source links, flags unfinished markers and adverse language in your own
           context, and graphs what cites what. This is not Shepard&apos;s or KeyCite and does not
           prove good law — verify every authority in the official source. Not legal advice.
         </p>
       </header>
 
+      <div className="flex flex-wrap items-center gap-2">
+        <input ref={fileRef} type="file" accept=".pdf,.docx,.txt" className="hidden"
+          aria-label="Upload motion or brief file"
+          onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} />
+        <Button className="min-h-11" disabled={fileBusy} onClick={() => fileRef.current?.click()}>
+          {fileBusy ? "Extracting…" : "Upload motion / brief (PDF, DOCX, TXT)"}
+        </Button>
+        <Button variant="ghost" className="min-h-11" onClick={() => { setText(SAMPLE); setFileName("SAMPLE text — not your motion"); }}>
+          Load labeled sample
+        </Button>
+        {fileName ? <span className="text-xs text-muted">{fileName}</span> : null}
+      </div>
+      {fileError ? <p role="alert" className="text-sm text-danger">{fileError}</p> : null}
+      {!text.trim() ? <p className="text-sm text-muted">No motion loaded yet — results below appear only for text you upload or paste.</p> : null}
       <Textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -56,6 +88,7 @@ function BriefCheckPage() {
         {result.summary.notInBank} verify live · {result.unfinishedCount} unfinished ·{" "}
         {result.summary.adverseSignals} adverse-context signals
       </p>
+      {text.trim() ? <p className="text-xs text-muted">Sections: {result.sections.map((sec) => `${sec.present ? "✓" : "✗"} ${sec.name}`).join(" · ")}</p> : null}
       {result.warnings.map((w) => (
         <p key={w} className="text-sm text-warn">
           {w}

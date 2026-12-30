@@ -28,12 +28,12 @@ export const WIZARD_STEPS: readonly WizardStepInfo[] = [
   {
     id: "add",
     label: "Add files",
-    help: "Add discovery, court minutes, and grand jury minutes. ZIP archives are unpacked for you.",
+    help: "Add discovery, motions/briefs, court minutes, and grand jury minutes. ZIP archives are unpacked for you.",
   },
   {
     id: "review",
     label: "Review",
-    help: "Check each file's type (discovery, minutes, or grand jury minutes) and remove duplicates before uploading.",
+    help: "Check each file's type (discovery, motion/brief, minutes, or grand jury minutes) and remove duplicates before uploading.",
   },
   {
     id: "process",
@@ -67,6 +67,9 @@ export function classifyDocClass(nameOrPath: string): DocClass {
     /\bgj (minutes|transcript|testimony)\b/.test(normalized)
   ) {
     return "grand_jury_minutes";
+  }
+  if (/\b(motion|omnibus|brief|affirmation|memorandum of law|notice of motion)\b/.test(normalized)) {
+    return "motion";
   }
   if (
     /\bminutes\b/.test(normalized) ||
