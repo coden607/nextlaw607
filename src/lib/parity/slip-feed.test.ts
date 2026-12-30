@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  criminalSignalFor, daysSince, normalizeDepartment, parseSlipIndex,
-  resolveSlipOpinionUrl, slipIndexUrl,
+  criminalSignalFor, daysSince, mapCourtListenerHit, normalizeDepartment,
+  parseSlipIndex, resolveSlipOpinionUrl, slipIndexUrl,
 } from "./slip-feed.ts";
 
 // Synthetic fixture in the official index's published shape (Title |
@@ -69,6 +69,22 @@ describe("slip feed parser", () => {
     assert.equal(daysSince("2026-12-30", "2026-12-30"), 0);
     assert.equal(daysSince("2027-01-01", "2026-12-30"), null);
     assert.equal(daysSince(null, "2026-12-30"), null);
+  });
+
+  it("CourtListener fallback mapping keeps slip cite and rejects junk", () => {
+    const o = mapCourtListenerHit({
+      caseName: "People v Example",
+      citation: ["2026 NY Slip Op 07768"],
+      dateFiled: "2026-12-29",
+      absolute_url: "/opinion/123/people-v-example/",
+      cluster_id: 123,
+      docketNumber: "Ind No. 1/26",
+    });
+    assert.equal(o?.slipOp, "2026 NY Slip Op 07768");
+    assert.equal(o?.url, "https://www.courtlistener.com/opinion/123/people-v-example/");
+    assert.equal(o?.criminalSignal, true);
+    assert.equal(mapCourtListenerHit({ caseName: "X", absolute_url: "https://evil.example/" }), null);
+    assert.equal(mapCourtListenerHit({ absolute_url: "/opinion/1/x/" }), null);
   });
 
   it("empty/garbage index parses to empty, never invented opinions", () => {

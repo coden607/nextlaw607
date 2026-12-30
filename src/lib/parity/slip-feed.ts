@@ -199,6 +199,55 @@ export function parseSlipIndex(html: string, dept: Department): SlipFeedParse {
   };
 }
 
+export type CourtListenerFeedHit = {
+  caseName?: string;
+  case_name?: string;
+  citation?: string[] | string;
+  dateFiled?: string;
+  date_filed?: string;
+  absolute_url?: string;
+  cluster_id?: number;
+  docketNumber?: string;
+  docket_number?: string;
+};
+
+/**
+ * Map a CourtListener newest-first hit into the feed shape. Used only
+ * as a labeled fallback when the official index refuses the server
+ * fetch (HTTP 403 from production, verified Dec 30, 2026):
+ * CourtListener lags slip opinions, so the UI must say so and keep the
+ * official index link. Returns null for hits without a usable
+ * CourtListener URL or title — nothing is invented.
+ */
+export function mapCourtListenerHit(raw: CourtListenerFeedHit): SlipOpinion | null {
+  const title = (raw.caseName ?? raw.case_name ?? "").trim();
+  const url = raw.absolute_url
+    ? raw.absolute_url.startsWith("http")
+      ? raw.absolute_url
+      : `https://www.courtlistener.com${raw.absolute_url}`
+    : "";
+  if (!title || !url.startsWith("https://www.courtlistener.com/")) return null;
+  const citations = Array.isArray(raw.citation)
+    ? raw.citation.map(String)
+    : raw.citation
+      ? [String(raw.citation)]
+      : [];
+  const slip = citations.find((c) => /NY\s+Slip\s+Op/i.test(c));
+  const date = (raw.dateFiled ?? raw.date_filed ?? "").slice(0, 10);
+  const docket = (raw.docketNumber ?? raw.docket_number ?? "").trim();
+  const reason = criminalSignalFor(title, docket);
+  return {
+    title,
+    slipOp: slip ?? citations[0] ?? `CourtListener cluster ${raw.cluster_id ?? "unknown"}`,
+    dateDecided: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : null,
+    judge: "",
+    docket,
+    url,
+    criminalSignal: reason !== null,
+    criminalSignalReason: reason,
+  };
+}
+
 /** Whole days between an ISO date and today (UTC); null when unknown/future. */
 export function daysSince(iso: string | null, todayIso: string): number | null {
   if (!iso) return null;
