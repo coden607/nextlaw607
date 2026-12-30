@@ -18,6 +18,7 @@ import {
   CaselawFetchError,
   citingCases,
   clearCaselawCache,
+  fetchClusterOpinionText,
   fetchOpinionText,
   isAllowedOpinionUrl,
   searchCourtListener,
@@ -374,6 +375,45 @@ describe("fetchOpinionText allowlist", () => {
         minIntervalMs: 0,
       }),
       (err: unknown) => err instanceof CaselawFetchError && err.code === "not_allowed",
+    );
+  });
+});
+
+describe("fetchClusterOpinionText (mocked fetch)", () => {
+  it("reads plain text, falls back to stripped HTML, joins opinions", async () => {
+    let seenUrl = "";
+    const fetchImpl: CaselawFetchImpl = async (url) => {
+      seenUrl = url;
+      return mockResponse({
+        json: {
+          results: [
+            { id: 1, plain_text: "Majority text citing De Bour." },
+            { id: 2, plain_text: "", html_with_citations: "<p>Dissent &amp; more.</p>" },
+          ],
+        },
+      });
+    };
+    const result = await fetchClusterOpinionText(777, {
+      token: "t",
+      fetchImpl,
+      minIntervalMs: 0,
+    });
+    assert.match(seenUrl, /api\/rest\/v4\/opinions\//);
+    assert.match(seenUrl, /cluster=777/);
+    assert.equal(result.opinionCount, 2);
+    assert.match(result.text, /Majority text/);
+    assert.match(result.text, /Dissent & more\./);
+    assert.equal(result.truncated, false);
+  });
+
+  it("empty CourtListener text stays empty; bad id rejected", async () => {
+    const fetchImpl: CaselawFetchImpl = async () =>
+      mockResponse({ json: { results: [{ id: 1, plain_text: "" }] } });
+    const result = await fetchClusterOpinionText(778, { fetchImpl, minIntervalMs: 0 });
+    assert.equal(result.text, "");
+    await assert.rejects(
+      fetchClusterOpinionText(0, { fetchImpl, minIntervalMs: 0 }),
+      /cluster id/,
     );
   });
 });

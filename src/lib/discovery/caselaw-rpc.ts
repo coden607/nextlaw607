@@ -7,7 +7,9 @@
  * - CourtListener API needs a free token (anonymous search returned HTTP
  *   401 live on 2026-12-23); without COURTLISTENER_API_TOKEN these return
  *   keyless search links + setup steps, never invented hits.
- * - Treatment output is a heuristic over public citing snippets —
+ * - Treatment output is a heuristic over public citing snippets, upgraded
+ *   to full citing-opinion text (mention windows) for weak snippet
+ *   signals when CourtListener has the text —
  *   "citation-treatment analysis from public sources — not
  *   Shepard's/KeyCite, verify before filing". No evidence = "unknown",
  *   never "good law".
@@ -28,11 +30,18 @@ import {
 import {
   CaselawFetchError,
   citingCases,
+  fetchClusterOpinionText,
   fetchOpinionText,
   searchCourtListener,
   type CourtListenerHit,
 } from "./caselaw.server.ts";
-import { classifyTreatment, goodLawStatus } from "./treatment.ts";
+import {
+  classifyTreatment,
+  classifyTreatmentInFullText,
+  goodLawStatus,
+  shortCaseNameNeedle,
+  treatmentSignalPriority,
+} from "./treatment.ts";
 import type { CitingGraphSummary } from "../parity/citing-graph.ts";
 
 export const CASELAW_TREATMENT_LABEL =
@@ -310,6 +319,10 @@ export type TreatmentTimelineEntry = {
   signal: string;
   confidence: string;
   matchedPhrase: string | null;
+  /** "full-text" when classified from the full citing opinion, else snippet. */
+  contextSource: "full-text" | "snippet";
+  /** Mention-window excerpt when contextSource is "full-text". */
+  contextExcerpt: string | null;
 };
 
 export type CheckTreatmentResult = {
@@ -328,6 +341,8 @@ export type CheckTreatmentResult = {
     url: string;
   } | null;
   citingCount: number;
+  /** Citing opinions whose full text was read for treatment context. */
+  fullTextChecked: number;
   /** Persisted citing graph after this check; null when storage unavailable. */
   graph: CitingGraphSummary | null;
   timeline: TreatmentTimelineEntry[];
@@ -360,6 +375,7 @@ export const checkTreatment = createServerFn({ method: "POST" })
       redFlags: [],
       resolvedCase: null,
       citingCount: 0,
+      fullTextChecked: 0,
       graph: null,
       timeline: [],
       evidenceLinks,
@@ -414,10 +430,57 @@ export const checkTreatment = createServerFn({ method: "POST" })
       const classified = citing.results.map((hit) => ({
         hit,
         classification: classifyTreatment(hit.snippet),
+        contextSource: "snippet" as "full-text" | "snippet",
+        contextExcerpt: null as string | null,
       }));
+
+      // Full citing-context upgrade: snippet heuristics miss treatment
+      // stated outside the excerpt. For up to 5 citing cases whose
+      // snippet signal is weak (unknown / bare cite), read the full
+      // citing opinion from CourtListener and classify the windows
+      // around mentions of the cited case. A stronger full-text signal
+      // replaces the snippet one; any failure keeps the snippet result.
+      // Still a keyword heuristic — not Shepard's/KeyCite.
+      let fullTextChecked = 0;
+      const needles = [
+        normalizedCitation,
+        ...(resolvedCase?.citations ?? []),
+        ...(resolvedCase ? [shortCaseNameNeedle(resolvedCase.caseName) ?? ""] : []),
+      ].filter(Boolean);
+      if (needles.length) {
+        let budget = 5;
+        for (const entry of classified) {
+          if (budget <= 0) break;
+          if (entry.classification.signal !== "unknown" && entry.classification.signal !== "cited")
+            continue;
+          if (!entry.hit.clusterId) continue;
+          budget -= 1;
+          try {
+            const full = await fetchClusterOpinionText(entry.hit.clusterId, { token });
+            if (!full.text.trim()) continue;
+            const fullClassification = classifyTreatmentInFullText(full.text, needles);
+            if (!fullClassification.contextsChecked) continue;
+            fullTextChecked += 1;
+            if (
+              treatmentSignalPriority(fullClassification.signal) >
+              treatmentSignalPriority(entry.classification.signal)
+            ) {
+              entry.classification = {
+                signal: fullClassification.signal,
+                confidence: fullClassification.confidence,
+                matchedPhrase: fullClassification.matchedPhrase,
+              };
+              entry.contextSource = "full-text";
+              entry.contextExcerpt = fullClassification.contextExcerpt;
+            }
+          } catch {
+            // Keep the snippet classification; full-text read is best-effort.
+          }
+        }
+      }
       const timeline: TreatmentTimelineEntry[] = [...classified]
         .sort((a, b) => (a.hit.dateFiled ?? "9999").localeCompare(b.hit.dateFiled ?? "9999"))
-        .map(({ hit, classification }) => ({
+        .map(({ hit, classification, contextSource, contextExcerpt }) => ({
           caseName: hit.caseName,
           citations: hit.citations,
           court: hit.court,
@@ -427,6 +490,8 @@ export const checkTreatment = createServerFn({ method: "POST" })
           signal: classification.signal,
           confidence: classification.confidence,
           matchedPhrase: classification.matchedPhrase,
+          contextSource,
+          contextExcerpt,
         }));
       const status = goodLawStatus(classified.map((c) => c.classification));
 
@@ -443,7 +508,7 @@ export const checkTreatment = createServerFn({ method: "POST" })
         await citingGraph.recordCitingEdges(
           sql,
           clusterId,
-          classified.map(({ hit, classification }) => ({
+          classified.map(({ hit, classification, contextExcerpt }) => ({
             citingClusterId: hit.clusterId,
             caseName: hit.caseName,
             citations: hit.citations,
@@ -451,7 +516,7 @@ export const checkTreatment = createServerFn({ method: "POST" })
             courtId: hit.courtId,
             dateFiled: hit.dateFiled,
             url: hit.url,
-            snippet: hit.snippet,
+            snippet: contextExcerpt ?? hit.snippet,
             signal: classification.signal,
             confidence: classification.confidence,
             matchedPhrase: classification.matchedPhrase,
@@ -474,6 +539,7 @@ export const checkTreatment = createServerFn({ method: "POST" })
         redFlags: status.redFlags,
         resolvedCase,
         citingCount: citing.count,
+        fullTextChecked,
         graph,
         timeline,
         evidenceLinks: [
@@ -498,7 +564,7 @@ export const checkTreatment = createServerFn({ method: "POST" })
         retrievedAt: citing.retrievedAt,
         cached: citing.cached,
         error: null,
-        note: `Classified ${timeline.length} citing snippet(s) of ${citing.count} citing case(s) found. Snippet heuristics miss treatment stated outside the excerpt — read the citing opinions. ${CASELAW_TREATMENT_LABEL}.`,
+        note: `Classified ${timeline.length} citing case(s) of ${citing.count} found${fullTextChecked ? `, ${fullTextChecked} from full citing-opinion text (mention windows)` : ""}; the rest from search snippets. Heuristics miss or misattribute treatment — read the citing opinions. ${CASELAW_TREATMENT_LABEL}.`,
       };
     } catch (err) {
       return unknown(errorMessage(err));

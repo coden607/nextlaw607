@@ -1134,6 +1134,10 @@ function Discovery() {
                         {t.caseName}
                       </a>{" "}· {t.court} · <strong className="text-fg">{t.signal}</strong>
                       {t.matchedPhrase ? ` (“${t.matchedPhrase}”)` : ""}
+                      {t.contextSource === "full-text" ? " · full citing-opinion text" : " · snippet"}
+                      {t.contextExcerpt && (
+                        <span className="mt-0.5 block text-subtle">“{t.contextExcerpt}”</span>
+                      )}
                     </li>
                   ))}
                 </ul>

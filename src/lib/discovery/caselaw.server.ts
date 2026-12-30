@@ -359,6 +359,88 @@ export async function citingCases(
   return { ...result, clusterId };
 }
 
+export type ClusterOpinionTextResult = {
+  clusterId: number;
+  /** Concatenated opinion text (majority/concurrence/dissent as returned). */
+  text: string;
+  opinionCount: number;
+  retrievedAt: string;
+  cached: boolean;
+  truncated: boolean;
+};
+
+/**
+ * Full opinion text for a CourtListener cluster via the official REST v4
+ * opinions endpoint, for treatment classification over the full citing
+ * context instead of the search snippet alone. Plain text is preferred;
+ * HTML variants are stripped. Empty text (CourtListener has no text for
+ * the cluster) is returned honestly — callers keep the snippet signal.
+ */
+export async function fetchClusterOpinionText(
+  clusterId: number,
+  options: CaselawFetchOptions & { token?: string; maxChars?: number } = {},
+): Promise<ClusterOpinionTextResult> {
+  if (!Number.isInteger(clusterId) || clusterId <= 0) {
+    throw new CaselawFetchError("bad_input", "A positive CourtListener cluster id is required.");
+  }
+  const now = options.now ?? Date.now;
+  const ttlMs = options.ttlMs ?? 60 * 60_000;
+  const cacheKey = `cl-opinion:${clusterId}`;
+  const hit = cacheGet<ClusterOpinionTextResult>(cacheKey, ttlMs, now);
+  if (hit) return hit;
+
+  const url = new URL("https://www.courtlistener.com/api/rest/v4/opinions/");
+  url.searchParams.set("cluster", String(clusterId));
+  url.searchParams.set("fields", "id,type,plain_text,html_with_citations,html");
+  url.searchParams.set("page_size", "10");
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    "User-Agent": USER_AGENT,
+  };
+  const token = options.token?.trim();
+  if (token) headers.Authorization = `Token ${token}`;
+
+  const response = await schedule(options.minIntervalMs ?? 1000, now, () =>
+    fetchWithTimeout(
+      options.fetchImpl ?? defaultFetch,
+      url.toString(),
+      headers,
+      options.timeoutMs ?? 20_000,
+    ),
+  );
+  if (!response.ok) throw httpError(response, "CourtListener");
+
+  const body = (await response.json()) as {
+    results?: {
+      plain_text?: string;
+      html_with_citations?: string;
+      html?: string;
+    }[];
+  };
+  const parts: string[] = [];
+  for (const opinion of body.results ?? []) {
+    const plain = (opinion.plain_text ?? "").trim();
+    if (plain) {
+      parts.push(plain);
+      continue;
+    }
+    const html = opinion.html_with_citations || opinion.html || "";
+    if (html.trim()) parts.push(htmlToText(html));
+  }
+  const joined = parts.join("\n\n");
+  const maxChars = options.maxChars ?? 400_000;
+  const result: ClusterOpinionTextResult = {
+    clusterId,
+    text: joined.slice(0, maxChars),
+    opinionCount: (body.results ?? []).length,
+    retrievedAt: new Date(now()).toISOString(),
+    cached: false,
+    truncated: joined.length > maxChars,
+  };
+  cacheSet(cacheKey, result, now);
+  return result;
+}
+
 /* ---------------- opinion / statute page fetch (allowlist) ---------------- */
 
 /** Hosts whose public pages may be fetched for quote verification. */

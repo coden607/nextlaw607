@@ -2,6 +2,9 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   classifyTreatment,
+  classifyTreatmentInFullText,
+  extractCitationContexts,
+  shortCaseNameNeedle,
   factMappedTreatment,
   goodLawStatus,
   subsequentHistory,
@@ -159,5 +162,51 @@ describe("factMappedTreatment", () => {
     assert.equal(result.factPresent, true);
     assert.equal(factMappedTreatment("", discovery).factPresent, false);
     assert.equal(factMappedTreatment("bulge waistband", "").factPresent, false);
+  });
+});
+
+describe("full citing-context classification", () => {
+  const filler = "The hearing testimony covered the stop. ".repeat(60);
+
+  it("finds treatment stated far outside any search snippet", () => {
+    const full =
+      filler +
+      "We have reconsidered People v. De Bour, 40 N.Y.2d 210. " +
+      "To the extent De Bour held otherwise, it is overruled. " +
+      filler;
+    const result = classifyTreatmentInFullText(full, ["40 NY2d 210", "De Bour"]);
+    assert.equal(result.signal, "overruled");
+    assert.ok(result.contextsChecked >= 1);
+    assert.match(result.contextExcerpt ?? "", /overruled/);
+  });
+
+  it("matches reporter punctuation variants and merges overlapping windows", () => {
+    const contexts = extractCitationContexts(
+      "See 40 N.Y.2d 210; De Bour controls here and we follow it.",
+      ["40 NY2d 210", "De Bour"],
+    );
+    assert.equal(contexts.length, 1);
+    assert.match(contexts[0], /follow/);
+  });
+
+  it("no located mention is unknown, never good", () => {
+    const result = classifyTreatmentInFullText(filler, ["40 NY2d 210"]);
+    assert.equal(result.signal, "unknown");
+    assert.equal(result.contextsChecked, 0);
+    assert.equal(result.contextExcerpt, null);
+  });
+
+  it("negation still applies inside full-text windows", () => {
+    const result = classifyTreatmentInFullText(
+      filler + "De Bour has not been overruled; we follow it here. " + filler,
+      ["De Bour"],
+    );
+    assert.equal(result.signal, "followed");
+  });
+
+  it("short-name needle rejects generic one-word names", () => {
+    assert.equal(shortCaseNameNeedle("People v. De Bour"), "De Bour");
+    assert.equal(shortCaseNameNeedle("People v Bay"), null);
+    assert.equal(shortCaseNameNeedle("People v. Smith"), "Smith");
   });
 });
