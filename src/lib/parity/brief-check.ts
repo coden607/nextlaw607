@@ -9,6 +9,7 @@
 import { CASES, STATUTES } from "../corpus.ts";
 import { scanMotion } from "../discovery/motion-scan.ts";
 import { classifyTreatment, type TreatmentSignal } from "../discovery/treatment.ts";
+import { extractQuoteClaims, type QuoteClaim } from "./quote-verify.ts";
 import type { CaseDoc, StatuteDoc } from "../types.ts";
 
 export type AuthorityStatus = "in-verified-bank" | "not-in-bank-verify-live";
@@ -25,6 +26,8 @@ export type CheckedCitation = {
   treatmentInBrief: TreatmentSignal;
   treatmentConfidence: "high" | "medium" | "low";
   researchQuery: string;
+  bankId: string | null;
+  quotes: QuoteClaim[];
 };
 export type GraphNode = {
   id: string;
@@ -38,7 +41,7 @@ export type BriefCheck = {
   warnings: string[];
   sections: { name: string; present: boolean }[];
   unfinishedCount: number;
-  summary: { total: number; inBank: number; notInBank: number; adverseSignals: number; withPin: number; shortForm: number };
+  summary: { total: number; inBank: number; notInBank: number; adverseSignals: number; withPin: number; shortForm: number; quoteClaims: number };
 };
 
 const norm = (s: string) =>
@@ -82,12 +85,15 @@ function bankMatch(cite: string, kind: string): { title: string; url: string; id
 
 export function checkBrief(text: string): BriefCheck {
   const scan = scanMotion(text);
-  const byCite = new Map<string, CheckedCitation & { bankId: string | null }>();
+  const byCite = new Map<string, CheckedCitation>();
   for (const c of scan.citations) {
     const key = norm(c.cite);
     const existing = byCite.get(key);
     if (existing) {
       existing.occurrences++;
+      for (const quote of extractQuoteClaims(text, c.index, c.cite.length)) {
+        if (!existing.quotes.some((q) => q.quote === quote.quote)) existing.quotes.push(quote);
+      }
       continue;
     }
     const context = text
@@ -110,6 +116,7 @@ export function checkBrief(text: string): BriefCheck {
       treatmentConfidence: t.confidence,
       researchQuery: c.cite,
       bankId: bank?.id ?? null,
+      quotes: extractQuoteClaims(text, c.index, c.cite.length),
     });
   }
   const citations = [...byCite.values()];
@@ -145,7 +152,7 @@ export function checkBrief(text: string): BriefCheck {
       `${adverse} citation(s) carry adverse/distinguishing language in this brief's own context — read before relying.`,
     );
   return {
-    citations: citations.map(({ bankId: _bankId, ...rest }) => rest),
+    citations,
     graph: { nodes, edges },
     warnings,
     sections: scan.sections,
@@ -157,6 +164,7 @@ export function checkBrief(text: string): BriefCheck {
       adverseSignals: adverse,
       withPin: citations.filter((c) => c.pin).length,
       shortForm: citations.filter((c) => c.form === "short").length,
+      quoteClaims: citations.reduce((sum, c) => sum + c.quotes.length, 0),
     },
   };
 }
