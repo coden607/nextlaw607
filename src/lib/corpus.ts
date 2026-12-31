@@ -3654,6 +3654,163 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/310.80",
     practice: ["criminal"],
   },
+  {
+    id: "cpl-330-10",
+    lawId: "CPL",
+    section: "330.10",
+    title: "Disposition of defendant after verdict of acquittal",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On a verdict of complete acquittal the court must immediately discharge a defendant in the sheriff's custody or exonerate the bail of a defendant at liberty on bail. On a verdict of not responsible by reason of mental disease or defect, CPL 330.20 governs all subsequent proceedings.",
+    practiceNotes:
+      "Complete acquittal ends custody/bail at once; a not-responsible verdict routes into the CPL 330.20 examination/commitment track, not discharge.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/330.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-330-20",
+    lawId: "CPL",
+    section: "330.20",
+    title:
+      "Procedure following verdict or plea of not responsible by reason of mental disease or defect",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On a not-responsible verdict or plea the court must immediately issue an examination order; two designated psychiatric examiners examine (secure facility, generally 30 days plus up to 30 more; outpatient possible if the defendant was on bail/ROR), and firearm license revocation/surrender follows. At the initial hearing (within 10 days of the reports) the district attorney must establish a dangerous mental disorder (mental illness plus current physical danger to self or others) or mental illness: dangerous mental disorder means a six-month commitment order to a secure facility; mentally ill only means Mental Hygiene Law commitment plus an order of conditions (five years, extendable five for good cause, with optional special stay-away/no-harassment conditions); neither means discharge, with or without conditions. Retention then runs first (up to one year), second and subsequent (up to two years each), on commissioner application at least 30 days before expiry with hearing on demand; furlough (up to 14 days), transfer to non-secure, release (ends inpatient status, conditions continue), discharge (after three continuous years outpatient), and recommitment on a showing of dangerous mental disorder are each court-ordered after notice. Commissioner applications need a supporting psychiatric examiner affidavit or dismissal; rehearing/review within 30 days and permission appeals are provided, with advance written notice before discharge/release and immediate notice of escape.",
+    practiceNotes:
+      "Not-responsible is not release: the initial hearing sorts commitment vs civil commitment vs discharge, and retention can continue for years on repeated dangerous-mental-disorder findings.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/330.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-330-40",
+    lawId: "CPL",
+    section: "330.40",
+    title: "Motion to set aside verdict; procedure",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A CPL 330.30(1) set-aside motion (legal error apparent on the record) need not be in writing, but the people get reasonable notice and an opportunity to oppose. CPL 330.30(2)/(3) motions (juror misconduct; newly discovered evidence) must be written on reasonable notice, with sworn allegations of all essential facts (personal knowledge, or information and belief with sources and grounds stated); the people may answer. The court must grant without a hearing if the papers allege a legal ground, contain sworn essential facts, and the people concede those facts; it may deny without a hearing if no legal ground is alleged or essential sworn facts are missing; otherwise it must hold a hearing, make essential findings, and the defendant bears the burden by a preponderance.",
+    practiceNotes:
+      "Ground controls form: record-error motions can be oral; misconduct/new-evidence motions live or die on sworn essential facts, with preponderance proof at any hearing.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/330.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-330-50",
+    lawId: "CPL",
+    section: "330.50",
+    title: "Motion to set aside verdict; order granting motion",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Setting aside or modifying a verdict on CPL 330.30(1) grounds, the court takes the same action the appropriate appellate court would take on reversing or modifying the judgment on that ground. On CPL 330.30(2) juror-misconduct grounds the court must order a new trial. On CPL 330.30(3) newly-discovered-evidence grounds the court must order a new trial, except that if the new evidence probably would have produced conviction of a lesser offense, the court may set the verdict aside or, with the people's consent, modify it down to that lesser offense. On retrial the indictment is deemed to contain all counts/offenses charged when the first trial commenced, even counts dismissed during trial, except counts of acquittal or deemed acquittal.",
+    practiceNotes:
+      "Relief follows the ground; retrial revives trial-dismissed counts but never acquitted ones.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/330.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-240-20",
+    lawId: "PEN",
+    section: "240.20",
+    title: "Disorderly conduct",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to cause public inconvenience, annoyance or alarm, or recklessly creating a risk thereof: fighting or violent, tumultuous or threatening behavior; unreasonable noise; abusive or obscene language or gesture in a public place; disturbing a lawful assembly without authority; obstructing vehicular or pedestrian traffic; congregating in public and refusing a lawful police dispersal order; or creating a hazardous or physically offensive condition by an act serving no legitimate purpose. Violation.",
+    practiceNotes:
+      "The public-harm intent/risk element is the usual sufficiency fight; purely private annoyance is not disorderly conduct.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/240.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-240-25",
+    lawId: "PEN",
+    section: "240.25",
+    title: "Harassment in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Intentionally and repeatedly harassing another by following them in or about a public place or places, or by a course of conduct or repeatedly committing acts placing them in reasonable fear of physical injury. Federally regulated labor activities are excluded. Class B misdemeanor.",
+    practiceNotes:
+      "Repetition plus reasonable fear of physical injury separates first-degree harassment from the second-degree violation.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/240.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-240-26",
+    lawId: "PEN",
+    section: "240.26",
+    title: "Harassment in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to harass, annoy or alarm another: striking, shoving, kicking or otherwise subjecting them to physical contact, or attempting/threatening the same; following them in or about a public place or places; or a course of conduct or repeated acts alarming or seriously annoying them and serving no legitimate purpose. The following/course-of-conduct subdivisions exclude federally regulated labor activities. Violation.",
+    practiceNotes:
+      "A violation, not a crime; physical contact without injury is the classic subdivision-one charge.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/240.26",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-240-30",
+    lawId: "PEN",
+    section: "240.30",
+    title: "Aggravated harassment in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Class A misdemeanor covering: with intent to harass, communicating or causing a communication (phone, computer/electronic, mail or other) threatening physical harm or unlawful property harm to the person or a CPL 530.11 family/household member, knowing or reasonably should know it will cause reasonable fear; with intent to harass or threaten, a telephone call with no purpose of legitimate communication (from November 1, 2027 the official text extends this to text, private/direct message, email or other electronic contact); bias-motivated physical contact (including removing religious clothing/headdress) based on belief/perception about race, color, national origin, ancestry, gender, gender identity or expression, religion, religious practice, age, disability or sexual orientation; physical contact (including spitting) with specified transit employees performing assigned duties; physical contact causing physical injury to the person or a family/household member; or harassment in the first degree after a PEN 240.25 conviction within the preceding ten years.",
+    practiceNotes:
+      "Threat-communication and bias-contact theories are distinct subdivisions; check which is charged and, for subdivision two, the November 1, 2027 electronic-contact expansion.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/240.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-240-31",
+    lawId: "PEN",
+    section: "240.31",
+    title: "Aggravated harassment in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to harass, annoy, threaten or alarm, because of belief or perception (correct or not) about race, color, national origin, ancestry, gender, gender identity or expression, religion, religious practice, age, disability or sexual orientation: damaging premises primarily used for religious purposes (or maintained for religious instruction) with damage over fifty dollars; committing PEN 240.30(3) aggravated harassment second after a prior such or first-degree conviction within ten years; placing a swastika on real property without the owner/operator's express permission; setting a cross on fire in public view; or placing/displaying a noose on real property without express permission. Class E felony.",
+    practiceNotes:
+      "Bias motive is an element of every subdivision; the symbol subdivisions also need lack of express permission.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/240.31",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-240-32",
+    lawId: "PEN",
+    section: "240.32",
+    title: "Aggravated harassment of an employee by an incarcerated individual",
+    chapter: "Penal Law",
+    blackletter:
+      "An incarcerated individual/detainee (correctional or local correctional facility or Correction Law hospital) or juvenile respondent in an OCFS secure facility, with intent to harass, annoy, threaten or alarm a person in the facility known or reasonably should be known to be a facility, parole board, mental health, probation or police employee, causing or attempting to cause that employee to contact blood, seminal fluid, urine, feces or toilet-bowl contents by throwing, tossing or expelling it. Class E felony.",
+    practiceNotes:
+      "Fluid-contact plus employee-status knowledge are the elements; attempt is expressly included.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/240.32",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-240-35",
+    lawId: "PEN",
+    section: "240.35",
+    title: "Loitering",
+    chapter: "Penal Law",
+    blackletter:
+      "Loitering or remaining in a public place to gamble with cards, dice or other gambling paraphernalia; loitering/remaining in or about school grounds, college/university buildings or grounds, children's overnight or summer day camps, or entering a school bus, without custody/responsibility for a pupil or student, other specific legitimate reason, or written permission (or violating conspicuously posted camp rules); or loitering/remaining in a transportation facility without authorization to solicit or engage in merchandise/services business or to entertain by singing, dancing or playing an instrument. Violation. (Official text currently lists subdivisions 2, 5 and 6.)",
+    practiceNotes:
+      "Only subdivisions 2, 5 and 6 appear in the current official text; a charge citing another subdivision needs checking.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/240.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-240-36",
+    lawId: "PEN",
+    section: "240.36",
+    title: "Loitering in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Loitering or remaining in any place with one or more persons for the purpose of unlawfully using or possessing a controlled substance as defined in PEN 220.00. Class B misdemeanor.",
+    practiceNotes:
+      "Purpose to unlawfully use/possess, in company, is the element; mere presence where drugs are used is the defense argument.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/240.36",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
