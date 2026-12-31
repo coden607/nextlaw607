@@ -81,7 +81,7 @@ test("bank Boolean connectors: AND/OR/NOT/quotes/-term/parens actually filter", 
   assert.ok(orHits.includes("710.20") && orHits.some((s) => s.includes("70")));
   assert.deepEqual(
     searchStatuteIndex("(speedy OR discovery) AND trial").map((s) => s.section),
-    ["30.30", "30.20", "245.10", "245.50", "170.30", "210.20"],
+    ["30.30", "30.20", "340.30", "245.10", "245.50", "170.30", "210.20"],
   );
   // Exact-section lead never re-adds an excluded section.
   assert.equal(searchStatuteIndex("245.20 NOT discovery").length, 0);

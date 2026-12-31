@@ -3030,6 +3030,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/UCC/2-201",
     practice: ["contracts"],
   },
+  {
+    id: "cpl-220-10",
+    lawId: "CPL",
+    section: "220.10",
+    title: "Plea; kinds of pleas",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The only pleas to an indictment are those this section specifies. A defendant may as of right plead not guilty, and, subject to the plea floors of subdivision five, guilty to the entire indictment. A guilty plea to a lesser included offense on a single-count indictment, or on a multi-count indictment to some but not all counts, to lesser included offenses, or any combination, requires both court permission and the People's consent, as does a not-responsible plea under CPL 220.15. Subdivision five sets floors for those bargained pleas: class A drug felonies must plead to at least a class B felony (class B drug felonies to at least class D), other class B felonies and felony charges against an apparent predicate felony offender to at least a felony, and non-drug class A and class B or C violent felonies to tiered violent-felony floors, with specified weapon-possession and aggravated-harassment floors; the floors apply even if they eliminate every lesser-included option. A guilty plea to murder in the first degree is barred unless the court and the People consent and the agreed sentence is life without parole or another class A-I term. Juvenile and adolescent offenders are excepted from the paragraph (a)-(d) floors under their own rules. Paragraph (i) lets the court, with the People's consent, accept a plea below the paragraph (a), (b), (c), (d), (f), and (h) floors where, after reviewing the conduct, the available evidence, and the defendant's history and character, the prosecutor and court deem it in the interest of justice; the factors go on the record, but failure to state them does not entitle the defendant to vacatur. Paragraph (j) lets an apparent second felony, second felony drug, second violent, or persistent violent offender plead and receive any sentence authorized for a defendant without predicate status, with court permission, the People's consent, and an interest-of-justice determination; the People may require predicate adjudication as a plea condition or waive it, and the sentence does not change whether the conviction counts as a predicate for other purposes.",
+    practiceNotes:
+      "Bargained pleas need both consents; only not guilty and guilty to the whole indictment are rights. The paragraph (i) below-floor override is not a defendant entitlement and does not reach the murder-in-the-first-degree bar, and paragraph (j) predicate relief must be negotiated into the plea itself, not assumed at sentencing.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/220.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-220-15",
+    lawId: "CPL",
+    section: "220.15",
+    title: "Plea; plea of not responsible by reason of mental disease or defect",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A plea of not responsible by reason of mental disease or defect requires court permission and the People's consent and goes to the entire indictment. The district attorney must state on the record or in writing the consent, satisfaction that the affirmative defense would be proven by a preponderance at trial, the detailed evidence including all known psychiatric evidence, and detailed non-conclusory reasons; the court may hold a hearing. Defense counsel must state an opinion on the defendant's capacity to understand the proceedings and assist in the defense, understanding of the consequences, whether any other viable defense exists, and the defense psychiatric evidence in detail. The court must personally confirm the defendant understands the charge and consequences and the rights waived, and must find a factual basis, voluntariness, and capacity. Before accepting, the court states in detail on the record that each element is provable beyond a reasonable doubt, the defense is provable by a preponderance, the plea is knowing and voluntary with a factual basis, and acceptance is required in the interest of the public and the effective administration of justice. After acceptance, CPL 330.20 governs.",
+    practiceNotes:
+      "This is not a unilateral insanity plea: without the district attorney's consent it cannot be entered at all, and acceptance triggers CPL 330.20 commitment proceedings, not release.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/220.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-220-20",
+    lawId: "CPL",
+    section: "220.20",
+    title: "Plea; meaning of lesser included offense for plea purposes",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "For guilty pleas under CPL 220.10 subdivisions four and five, lesser included offense is broader than the CPL 1.20(37) definition. Deemed lesser included offenses include reckless and criminally negligent variants of intentional conduct, the criminally negligent variant of reckless conduct, solicitation, conspiracy, and facilitation where the participation allegations fit, harassment for assault or menacing charges, the designated underlying felony for felony murder (lowest degree only unless the count alleges a higher degree), drug sale and possession offenses of any degree for drug sale or possession charges, and specified hazardous-waste offenses. Subdivision two limits these deemed lessers to plea convictions only.",
+    practiceNotes:
+      "A CPL 220.20-only lesser is a plea option, not a jury-verdict lesser: at trial only the CPL 1.20(37) definition counts, so do not request a deemed lesser as a trial charge-down.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/220.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-220-30",
+    lawId: "CPL",
+    section: "220.30",
+    title: "Plea; plea of guilty to part of indictment; plea covering other indictments",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A guilty plea under CPL 220.10 subdivision four or five that does not embrace the entire indictment is a plea of guilty to part of the indictment, and its entry and acceptance dispose of the entire indictment. With court permission and the People's consent, a guilty plea to the entire indictment or part of it may be entered on condition that it constitutes a complete disposition of one or more other pending indictments; indictments pending in other courts are not disposed of unless those courts and the appropriate prosecutors transmit written permission and consent as CPL 220.50 subdivision four prescribes, and the plea court then notifies them to dismiss. Covering pleas carry their own floors mirroring CPL 220.10 subdivision five, including limits on covering class A drug indictments, predicate-felony limits, violent-felony tiers, and the murder-in-the-first-degree restriction; a juvenile offender's covering plea must be to a crime of criminal responsibility. Subparagraph (x) lets the court and the People authorize a covering plea notwithstanding subparagraphs (i) through (vii) and (ix) in the interest of justice, with the factors on the record and omission no ground for vacatur.",
+    practiceNotes:
+      "The covering-plea override has a different exclusion list than CPL 220.10(5)(i): subparagraph (viii), covering a class A-II drug indictment with less than a class A or B plea, is excluded from the override, so check it separately before promising a global disposition.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/220.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-220-35",
+    lawId: "CPL",
+    section: "220.35",
+    title: "Hearing on predicate felony conviction",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Where a misdemeanor plea disposing of the indictment, alone or covering other indictments, would be barred solely because the defendant appears to have a predicate felony conviction as defined in Penal Law 70.06(1)(b), and the defendant does not admit that conviction, the court may conduct the CPL 400.21 predicate hearing before the plea to determine whether the plea may proceed.",
+    practiceNotes:
+      "The hearing finding is binding at sentencing too: litigating predicate status to unlock a misdemeanor plea can lock in second-felony-offender status if the plea then fails or sentence follows on a felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/220.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-220-40",
+    lawId: "CPL",
+    section: "220.40",
+    title: "Plea; plea of not guilty; meaning",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A plea of not guilty denies every allegation of the indictment.",
+    practiceNotes:
+      "The plea itself creates no affirmative-defense notice or specification duty; alibi and mental-disease-or-defect notice obligations live in CPL Article 250, so do not cite this section for them.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/220.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-220-50",
+    lawId: "CPL",
+    section: "220.50",
+    title: "Plea; entry of plea",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A plea is entered orally by the defendant in person; counsel may enter it only for a non-felony indictment with court permission and the defendant's written authorization, and a corporation pleads by counsel. If the defendant refuses to plead or stands mute, the court enters a not-guilty plea. Where court permission or the People's consent is a prerequisite, each must state reasons orally on the record or in a writing filed with the indictment, and any agreed sentence must be stated on the record or in writing. Forfeiture imposed as a plea condition requires the property description and estimated value stated at the plea, a prosecutor report to the DCJS commissioner within thirty days, and disposition under CPLR 1349. Subdivision seven requires a pre-plea on-record immigration-consequences warning for felony pleas, but failure to advise does not affect the plea's voluntariness or validity; that subdivision is marked repealed September 1, 2027. Subdivision eight requires advising a felony pleader of the loss of voting rights while serving a sentence in a correctional facility, restored on release.",
+    practiceNotes:
+      "Get the agreed sentence and both consents' reasons on the record; a missing subdivision-seven immigration warning does not by itself invalidate the plea, which is a separate ineffective-assistance analysis, and calendar that subdivision's September 1, 2027 repeal.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/220.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-220-51",
+    lawId: "CPL",
+    section: "220.51",
+    title: "Notice before entry of plea or trial involving a public official",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Before trial and before accepting a felony guilty plea to an indictment or superior court information, the court must individually advise the defendant on the record that if the defendant was a public official, as defined in Retirement and Social Security Law 156(6), at the time of the alleged felony, the plea or conviction may lead to pension reduction or revocation proceedings under article 3-B of that law.",
+    practiceNotes:
+      "The warning applies before trial as well as at plea, and the trigger is public-official status at the time of the alleged crime, not at the plea.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/220.51",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-220-60",
+    lawId: "CPL",
+    section: "220.60",
+    title: "Plea; change of plea",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A defendant who pleaded not guilty may as of right change to guilty to the entire indictment at any time before verdict, subject to CPL 220.10 subdivision five. Changing to guilty to part of the indictment, or to a not-responsible plea, requires court permission and the People's consent and must occur before verdict. Withdrawal of a guilty or not-responsible plea is allowed only in the court's discretion at any time before sentence, and the entire indictment as it existed when the plea was entered is restored. A defendant may plead guilty to counts covered by a special information under CPL 200.61 or 200.62 without admitting the special information, in which case the court holds the specified hearing unless the People consent otherwise.",
+    practiceNotes:
+      "Plea withdrawal is discretionary, not a right, and the deadline is imposition of sentence; post-sentence relief runs through CPL 440.10, and a successful withdrawal revives all original counts.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/220.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-340-20",
+    lawId: "CPL",
+    section: "340.20",
+    title: "The plea",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "In a local criminal court, the plea rules of CPL Article 220 apply to an information to the extent they can be so applied, except as this section modifies them. The plea is entered orally by the defendant in person, unless the court permits counsel to enter it on the defendant's written subscribed waiver and authorization; a corporation pleads by counsel. Traffic-infraction-only cases follow Vehicle and Traffic Law 1805 through 1807. Any agreed sentence must be stated on the record or in writing.",
+    practiceNotes:
+      "Plea-floor and consent analysis for informations starts in CPL 220.10 by incorporation, but counsel entry here is broader than CPL 220.50(1): with court permission and a written waiver it covers misdemeanor informations.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/340.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-340-30",
+    lawId: "CPL",
+    section: "340.30",
+    title: "Pre-trial discovery and notices of defenses",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "CPL Article 245 automatic discovery and CPL Article 250 notices of defenses, including mental disease or defect and alibi notice, apply to prosecutions on an information in a local criminal court.",
+    practiceNotes:
+      "This section imports discovery and defense notice into local-court cases; it is not a plea section, and plea mechanics for informations are in CPL 340.20.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/340.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-340-40",
+    lawId: "CPL",
+    section: "340.40",
+    title: "Modes of trial",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Trial on an information in a local criminal court is by a single judge, except that a defendant who pleads not guilty to a misdemeanor information is entitled to a jury trial under CPL Article 360, waivable before trial under CPL 320.10(2) in favor of a bench trial. The jury entitlement holds even when the information also charges offenses not triable by jury, so there are no split jury and bench trials. An eligible youth with no prior crime conviction or youthful offender adjudication must receive a single-judge trial.",
+    practiceNotes:
+      "The jury right turns on a misdemeanor charge plus a not-guilty plea: a violation-only information gets no jury, and eligible-youth status overrides the jury entitlement entirely.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/340.40",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
