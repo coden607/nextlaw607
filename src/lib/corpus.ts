@@ -1744,6 +1744,162 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "cpl-270-05",
+    lawId: "CPL",
+    section: "270.05",
+    title: "Trial jury; formation in general",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A trial jury consists of twelve jurors, with alternate jurors selected and sworn under CPL 270.30. The panel from which the jury is drawn is formed and selected as the Judiciary Law prescribes; the first twelve panel members returned for the term who appear as their names are drawn and called, and who are not excluded under CPL Article 270, must be sworn and thereupon constitute the trial jury.",
+    practiceNotes:
+      "Twelve is the constitutional-size jury for a criminal trial; alternates are additional, not substitutes in the count. Challenges under Article 270 are the only route to exclude a drawn panel member before swearing.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/270.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-270-10",
+    lawId: "CPL",
+    section: "270.10",
+    title: "Trial jury; challenge to the panel",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A challenge to the panel objects to the entire panel of prospective trial jurors returned for the term, or to any additional panel the court orders. Only the defendant may make it, and only on the ground that a departure from the Judiciary Law requirements in drawing or returning the panel resulted in substantial prejudice to the defendant. It must be made in writing, setting out the facts, before jury selection commences or it is waived. If the People deny the facts, either party may call and examine witnesses, and the court tries and determines all issues of fact and law. If the challenge is allowed, the court must discharge that panel and order another panel returned for the term.",
+    practiceNotes:
+      "Timing and form are jurisdictional in practice: written, fact-specific, and before selection begins, or waived. The showing is substantial prejudice from a Judiciary Law departure, not mere irregularity, and the remedy is a new panel, not a mistrial.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/270.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-270-15",
+    lawId: "CPL",
+    section: "270.15",
+    title: "Trial jury; examination of prospective jurors; challenges generally",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "If no challenge to the panel is made or it is disallowed, the court directs that the names of at least twelve panel members be drawn and called; they take their places in the jury box and are sworn to answer truthfully questions about their qualifications. The court may require a questionnaire on ability to serve fairly and impartially, on an official form, with copies to the court and each attorney before examination. The court begins examination by identifying the parties and counsel and briefly outlining the case, then questions prospective jurors on qualifications. Both parties, the People first, may examine individually or collectively on qualifications, with a fair opportunity on unexplored matters, but no repetitious or irrelevant questioning and no questions on a juror's knowledge of rules of law; the scope is in the court's discretion, and the court may ask further questions. On good cause to believe a threat to jury safety or integrity exists, the court may issue a protective order regulating disclosure of juror names and addresses to anyone other than counsel, considering prior tampering or harassment, seriousness of the charges including large-scale criminal enterprise, and pretrial publicity; if jurors are identified other than by name and address, the court must instruct that anonymous selection permits no unfavorable inference against the defendant. After examination, each party, the People first, may challenge for cause under CPL 270.20, then peremptorily under CPL 270.25; the People exercise peremptories first and may not peremptorily challenge a juror then in the box after the defendant has exercised his. On request, challenges are made and determined inside the courtroom but outside prospective jurors' hearing without disclosing which party made them. Jurors not excluded keep their places and are immediately sworn to try the action justly and impartially and render a verdict according to the law and evidence. Excluded persons are replaced from the panel, or the court may remove sworn jurors from the box and seat additional panel members, continuing until twelve are selected and sworn; the first-drawn juror is foreperson with no special oath. A sworn juror who becomes unable to serve before twelve are sworn is discharged and selection completed under this section. A for-cause challenge not made before the juror is sworn is waived, except on a ground then unknown to the challenger, which may be raised any time before a witness is sworn at trial; if allowed, the juror is discharged and replaced through selection or by the first-drawn alternate if alternates are sworn.",
+    practiceNotes:
+      "Order matters: court first, People before defense, cause before peremptory, and the People cannot hold peremptories back against jurors seated after the defense strikes. Anonymous-jury orders need good cause on the statutory factors plus the no-inference instruction, and an unknown-ground for-cause challenge survives swearing only until the first witness is sworn.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/270.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-270-20",
+    lawId: "CPL",
+    section: "270.20",
+    title: "Trial jury; challenge for cause of an individual juror",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A challenge for cause objects to a prospective juror only on these grounds: the juror lacks the qualifications the Judiciary Law requires; the juror has a state of mind likely to preclude an impartial verdict on the trial evidence; the juror is related within the sixth degree by consanguinity or affinity to the defendant, the person allegedly injured, a prospective trial witness, or counsel for either side, or was a civil adversary of, complained against, was accused by, or bears another relationship to any such person likely to preclude an impartial verdict; the juror was a witness at the preliminary examination or before the grand jury or is to be a trial witness; the juror served on the grand jury that found the indictment or on a trial jury in a prior civil or criminal action involving the same incident; or, where the crime may be punishable by death, the juror holds conscientious opinions for or against that punishment that would preclude an impartial verdict or proper exercise of sentencing discretion under CPL 400.27. The court tries and determines all issues of fact and law, and an allowed challenge excludes the juror. An erroneous ruling allowing the People's for-cause challenge is not reversible error unless the People exhausted their peremptory challenges at the time or exhaust them before selection completes; an erroneous denial of the defendant's for-cause challenge is not reversible unless the defendant had exhausted his peremptories at the time or peremptorily challenges that juror and exhausts his peremptories before selection completes.",
+    practiceNotes:
+      "The grounds are exclusive — implied-bias relationships within the sixth degree and prior grand-jury or same-incident service need no showing of actual bias, while the state-of-mind ground turns on likelihood of partiality. Preservation requires exhaustion: spend the peremptory on the juror and run out before selection ends, or the error is unreviewable.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/270.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-270-25",
+    lawId: "CPL",
+    section: "270.25",
+    title: "Trial jury; peremptory challenge of an individual juror",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A peremptory challenge objects to a prospective juror for which no reason need be assigned, and on any peremptory challenge the court must exclude the person challenged. Each party is allowed twenty peremptory challenges for the regular jurors if the highest crime charged is a class A felony, fifteen if it is a class B or class C felony, and ten in all other cases, plus two for each alternate juror to be selected in every tier. When two or more defendants are tried jointly, the number is not multiplied; the defendants are treated as a single party, and a defense peremptory challenge is allowed only if a majority of defendants join in it, or on a tie with an even number of defendants, and otherwise must be disallowed.",
+    practiceNotes:
+      "Count by the highest crime charged, and remember alternates carry their own two-per-alternate allowance for each side. Joint defendants share one pool decided by majority or tie — coordinate strikes before selection, and note the statute states no reason is required, which equal-protection limits on discriminatory strikes still constrain.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/270.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-270-30",
+    lawId: "CPL",
+    section: "270.30",
+    title: "Trial jury; alternate jurors",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Immediately after the last trial juror is sworn, the court may in its discretion direct selection of one or more but not more than six alternate jurors, except in a Penal Law 125.27 prosecution, where it may direct as many as it determines appropriate. Alternates are drawn the same way, must have the same qualifications, are subject to the same examination and challenges for cause, and take the same oath as regular jurors. After the jury retires to deliberate, the court must either, with the consent of the defendant and the People, discharge the alternates, or direct them not to discuss the case and keep them separate and apart from the regular jurors. Where the People seek a death sentence, alternates are not discharged when the jury retires and may be kept together under supervision until verdict; on a guilty verdict to a death-eligible charge they remain available for any separate CPL 400.27 sentencing proceeding.",
+    practiceNotes:
+      "Six alternates is the cap outside first-degree murder prosecutions. Keeping alternates available through deliberations preserves the CPL 270.35 substitution route, but discharge after retirement needs both sides' consent — decide the position before the jury retires.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/270.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-270-35",
+    lawId: "CPL",
+    section: "270.35",
+    title: "Trial jury; discharge of juror; replacement by alternate juror",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "If after the trial jury is sworn and before verdict a juror is unable to continue by reason of illness or other incapacity, is otherwise unavailable for continued service, or the court finds from facts unknown at selection that a juror is grossly unqualified to serve or engaged in misconduct of a substantial nature not warranting a mistrial, the court must discharge that juror. An available alternate replaces the discharged juror in the order first drawn and called, but if deliberations have begun the defendant must consent in writing, signed in person in open court in the court's presence. If the discharged juror was foreperson, the second-drawn juror becomes foreperson. If no alternate is available, the court must declare a mistrial under CPL 280.10 subdivision three. On illness, incapacity, or unavailability the court must make a reasonably thorough inquiry and try to learn when the juror will appear; if the juror fails to appear or there is no reasonable likelihood of appearance within two hours of the time set for trial to resume, the court may presume unavailability and discharge, without limiting discretion to discharge a repeatedly late juror. The parties must be heard before discharge, and the court must place the facts and reasons on the record; the deliberations-consent requirement is unaffected.",
+    practiceNotes:
+      "Gross unqualification and substantial misconduct must rest on facts unknown at selection. Substitution during deliberations is the defendant's signed, in-person choice — without it, or without an alternate, the outcome is a mistrial, so build the inquiry and reasons record either way.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/270.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-270-40",
+    lawId: "CPL",
+    section: "270.40",
+    title: "Trial jury; preliminary instructions by court",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After the jury is sworn and before the People's opening address, the court must instruct the jury generally on its basic functions, duties, and conduct. The instructions must include admonitions that jurors may not converse among themselves or with anyone else on any subject connected with the trial, may not read or listen to accounts or discussions of the case in newspapers or other news media, may not visit or view the premises or place where the charged offense allegedly occurred or any other place involved in the case, may not before discharge request, accept, agree to accept, or discuss receiving any payment or benefit for supplying information about the trial, and must promptly report to the court any incident within their knowledge involving an attempt improperly to influence any jury member.",
+    practiceNotes:
+      "These admonitions are mandatory, not discretionary, and they define the misconduct lines later tested under CPL 270.35 and 330.30: no discussion, no media, no site visits, no selling information, and a duty to report influence attempts.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/270.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-270-45",
+    lawId: "CPL",
+    section: "270.45",
+    title: "Trial jury; when separation permitted",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "From when jurors are sworn until they retire to deliberate, the court may in its discretion either permit them to separate during recesses and adjournments or direct that they be continuously kept together during those periods under the supervision of an appropriate public servant or servants. Supervising public servants may not speak or communicate with any juror about any subject connected with the trial, nor permit anyone else to do so, and must return the jury to the courtroom at the next designated trial session.",
+    practiceNotes:
+      "Sequestration before deliberations is discretionary; separation during recesses is the ordinary course. If the court keeps jurors together, the no-communication duty binds the supervising officers and everyone they might let through.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/270.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-270-50",
+    lawId: "CPL",
+    section: "270.50",
+    title: "Trial jury; viewing of premises",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "When the court is of the opinion that jury viewing or observation of the premises or place where an offense on trial was allegedly committed, or any other place involved in the case, will help the jury determine a material factual issue, it may in its discretion at any time before summations order the jury conducted there under this section. The jury must be kept together throughout under supervision of a court-appointed public servant or servants, and the court itself must be present throughout. The prosecutor, the defendant, and defense counsel may as of right be present throughout, though the right may be waived. The inspection's sole purpose is visual observation: neither the court, the parties, counsel, nor the jurors may discuss or argue the significance or implications of anything observed or any issue in the case.",
+    practiceNotes:
+      "A jury view is observation only — no argument, no pointing out significance, and the judge must attend. Presence is the defendant's right, so any waiver should be explicit on the record, and the request must come before summations.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/270.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-270-55",
+    lawId: "CPL",
+    section: "270.55",
+    title: "Sentencing jury in capital cases",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "From a guilty verdict on a count charging first-degree murder under Penal Law 125.27 until the jury retires to deliberate on sentence under CPL 400.27, the court may in its discretion permit jurors to separate during recesses and adjournments or direct they be continuously kept together under supervision of an appropriate public servant or servants, who may not communicate with any juror about the sentencing proceeding nor permit anyone else to, and must return the jury at the next designated session. Unless CPL 400.27 otherwise provides, CPL 270.35 on juror discharge and alternate replacement, CPL 270.40 on preliminary instructions, and CPL 270.50 on viewing premises govern the sentencing proceeding.",
+    practiceNotes:
+      "Capital sentencing keeps the trial jury, so the discharge, instruction, and jury-view rules carry over unless CPL 400.27 displaces them. Separation versus sequestration in that window is the court's discretionary call.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/270.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-280-10",
+    lawId: "CPL",
+    section: "280.10",
+    title: "Motion for mistrial",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "At any time during trial the court must declare a mistrial and order a new trial of the indictment in three circumstances. First, on the defendant's motion, when an error or legal defect in the proceedings, or conduct inside or outside the courtroom, is prejudicial to the defendant and deprives him of a fair trial; in a joint trial, a mistrial on fewer than all defendants' motion is declared only as to those making or joining it, and the others' trial proceeds. Second, on the People's motion, when gross misconduct by the defendant or someone acting on his behalf, or by a juror, inside or outside the courtroom results in substantial and irreparable prejudice to the People's case; in a joint trial the court may not declare a mistrial as to a defendant against whom there was no substantial prejudice and who was in no way responsible, and must proceed with that defendant's trial. Third, on either party's motion or the court's own motion, when it is physically impossible to proceed with the trial in conformity with law.",
+    practiceNotes:
+      "The movant and the prejudice standard differ by side: defendant needs fair-trial deprivation, the People need gross misconduct causing substantial and irreparable prejudice, and physical impossibility needs no fault. In joint trials the mistrial follows only the defendants the ground actually reaches.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/280.10",
+    practice: ["criminal"],
+  },
+  {
     id: "ucc-2-201",
     lawId: "UCC",
     section: "2-201",

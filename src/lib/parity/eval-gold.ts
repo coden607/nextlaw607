@@ -448,6 +448,19 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-cpl-order-examination", category: "retrieval-queries", detail: "order of examination may be incapacitated person hearing examiners not unanimous -> CPL 730.30 first", run: () => searchStatuteIndex("order of examination may be incapacitated person hearing examiners not unanimous")[0]?.section === "730.30" },
   { id: "retr-cpl-youthful-offender", category: "retrieval-queries", detail: "youthful offender determination interest of justice onus criminal record -> CPL 720.20 first", run: () => searchStatuteIndex("youthful offender determination interest of justice onus criminal record")[0]?.section === "720.20" },
   { id: "retr-cpl-73050-exact", category: "retrieval-queries", detail: "730.50 exact section first", run: () => searchStatuteIndex("730.50")[0]?.section === "730.50" },
+  // CPL jury-selection/mistrial bank expansion (Dec 31): 12 sections
+  // added (270.05, 270.10, 270.15, 270.20, 270.25, 270.30, 270.35,
+  // 270.40, 270.45, 270.50, 270.55, 280.10; CPL 270.60 does not exist),
+  // titles/operative rules verified against official NY Senate text;
+  // concept queries probed top-hit before encoding.
+  { id: "retr-cpl-panel-challenge", category: "retrieval-queries", detail: "challenge to the panel substantial prejudice judiciary law -> CPL 270.10 first", run: () => searchStatuteIndex("challenge to the panel substantial prejudice judiciary law")[0]?.section === "270.10" },
+  { id: "retr-cpl-anonymous-jury", category: "retrieval-queries", detail: "anonymous jury protective order names addresses no unfavorable inference -> CPL 270.15 first", run: () => searchStatuteIndex("anonymous jury protective order names addresses no unfavorable inference")[0]?.section === "270.15" },
+  { id: "retr-cpl-cause-challenge", category: "retrieval-queries", detail: "challenge for cause state of mind impartial verdict sixth degree -> CPL 270.20 first", run: () => searchStatuteIndex("challenge for cause state of mind impartial verdict sixth degree")[0]?.section === "270.20" },
+  { id: "retr-cpl-peremptory", category: "retrieval-queries", detail: "peremptory challenges twenty class A felony fifteen class B -> CPL 270.25 first", run: () => searchStatuteIndex("peremptory challenges twenty class A felony fifteen class B")[0]?.section === "270.25" },
+  { id: "retr-cpl-alternate-jurors", category: "retrieval-queries", detail: "alternate jurors not more than six drawn same qualifications oath -> CPL 270.30 first", run: () => searchStatuteIndex("alternate jurors not more than six drawn same qualifications oath")[0]?.section === "270.30" },
+  { id: "retr-cpl-juror-discharge", category: "retrieval-queries", detail: "discharge juror grossly unqualified misconduct replacement alternate -> CPL 270.35 first", run: () => searchStatuteIndex("discharge juror grossly unqualified misconduct replacement alternate deliberations consent writing")[0]?.section === "270.35" },
+  { id: "retr-cpl-mistrial", category: "retrieval-queries", detail: "motion mistrial deprives fair trial gross misconduct irreparable prejudice -> CPL 280.10 first", run: () => searchStatuteIndex("motion mistrial deprives fair trial gross misconduct irreparable prejudice")[0]?.section === "280.10" },
+  { id: "retr-cpl-27025-exact", category: "retrieval-queries", detail: "270.25 exact section first", run: () => searchStatuteIndex("270.25")[0]?.section === "270.25" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
