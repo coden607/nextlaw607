@@ -1587,6 +1587,163 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "cpl-530-11",
+    lawId: "CPL",
+    section: "530.11",
+    title: "Procedures for family offense matters",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Family court and the criminal courts share concurrent jurisdiction over listed family offenses — including disorderly conduct, harassment, stalking, criminal mischief, menacing, reckless endangerment, strangulation, assault, identity theft, grand larceny in the third or fourth degree, and coercion — between spouses or former spouses, parent and child, or members of the same family or household, a term covering relatives by blood or marriage, spouses and former spouses, persons with a child in common, persons in or formerly in an intimate relationship (casual acquaintance is not enough), and their relatives. Family court is exclusive only where the respondent would not be criminally responsible by reason of age. The complainant must be told of the concurrent-jurisdiction choice and may proceed in criminal court, family court, or both; electing family court does not divest the criminal court. No official may discourage filing. Valid out-of-state, territorial, or tribal orders of protection get full faith and credit and are enforced as New York orders while in effect where issued, filing in the statewide registry not being required for enforcement. Police and prosecutors investigating a family offense must advise the victim of shelter and services and give written notice of legal rights and remedies.",
+    practiceNotes:
+      "The relationship definition is the jurisdictional gate: intimate relationship turns on nature, frequency, and duration, not cohabitation. Concurrent jurisdiction means a family-court filing never kills the criminal case, and an unfiled out-of-state order is still enforceable if valid where issued.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/530.11",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-530-12",
+    lawId: "CPL",
+    section: "530.12",
+    title: "Protection for victims of family offenses",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "In a pending criminal action charging a crime or violation between spouses, former spouses, parent and child, or members of the same family or household, the court may issue a temporary order of protection alongside a securing order, recognizance, bail, or an adjournment in contemplation of dismissal, and may do so ex parte on filing the accusatory instrument for good cause, or with a warrant. Conditions may include staying away from the home, school, business, or employment of the protected person or a designated witness (the court must decide and state on the record whether to impose the stay-away condition, weighing likely effectiveness, prior orders and abuse, injury, threats, substance abuse, and weapon access), permitting visitation, refraining from family or other criminal offenses and from harassment, intimidation, or threats, avoiding unreasonable risk to health, safety, or welfare, allowing retrieval of personal belongings, not injuring a companion animal, promptly returning identification documents, and not remotely controlling connected devices. When family court is not in session, a local criminal court may issue or modify a temporary order on a sworn affidavit, returnable in family court within four calendar days. On conviction, including a youthful offender adjudication, the court may enter an order of protection as part of the disposition, stating its reasons where a temporary order had issued; duration is capped at the greater of eight years from sentencing or eight years from expiration of the maximum imprisonment term for a felony (ten years where probation follows a felony sexual assault), five years on the same measure for a class A misdemeanor (six with probation for a misdemeanor sexual assault), and two years for any other offense. The order remains in effect even if the protected party consents to contact and can be changed only by the court; the protected party cannot violate it. After a hearing, willful failure to obey lets the court revoke recognizance, non-monetary release, or bail and commit the defendant, restore an ACD case to the calendar, or revoke a conditional discharge or probation and sentence on the original conviction, and the violating act may also be charged separately. Motions to vacate or modify are on notice, and the People must make reasonable efforts to notify the complainant of a decision to decline, dismiss, or plead.",
+    practiceNotes:
+      "Consent by the protected party is never a defense to violating the order — only a court modification ends it. Duration runs from the later of sentencing or sentence expiration under the caps, so compute both dates, and a willful-violation hearing can cost release, an ACD, or probation on top of a new charge.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/530.12",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-530-13",
+    lawId: "CPL",
+    section: "530.13",
+    title: "Protection of victims of crimes, other than family offenses",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Where no temporary order has issued under CPL 530.12, in any pending criminal action the court may for good cause issue a temporary order of protection with a securing order or an adjournment in contemplation of dismissal, ex parte on filing the accusatory instrument for good cause, or with an arrest warrant. It may require the defendant to stay away from the home, school, business, or employment of victims or designated witnesses, refrain from harassing, intimidating, threatening, or interfering with victims and specifically named family or household members, not intentionally injure or kill a companion animal, and not remotely control connected devices affecting the protected person's home, vehicle, or property; the court may also authorize lease termination under Real Property Law 227-c. On conviction for any offense, including a youthful offender adjudication, where no CPL 530.12 order issued, the court may enter an order of protection in addition to any other disposition, stating its reasons if a temporary order had issued, capped at the greater of eight years from sentencing or eight years from expiration of the maximum term for a felony (ten years with probation for a felony sexual assault), five years on the same measure for a class A misdemeanor (six with probation for a misdemeanor sexual assault), and two years for any other offense. The court must ask about other orders between the parties, the order must plainly state its expiration date, and copies are filed with the sheriff or police and the statewide registry and given to the victim, defendant, and counsel; presenting a copy authorizes an officer to arrest a violator. Contempt punishment does not affect the pending action or reduce a sentence. After a hearing, willful disobedience lets the court revoke recognizance, non-monetary release, or bail and commit the defendant, restore an ACD case and commit or set or raise bail, or revoke a conditional discharge or probation and sentence on the original conviction, and the violating act may be charged separately.",
+    practiceNotes:
+      "This is the non-family-offense counterpart to CPL 530.12: good cause is required for the temporary order, protected persons beyond the victim must be specifically named, and the same duration caps and willful-violation sanctions apply.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/530.13",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-530-14",
+    lawId: "CPL",
+    section: "530.14",
+    title:
+      "Suspension and revocation of a license to carry, possess, repair or dispose of a firearm or firearms pursuant to section 400.00 of the penal law and ineligibility for such a license; order to surrender firearms; order to seize firearms",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Whenever a temporary or final order of protection issues under CPL 530.12 or 530.13, or a defendant is found to have willfully failed to obey an order of protection, the court must ask the defendant and prosecutor about the existence and location of any firearm, rifle, or shotgun reasonably believed owned or possessed by the defendant, and the prosecutor must make reasonable efforts to obtain and present that information. On a temporary order the court must suspend any firearms license, order the defendant ineligible, and order immediate surrender of firearms, rifles, and shotguns where there is good cause to believe the defendant has a prior violent felony or stalking conviction or previously willfully violated an order involving physical injury, a deadly weapon or dangerous instrument, or violent-felony behavior, and likewise where the court finds a substantial risk the defendant may unlawfully use or threaten to use a firearm against the protected person. On a final order or a willful-violation finding the court must revoke the license and order surrender where Penal Law 400.00 requires it or the violation involved injury, a weapon, violent-felony behavior, or stalking, and on a substantial-risk finding must revoke or suspend and order surrender. Willful refusal to surrender, or other good cause, supports an order for immediate seizure and search under CPL Article 690 consistent with constitutional rights. A suspension lasts for the duration of the order unless modified or vacated. The order must specify where and by when surrender is to occur and describe the weapons where possible; prompt surrender counts as voluntary, return after a suspension ends requires written application, notice, and a written finding of no legal impediment, and a proven lawful third-party owner gets the weapon back. The order must state the license action and the possession prohibition, and the court must notify police, the statewide registry, and the state police. The defendant has a right to a hearing on any revocation, suspension, ineligibility, surrender, or seizure order, which must commence within fourteen days if the order issued first, and nothing in the section may delay a temporary order or timely arraignment.",
+    practiceNotes:
+      "Firearms consequences are mandatory, not discretionary, once a trigger is found — the fight is over the trigger facts (prior convictions, violation conduct, substantial risk) and the fourteen-day hearing right. Surrender terms must be specific, and return is by application with a no-legal-impediment finding, never automatic.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/530.14",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-730-10",
+    lawId: "CPL",
+    section: "730.10",
+    title: "Fitness to proceed; definitions",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An incapacitated person is a defendant who, because of mental disease or defect, lacks capacity to understand the proceedings against him or to assist in his own defense. An order of examination directs an appropriate director to have the defendant examined to decide whether he is incapacitated. Commissioner means the commissioner of mental health or of the office for people with developmental disabilities; director means the head of a state hospital or developmental center, a certified local-government hospital, or community mental health services. A psychiatric examiner is a qualified psychiatrist (board certified or eligible in psychiatry and neurology, or the osteopathic equivalent) or a certified psychologist designated by the director. The examination report must state the examiner's opinion on capacity, the nature and extent of the examination, and, if the defendant is found incapacitated, the diagnosis, prognosis, and detailed reasons tied to the aspects of the proceedings he cannot understand or assist with. An appropriate institution is an office of mental health hospital, a developmental center, or a qualifying licensed hospital psychiatric unit under agreement with the commissioner, and no hospital is required to consent to provide care.",
+    practiceNotes:
+      "Capacity is functional, not diagnostic: the question is understanding the proceedings or assisting counsel, and a report finding incapacity must tie reasons to specific aspects of the case. A diagnosis alone does not make a defendant incapacitated.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/730.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-730-20",
+    lawId: "CPL",
+    section: "730.20",
+    title: "Fitness to proceed; generally",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On receiving an order of examination, the director must designate two qualified psychiatric examiners, who may use any method accepted by the medical profession; the court may allow a psychiatrist or psychologist retained by the defendant to be present. A defendant released on bail or recognizance is examined as an outpatient at the time and place the director designates unless hospital confinement is necessary for an effective examination; a defendant in custody is examined where held unless the director requires hospital confinement, in which case the sheriff delivers him under guard. Hospital confinement for examination may not exceed thirty days, plus up to thirty more on the director's application if necessary, and emergency psychiatric, medical, or therapeutic treatment may be given during it. Each examiner promptly reports to the director; if the examiners are not unanimous, the director designates another examiner. The director submits the reports to the court, which must give copies to defense counsel and the district attorney. Statements the defendant makes for examination or treatment are inadmissible against him on any issue other than his mental condition, on which they are admissible even if otherwise privileged.",
+    practiceNotes:
+      "Two examiners, a third if they split, and a hard thirty-plus-thirty-day cap on confinement just to examine. The use protection is broad — examination statements cannot prove guilt — but they are fully admissible on mental condition, so advise the client accordingly.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/730.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-730-30",
+    lawId: "CPL",
+    section: "730.30",
+    title: "Fitness to proceed; order of examination",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The court where a criminal action is pending must issue an order of examination when it is of the opinion the defendant may be an incapacitated person, at any time after arraignment on an accusatory instrument other than a felony complaint and before sentence, or after arraignment on a felony complaint and before the defendant is held for grand jury action. If every examiner finds the defendant not incapacitated, the court may hold a capacity hearing on its own motion and must hold one on motion of the defendant or the district attorney; with no motion, the action proceeds, and after a hearing the action proceeds if the court is satisfied the defendant is not incapacitated, otherwise it must order a further examination by different examiners. If every examiner finds the defendant incapacitated, the court may hold a hearing on its own motion and must on either party's motion. If the examiners are not unanimous on incapacity, or on dangerousness in superior court, the court must hold a hearing on capacity or dangerousness.",
+    practiceNotes:
+      "The trigger is the court's opinion that the defendant may be incapacitated — no party motion is needed to start the process. Unanimous reports still allow either side to force a hearing, and a split among examiners makes a hearing mandatory.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/730.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-730-40",
+    lawId: "CPL",
+    section: "730.40",
+    title: "Fitness to proceed; local criminal court accusatory instrument",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "In local criminal court, if after a capacity hearing the court is satisfied the defendant is not incapacitated, the action proceeds. If the court finds incapacity, or no hearing is requested, it must issue a final or temporary order of observation committing the defendant to the commissioner's custody for care and treatment in an appropriate institution for up to ninety days. A non-felony-complaint instrument requires a final order of observation, which brings discharge planning and dismissal of the instrument barring further prosecution of its charges. On a felony complaint the court issues a temporary order of observation, inpatient or, with the district attorney's consent, outpatient, and may issue a final order only with the district attorney's consent; if the defendant is still in the commissioner's custody when a temporary order expires, the local proceedings terminate and the felony complaint must be dismissed on the commissioner's certification. An indictment filed after an examination order but before an observation order ends the local proceedings and the examination reports go to superior court. An indictment for the felony-complaint crime filed more than six months after a temporary order of observation expires is untimely and must be dismissed absent good cause for the delay.",
+    practiceNotes:
+      "Final observation in local court ends the case with a dismissal that bars reprosecution; a temporary order on a felony complaint only pauses it. Calendar the ninety-day order and the six-month post-expiration indictment deadline — a late indictment needs good cause or dismissal.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/730.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-730-50",
+    lawId: "CPL",
+    section: "730.50",
+    title: "Fitness to proceed; indictment",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "In superior court on an indictment, if after a capacity hearing the court is satisfied the defendant is not incapacitated, the action proceeds. If the court finds incapacity, or no hearing is requested, it must adjudicate the defendant an incapacitated person and issue a final order of observation or an order of commitment. Where the indictment charges no felony, or the defendant was convicted of a non-felony, the court must issue a final order of observation for up to ninety days in the commissioner's custody and dismiss the indictment, barring further prosecution of its charges. Where a felony is charged or was the conviction, the court must issue an order of commitment for up to one year, inpatient or, with the district attorney's consent, outpatient, exonerating bail unless commitment is outpatient. Before a commitment period expires, the institution superintendent who believes incapacity continues must apply for an order of retention, with notice to the defendant and the mental hygiene legal service; a hearing must be held if demanded within ten days, and retention may be ordered for up to one year, then up to two years at a time on later applications. The aggregate of commitment and retention periods may not exceed two-thirds of the authorized maximum imprisonment term for the highest class felony charged or of conviction. If the defendant is still in custody at the end of the last authorized retention period, the action terminates and the indictment must be dismissed, barring further prosecution.",
+    practiceNotes:
+      "Felony commitment is capped in aggregate at two-thirds of the maximum term for the highest felony — track every commitment and retention period against that ceiling. Non-felony incapacity ends the indictment outright; felony incapacity only suspends it until capacity returns or the cap runs.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/730.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-730-60",
+    lawId: "CPL",
+    section: "730.60",
+    title: "Fitness to proceed; procedure following custody by commissioner",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "When a court issues an order of observation or commitment it forwards the order, examination reports, accusatory instrument, and any presentence report to the commissioner, who designates the institution; the sheriff holds the defendant until designation and then delivers him, and escape interrupts the order period until return to custody. While the defendant is in the commissioner's custody under a temporary observation, commitment, or retention order, the criminal action is suspended until the institution superintendent determines he is no longer incapacitated and notifies the court and district attorney in writing, whereupon the court proceeds under CPL 730.30, though with all parties' consent it may return a still-incapacitated defendant to the institution for the period the prior order authorized. The commissioner may transfer the defendant between appropriate institutions and may discharge a final-observation defendant before the order expires. A committed defendant may make any motion susceptible of fair determination without his personal participation, denial being without prejudice to renewal when the action proceeds. With the district attorney's consent, the court may dismiss the indictment of a committed defendant who will be removed to another state or country of residence or citizenship, or who has been continuously confined over two years, if dismissal serves the ends of justice, custody is not needed to protect the public, and treatment can be given without the order; that dismissal bars further prosecution. No committed person may be discharged, conditionally released, or moved to a less secure facility or less restrictive status without at least four days' written notice, excluding weekends and holidays, to the district attorney, state police superintendent, sheriff, local police, reasonably expected victims, and any court designee (notice on discharge suffices for a final order of observation), with immediate notice of any unauthorized departure; the district attorney may within three days seek a dangerousness hearing, at which the court may authorize retention in the existing status for up to six months.",
+    practiceNotes:
+      "Suspension is not dismissal: the case revives when the superintendent reports capacity restored, and motions that do not need the defendant can still be litigated. The four-day notice rule and the district attorney's dangerousness hearing govern any step-down in custody, and the two-year continuous-confinement dismissal needs DA consent plus ends-of-justice findings.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/730.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-720-10",
+    lawId: "CPL",
+    section: "720.10",
+    title: "Youthful offender procedure; definition of terms",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A youth is a person charged with a crime allegedly committed at age sixteen or seventeen (at least sixteen and less than nineteen), or charged as a juvenile offender. Every youth is an eligible youth unless the conviction to be replaced is for a class A-I or A-II felony, an armed felony, rape in the first degree, the former first-degree criminal sexual act, or aggravated sexual abuse; the youth was previously convicted and sentenced for a felony; or the youth was previously adjudicated a youthful offender after a felony conviction or, on or after September 1, 1978, a juvenile delinquent who committed a designated felony act. A youth convicted of an armed felony or of rape in the first degree, criminal sexual act in the first degree, or aggravated sexual abuse is still eligible if the court finds mitigating circumstances bearing directly on how the crime was committed or, where the defendant was not the sole participant, relatively minor participation short of a defense, with the reasons stated on the record and sent to the division of criminal justice services. A youthful offender finding is substituted for the conviction, and the adjudication is completed by imposition and entry of the youthful offender sentence.",
+    practiceNotes:
+      "Eligibility is the default for sixteen- and seventeen-year-olds; the exclusions and the two escape valves — mitigation and minor participation — decide the hard cases. Prior felony conviction and sentence, or a prior felony youthful offender adjudication, closes the door entirely.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/720.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-720-20",
+    lawId: "CPL",
+    section: "720.20",
+    title: "Youthful offender determination; when and how made; procedure thereupon",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On conviction of an eligible youth the court must order a presentence investigation and, after the written report, determine at sentencing whether the youth is a youthful offender. The court may so find in its discretion if the interest of justice would be served by relieving the youth of the onus of a criminal record and by not imposing an indeterminate imprisonment term over four years. In local criminal court, a youth with no prior crime conviction or youthful offender finding before trial or plea must be found a youthful offender. Where the youth is convicted of two or more crimes in separate counts or consolidated instruments, youthful offender treatment must be all or nothing across the convictions. A youthful offender determination vacates the conviction, replaces it with a youthful offender finding, and the defendant is sentenced under Penal Law 60.02; a denial unseals the accusatory instrument and the action continues to judgment under ordinary rules. A person who was an eligible youth but was not so determined may apply for a new determination after at least five years from sentencing or, if incarcerated, from latest release, provided no new crime conviction intervened; the court weighs rehabilitation and reentry, how the crime was committed, the applicant's role and age, elapsed time, mitigating circumstances, criminal record, attitude toward society and respect for the law, and evidence of rehabilitation. The application is served on the district attorney, who has forty-five days to object, and the court may hold a hearing.",
+    practiceNotes:
+      "Local-court first offenders get mandatory youthful offender treatment; superior court treatment is discretionary and capped by the four-year indeterminate-term criterion. The five-year second-look application is a real remedy for those denied at sentencing — build the rehabilitation record and serve the DA, whose silence lets the court proceed.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/720.20",
+    practice: ["criminal"],
+  },
+  {
     id: "ucc-2-201",
     lawId: "UCC",
     section: "2-201",
