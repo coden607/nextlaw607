@@ -395,6 +395,19 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-pen-cpcs3", category: "retrieval-queries", detail: "criminal possession controlled substance third intent to sell -> PEN 220.16 first", run: () => searchStatuteIndex("criminal possession controlled substance third intent to sell")[0]?.section === "220.16" },
   { id: "retr-pen-cpw2", category: "retrieval-queries", detail: "criminal possession weapon second degree loaded firearm -> PEN 265.03 first", run: () => searchStatuteIndex("criminal possession weapon second degree loaded firearm")[0]?.section === "265.03" },
   { id: "retr-pen-26503-exact", category: "retrieval-queries", detail: "265.03 exact section first", run: () => searchStatuteIndex("265.03")[0]?.section === "265.03" },
+  // CPL grand jury / indictment bank expansion (Dec 30 evening): 12
+  // sections added (190.25, 190.30, 190.40, 190.45, 190.50, 190.60,
+  // 190.65, 190.75, 200.20, 200.30, 200.50, 200.70), titles/operative
+  // rules verified against official NY Senate text; all 12 concept
+  // queries probed top-hit before encoding.
+  { id: "retr-cpl-gj-secret", category: "retrieval-queries", detail: "grand jury proceedings secret twelve concur -> CPL 190.25 first", run: () => searchStatuteIndex("grand jury proceedings secret twelve concur")[0]?.section === "190.25" },
+  { id: "retr-cpl-gj-immunity", category: "retrieval-queries", detail: "grand jury witness immunity compulsion -> CPL 190.40 first", run: () => searchStatuteIndex("grand jury witness immunity compulsion")[0]?.section === "190.40" },
+  { id: "retr-cpl-gj-defendant-testify", category: "retrieval-queries", detail: "defendant testify grand jury notice -> CPL 190.50 first", run: () => searchStatuteIndex("defendant testify grand jury notice")[0]?.section === "190.50" },
+  { id: "retr-cpl-gj-authorized", category: "retrieval-queries", detail: "when indictment is authorized legally sufficient reasonable cause -> CPL 190.65 first", run: () => searchStatuteIndex("when indictment is authorized legally sufficient reasonable cause")[0]?.section === "190.65" },
+  { id: "retr-cpl-gj-dismissal", category: "retrieval-queries", detail: "grand jury dismissal charge resubmission -> CPL 190.75 first", run: () => searchStatuteIndex("grand jury dismissal charge resubmission")[0]?.section === "190.75" },
+  { id: "retr-cpl-joinder", category: "retrieval-queries", detail: "joinder of offenses indictment similar in law -> CPL 200.20 first", run: () => searchStatuteIndex("joinder of offenses indictment similar in law")[0]?.section === "200.20" },
+  { id: "retr-cpl-duplicitous", category: "retrieval-queries", detail: "duplicitous counts one offense only -> CPL 200.30 first", run: () => searchStatuteIndex("duplicitous counts one offense only")[0]?.section === "200.30" },
+  { id: "retr-cpl-20070-exact", category: "retrieval-queries", detail: "200.70 exact section first", run: () => searchStatuteIndex("200.70")[0]?.section === "200.70" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
