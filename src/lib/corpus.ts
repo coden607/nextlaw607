@@ -4123,6 +4123,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/245.11",
     practice: ["criminal"],
   },
+  {
+    id: "pen-245-00",
+    lawId: "PEN",
+    section: "245.00",
+    title: "Public lewdness",
+    chapter: "Penal Law",
+    blackletter:
+      "Intentionally exposing the private or intimate parts of one's body in a lewd manner, or committing any other lewd act: (a) in a public place, or (b)(i) in private premises where one may readily be observed from a public place or other private premises with intent to be so observed, or (b)(ii) while trespassing (PEN 140.05) in a dwelling (PEN 140.00(3)) under circumstances where one is observed by a lawful occupant. Class B misdemeanor.",
+    practiceNotes:
+      "Lewd manner/act plus the place-and-observation circumstances are elements; mere exposure without lewdness is the PEN 245.01 violation, and elevation to first degree is PEN 245.03.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/245.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-245-01",
+    lawId: "PEN",
+    section: "245.01",
+    title: "Exposure of a person",
+    chapter: "Penal Law",
+    blackletter:
+      "Appearing in a public place with the private or intimate parts of the body unclothed or exposed; for a female person that includes the portion of the breast below the top of the areola. Does not apply to breastfeeding infants or to a person entertaining or performing in a play, exhibition, show or entertainment. A violation. A city, town or village may still adopt a local law prohibiting such exposure in a public place at any time, whether or not the person is entertaining or performing.",
+    practiceNotes:
+      "No lewd-manner element, unlike PEN 245.00; the breastfeeding and performance carve-outs are in the section, but local exposure laws are expressly preserved.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/245.01",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-245-02",
+    lawId: "PEN",
+    section: "245.02",
+    title: "Promoting the exposure of a person",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly conducting, maintaining, owning, managing, operating or furnishing any public premise or place where a person in a public place appears with the private or intimate parts of the body unclothed or exposed; for a female person that includes the portion of the breast below the top of the areola. Does not apply to breastfeeding infants or to a person entertaining or performing in a play, exhibition, show or entertainment. A violation. A city, town or village may still adopt a local law prohibiting exposure substantially as defined here in a public place at any time, whether or not the person is entertaining or performing.",
+    practiceNotes:
+      "Premises-operator counterpart to PEN 245.01; knowledge is an element, and the same breastfeeding/performance carve-outs and local-law savings clause apply.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/245.02",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-245-03",
+    lawId: "PEN",
+    section: "245.03",
+    title: "Public lewdness in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Either (1) being nineteen or older, intending to be observed by a person under sixteen in a place described in PEN 245.00(a) or (b), intentionally exposing the private or intimate parts of one's body in a lewd manner to alarm or seriously annoy that person, and being thereby observed by that person in that place; or (2) committing public lewdness (PEN 245.00) after a conviction within the preceding year of an offense under PEN 245.00 or this section. Class A misdemeanor.",
+    practiceNotes:
+      "Two distinct elevation routes: adult-to-under-16 exposure with alarm/annoy purpose plus actual observation, or a PEN 245.00/245.03 conviction within the preceding year.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/245.03",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-245-05",
+    lawId: "PEN",
+    section: "245.05",
+    title: "Offensive exhibition",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly producing, operating, managing or furnishing premises for, or in any way promoting or participating in, an exhibition in the nature of public entertainment or amusement in which: (1) a person competes continuously without respite for more than eight consecutive hours in a dance contest, bicycle race or other physical-endurance contest; (2) a person is held up to ridicule or contempt by voluntarily submitting to indignities such as throwing balls or other articles at the head or body; or (3) a firearm is discharged or a knife, arrow or other sharp or dangerous instrument is thrown or propelled at or toward a person. A violation.",
+    practiceNotes:
+      "Despite the article placement this is not a sex offense: endurance contests over eight hours without respite, ridicule/indignity exhibitions, and weapons thrown or discharged toward a person.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/245.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-245-10",
+    lawId: "PEN",
+    section: "245.10",
+    title: "Public display of offensive sexual material; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for PEN 245.11. Nudity: showing male or female genitals, pubic area or buttocks with less than a full opaque covering, the female breast with less than a fully opaque covering of any portion below the top of the nipple, or covered male genitals in a discernibly turgid state. Sexual conduct: masturbation, homosexuality, sexual intercourse, or physical contact with clothed or unclothed genitals, pubic area, buttocks or, for a female, breast. Sado-masochistic abuse: flagellation or torture by or upon a person clad in undergarments, a mask or bizarre costume, or being fettered, bound or otherwise physically restrained while so clothed. Transportation facility: any conveyance, premises or place used for or in connection with public passenger transportation by air, railroad, motor vehicle or any other method, including aircraft, watercraft, railroad cars, buses, and air, boat, railroad and bus terminals and stations and appurtenances.",
+    practiceNotes:
+      "These definitions apply only to PEN 245.11; note the older statutory wording (including 'homosexuality' and 'bizzare' in the official text) is not the PEN 130.00 definition set.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/245.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-245-15",
+    lawId: "PEN",
+    section: "245.15",
+    title: "Unlawful dissemination or publication of an intimate image",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to cause harm to another person's emotional, financial or physical welfare, intentionally disseminating or publishing a still or video image of that person with one or more intimate parts exposed or engaging in sexual conduct with another person, including an image created or altered by digitization, where the person may reasonably be identified from the image itself or information displayed with it, when the actor knew or reasonably should have known the person depicted did not consent -- including an image taken with consent where the person had a reasonable expectation it would remain private, whether or not the actor was present when it was taken. Intimate part means naked genitals, pubic area, anus or female nipple; disseminate/publish have the PEN 250.40 meanings; sexual conduct has the PEN 130.00(10) meaning; digitization is realistically altering an image using another person's image or computer-generated images. Does not apply to reporting unlawful conduct, lawful/common law-enforcement, legal-proceeding or medical-treatment dissemination, voluntary exposure in a public or commercial setting, or a legitimate public purpose; 47 U.S.C. 230 protections are neither limited nor enlarged. Class A misdemeanor.",
+    practiceNotes:
+      "Harm intent, identifiability, and known or reasonably knowable non-consent are all elements; digitized/deepfake images are expressly included, and the four exclusions in subdivision 3 are part of the section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/245.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-00",
+    lawId: "PEN",
+    section: "250.00",
+    title: "Eavesdropping; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for Article 250. Wiretapping: intentional overhearing or recording of a telephonic or telegraphic communication by someone other than a sender or receiver, without consent of either, by any instrument, device or equipment (normal telephone/telegraph corporation operation and tariff/property-protection use excluded). Mechanical overhearing of a conversation: intentional overhearing or recording of a conversation or discussion, without consent of at least one party, by a person not present, by any instrument, device or equipment. Telephonic communication and aural transfer cover wire/cable voice transfers including switching stations and electronic storage. Electronic communication covers signs, signals, writing, images, sounds, data or intelligence transmitted in whole or part by wire, radio, electromagnetic, photoelectronic or photo-optical systems, excluding telephonic/telegraphic communications, tone-only paging, tracking-device communications, and communications readily accessible to the general public. Intercepting/accessing an electronic communication is intentionally acquiring, receiving, collecting, overhearing or recording it without sender or intended-receiver consent by device, except telephone-company ordinary-course or rights/property protection. Electronic communication service provides users the ability to send or receive wire or electronic communications. Unlawfully means not specifically authorized under CPL Article 700 or 705 for PEN 250.05, 250.10, 250.15, 250.20, 250.25, 250.30 and 250.35.",
+    practiceNotes:
+      "Consent structure differs by medium: wiretapping requires non-consent of both sender and receiver, mechanical overhearing only the absence of one party's consent, and electronic interception the absence of sender or intended-receiver consent; CPL 700/705 authorization is what makes conduct not 'unlawful'.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-05",
+    lawId: "PEN",
+    section: "250.05",
+    title: "Eavesdropping",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawfully engaging in wiretapping, mechanical overhearing of a conversation, or intercepting or accessing an electronic communication, as defined in PEN 250.00. Class E felony.",
+    practiceNotes:
+      "The substantive offense is short because PEN 250.00 supplies the definitions and the CPL 700/705 authorization limit on 'unlawfully'.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-10",
+    lawId: "PEN",
+    section: "250.10",
+    title: "Possession of eavesdropping devices",
+    chapter: "Penal Law",
+    blackletter:
+      "Possessing any instrument, device or equipment designed for, adapted to or commonly used in wiretapping or mechanical overhearing of a conversation, under circumstances evincing an intent to use it, or permit it to be used, in violation of PEN 250.05. Class A misdemeanor.",
+    practiceNotes:
+      "Possession alone is not enough: the circumstances must evince intent to use or permit use in violation of PEN 250.05, and the text covers wiretapping/mechanical-overhearing devices, not electronic-communication interception as such.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-15",
+    lawId: "PEN",
+    section: "250.15",
+    title: "Failure to report wiretapping",
+    chapter: "Penal Law",
+    blackletter:
+      "A telephone or telegraph corporation, having knowledge of the occurrence of unlawful wiretapping, failing to report it to an appropriate law enforcement officer or agency. Class B misdemeanor.",
+    practiceNotes:
+      "The duty runs only to telephone/telegraph corporations with knowledge of unlawful wiretapping; it is not a general citizen reporting duty.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-20",
+    lawId: "PEN",
+    section: "250.20",
+    title: "Divulging an eavesdropping warrant",
+    chapter: "Penal Law",
+    blackletter:
+      "Possessing information about the existence or content of an eavesdropping warrant issued under CPL Article 700, or about circumstances attending an application for such a warrant, and disclosing it to another person. Not criminal or unlawful when permitted by CPL 700.65, or when made to a state or federal agency specifically authorized by law to receive eavesdropping-warrant reports, in a legal proceeding, to a law enforcement officer or agency connected with the application, to a legislative committee or temporary state commission, to the telephone or telegraph corporation whose facilities are involved, or to an entity operating an electronic communications service whose facilities are involved. Class A misdemeanor.",
+    practiceNotes:
+      "Covers application circumstances as well as warrant existence/content; the CPL 700.65 and recipient-based exceptions are part of the offense definition.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.20",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
