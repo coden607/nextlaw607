@@ -487,6 +487,21 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-cpl-warrant-form", category: "retrieval-queries", detail: "search warrant form content identification certainty description property -> CPL 690.45 first", run: () => searchStatuteIndex("search warrant form content identification certainty description property")[0]?.section === "690.45" },
   { id: "retr-cpl-warrant-execution", category: "retrieval-queries", detail: "knock announce notice authority purpose forcibly enter receipt inventory seized -> CPL 690.50 first", run: () => searchStatuteIndex("knock announce notice authority purpose forcibly enter receipt inventory seized")[0]?.section === "690.50" },
   { id: "retr-cpl-covered-platform", category: "retrieval-queries", detail: "covered platform search warrant seventy-two hours comply minor account -> CPL 690.60 first", run: () => searchStatuteIndex("covered platform search warrant seventy-two hours comply minor account")[0]?.section === "690.60" },
+  // PEN culpability/defenses bank expansion (Dec 31): 12 sections added
+  // (15.20, 15.25, 20.00, 30.00, 35.00, 35.10, 35.15, 35.20, 35.30,
+  // 40.00, 40.05, 40.15), titles/operative rules verified against
+  // official NY Senate text (30.00 corroborated against current
+  // published text); concept queries probed top-hit before encoding
+  // (35.00 ranks second to 35.30 on its own section-number query, so
+  // it is not gold-encoded).
+  { id: "retr-pen-mistake", category: "retrieval-queries", detail: "mistake of fact negatives culpable mental state official statement law age weight -> PEN 15.20 first", run: () => searchStatuteIndex("mistake of fact negatives culpable mental state official statement law age weight")[0]?.section === "15.20" },
+  { id: "retr-pen-accomplice", category: "retrieval-queries", detail: "accomplice solicits requests commands importunes intentionally aids conduct another -> PEN 20.00 first", run: () => searchStatuteIndex("accomplice solicits requests commands importunes intentionally aids conduct another")[0]?.section === "20.00" },
+  { id: "retr-pen-infancy", category: "retrieval-queries", detail: "infancy less than eighteen not criminally responsible seventeen felony -> PEN 30.00 first", run: () => searchStatuteIndex("infancy less than eighteen not criminally responsible seventeen felony")[0]?.section === "30.00" },
+  { id: "retr-pen-self-defense", category: "retrieval-queries", detail: "self defense initial aggressor duty retreat dwelling deadly physical force -> PEN 35.15 first", run: () => searchStatuteIndex("self defense initial aggressor duty retreat dwelling deadly physical force")[0]?.section === "35.15" },
+  { id: "retr-pen-premises", category: "retrieval-queries", detail: "defense premises criminal trespass arson burglary dwelling occupied building deadly -> PEN 35.20 first", run: () => searchStatuteIndex("defense premises criminal trespass arson burglary dwelling occupied building deadly")[0]?.section === "35.20" },
+  { id: "retr-pen-officer-arrest-force", category: "retrieval-queries", detail: "police officer arrest escape deadly force armed firearm innocent persons reckless -> PEN 35.30 first", run: () => searchStatuteIndex("police officer arrest escape deadly force armed firearm innocent persons reckless")[0]?.section === "35.30" },
+  { id: "retr-pen-entrapment", category: "retrieval-queries", detail: "entrapment public servant active inducement merely affording opportunity not disposed -> PEN 40.05 first", run: () => searchStatuteIndex("entrapment public servant active inducement merely affording opportunity not disposed")[0]?.section === "40.05" },
+  { id: "retr-pen-mental-disease", category: "retrieval-queries", detail: "mental disease defect substantial capacity know appreciate nature consequences wrong -> PEN 40.15 first", run: () => searchStatuteIndex("mental disease defect substantial capacity know appreciate nature consequences wrong")[0]?.section === "40.15" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
