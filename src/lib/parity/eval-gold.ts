@@ -434,6 +434,20 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-cpl-securing-order", category: "retrieval-queries", detail: "securing order qualifying offense flight risk recognizance non-monetary -> CPL 510.10 first", run: () => searchStatuteIndex("securing order qualifying offense flight risk recognizance non-monetary")[0]?.section === "510.10" },
   { id: "retr-cpl-bail-forms", category: "retrieval-queries", detail: "authorized forms bail cash partially secured unsecured surety bond -> CPL 520.10 first", run: () => searchStatuteIndex("authorized forms bail cash partially secured unsecured surety bond")[0]?.section === "520.10" },
   { id: "retr-cpl-18080-exact", category: "retrieval-queries", detail: "180.80 exact section first", run: () => searchStatuteIndex("180.80")[0]?.section === "180.80" },
+  // CPL orders-of-protection/competency/youthful-offender bank expansion
+  // (Dec 31): 12 sections added (530.11, 530.12, 530.13, 530.14, 730.10,
+  // 730.20, 730.30, 730.40, 730.50, 730.60, 720.10, 720.20; CPL
+  // 530.15-530.18 do not exist), titles/operative rules verified against
+  // official NY Senate text; all 12 concept queries probed top-hit
+  // before encoding.
+  { id: "retr-cpl-family-offense-jurisdiction", category: "retrieval-queries", detail: "family offense concurrent jurisdiction intimate relationship -> CPL 530.11 first", run: () => searchStatuteIndex("family offense concurrent jurisdiction intimate relationship")[0]?.section === "530.11" },
+  { id: "retr-cpl-family-order-protection", category: "retrieval-queries", detail: "temporary order of protection family offense stay away eight years -> CPL 530.12 first", run: () => searchStatuteIndex("temporary order of protection family offense stay away eight years")[0]?.section === "530.12" },
+  { id: "retr-cpl-victim-order-protection", category: "retrieval-queries", detail: "order of protection victim other than family offense good cause -> CPL 530.13 first", run: () => searchStatuteIndex("order of protection victim other than family offense good cause")[0]?.section === "530.13" },
+  { id: "retr-cpl-firearms-surrender", category: "retrieval-queries", detail: "firearms license suspension surrender order of protection substantial risk -> CPL 530.14 first", run: () => searchStatuteIndex("firearms license suspension surrender order of protection substantial risk")[0]?.section === "530.14" },
+  { id: "retr-cpl-incapacitated", category: "retrieval-queries", detail: "incapacitated person lacks capacity understand proceedings assist defense -> CPL 730.10 first", run: () => searchStatuteIndex("incapacitated person lacks capacity understand proceedings assist defense")[0]?.section === "730.10" },
+  { id: "retr-cpl-order-examination", category: "retrieval-queries", detail: "order of examination may be incapacitated person hearing examiners not unanimous -> CPL 730.30 first", run: () => searchStatuteIndex("order of examination may be incapacitated person hearing examiners not unanimous")[0]?.section === "730.30" },
+  { id: "retr-cpl-youthful-offender", category: "retrieval-queries", detail: "youthful offender determination interest of justice onus criminal record -> CPL 720.20 first", run: () => searchStatuteIndex("youthful offender determination interest of justice onus criminal record")[0]?.section === "720.20" },
+  { id: "retr-cpl-73050-exact", category: "retrieval-queries", detail: "730.50 exact section first", run: () => searchStatuteIndex("730.50")[0]?.section === "730.50" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
