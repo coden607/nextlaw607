@@ -382,6 +382,19 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-cpl-involuntary", category: "retrieval-queries", detail: "involuntarily made statement -> CPL 60.45 first", run: () => searchStatuteIndex("involuntarily made statement")[0]?.section === "60.45" },
   { id: "retr-cpl-confession-corrob", category: "retrieval-queries", detail: "confession corroboration -> CPL 60.50 first", run: () => searchStatuteIndex("confession corroboration")[0]?.section === "60.50" },
   { id: "retr-cpl-6022-exact", category: "retrieval-queries", detail: "60.22 exact section first", run: () => searchStatuteIndex("60.22")[0]?.section === "60.22" },
+  // PEN offense bank expansion (Dec 30 evening): 12 specific offense
+  // sections added (120.00, 120.05, 125.25, 140.20, 140.25, 155.25,
+  // 155.30, 160.10, 160.15, 220.03, 220.16, 265.03), titles/elements/class
+  // verified against official NY Senate text; all 12 concept queries
+  // probed top-hit before encoding.
+  { id: "retr-pen-assault3", category: "retrieval-queries", detail: "assault third degree physical injury -> PEN 120.00 first", run: () => searchStatuteIndex("assault third degree physical injury")[0]?.section === "120.00" },
+  { id: "retr-pen-murder2", category: "retrieval-queries", detail: "murder second degree depraved indifference -> PEN 125.25 first", run: () => searchStatuteIndex("murder second degree depraved indifference")[0]?.section === "125.25" },
+  { id: "retr-pen-burglary2", category: "retrieval-queries", detail: "burglary second degree dwelling -> PEN 140.25 first", run: () => searchStatuteIndex("burglary second degree dwelling")[0]?.section === "140.25" },
+  { id: "retr-pen-grand-larceny4", category: "retrieval-queries", detail: "grand larceny fourth degree exceeds thousand -> PEN 155.30 first", run: () => searchStatuteIndex("grand larceny fourth degree exceeds thousand")[0]?.section === "155.30" },
+  { id: "retr-pen-robbery1", category: "retrieval-queries", detail: "robbery first degree deadly weapon -> PEN 160.15 first", run: () => searchStatuteIndex("robbery first degree deadly weapon")[0]?.section === "160.15" },
+  { id: "retr-pen-cpcs3", category: "retrieval-queries", detail: "criminal possession controlled substance third intent to sell -> PEN 220.16 first", run: () => searchStatuteIndex("criminal possession controlled substance third intent to sell")[0]?.section === "220.16" },
+  { id: "retr-pen-cpw2", category: "retrieval-queries", detail: "criminal possession weapon second degree loaded firearm -> PEN 265.03 first", run: () => searchStatuteIndex("criminal possession weapon second degree loaded firearm")[0]?.section === "265.03" },
+  { id: "retr-pen-26503-exact", category: "retrieval-queries", detail: "265.03 exact section first", run: () => searchStatuteIndex("265.03")[0]?.section === "265.03" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
