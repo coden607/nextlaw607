@@ -461,6 +461,19 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-cpl-juror-discharge", category: "retrieval-queries", detail: "discharge juror grossly unqualified misconduct replacement alternate -> CPL 270.35 first", run: () => searchStatuteIndex("discharge juror grossly unqualified misconduct replacement alternate deliberations consent writing")[0]?.section === "270.35" },
   { id: "retr-cpl-mistrial", category: "retrieval-queries", detail: "motion mistrial deprives fair trial gross misconduct irreparable prejudice -> CPL 280.10 first", run: () => searchStatuteIndex("motion mistrial deprives fair trial gross misconduct irreparable prejudice")[0]?.section === "280.10" },
   { id: "retr-cpl-27025-exact", category: "retrieval-queries", detail: "270.25 exact section first", run: () => searchStatuteIndex("270.25")[0]?.section === "270.25" },
+  // CPL sentencing-procedure bank expansion (Dec 31): 12 sections
+  // added (380.20, 380.30, 380.40, 380.50, 390.20, 390.30, 390.40,
+  // 390.50, 400.10, 400.15, 400.20, 400.21), titles/operative rules
+  // verified against official NY Senate text; concept queries probed
+  // top-hit before encoding.
+  { id: "retr-cpl-sentence-each-count", category: "retrieval-queries", detail: "pronounce sentence each count multiple counts conviction -> CPL 380.20 first", run: () => searchStatuteIndex("pronounce sentence each count multiple counts conviction")[0]?.section === "380.20" },
+  { id: "retr-cpl-allocution-victim", category: "retrieval-queries", detail: "allocution victim statement ten days seven days notice rebut -> CPL 380.50 first", run: () => searchStatuteIndex("allocution victim statement ten days seven days notice rebut")[0]?.section === "380.50" },
+  { id: "retr-cpl-psr-required", category: "retrieval-queries", detail: "pre-sentence report felony must order waiver time served indeterminate -> CPL 390.20 first", run: () => searchStatuteIndex("pre-sentence report felony must order waiver time served indeterminate")[0]?.section === "390.20" },
+  { id: "retr-cpl-psr-confidential", category: "retrieval-queries", detail: "confidentiality pre-sentence report one court day disclosure redacted -> CPL 390.50 first", run: () => searchStatuteIndex("confidentiality pre-sentence report one court day disclosure redacted")[0]?.section === "390.50" },
+  { id: "retr-cpl-second-violent", category: "retrieval-queries", detail: "second violent felony offender predicate statement controvert tolling -> CPL 400.15 first", run: () => searchStatuteIndex("second violent felony offender predicate statement controvert tolling")[0]?.section === "400.15" },
+  { id: "retr-cpl-persistent-hearing", category: "retrieval-queries", detail: "persistent felony offender hearing twenty days court statement preponderance -> CPL 400.20 first", run: () => searchStatuteIndex("persistent felony offender hearing twenty days court statement preponderance")[0]?.section === "400.20" },
+  { id: "retr-cpl-second-felony", category: "retrieval-queries", detail: "second felony offender predicate felony statement ten year tolling drug -> CPL 400.21 first", run: () => searchStatuteIndex("second felony offender predicate felony statement ten year tolling drug")[0]?.section === "400.21" },
+  { id: "retr-cpl-40021-exact", category: "retrieval-queries", detail: "400.21 exact section first", run: () => searchStatuteIndex("400.21")[0]?.section === "400.21" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

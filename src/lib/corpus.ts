@@ -1900,6 +1900,162 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "cpl-380-20",
+    lawId: "CPL",
+    section: "380.20",
+    title: "Sentence required",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The court must pronounce sentence in every case where a conviction is entered. If an accusatory instrument contains multiple counts and a conviction is entered on more than one count, the court must pronounce sentence on each count.",
+    practiceNotes:
+      "No count of conviction may be left unsentenced: a multi-count conviction needs a sentence pronounced on each count, which is what makes the judgment complete and appealable count by count.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/380.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-380-30",
+    lawId: "CPL",
+    section: "380.30",
+    title: "Time for pronouncing sentence",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Sentence must be pronounced without unreasonable delay. On entering a conviction the court must fix a date for pronouncing sentence, fix a date for a pre-sentence proceeding under CPL Article 400, or pronounce sentence the same day under subdivision three. Same-day sentencing is allowed only if no pre-sentence or fingerprint report is required, or a required report has been received, and the court must first inquire whether the defendant desires an adjournment; if one is requested the defendant states its purpose and the court may in its discretion allow a reasonable time. Article 400 pre-sentence proceedings may be held any time before sentence is pronounced, and notice of such a proceeding issued after the sentencing date was fixed automatically adjourns that date, with a new sentencing date fixed at the proceeding's conclusion.",
+    practiceNotes:
+      "Unreasonable sentencing delay is the defense lever, and same-day sentencing cannot be sprung without asking about an adjournment. An Article 400 notice automatically moves the sentencing date — calendar the new date set at that proceeding's end.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/380.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-380-40",
+    lawId: "CPL",
+    section: "380.40",
+    title: "Defendant's presence at sentencing",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The defendant must be personally present when sentence is pronounced. The only individual exception is for a misdemeanor or petty offense: on the defendant's motion the court may dispense with personal presence if the motion is accompanied by a waiver signed and acknowledged by the defendant, reciting the maximum sentence that may be imposed and stating that the defendant waives the right to be personally present at pronouncement. Sentence may be pronounced against a corporation in counsel's absence if counsel fails to appear on the sentencing date after reasonable notice.",
+    practiceNotes:
+      "Presence at felony sentencing is not waivable under this section; the signed, acknowledged waiver reciting the maximum exposure exists only for misdemeanors and petty offenses. A defective waiver leaves the sentence vulnerable.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/380.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-380-50",
+    lawId: "CPL",
+    section: "380.50",
+    title: "Statements at time of sentence",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "At pronouncement the court must give the prosecutor an opportunity to speak on any matter relevant to sentence, then defense counsel an opportunity to speak for the defendant, and the defendant personally has the right to make a statement in his or her own behalf — allocution — and before pronouncing sentence the court must ask whether the defendant wishes to do so. In a felony case, a victim (or, if the victim is unable, unwilling, disabled, or deceased, a family member or qualifying guardian/representative) who requests at least ten days before sentencing must be accorded the right to make a victim statement on any matter relevant to sentence; the court must notify the defendant at least seven days before sentencing of that intent, and untimely notice entitles the defendant to request a reasonable adjournment. The victim statement precedes defense statements, the defendant may rebut it (limited to oral presentation at sentencing where an agreed disposition the court intends to impose exists), and where new, materially varying allegations relevant to sentencing appear outside an agreed disposition, the defendant gets a reasonable adjournment to rebut and may submit written questions for the court to put to the victim in its discretion, with reasons stated if declined. A victim who does not appear waives the statement, and its absence neither delays the case nor affects validity. The district attorney must send a written summary of a felony disposition to an absent victim, and for specified violent, homicide, and sex offenses the prosecutor must within sixty days give the victim the official form to demand notice of escape, release, parole, name-change petitions, and similar events, which corrections authorities then honor by notice.",
+    practiceNotes:
+      "Allocution is a right the court must expressly offer — a silent record on the invitation is a sentencing defect. Victim-statement timing (ten-day request, seven-day notice to the defense) drives adjournment and rebuttal rights, especially when the statement adds allegations never tested at trial.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/380.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-390-20",
+    lawId: "CPL",
+    section: "390.20",
+    title: "Requirement of pre-sentence report",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "For a felony conviction the court must order a pre-sentence investigation and may not pronounce sentence until it has received the written pre-sentence report. For a misdemeanor no report is generally required, but the court may not impose probation (subject to a stated exception), imprisonment over one hundred eighty days, or consecutive imprisonment terms aggregating over ninety days unless it ordered an investigation and received the written report. The court may order an investigation and report in any case in its discretion. The investigation and report may be waived by mutual consent of the parties with the judge's consent, stated on the record or in writing, only where an agreed imprisonment sentence will be satisfied by time served, an agreed probation or conditional discharge sentence will be imposed, a report was prepared in the preceding twelve months, or probation is revoked — and never where an indeterminate or determinate imprisonment sentence is to be imposed; where waived on the first three grounds and the court finds it relevant, a victim impact statement is still provided. In a city of one million or more, no report is required for a negotiated imprisonment sentence of three hundred sixty-five days or less agreed by the parties with the judge's consent.",
+    practiceNotes:
+      "The felony report is mandatory and blocks pronouncement until received; waiver is a closed list with on-the-record consent, and a prison term beyond time served cannot be imposed on a waived report. Check the misdemeanor thresholds before agreeing that no report is needed.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/390.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-390-30",
+    lawId: "CPL",
+    section: "390.30",
+    title: "Scope of pre-sentence investigation and report",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The pre-sentence investigation gathers information on the circumstances of the offense, the defendant's history of delinquency or criminality, and social history, employment history, family situation, economic status, education, and personal habits, plus anything else the investigating agency deems relevant and anything the court directs. Available information on physical and mental condition must be gathered; for a felony or class A misdemeanor, or any crime by a person under twenty-one, the court may order a thorough physical or mental examination in a designated facility and confinement there for up to thirty days for that purpose. The written report analyzes the gathered information the agency deems relevant, includes court-directed material, and must contain a victim impact statement (unless irrelevant to the recommendation or disposition) analyzing the victim's version, injury and economic and out-of-pocket loss, and the victim's views on disposition including restitution sought, with family supplying information in homicide or incapacity cases and no victim compelled to supply information. For misdemeanors an abbreviated investigation and short-form report are permitted under DCJS probation rules, but never relieving the duty to report victim loss and restitution sought or court-directed matters. Where the defendant is eligible for probation, the court after consulting the prosecutor and with the defendant's consent may adjourn sentencing up to one year (extendable one more year for qualifying treatment-court participation) for interim probation supervision under Penal Law 65.10 conditions given in writing, with compliance reported in the pre-sentence report, considered at sentencing, and credited toward any later probation sentence if satisfactorily completed.",
+    practiceNotes:
+      "The report's scope is the mitigation record: social, employment, family, economic, education, and health history all belong in it, and defense input should target gaps before it is written. Interim probation supervision is a consented, credited chance to earn a non-incarceratory sentence — but compliance is reported to the sentencing court.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/390.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-390-40",
+    lawId: "CPL",
+    section: "390.40",
+    title: "Defendant's or prosecutor's pre-sentence memorandum",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Either the defendant or the prosecutor may at any time before sentence is pronounced file a written pre-sentence memorandum with the court setting out any information deemed pertinent to sentence, including the matters described in CPL 390.30; the defendant may annex written statements by others supporting facts alleged in the memorandum. The prosecutor's memorandum must be served on defense counsel at least ten days before the date fixed for sentence. Seeking health care for someone experiencing a drug or alcohol overdose or other life-threatening medical emergency must be considered by the court when presented as a mitigating factor in a controlled-substance, marihuana, drug-paraphernalia, or alcohol-related prosecution.",
+    practiceNotes:
+      "The defense sentencing memorandum is the vehicle for mitigation the probation report missed, with supporting letters annexed — file it before pronouncement, and hold the People to the ten-day service rule for their memorandum. Good-Samaritan overdose help is a statutory mitigating factor to raise expressly.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/390.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-390-50",
+    lawId: "CPL",
+    section: "390.50",
+    title: "Confidentiality of pre-sentence reports and memoranda",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Pre-sentence reports and memoranda, and medical, psychiatric, social-agency, or other sentencing information gathered by or submitted to probation or the court, are confidential and may not be made available to any person or agency except where statute specifically requires or permits it or the court specifically authorizes it; recipients must keep the same confidentiality. Not less than one court day before sentencing, unless the parties waive the timing, the court must make the report or memorandum available for examination and copying by defense counsel (or the defendant personally if unrepresented) and the prosecutor, though the court may in its discretion except parts not relevant to a proper sentence, a diagnostic opinion that might seriously disrupt rehabilitation, confidential-source material, or portions whose disclosure would not be in the interest of justice — stating the exception and reasons on the record, subject to appellate review, with the report available for appeal and, on written request affirming the purpose, a copy for parole-board or CPL 440.46/440.47 resentencing use, answered within twenty days. The victim impact statement is made available to the victim or family by the prosecutor before sentencing, with at least twenty-one days' notice of the sentencing date and victim-statement rights; untimely victim notice allows at most a seven-day adjournment for reasonable notice and does not invalidate the sentence. Probation must share its report on official request with later New York courts, probation departments, and custodial agencies (with Mental Hygiene Law Article 10 access preserved), may share with out-of-state probation, parole, or institutional agencies on confidentiality agreement, may voluntarily submit data to DCJS, and must forward quarterly reports on licensed professionals to the health or education department as specified.",
+    practiceNotes:
+      "Confidentiality is the default, but defense access at least one court day before sentencing is the right that matters — demand the full report, and make the court state reasons on the record for any redaction so it can be reviewed on appeal. Do not circulate the report beyond authorized recipients.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/390.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-400-10",
+    lawId: "CPL",
+    section: "400.10",
+    title: "Pre-sentence conference",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Before pronouncing sentence the court may in its discretion hold one or more pre-sentence conferences, in open court or chambers, to resolve discrepancies between the pre-sentence report or other information received and a CPL 390.40 memorandum, or to assist its consideration of any matter relevant to sentence. The conference may be held with the prosecutor and defense counsel in the defendant's absence, or the court may direct the defendant to attend, and may direct attendance by anyone who furnished or can furnish sentencing information; reasonable notice to prosecutor and defense counsel and an opportunity to participate are required. The court may advise participants of the factual contents of reports and memoranda received, allow controversion or comment on any fact, conduct a summary hearing on any sentencing matter and take testimony under oath, and in its discretion have proceedings recorded by a stenographer with the transcript made part of the pre-sentence report. After conviction and before sentencing the court may adjourn sentencing and order compliance with specified Penal Law 65.10(2) pre-sentence conditions, and must take the compliance record into consideration when imposing sentence.",
+    practiceNotes:
+      "This is the forum to controvert false facts in the pre-sentence report before they drive the sentence — ask for a conference, put disputed facts on the record, and request sworn testimony and a transcript where accuracy matters. Pre-sentence conditions compliance is expressly weighed at sentencing.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/400.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-400-15",
+    lawId: "CPL",
+    section: "400.15",
+    title: "Procedure for determining whether defendant is a second violent felony offender",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "This procedure governs where a defendant convicted of a violent felony offense under Penal Law 70.02(1) may have a predicate violent felony conviction under Penal Law 70.04(1)(b) and may be a second violent felony offender. Before sentence, the prosecutor must file a statement setting out the date and place of each alleged predicate violent felony conviction, plus incarceration start, termination, and place for any period used to toll the ten-year limitation. The defendant receives a copy and the court must ask whether any allegation is controverted; controverted allegations must be specified, and uncontroverted allegations are deemed admitted. If the uncontroverted allegations support the predicate finding, the court must enter it and sentence under Penal Law 70.04; if a controverted allegation leaves them insufficient, the court must hold a hearing, granting at least a two-day adjournment on request if the statement was received less than two days before the preliminary examination. The hearing is before the court without a jury, the People bear the burden, and the predicate finding requires proof beyond a reasonable doubt by evidence admissible under trial-of-guilt rules. A prior conviction obtained in violation of federal constitutional rights must not be counted; the defendant may controvert on unconstitutionality grounds any time during the hearing, and failure to challenge waives that claim absent good cause. A predicate finding under this section binds the defendant in any future proceeding where the issue arises.",
+    practiceNotes:
+      "Silence admits the predicate: controvert specifically, including any constitutional attack on the prior conviction, or waive it. The ten-year tolling periods in the statement are often where a second-violent-felony allegation fails — audit the incarceration dates.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/400.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-400-20",
+    lawId: "CPL",
+    section: "400.20",
+    title: "Procedure for determining whether defendant should be sentenced as a persistent felony offender",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A persistent felony offender sentence under Penal Law 70.10(2) may be imposed only after a hearing under this section where the court finds the defendant is a persistent felony offender under Penal Law 70.10(1) and is of the opinion that the defendant's history and character and the nature and circumstances of the criminal conduct warrant extended incarceration and lifetime supervision to best serve the public interest. Where available information indicates persistent-offender status and that such a sentence may be warranted, the court may order a hearing; the order is filed with the clerk, sets a hearing date not less than twenty days after filing, and annexes a court statement of the prior convictions' dates and places and the background and prior-conduct factors deemed relevant, with notice and a copy of the statement sent to the defendant, counsel, and the district attorney. At the hearing the People bear the burden: persistent-offender status requires proof beyond a reasonable doubt by trial-admissible evidence, while history, character, and conduct matters may be proved by any relevant non-privileged evidence by a preponderance. A prior conviction obtained in violation of federal constitutional rights may not be counted, controvertible on that ground any time during the hearing, with failure to challenge waiving the claim absent good cause. At the preliminary examination the court asks whether allegations are controverted and whether defense evidence will be offered, both to be specified; uncontroverted allegations are deemed evidence. If uncontroverted allegations support the finding and warrant the sentence and defense evidence would not affect the decision, the court may find and sentence accordingly; otherwise it may hold a further bench hearing, make status and warrant findings, and sentence under Penal Law 70.10(2) only if both are found. The court may terminate the hearing at any time without a finding, in which case no persistent-offender sentence may be imposed unless proceedings recommence and findings are made.",
+    practiceNotes:
+      "Persistent-offender sentencing is two findings, not one: status beyond a reasonable doubt, plus a discretionary public-interest judgment on history and character proved only by a preponderance with relaxed evidence rules. Contest both, specify defense evidence at the preliminary examination, and attack unconstitutional priors or waive them.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/400.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-400-21",
+    lawId: "CPL",
+    section: "400.21",
+    title: "Procedure for determining whether defendant is a second felony offender or a second felony drug offender",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "This procedure governs where a defendant convicted of a felony may have a predicate felony conviction making him or her a second felony offender under Penal Law 70.06 or a second felony drug offender under Penal Law 70.70(1)(b) or 70.71(1)(b). Before sentence the prosecutor must file a statement setting out the date and place of each alleged predicate felony conviction and whether it was a violent felony under Penal Law 70.02(1), or an out-of-state offense including all essential elements of such a felony for which over one year or death was and is authorized, plus incarceration start, termination, and agency for any period used to toll the ten-year limitation. The defendant receives a copy and the court must ask whether any allegation is controverted; controverted allegations must be specified and uncontroverted ones are deemed admitted. If uncontroverted allegations support the predicate finding, the court must enter it, including the violent-felony determination, and sentence under Penal Law 70.06, 70.70, or 70.71 as applicable; if controversion leaves them insufficient, a hearing is required, with at least a two-day adjournment on request if the statement arrived less than two days before the preliminary examination. The hearing is a bench hearing, the People bear the burden, and the predicate and violent-felony findings require proof beyond a reasonable doubt by trial-admissible evidence. A prior conviction obtained in violation of federal constitutional rights must not be counted, controvertible on that ground any time during the hearing, with failure to challenge waiving the claim absent good cause. A predicate finding binds the defendant in future proceedings.",
+    practiceNotes:
+      "The second-felony statement, its ten-year tolling math, and the violent-felony characterization of any out-of-state predicate are the battleground — controvert specifically and challenge unconstitutional priors, because uncontroverted allegations are deemed admitted and the finding binds later cases.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/400.21",
+    practice: ["criminal"],
+  },
+  {
     id: "ucc-2-201",
     lawId: "UCC",
     section: "2-201",
