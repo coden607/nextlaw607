@@ -2381,6 +2381,188 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "cpl-700-05",
+    lawId: "CPL",
+    section: "700.05",
+    title: "Eavesdropping and video surveillance warrants; definitions of terms",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Article 700 defines its terms. Eavesdropping means wiretapping, mechanical overhearing of conversation, or intercepting or accessing an electronic communication as defined in Penal Law 250.00, but excludes a pen register or trap and trace device authorized under CPL Article 705. An eavesdropping warrant is a justice's order authorizing or approving eavesdropping, and a video surveillance warrant likewise authorizes video surveillance: intentional visual observation by law enforcement through a television camera or similar electronic transmitting device, recorded or not, without consent and in circumstances infringing a reasonable expectation of privacy. Intercepted communication covers telephonic or telegraphic communications intentionally overheard or recorded by a non-party without sender or receiver consent, conversations intentionally overheard or recorded without at least one party's consent by someone not present, and electronic communications intentionally intercepted or accessed; contents includes party identity and the existence, substance, purport, or meaning of the communication. Justice generally means an appellate division justice, supreme court justice, or county court judge where the warrant is to be executed, with a vehicle-communications variant allowing statewide execution. Applicant means a district attorney or the attorney general (or the authorized deputy for the organized crime task force, or a designee during actual absence or disability). Exigent circumstances are conditions requiring secrecy where alerting surveillance subjects would reasonably likely thwart a continuing investigation. Designated offense is a closed statutory list: conspiracy or felony attempt toward listed offenses, enumerated violent, sex, burglary, arson, larceny, fraud, robbery, forgery, weapons, drug, gambling, bribery, usury, witness/juror bribery, promoting prostitution, riot, eavesdropping, cigarette-tax, scheme-to-defraud, money-laundering, stalking, terrorism, false-report/bomb, identity-theft, and other specifically listed felonies.",
+    practiceNotes:
+      "First suppression check is the designated-offense list: if the target offense is not enumerated in subdivision 8, Article 700 never authorized the interception. Also test who applied (only a district attorney or attorney general line applicant) and which justice could issue for the place or vehicle involved.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-10",
+    lawId: "CPL",
+    section: "700.10",
+    title: "Eavesdropping and video surveillance warrants; in general",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Under the circumstances Article 700 prescribes, a justice may issue an eavesdropping or video surveillance warrant on the ex parte application of an applicant authorized by law to investigate, prosecute, or participate in prosecuting the particular designated offense that is the subject of the application. No warrant may authorize interception or video surveillance longer than necessary to achieve its objective, and in no event longer than thirty days. The thirty-day period begins on the effective date designated in the warrant, which may be no later than ten days after the warrant is issued.",
+    practiceNotes:
+      "Calendar both clocks: the effective date must fall within ten days of issuance, and authorization ends at thirty days from that date or sooner if the objective was achieved. Interceptions outside that window are unauthorized.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-15",
+    lawId: "CPL",
+    section: "700.15",
+    title: "Eavesdropping and video surveillance warrants; when issuable",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An eavesdropping or video surveillance warrant may issue only on an appropriate application conforming to Article 700, and only with probable cause to believe a particularly described person is committing, has committed, or is about to commit a particular designated offense; probable cause to believe particular communications (or, for video, particular observations) concerning that offense will be obtained; a showing that normal investigative procedures have been tried and failed, reasonably appear unlikely to succeed if tried, or are too dangerous to employ; and probable cause to believe the facilities or place to be intercepted or surveilled are being or are about to be used in connection with the offense, or are leased to, listed in the name of, or commonly used by that person.",
+    practiceNotes:
+      "The necessity showing is the usual battleground: boilerplate claims that normal techniques would fail, without case-specific facts, attack the warrant's foundation. Each of the five showings is mandatory, so test them one by one against the application.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-20",
+    lawId: "CPL",
+    section: "700.20",
+    title: "Eavesdropping and video surveillance warrants; application",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An ex parte application must be in writing (except the emergency oral route in CPL 700.21), subscribed and sworn to by the applicant, and must contain the applicant's identity and authority; a full and complete statement of facts justifying the warrant, including probable cause of a particular designated offense, a particular description of the facilities or place, a particular description of the type of communications or observations sought, and the identity, if known, of the person committing the offense whose communications are to be intercepted or who is the surveillance subject; a statement that the communications or observations are not otherwise legally privileged; a full and complete statement that normal investigative procedures failed, reasonably appear unlikely to succeed, or are too dangerous; the period for which authorization is required, plus facts showing additional same-type communications will occur if authorization should not end at the first described communication; and a full and complete statement of all previous known applications involving the same persons, facilities, or places and the action taken on each. Facts may rest on personal knowledge or information and belief; informant-sourced facts require disclosed or described sources, facts establishing informant or information reliability, and the basis of the informant's knowledge so far as possible. Supporting affidavits from others may accompany the application.",
+    practiceNotes:
+      "Omissions are suppression ammunition: undisclosed prior applications for the same person or facility, a missing privilege statement, or thin informant-reliability facts each break a mandatory application element. Demand the full application under CPL 700.70 and audit it paragraph by paragraph.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-21",
+    lawId: "CPL",
+    section: "700.21",
+    title: "Temporary authorization for eavesdropping or video surveillance in emergency situations",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "In an emergency where imminent danger of death or serious physical injury exists and preparing a written application is impractical without risking that death or injury, the application need not be in writing and may be communicated to a justice by telephone, radio, or other electronic means. The applicant must identify himself and the purpose after being sworn, and the oral application must meet CPL 700.20's requirements with the same factual allegations. The justice must place the applicant and any supporting person under oath and record the oaths and remaining communication by voice recording or verbatim stenographic or longhand notes; recordings or stenographic records must be transcribed, certified accurate, and filed with the original within twenty-four hours of warrant issuance, and longhand notes subscribed and filed within the same period. If the court finds an emergency and CPL 700.15 satisfied, it may issue a temporary warrant for no more than twenty-four hours, executed as Article 700 prescribes; that period may not be extended and a temporary warrant may not be renewed except by written application conforming to the article.",
+    practiceNotes:
+      "Emergency oral warrants live or die on the recording and the 24-hour filing: subpoena the transcription certification and filing stamp, and check that interception stopped at twenty-four hours unless a full written warrant followed.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.21",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-25",
+    lawId: "CPL",
+    section: "700.25",
+    title: "Eavesdropping warrants; determination of application",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "If the application conforms to CPL 700.20, the justice may require additional testimony or documentary evidence and may examine any person under oath to determine whether grounds exist under CPL 700.15; any such examination must be recorded or summarized in writing. If the justice determines on the facts submitted that grounds exist, the justice may grant the application and issue an eavesdropping warrant under CPL 700.30. If the application does not conform to CPL 700.20, or the justice is not satisfied grounds exist, the application must be denied.",
+    practiceNotes:
+      "Ask whether the justice took sworn examination beyond the papers: it must be recorded or summarized in writing, and that record is part of what the defense can test. A nonconforming application left the justice no discretion but denial.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-30",
+    lawId: "CPL",
+    section: "700.30",
+    title: "Eavesdropping and video surveillance warrants; form and content",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The warrant must contain the applicant's name, issuance date, and the issuing justice's subscription and title; the identity, if known, of the person whose communications are to be intercepted or who is the surveillance subject; the nature and location of the facilities or place covered; a particular description of the type of communications or observations sought and the particular designated offense; the law enforcement agency authorized to intercept or surveil; the authorized period, including whether interception automatically terminates when the described communication or observation is first obtained; a provision that authorization be executed as soon as practicable, conducted to minimize interception of communications or observations not otherwise subject to Article 700, and terminated on attainment of the objective or in any event in thirty days; express authorization for secret entry on private premises to install a device, if necessary; and optionally a direction that wire or electronic communication service providers furnish information, facilities, or technical assistance unobtrusively with minimum interference, though providers may not be directed to perform the intercept or use their premises for it.",
+    practiceNotes:
+      "Minimization is written into the warrant itself: compare the minimization logs against the warrant's described communications and designated offense. Secret entry needs express authorization in the warrant, and a provider ordered to perform the intercept itself exceeds this section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-35",
+    lawId: "CPL",
+    section: "700.35",
+    title: "Eavesdropping and video surveillance warrants; manner and time of execution",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The warrant must be executed according to its terms by a law enforcement officer who is a member of the agency the warrant authorizes. When authorization terminates, eavesdropping or video surveillance must cease and any installed device must as soon as practicable be removed or permanently inactivated by a justice-approved means; entry on private premises for removal or inactivation is deemed authorized by the warrant. Intercepted contents or observations must, if possible, be recorded on tape, wire, or a comparable device in a way protecting the recording from editing or other alterations. If an intercepted communication is in code or a foreign language and an expert cannot reasonably be obtained during interception, minimization may be accomplished as soon as practicable afterward where the warrant so authorizes in the manner it specifies. A service provider's good-faith reliance on a court order's validity is a complete defense to civil or criminal actions based solely on failure to comply with Article 700.",
+    practiceNotes:
+      "Execution defects to hunt: interceptors outside the authorized agency, devices left live after termination, unprotected or edited recordings, and post-hoc minimization of foreign-language calls without warrant authorization. The recording-integrity requirement supports demanding originals, not summaries.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-40",
+    lawId: "CPL",
+    section: "700.40",
+    title: "Eavesdropping and video surveillance warrants; order of extension",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Before a warrant expires, the applicant may apply to the issuing justice, or another justice if the issuing justice is unavailable, for an extension order no longer than the justice deems necessary and in no event longer than thirty days. The extension application must conform in all respects to CPL 700.20 and additionally state the results obtained so far from the interception or a reasonable explanation of the failure to obtain results. CPL 700.15 and 700.25 govern determination of the application, the extension order must conform to CPL 700.30, and CPL 700.35 governs its execution.",
+    practiceNotes:
+      "Extensions are fresh warrants, not rubber stamps: each needs its own necessity and probable-cause showing plus a results statement. An extension sought after expiration, or one silent on results obtained, is vulnerable.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-50",
+    lawId: "CPL",
+    section: "700.50",
+    title: "Eavesdropping and video surveillance warrants; progress reports and notice",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A warrant may require progress reports to the issuing justice, at intervals the justice sets, showing progress toward the authorized objective and the need for continued surveillance. Immediately on expiration of the warrant period, recordings must be made available to the issuing justice and sealed under the justice's directions. Within a reasonable time and no later than ninety days after termination of the warrant or expiration of an extension, written notice of the fact and date of issuance, the authorized period, and whether communications were or were not intercepted (or observations made) must be served on the person named in the warrant and such other parties or subjects as the justice in discretion determines is in the interest of justice, by service reasonably calculated to give notice in the manner the justice prescribes; on motion by a person served, the justice may make portions of the intercepted communications, applications, and warrants available for inspection in the interest of justice. On a showing of exigent circumstances, service of that notice may be postponed by court order for a reasonable period, renewable on a new showing.",
+    practiceNotes:
+      "Two defense clocks run from termination: immediate sealing of recordings with the issuing justice, and written notice within ninety days unless exigent-circumstances postponement was ordered. Late sealing and missing notice are classic suppression issues; calendar both from the termination date.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-55",
+    lawId: "CPL",
+    section: "700.55",
+    title: "Eavesdropping and video surveillance warrants; custody of warrants, applications and recordings",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Applications and warrants under Article 700 are sealed by the justice. The warrant with a copy of the application papers is delivered to and retained by the applicant as authority for the surveillance; a copy of the warrant with all original application papers is retained by the issuing justice, and on denial a copy of the application papers is retained by the denying justice. Applications and warrants may be disclosed only on a showing of good cause before a court, may not be destroyed except on order of the issuing or denying justice, and in any event must be kept for ten years. Recordings are kept wherever the justice orders, may not be destroyed except on the issuing justice's order, and must be kept ten years; duplicate recordings may be made for use or disclosure under CPL 700.65 subdivisions one and two for investigations.",
+    practiceNotes:
+      "The ten-year retention and good-cause disclosure rules protect the suppression record: if papers or recordings were destroyed early or disclosed without a court showing, document it. Duplicates are allowed only for the investigation uses CPL 700.65 permits.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-60",
+    lawId: "CPL",
+    section: "700.60",
+    title: "Eavesdropping warrants; reports to the administrative office of the United States courts",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Within thirty days after termination of an eavesdropping warrant or expiration of an extension order, the issuing or denying justice must submit to the administrative office of the United States courts the report federal law requires. In January of each year, the attorney general and each district attorney must likewise submit the federally required report to that office.",
+    practiceNotes:
+      "These federal reporting duties rarely decide suppression, but the reports can corroborate warrant dates, durations, and outcomes when the sealed papers are disputed. Note the section covers eavesdropping warrants and does not mention video surveillance.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-65",
+    lawId: "CPL",
+    section: "700.65",
+    title: "Eavesdropping and video surveillance warrants; disclosure and use of information; order of amendment",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A law enforcement officer who lawfully obtained knowledge of intercepted contents, surveillance, or derivative evidence may disclose it to another law enforcement officer, and may use it, to the extent appropriate to proper performance of official duties. A person who received such information by authorized means may disclose it while testifying under oath in a criminal proceeding, grand jury proceeding, or CPLR Article 13-A or 13-B action, provided the CPL 700.50 seal is present or its absence satisfactorily explained as a prerequisite to use or disclosure, and a criminal court's exclusion or suppression order binds in the civil forfeiture actions. If, during authorized interception, officers intercept a communication or observation not otherwise sought that evidences any crime, its contents and derivative evidence may be disclosed and used among law enforcement, and may be used in testimony only when a justice amends the warrant to include it; the applicant must apply as soon as practicable by notifying the court, and during continuing surveillance within ten days after probable cause of an unnamed crime exists or when applying for an extension, whichever is earlier. The justice may grant amendment on finding the contents were otherwise intercepted in accordance with Article 700.",
+    practiceNotes:
+      "Other-crime intercepts are the trap: without a timely amendment order, that evidence cannot be used in testimony. Check the ten-day notice clock from when probable cause of the unnamed crime arose, and always verify the seal or its explained absence before any use.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.65",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-700-70",
+    lawId: "CPL",
+    section: "700.70",
+    title: "Eavesdropping warrants; notice before use of evidence",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Intercepted contents or derivative evidence may not be received in evidence or otherwise disclosed at a defendant's trial unless the People, within fifteen days after arraignment and before trial commences, furnish the defendant a copy of the eavesdropping warrant and accompanying application under which interception was authorized or approved. The trial court may extend that fifteen-day period on good cause shown if it finds the defendant will not be prejudiced by the delay in receiving the papers.",
+    practiceNotes:
+      "This is the defense's entitlement to the warrant and application: count fifteen days from arraignment, and if the People were late, force them to show good cause and no prejudice on the record before any intercepted evidence is used.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.70",
+    practice: ["criminal"],
+  },
+  {
     id: "ucc-2-201",
     lawId: "UCC",
     section: "2-201",
