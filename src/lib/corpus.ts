@@ -3967,6 +3967,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.34",
     practice: ["criminal"],
   },
+  {
+    id: "pen-235-00",
+    lawId: "PEN",
+    section: "235.00",
+    title: "Obscenity; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for PEN 235.05, 235.10 and 235.15. Material or performance is obscene only if all three prongs hold: (a) the average person applying contemporary community standards would find its predominant appeal, considered as a whole, is to the prurient interest in sex; (b) it depicts or describes in a patently offensive manner actual or simulated vaginal, oral or anal sexual contact, a crime under former PEN 130.50/130.45/130.40, sexual bestiality, masturbation, sadism, masochism, excretion or lewd exhibition of the genitals; and (c) considered as a whole it lacks serious literary, artistic, political and scientific value. Predominant appeal is judged for ordinary adults unless designed for children or another especially susceptible audience. Material is anything tangible capable of arousing interest; performance is a play, motion picture, dance or other exhibition before an audience; promote covers manufacture, issue, sale, giving, lending, mailing, delivery, publication, distribution, circulation, dissemination, presentation, exhibition, advertising and offers/agreements; wholesale promote is the same for resale; simulated is an explicit depiction/description creating the appearance of the listed conduct; criminal sexual act incorporates PEN 130.00(2), with marital status irrelevant.",
+    practiceNotes:
+      "All three obscenity prongs are required; failure of any one prong defeats obscenity. Wholesale/resale purpose is what separates PEN 235.07 from PEN 235.05.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/235.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-235-05",
+    lawId: "PEN",
+    section: "235.05",
+    title: "Obscenity in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing its content and character, promoting or possessing with intent to promote any obscene material, or producing, presenting or directing an obscene performance or participating in a portion that is obscene or contributes to its obscenity. Class A misdemeanor.",
+    practiceNotes:
+      "Knowledge of content and character is an element; simple private possession without intent to promote is not within this section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/235.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-235-06",
+    lawId: "PEN",
+    section: "235.06",
+    title: "Obscenity in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing obscenity in the third degree under PEN 235.05(1) or (2) after having previously been convicted of obscenity in the third degree. Class E felony.",
+    practiceNotes:
+      "The prior third-degree obscenity conviction is the sole elevation element over PEN 235.05.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/235.06",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-235-07",
+    lawId: "PEN",
+    section: "235.07",
+    title: "Obscenity in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing its content and character, wholesale promoting or possessing with intent to wholesale promote any obscene material, wholesale meaning for purposes of resale under PEN 235.00(5). Class D felony.",
+    practiceNotes:
+      "Resale purpose distinguishes first degree from the PEN 235.05 misdemeanor; no prior conviction is required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/235.07",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-235-10",
+    lawId: "PEN",
+    section: "235.10",
+    title: "Obscenity; presumptions",
+    chapter: "Penal Law",
+    blackletter:
+      "A person who promotes or wholesale promotes obscene material, or possesses it with intent to promote or wholesale promote, in the course of business is presumed to know its content and character. A person possessing six or more identical or similar obscene articles is presumed to possess them with intent to promote. Neither presumption applies to public or association libraries under Education Law 253(2), or their trustees/employees acting within their duties or employment.",
+    practiceNotes:
+      "Two distinct presumptions: business-course knowledge, and intent to promote from six or more identical or similar articles; the library carve-out covers both.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/235.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-235-15",
+    lawId: "PEN",
+    section: "235.15",
+    title: "Obscenity or disseminating indecent material to minors in the second degree; defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Affirmative defense to obscenity, or to disseminating indecent material to minors in the second degree under PEN 235.21(3), that the recipients or audience consisted of persons or institutions with scientific, educational, governmental or similar justification for possessing, disseminating or viewing it. Affirmative defense to obscenity for a motion picture projectionist, stage employee, spotlight operator, cashier, doorman, usher, candy stand attendant, porter or other non-managerial/non-supervisory theatre employee with no financial interest beyond employment not tied to a proportion of gross receipts, and no responsibility for acquiring the obscene material.",
+    practiceNotes:
+      "Both are affirmative defenses; subdivision two is theatre-employee-specific and is lost by a gross-receipts interest or acquisition responsibility.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/235.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-235-20",
+    lawId: "PEN",
+    section: "235.20",
+    title: "Disseminating indecent material to minors; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for PEN 235.21-235.24. Minor is under seventeen. Nudity, sexual conduct, sexual excitement and sado-masochistic abuse are defined terms. Material is harmful to minors only if, considered as a whole, it appeals to minors' prurient interest in sex, is patently offensive to prevailing adult-community standards of suitability for minors, and lacks serious literary, artistic, political and scientific value for minors. Access software is filtering/screening/enabling software that does not create or provide the communication content.",
+    practiceNotes:
+      "Harmful to minors is a three-prong test judged for minors, distinct from the PEN 235.00 obscenity test; minor means under seventeen, not eighteen.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/235.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-235-21",
+    lawId: "PEN",
+    section: "235.21",
+    title: "Disseminating indecent material to minors in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing its character and content: selling or loaning to a minor for monetary consideration a visual representation depicting nudity, sexual conduct or sado-masochistic abuse harmful to minors, or a book/pamphlet/magazine/printed matter/sound recording containing that matter or explicit detailed descriptions of sexual excitement, sexual conduct or sado-masochistic abuse harmful to minors as a whole; or exhibiting to a minor for monetary consideration, selling a minor an admission ticket/pass to, or admitting a minor for monetary consideration to premises showing a motion picture/show/presentation depicting nudity, sexual conduct or sado-masochistic abuse harmful to minors; or intentionally using a computer communication system to initiate or engage in a communication with a minor, knowing it depicts actual or simulated nudity, sexual conduct or sado-masochistic abuse harmful to minors. Class E felony.",
+    practiceNotes:
+      "Subdivisions one and two require monetary consideration; the computer-communication subdivision three does not, and carries different defenses under PEN 235.23(3).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/235.21",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-235-22",
+    lawId: "PEN",
+    section: "235.22",
+    title: "Disseminating indecent material to minors in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing the character and content of a communication depicting or describing in words or images actual or simulated nudity, sexual conduct or sado-masochistic abuse harmful to minors, intentionally using a computer communication system to initiate or engage in that communication with a minor, and by means of the communication importuning, inviting or inducing the minor to engage in vaginal, oral or anal sexual contact, sexual contact with the defendant, or a sexual performance, obscene sexual performance or sexual conduct for the defendant's benefit. Class D felony.",
+    practiceNotes:
+      "First degree adds the importuning/inducement element to the PEN 235.21(3) computer communication; both subdivisions must be proved.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/235.22",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-235-23",
+    lawId: "PEN",
+    section: "235.23",
+    title: "Disseminating indecent material to minors; presumption and defenses",
+    chapter: "Penal Law",
+    blackletter:
+      "A person engaging in PEN 235.21 conduct is presumed to know the character and content of the material sold/loaned or presentation exhibited. Affirmative defense to PEN 235.21(1) or (2): reasonable cause to believe the minor was seventeen or more and the minor exhibited a draft card, driver's license, birth certificate or other official/apparently official document purporting to show seventeen or more. Defense to PEN 235.21(3) or PEN 235.22: reasonable effort to ascertain true age defeated by the minor's actions; good-faith reasonable effective appropriate access-restriction measures feasible under available technology; restricting access by verified credit card, debit account, adult access code or adult personal identification number; or a good-faith labelling/segregation mechanism enabling automatic blocking/screening by reasonably available software, without soliciting unscreened minors to access or circumvent.",
+    practiceNotes:
+      "Age-document affirmative defense covers only subdivisions one/two sales and exhibitions; the computer-communication defenses in subdivision three are framed as a defense, not an affirmative defense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/235.23",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-235-24",
+    lawId: "PEN",
+    section: "235.24",
+    title: "Disseminating indecent material to minors; limitations",
+    chapter: "Penal Law",
+    blackletter:
+      "For PEN 235.21(3) and PEN 235.22 prosecutions, no liability solely for providing access or connection to or from a facility, system or network not under the person's control, including incidental transmission, downloading, intermediate storage or access software not creating the communication content; the limitation does not apply to a conspirator with an entity actively creating or knowingly distributing violating communications, a person knowingly advertising their availability, or a provider of access to a violating facility/system/network the person owns or controls. An employer is not liable for an employee/agent unless the conduct was within the scope of employment/agency and the employer, with knowledge, authorized or ratified it or recklessly disregarded it.",
+    practiceNotes:
+      "Mere conduit/access provision is protected; conspiracy, knowing advertising, own-network provision, and knowing employer ratification or reckless disregard are not.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/235.24",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-245-11",
+    lawId: "PEN",
+    section: "245.11",
+    title: "Public display of offensive sexual material",
+    chapter: "Penal Law",
+    blackletter:
+      "With knowledge of its character and content, displaying or permitting display on a window, showcase, newsstand, display rack, wall, door, billboard, display board, viewing or moving picture screen, marquee or similar place, easily visible from or in a public street, sidewalk or thoroughfare, transportation facility, or place accessible to the public without fee or admission limit such as minimum age (including schools, places of amusement, parks and playgrounds, excluding rooms/apartments designed for actual residence), of a pictorial, three-dimensional or other visual representation of a person or portion of the human body predominantly appealing to prurient interest in sex that depicts nudity or actual/simulated sexual conduct or sado-masochistic abuse, or appears to do so with genitals, pubic area, buttocks or female breast obscured by a covering/mark or otherwise obscured or altered. Class A misdemeanor.",
+    practiceNotes:
+      "Public visibility without an age/admission gate plus predominant prurient appeal are elements; covering the depicted area does not defeat liability under paragraph (b).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/245.11",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
