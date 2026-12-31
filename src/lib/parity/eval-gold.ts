@@ -421,6 +421,19 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-pen-resisting", category: "retrieval-queries", detail: "resisting arrest intentionally prevents authorized arrest -> PEN 205.30 first", run: () => searchStatuteIndex("resisting arrest intentionally prevents authorized arrest")[0]?.section === "205.30" },
   { id: "retr-pen-tampering", category: "retrieval-queries", detail: "tampering physical evidence suppress concealment destruction proceeding -> PEN 215.40 first", run: () => searchStatuteIndex("tampering physical evidence suppress concealment destruction proceeding")[0]?.section === "215.40" },
   { id: "retr-pen-21551-exact", category: "retrieval-queries", detail: "215.51 exact section first", run: () => searchStatuteIndex("215.51")[0]?.section === "215.51" },
+  // CPL accusatory-instrument/felony-complaint/waiver/bail bank expansion
+  // (Dec 30 late evening): 12 sections added (100.15, 100.40, 170.55,
+  // 180.10, 180.60, 180.70, 180.80, 195.10, 195.20, 510.10, 510.30,
+  // 520.10), titles/operative rules verified against official NY Senate
+  // text; all 12 concept queries probed top-hit before encoding.
+  { id: "retr-cpl-facial-sufficiency", category: "retrieval-queries", detail: "sufficient on its face non-hearsay every element information -> CPL 100.40 first", run: () => searchStatuteIndex("sufficient on its face non-hearsay every element information")[0]?.section === "100.40" },
+  { id: "retr-cpl-acd", category: "retrieval-queries", detail: "adjournment in contemplation of dismissal six months restore -> CPL 170.55 first", run: () => searchStatuteIndex("adjournment in contemplation of dismissal six months restore")[0]?.section === "170.55" },
+  { id: "retr-cpl-felony-hearing", category: "retrieval-queries", detail: "felony complaint hearing non-hearsay reasonable cause cross-examined -> CPL 180.60 first", run: () => searchStatuteIndex("felony complaint hearing non-hearsay reasonable cause cross-examined")[0]?.section === "180.60" },
+  { id: "retr-cpl-18080-release", category: "retrieval-queries", detail: "release custody one hundred twenty hours felony complaint -> CPL 180.80 first", run: () => searchStatuteIndex("release custody one hundred twenty hours felony complaint")[0]?.section === "180.80" },
+  { id: "retr-cpl-waive-indictment", category: "retrieval-queries", detail: "waive indictment superior court information district attorney consents -> CPL 195.10 first", run: () => searchStatuteIndex("waive indictment superior court information district attorney consents")[0]?.section === "195.10" },
+  { id: "retr-cpl-securing-order", category: "retrieval-queries", detail: "securing order qualifying offense flight risk recognizance non-monetary -> CPL 510.10 first", run: () => searchStatuteIndex("securing order qualifying offense flight risk recognizance non-monetary")[0]?.section === "510.10" },
+  { id: "retr-cpl-bail-forms", category: "retrieval-queries", detail: "authorized forms bail cash partially secured unsecured surety bond -> CPL 520.10 first", run: () => searchStatuteIndex("authorized forms bail cash partially secured unsecured surety bond")[0]?.section === "520.10" },
+  { id: "retr-cpl-18080-exact", category: "retrieval-queries", detail: "180.80 exact section first", run: () => searchStatuteIndex("180.80")[0]?.section === "180.80" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

@@ -1184,6 +1184,162 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "cpl-100-15",
+    lawId: "CPL",
+    section: "100.15",
+    title: "Information, misdemeanor complaint and felony complaint; form and content",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An information, misdemeanor complaint, and felony complaint must each name the court and title of the action and be subscribed and verified by a complainant with knowledge, personal or on information and belief, of the offenses charged. Each instrument has an accusatory part designating the offenses (separate counts, joint defendants only if jointly charged with every offense) and a factual part alleging facts of an evidentiary character supporting the charges; verification applies only to the factual part. A felony complaint charging an armed violent felony must designate it as an armed felony and allege supporting evidentiary facts.",
+    practiceNotes:
+      "Facial-sufficiency attacks start here: check verification, the accusatory/factual split, and whether the factual part alleges evidentiary facts rather than conclusions. The non-hearsay element rule for informations lives in CPL 100.40, not here.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/100.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-100-40",
+    lawId: "CPL",
+    section: "100.40",
+    title: "Local criminal court accusatory instruments; sufficiency on face",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An information is sufficient on its face when it substantially conforms to CPL 100.15, its factual allegations plus any supporting depositions give reasonable cause to believe the defendant committed the offense, and non-hearsay allegations establish, if true, every element of the offense and the defendant's commission of it. A misdemeanor or felony complaint needs only substantial conformance plus reasonable cause — hearsay may supply it. A simplified information or prosecutor's information is judged under CPL 100.25 or 100.35 respectively.",
+    practiceNotes:
+      "The hearsay line is the whole game: a complaint can rest on hearsay, an information cannot. Conversion of a complaint to an information fails if any element rests only on hearsay without a supporting deposition.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/100.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-170-55",
+    lawId: "CPL",
+    section: "170.55",
+    title: "Adjournment in contemplation of dismissal",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On or after arraignment on an information, simplified information, prosecutor's information, or misdemeanor complaint, before a guilty plea or trial, the court may with the required consents adjourn the action in contemplation of dismissal (ACD) — an adjournment without date with a view to ultimate dismissal in furtherance of justice, with the defendant released on recognizance. The People may apply to restore within six months (one year for a family offense); if not restored, the instrument is deemed dismissed. Conditions may include a temporary order of protection, family-violence education, dispute resolution, or consented public service. An ACD is not a conviction or admission of guilt, and on dismissal the arrest and prosecution are deemed a nullity. It is barred for most vehicle-and-traffic moving violations by commercial license holders or in commercial vehicles.",
+    practiceNotes:
+      "An ACD is a dismissal path, not a plea: no admission, nullity on dismissal, but the case can be restored inside the window, so calendar the six-month (or one-year family-offense) date and any conditions.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/170.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-180-10",
+    lawId: "CPL",
+    section: "180.10",
+    title: "Proceedings upon felony complaint; arraignment; defendant's rights and bail matters",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "At arraignment on a felony complaint the court must tell the defendant the charges, that the primary purpose is to decide whether he is held for grand jury action, and furnish a copy of the complaint. The defendant has a right to a prompt hearing on whether evidence warrants holding him for the grand jury (waivable), and to counsel at arraignment and every later stage, including an adjournment to obtain counsel, a free call to obtain counsel or notify a relative or friend, and assigned counsel if financially unable. Proceeding without counsel requires a knowing decision and does not waive counsel later. Unless it immediately dismisses, the court must issue a securing order releasing on recognizance, fixing bail, or committing to the sheriff.",
+    practiceNotes:
+      "Felony-complaint arraignment is where the hearing right, counsel rights, and the first securing order are set. A waiver of the hearing is not a waiver of the CPL 180.80 release clock or of counsel.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/180.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-180-60",
+    lawId: "CPL",
+    section: "180.60",
+    title: "Proceedings upon felony complaint; the hearing; conduct thereof",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "At a felony-complaint (preliminary) hearing the district attorney conducts the People's case, the defendant may be present as of right, witnesses testify under oath and may be cross-examined, and the defendant may testify in his own behalf and, with the court's discretionary permission, call other witnesses or produce other evidence. Only non-hearsay evidence is admissible to show reasonable cause to believe the defendant committed a felony, except expert/technician reports and the sworn statements allowed in grand jury proceedings under CPL 190.30, which the court can exclude as unreliable and require live testimony instead. The public may be excluded on the defendant's application. The hearing should finish in one session; adjournments beyond one day need good cause.",
+    practiceNotes:
+      "Unlike the grand jury, this hearing gives cross-examination and a non-hearsay rule — it is a discovery and impeachment-record opportunity as much as a reasonable-cause test. Waiving it trades that record for speed.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/180.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-180-70",
+    lawId: "CPL",
+    section: "180.70",
+    title: "Proceedings upon felony complaint; disposition after hearing",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After a felony-complaint hearing, if there is reasonable cause to believe the defendant committed a felony, the court must order him held for grand jury action and transmit the papers to superior court. If there is reasonable cause only for a non-felony offense, the court may reduce the charge to that offense. If there is reasonable cause for a felony plus a non-felony, the court may instead reduce to the non-felony in the interest of justice with the district attorney's consent, except for a class A felony (other than Penal Law Article 220) or an armed felony. If there is no reasonable cause for any offense, the court must dismiss the felony complaint, discharge the defendant, or exonerate bail.",
+    practiceNotes:
+      "Reduction at the hearing needs both interest of justice and DA consent when a felony is supported, and is barred outright for most class A and armed felonies. No reasonable cause at all means mandatory dismissal.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/180.70",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-180-80",
+    lawId: "CPL",
+    section: "180.80",
+    title: "Proceedings upon felony complaint; release upon failure of timely disposition",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A defendant held in custody on a felony complaint for more than one hundred twenty hours, or one hundred forty-four hours if a Saturday, Sunday, or legal holiday occurs during custody, without disposition of the complaint or commencement of a hearing, must on application be released on his own recognizance unless the delay was due to the defendant's request, action, condition, or consent; the district attorney has certified an indictment was voted or an indictment or prosecutor's-information direction was filed; or the People show good cause consisting of a compelling fact or circumstance that precluded timely disposition or made release against the interest of justice.",
+    practiceNotes:
+      "The 120/144-hour clock runs from arrest custody, not arraignment, and release is on recognizance, not dismissal — the felony complaint survives. Defense-caused delay and a voted-indictment certification are the usual defeats.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/180.80",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-195-10",
+    lawId: "CPL",
+    section: "195.10",
+    title: "Waiver of indictment; in general",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A defendant may waive indictment and consent to prosecution by superior court information only when a local criminal court has held him for grand jury action, he is not charged with a class A felony punishable by death or life imprisonment, and the district attorney consents. The waiver may be made in the local criminal court when the hold order issues, or in superior court at any time before an indictment is filed.",
+    practiceNotes:
+      "All three gates are mandatory: held for the grand jury, no death/life class A charge, and DA consent. Waiver usually serves a negotiated plea to a superior court information, so the plea terms should be locked before signing.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/195.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-195-20",
+    lawId: "CPL",
+    section: "195.20",
+    title: "Waiver of indictment; written instrument",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A waiver of indictment must be a written instrument naming the court, the title of the action, and the name, date, and approximate time and place of each offense to be charged in the superior court information, which may include offenses the defendant was held for and properly joinable offenses. It must state the defendant knows he has a constitutional right to grand jury indictment, waives it, consents to prosecution by superior court information charging the named offenses, and knows that information has the same force and effect as an indictment. The defendant signs in open court in his attorney's presence, and the district attorney's consent is endorsed on it.",
+    practiceNotes:
+      "The offenses named in the waiver cap what the superior court information may charge. Signing must be in open court with counsel present; a defective instrument undermines everything filed under it.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/195.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-510-10",
+    lawId: "CPL",
+    section: "510.10",
+    title: "Securing order; when required; alternatives available; standard to be applied",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "When a principal comes under a court's control the court must impose a securing order, making an individualized flight-risk determination, considering the kind and degree of control necessary to reasonably assure return to court, and explaining its basis on the record or in writing, taking into account available information including activities and history, charges, conviction record, prior flight, financial circumstances and ability to post bail without undue hardship where bail is authorized, order-of-protection violations, firearm history, and serious harm alleged. Except for qualifying offenses listed in subdivision four, the court must release on recognizance unless that will not reasonably assure return, in which case it imposes non-monetary conditions. For a qualifying offense the court may release on recognizance or non-monetary conditions, fix bail, combine bail with non-monetary conditions, or for a qualifying felony commit to the sheriff. Counsel, assigned if needed, is available for securing-order applications and review.",
+    practiceNotes:
+      "Bail eligibility turns on the qualifying-offense list, and even then the least-restrictive, individualized, on-the-record analysis controls. Ability to pay without undue hardship is a required consideration where bail is authorized.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/510.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-510-30",
+    lawId: "CPL",
+    section: "510.30",
+    title: "Application for securing order; rules and criteria controlling determination",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On a securing-order application the court must impose a securing order in accordance with CPL 510.10 and explain the basis for its determination and choice on the record or in writing. For a defendant-appellant pending appeal the court must also consider the likelihood of ultimate reversal, and a palpably meritless appeal alone justifies denying release. When bail or recognizance is ordered for a felony defendant, the court must warn that release is conditional and may be revoked, with commitment to the sheriff, if he commits a subsequent felony while at liberty.",
+    practiceNotes:
+      "The on-the-record explanation requirement is the record for challenging a securing order. Pending appeal, likelihood of reversal is an added factor and a meritless appeal can alone support denial.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/510.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-520-10",
+    lawId: "CPL",
+    section: "520.10",
+    title: "Bail and bail bonds; fixing of bail and authorized forms",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The only authorized forms of bail are cash bail, an insurance company bail bond, a secured surety bond, a secured appearance bond, a partially secured surety bond, a partially secured appearance bond, an unsecured surety bond, an unsecured appearance bond, and credit card or similar device (with a possible reasonable administrative fee). A court may fix an amount without designating a form, in which case bail may be posted as an unsecured surety or appearance bond; or it must direct posting in any one of three or more designated alternative forms, which may carry different amounts, one of which must be an unsecured or partially secured surety bond as the court selects.",
+    practiceNotes:
+      "When a court designates forms it must offer at least three alternatives including an unsecured or partially secured surety bond — a cash-only or single-form bail order does not comply. Amounts may vary by form.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/520.10",
+    practice: ["criminal"],
+  },
+  {
     id: "lab-190",
     lawId: "LAB",
     section: "190",
