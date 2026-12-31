@@ -2225,6 +2225,162 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "pen-15-20",
+    lawId: "PEN",
+    section: "15.20",
+    title: "Effect of ignorance or mistake upon liability",
+    chapter: "Penal Law",
+    blackletter:
+      "A mistaken belief of fact does not relieve a person of criminal liability unless the mistake negatives the culpable mental state required for the offense, a related statute expressly makes the mistake a defense or exemption, or the mistake is of a kind that supports a justification defense under Article 35. A mistaken belief that conduct is not an offense as a matter of law does not relieve liability unless it is founded on an official statement of law in a statute or other enactment, an administrative order or grant of permission, a state or federal judicial decision, or an official interpretation by a public servant, agency, or body charged with administering, enforcing, or interpreting the law. Despite the word knowingly, knowledge of a child's age is not an element of an offense where age is an element, and ignorance or mistaken belief about age is not a defense unless expressly provided; likewise knowledge of the aggregate weight of a controlled substance or marihuana is not an element where weight is an element, and ignorance or mistake about weight is not a defense.",
+    practiceNotes:
+      "Frame mistake of fact as negating a specific mental-state element, not as a freestanding excuse. Age and drug-weight mistakes are statutorily closed doors unless the charged statute expressly opens them.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/15.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-15-25",
+    lawId: "PEN",
+    section: "15.25",
+    title: "Effect of intoxication upon liability",
+    chapter: "Penal Law",
+    blackletter:
+      "Intoxication is not, as such, a defense to a criminal charge. In a prosecution for an offense, the defendant may offer evidence of the defendant's intoxication whenever it is relevant to negative an element of the crime charged.",
+    practiceNotes:
+      "Never plead intoxication as a standalone defense: tie the evidence to a named element it could negative, usually intent or knowledge. Check Penal Law 15.05(3) before using it against recklessness, where unawareness solely from voluntary intoxication still counts as acting recklessly.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/15.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-20-00",
+    lawId: "PEN",
+    section: "20.00",
+    title: "Criminal liability for conduct of another",
+    chapter: "Penal Law",
+    blackletter:
+      "When one person engages in conduct that constitutes an offense, another person is criminally liable for that conduct when, acting with the mental culpability required for the offense, that person solicits, requests, commands, importunes, or intentionally aids the first person to engage in the conduct. This is New York's accomplice-liability rule.",
+    practiceNotes:
+      "Mere presence is not enough on the text: the People need solicitation, request, command, importuning, or intentional aid, plus the culpable mental state for the underlying offense. Attack each prong separately, especially shared intent.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/20.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-30-00",
+    lawId: "PEN",
+    section: "30.00",
+    title: "Infancy",
+    chapter: "Penal Law",
+    blackletter:
+      "Except as provided in subdivisions two and three, a person less than eighteen years old is not criminally responsible for conduct. A person thirteen, fourteen, or fifteen is criminally responsible for acts constituting murder in the second degree under Penal Law 125.25(1) and (2), and under 125.25(3) where the underlying crime is one for which the person is criminally responsible, or for conduct as a sexually motivated felony where authorized; a person fourteen or fifteen is also criminally responsible for specified serious offenses. A seventeen-year-old is criminally responsible for acts constituting a felony, a traffic infraction, a violation, and specified misdemeanors. Lack of criminal responsibility by reason of infancy is a defense in any prosecution for an offense.",
+    practiceNotes:
+      "Age at the conduct, not at arrest or indictment, controls the analysis. Infancy is an ordinary defense, not an affirmative defense; check the subdivision-two and subdivision-three exceptions before conceding criminal responsibility for a teenager.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/30.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-35-00",
+    lawId: "PEN",
+    section: "35.00",
+    title: "Justification; a defense",
+    chapter: "Penal Law",
+    blackletter:
+      "In any prosecution for an offense, justification, as defined in Penal Law sections 35.05 through 35.30, is a defense.",
+    practiceNotes:
+      "Justification is an ordinary defense, not an affirmative defense: the defendant does not carry the burden of proving it. Anchor every justification claim to a specific section in the 35.05 through 35.30 range rather than to a general claim of self-defense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/35.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-35-10",
+    lawId: "PEN",
+    section: "35.10",
+    title: "Justification; use of physical force generally",
+    chapter: "Penal Law",
+    blackletter:
+      "Use of physical force that would otherwise constitute an offense is justifiable and not criminal in specified circumstances, including: a parent, guardian, or person entrusted with care and supervision of a person under twenty-one or an incompetent person, and a teacher or person entrusted for a special purpose, may use non-deadly physical force reasonably believed necessary to maintain discipline or promote welfare; a warden or authorized correctional official may use force authorized by the Correction Law to maintain order and discipline; a person responsible for order in a common carrier may use force reasonably believed necessary to maintain order, and deadly force only to prevent death or serious physical injury; a person who reasonably believes another is about to commit suicide or inflict serious physical injury on himself may use force reasonably believed necessary to thwart that result; a duly licensed physician, or a person acting under a physician's direction, may use force to administer recognized treatment; and a person may use force under the ensuing Article 35 provisions in self-defense or defense of a third person, defense of premises, to prevent larceny or criminal mischief to property, or to effect an arrest or prevent escape from custody. Authorization to use deadly force in one provision is not negated or qualified by another provision.",
+    practiceNotes:
+      "This is the map section for Article 35: identify which numbered circumstance the actor falls in before arguing reasonableness. Parent/teacher discipline authority expressly excludes deadly physical force.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/35.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-35-15",
+    lawId: "PEN",
+    section: "35.15",
+    title: "Justification; use of physical force in defense of a person",
+    chapter: "Penal Law",
+    blackletter:
+      "A person may use physical force on another when and to the extent the person reasonably believes it necessary to defend himself, herself, or a third person from what he or she reasonably believes is the use or imminent use of unlawful physical force, unless the other's conduct was provoked by the actor with intent to cause physical injury, the actor was the initial aggressor (subject to a withdrawal-and-communication exception if the other persists), or the force is the product of combat by agreement not specifically authorized by law. Deadly physical force is allowed only if the actor reasonably believes the other is using or about to use deadly physical force — and even then not if the actor knows he or she can retreat with complete personal safety to oneself and others, except there is no duty to retreat in the actor's dwelling if not the initial aggressor, or for a police or peace officer or a person assisting one at the officer's direction under Penal Law 35.30 — or reasonably believes the other is committing or attempting kidnapping, forcible rape, forcible aggravated sexual abuse, a former Penal Law 130.50 crime by force, or robbery, or is committing or attempting a burglary where deadly force is authorized by Penal Law 35.20(3).",
+    practiceNotes:
+      "Self-defense in New York is a reasonable-belief test with three statutory bars: provocation with intent to injure, initial aggressor, and combat by agreement. For deadly force, always litigate retreat knowledge and the dwelling exception on the actual facts.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/35.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-35-20",
+    lawId: "PEN",
+    section: "35.20",
+    title: "Justification; use of physical force in defense of premises and in defense of a person in the course of burglary",
+    chapter: "Penal Law",
+    blackletter:
+      "Any person may use physical force when he or she reasonably believes it necessary to prevent or terminate what he or she reasonably believes is a crime involving damage to premises, using any degree of force other than deadly physical force reasonably believed necessary, and deadly force only if reasonably believed necessary to prevent or terminate arson. A person in possession or control of premises, or licensed or privileged to be there, may use non-deadly force reasonably believed necessary to prevent or terminate a criminal trespass, and deadly force to prevent or terminate arson or in the course of a burglary or attempted burglary as prescribed in subdivision three. A person in possession or control of, or licensed or privileged to be in, a dwelling or occupied building who reasonably believes another is committing or attempting a burglary of it may use deadly physical force when reasonably believed necessary to prevent or terminate the burglary.",
+    practiceNotes:
+      "Deadly force for property alone is narrow: arson, or burglary of a dwelling or occupied building by a person in possession, control, or licensed or privileged to be there. Criminal trespass by itself supports only non-deadly force.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/35.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-35-30",
+    lawId: "PEN",
+    section: "35.30",
+    title: "Justification; use of physical force in making an arrest or in preventing an escape",
+    chapter: "Penal Law",
+    blackletter:
+      "A police or peace officer effecting or attempting an arrest, or preventing or attempting to prevent an escape from custody, of a person the officer reasonably believes committed an offense may use physical force when and to the extent reasonably believed necessary to effect the arrest, prevent the escape, or defend the officer or a third person from reasonably believed use or imminent use of physical force. Deadly physical force may be used only when the officer reasonably believes the offense was a felony or attempted felony involving use, attempted use, or threatened imminent use of physical force against a person, or kidnapping, arson, escape in the first degree, burglary in the first degree, or an attempt at such a crime; or the offense committed or attempted was a felony and the person, in resisting arrest or attempting escape, is armed with a firearm or deadly weapon; or deadly force is necessary to defend the officer or another from reasonably believed use or imminent use of deadly physical force. Justified deadly force under the first two categories does not justify reckless conduct amounting to an offense against innocent persons not being arrested or retained. A person directed by an officer to assist may use non-deadly force reasonably believed necessary to carry out the direction, and a private person acting on his or her own account may use non-deadly force reasonably believed necessary to effect an arrest.",
+    practiceNotes:
+      "For officer force, separate the arrest/escape justification from the three deadly-force gates, and remember the innocent-person recklessness carve-out. Private-person arrest force under this section is non-deadly only.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/35.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-40-00",
+    lawId: "PEN",
+    section: "40.00",
+    title: "Duress",
+    chapter: "Penal Law",
+    blackletter:
+      "It is an affirmative defense that the defendant engaged in the proscribed conduct because he was coerced to do so by the use or threatened imminent use of unlawful physical force upon him or a third person, which force or threatened force a person of reasonable firmness in his situation would have been unable to resist. Duress is not available when a person intentionally or recklessly places himself in a situation in which it is probable he will be subjected to duress.",
+    practiceNotes:
+      "Duress is an affirmative defense the defendant must establish, and it requires imminent unlawful physical force, not economic or future threats. The self-placement bar in subdivision two is often where the defense is lost.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/40.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-40-05",
+    lawId: "PEN",
+    section: "40.05",
+    title: "Entrapment",
+    chapter: "Penal Law",
+    blackletter:
+      "It is an affirmative defense that the defendant engaged in the proscribed conduct because he was induced or encouraged to do so by a public servant, or a person acting in cooperation with a public servant, seeking to obtain evidence against him for criminal prosecution, and the methods used created a substantial risk that the offense would be committed by a person not otherwise disposed to commit it. Inducement or encouragement means active inducement or encouragement; conduct merely affording an opportunity to commit an offense is not entrapment.",
+    practiceNotes:
+      "Two elements to build with evidence: active inducement by or for a public servant, and methods creating a substantial risk for a person not otherwise disposed. Mere opportunity, including an undercover offer, is statutorily not entrapment.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/40.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-40-15",
+    lawId: "PEN",
+    section: "40.15",
+    title: "Mental disease or defect",
+    chapter: "Penal Law",
+    blackletter:
+      "It is an affirmative defense that when the defendant engaged in the proscribed conduct, he lacked criminal responsibility by reason of mental disease or defect. That means at the time of the conduct, as a result of mental disease or defect, he lacked substantial capacity to know or appreciate either the nature and consequences of the conduct or that the conduct was wrong.",
+    practiceNotes:
+      "New York's test is cognitive and disjunctive: substantial capacity to know or appreciate nature and consequences, or wrongfulness. It is an affirmative defense, and psychiatric-evidence notice and post-verdict examination/commitment procedures live outside this section, so check CPL 250.10 and CPL 330.20 before promising an outcome.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/40.15",
+    practice: ["criminal"],
+  },
+  {
     id: "ucc-2-201",
     lawId: "UCC",
     section: "2-201",
