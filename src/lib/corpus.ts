@@ -2862,6 +2862,162 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "cpl-470-15",
+    lawId: "CPL",
+    section: "470.15",
+    title: "Determination of appeals by intermediate appellate courts; scope of review",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On appeal to an intermediate appellate court from a judgment, sentence, or order of a criminal court, the court may consider any question of law or issue of fact involving error or defect that may have adversely affected the appellant, and must affirm, reverse, or modify. Modification includes reducing to a lesser included offense where the evidence is legally insufficient for the convicted offense but sufficient for the lesser, reversing unsupported counts while affirming the rest, and reversing an illegal or unduly harsh sentence while otherwise affirming. A reversal or modification must rest on the law, the facts, discretion in the interest of justice, or a combination. Determinations on the law include a duly protested ruling or instruction that deprived the defendant of a fair trial, legal insufficiency of the trial evidence, and an unauthorized or illegally imposed sentence; on the facts includes a verdict against the weight of the evidence; in the interest of justice includes an unprotested error that deprived the defendant of a fair trial and a legal but unduly harsh or severe sentence.",
+    practiceNotes:
+      "This is the Appellate Division's full power set: law, facts (weight of the evidence), and interest-of-justice review of unpreserved errors and harsh sentences. The Court of Appeals has none of the fact or discretion power, so frame unpreserved and sentence claims here, and preserved questions of law for further review.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/470.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-470-20",
+    lawId: "CPL",
+    section: "470.20",
+    title: "Determination of appeals by intermediate appellate courts; corrective action upon reversal or modification",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On reversing or modifying, an intermediate appellate court must take or direct corrective action that rectifies any injustice to the appellant and protects the respondent's rights. Reversal after trial for prejudicial error or denial of a fair trial requires a new trial, whether the reversal is on the law or in the interest of justice. Reversal for legal insufficiency requires dismissal of the accusatory instrument. Modification for insufficiency on some counts requires dismissal of those counts, affirmance of the rest, and either reduction of the total sentence to what was imposed on the affirmed counts or remittal for resentencing, without limiting further discretionary sentence reduction. Reduction to a lesser included offense requires remittal for sentencing on the lesser. Reversal or modification because the verdict is against the weight of the evidence requires dismissal of the instrument or the reversed counts. Where the sentence is unduly harsh or severe, the appellate court itself imposes a legally authorized lesser sentence.",
+    practiceNotes:
+      "The remedy follows the ground: trial error means retrial, legal insufficiency or weight-of-the-evidence means dismissal, and an unduly harsh sentence is reduced by the appellate court itself rather than remitted. Plead the ground with the remedy in mind, because the same record can yield a retrial or a dismissal depending on how the claim is framed.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/470.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-470-25",
+    lawId: "CPL",
+    section: "470.25",
+    title: "Determination of appeals by intermediate appellate courts; form and content of order",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An intermediate appellate court order affirming a judgment, sentence, or order need only state the affirmance. An order reversing or modifying must state whether the determination was on the law, on the facts, in the interest of justice, or on a specified combination; if decided without opinion, briefly state the specific grounds; state the corrective action taken or directed; and, if the determination is exclusively on the law, state whether the facts underlying the criminal court's judgment, sentence, or order were considered and determined to have been established. Without that last statement, it is presumed the intermediate court did not consider or determine the facts.",
+    practiceNotes:
+      "The stated basis controls what happens next: a reversal exclusively on the law with facts determined established lets the Court of Appeals reinstate the judgment under CPL 470.40, while silence on the facts forces a remittal for fact determination. Read the order's basis statement before planning further review.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/470.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-470-30",
+    lawId: "CPL",
+    section: "470.30",
+    title: "Determination by court of appeals of appeals taken directly thereto from judgments and orders of criminal courts",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The CPL 470.15 and 470.20 scope-of-review and corrective-action rules for intermediate appellate courts apply, where appropriate, to Court of Appeals review of direct appeals from superior criminal courts under CPL 450.70 and 450.80. A death sentence is reviewed on the record by the Court of Appeals and that review may not be waived; beyond the ordinary powers the court determines whether the death sentence was imposed under the influence of passion, prejudice, or another arbitrary or impermissible factor including race, whether it is excessive or disproportionate to penalties in similar cases (including a race-based proportionality review on the defendant's request), and whether the decision to impose death was against the weight of the evidence. The decision must include the aggravating and mitigating factors established in the record and the similar cases considered, and the court may affirm, set aside and remand for a CPL 400.27 resentencing determination, or set aside and remand for resentencing to life without parole or a class A-I term other than life without parole.",
+    practiceNotes:
+      "Direct Court of Appeals appeals are narrow (CPL 450.70 and 450.80), and the death-sentence provisions are the only place that court does weight-of-the-evidence and proportionality review. For ordinary convictions, review runs through the Appellate Division under CPL 470.15 first.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/470.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-470-35",
+    lawId: "CPL",
+    section: "470.35",
+    title: "Determination by court of appeals of appeals from orders of intermediate appellate courts; scope of review",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On appeal from an intermediate appellate court order affirming a criminal court judgment, sentence, or order, the Court of Appeals may decide not only questions of law raised or considered below but any question of law involving alleged error or defect in the criminal court proceedings, whether or not it was raised, considered, or determined in the intermediate court. On appeal from an order reversing or modifying, the court may decide any question of law the intermediate court determined as a basis for its order, any other question of law involving error or defect that may have adversely affected the party who was appellant below and is respondent in the Court of Appeals (even if not considered below, and the court may affirm on that other ground while rejecting the intermediate court's reasons), and the legality of the corrective action taken. The court must affirm, reverse, or modify the intermediate court order.",
+    practiceNotes:
+      "Court of Appeals review is questions of law only, but preservation in the Appellate Division is not the gate: a preserved trial-level question of law can be reached even if never argued below. Unpreserved errors and weight-of-the-evidence claims end at the Appellate Division under CPL 470.15.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/470.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-470-40",
+    lawId: "CPL",
+    section: "470.40",
+    title: "Determination by court of appeals of appeals from intermediate appellate courts; corrective action upon reversal or modification",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "If the Court of Appeals reverses or modifies an intermediate court order that had affirmed, it takes or directs the corrective action the intermediate court would have been required or authorized to take under CPL 470.20 on the same grounds. If it reverses an intermediate court order that had reversed or modified because questions of law were erroneously determined for the appellant below, then where the intermediate court considered and determined the underlying facts established, the Court of Appeals reinstates and affirms the original judgment, sentence, or order and remits for any necessary further proceedings (or remits to the intermediate court for further fact determination where the facts were applied to an erroneous legal determination); where the facts were not, or are presumed not to have been, considered and determined, it remits to the intermediate court for determination of the facts. If it modifies because the intermediate court's corrective action was illegal, it either takes or directs the appropriate corrective action itself or remits for that action.",
+    practiceNotes:
+      "Whether a successful People appeal reinstates the conviction outright or goes back for fact-finding turns on the CPL 470.25 basis statement in the Appellate Division order. Check that statement before telling a client what a reversal below actually won.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/470.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-470-45",
+    lawId: "CPL",
+    section: "470.45",
+    title: "Remission of case by appellate court to criminal court upon reversal or modification of judgment; action by criminal court",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On reversing or modifying a judgment and directing corrective action, an appellate court must remit the case to the criminal court where the judgment was entered. That court must execute the appellate direction and, depending on its nature, discharge the defendant from custody, exonerate bail, or issue a securing order.",
+    practiceNotes:
+      "Custody and bail consequences of an appellate win are executed by the trial court on remittal, not by the appellate order alone. If a client remains held after a reversal, the remedy runs through the remitted case and a securing-order determination there.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/470.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-470-50",
+    lawId: "CPL",
+    section: "470.50",
+    title: "Reargument of appeal; motion and criteria for",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After determining an appeal taken under CPL Article 450, an appellate court may, in the interest of justice and for good cause shown, in its discretion order reargument or reconsideration on motion of a party adversely affected by the determination or on its own motion. It may direct further oral argument or confine reconsideration to the issues as previously argued or submitted, and on ordering reargument it must again determine the appeal under CPL Article 470. The Court of Appeals and each Appellate Division department may set rule-based time limits for reargument motions in their courts (and, for an Appellate Division, the other intermediate appellate courts in the department); absent such a rule, a reargument motion may be made at any time.",
+    practiceNotes:
+      "Reargument is discretionary and needs good cause in the interest of justice; it is not a second appeal on new arguments. Check the deciding court's own rule for the filing window before assuming the any-time default applies.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/470.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-470-55",
+    lawId: "CPL",
+    section: "470.55",
+    title: "Status of accusatory instrument upon order of new trial or restoration of action to pre-pleading status",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On a new trial ordered after appellate reversal, the accusatory instrument is deemed to contain all counts and charge all offenses it contained when the previous trial commenced, even counts dismissed during that trial, except counts the defendant was acquitted or deemed acquitted of and counts dismissed on appeal or by another post-judgment order. On appellate reversal of a guilty-plea judgment that does not dismiss the entire instrument, absent express contrary direction the action is restored to pre-pleading status and the instrument is deemed to contain all counts it contained when the plea was entered, except counts dismissed on appeal or by another post-judgment order. Where the plea was accepted under CPL 220.30(3) as a complete disposition also dismissing other pending accusatory instruments in the same court, reversal completely restores those other instruments too, even if the reversal dismisses the entire instrument underlying the reversed judgment.",
+    practiceNotes:
+      "Winning a plea appeal revives the original charges, including counts dismissed as part of the bargain and even separately dismissed instruments covered by a CPL 220.30(3) complete-disposition plea. Advise on that exposure before appealing a plea; acquitted counts are the one category that never comes back.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/470.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-470-60",
+    lawId: "CPL",
+    section: "470.60",
+    title: "Dismissal of appeal",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After an appeal is taken and before it is determined, the appellate court where it is pending may, on the respondent's motion or its own motion, dismiss the appeal for mootness, lack of jurisdiction, failure of timely prosecution or perfection, or another substantial defect, irregularity, or failure of action by the appellant in prosecuting or perfecting the appeal. The motion requires reasonable notice to the appellant and an opportunity to be heard: notice to the People goes to the appropriate district attorney personally or by ordinary mail; notice to a defendant-appellant goes by ordinary mail to the last known residence or the institution of confinement, with similar notice to the attorney who last appeared, and the resulting order is served the same way. An intermediate appellate court order dismissing an appeal is appealable to the Court of Appeals only with a certificate granting leave issued by a Court of Appeals judge on an application made as CPL 460.20(3)(b) prescribes, on the ground that the dismissal was invalid as a matter of law or an abuse of discretion; the Court of Appeals affirms or reverses.",
+    practiceNotes:
+      "Failure to perfect is itself a dismissal ground, and the notice rules are built for incarcerated appellants: mail to the institution and to last counsel. Calendar perfection deadlines from the notice of appeal, because dismissal for non-prosecution needs no merits showing.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/470.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-460-20",
+    lawId: "CPL",
+    section: "460.20",
+    title: "Certificate granting leave to appeal to court of appeals",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A certificate granting leave to appeal to the Court of Appeals from an intermediate appellate court order is a judge's order granting permission and certifying that the case involves a question of law that ought to be reviewed by the Court of Appeals. From an Appellate Division order, the certificate may be issued by a Court of Appeals judge or by a justice of the Appellate Division department that entered the order; from another intermediate appellate court's order, only by a Court of Appeals judge. An application to an Appellate Division justice is made on reasonable notice to the respondent; an application to a Court of Appeals judge is made to the chief judge by submission in writing, or first orally and then in writing, to the clerk of the Court of Appeals, who notifies the respondent and informs both parties which judge the chief judge designated. The deciding justice or judge may determine the application on papers, oral argument, or both, and must immediately file a copy of every certificate granting or denying leave with the clerk of the Court of Appeals.",
+    practiceNotes:
+      "Leave is the gate to the Court of Appeals, and only a question of law that ought to be reviewed qualifies. From an Appellate Division order there are two doors (a department justice or a Court of Appeals judge); from any other intermediate court, only a Court of Appeals judge can grant it.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/460.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-460-30",
+    lawId: "CPL",
+    section: "460.30",
+    title: "Extension of time for taking appeal",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A defendant who missed the prescribed period to file a notice of appeal, leave application, or affidavit of errors may move the intermediate appellate court (or the Court of Appeals, for appeals there) to extend the time to a date not more than thirty days after the motion is determined. The ground must be that the failure resulted from improper conduct of a public servant or improper conduct, death, or disability of the defendant's attorney, or from inability of the defendant and attorney to communicate about whether to appeal before the time expired because of the defendant's incarceration, through no lack of due diligence or fault of either. The motion must be made with due diligence after the time expired and in no case more than one year thereafter, in writing on reasonable notice to the People, with sworn allegations of the essential facts; the People may oppose. If the papers allege a legal basis and the essential allegations are conclusively substantiated by unquestionable documentary proof or conceded, the court must grant the motion; if no legal basis is alleged or an essential allegation is conclusively refuted by such proof, it may deny it; otherwise it orders the criminal court to hold a hearing and report findings of fact. An intermediate court order on the motion is appealable to the Court of Appeals only if it states the determination was on the law alone and a Court of Appeals judge issues a CPL 460.20 leave certificate.",
+    practiceNotes:
+      "This is the late-notice-of-appeal remedy, and it is narrow: attorney or public-servant misconduct, or incarceration-caused inability to communicate, with a hard one-year outer limit and only a thirty-day extension if granted. Sworn factual allegations are mandatory, and a hearing follows unless the papers conclusively prove or refute the claim.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/460.30",
+    practice: ["criminal"],
+  },
+  {
     id: "ucc-2-201",
     lawId: "UCC",
     section: "2-201",
