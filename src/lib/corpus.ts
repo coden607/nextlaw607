@@ -872,6 +872,162 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "cpl-190-25",
+    lawId: "CPL",
+    section: "190.25",
+    title: "Grand jury; proceedings and operation in general",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Grand jury proceedings are not valid unless at least sixteen members are present, and an indictment or any other affirmative official action requires the concurrence of at least twelve members. Proceedings are secret: grand jurors and other specified persons may not disclose testimony, evidence, or decisions except in the lawful discharge of their duties or on written court order. Only persons authorized by subdivision three may be present during testimony, and deliberation and voting are for the grand jurors alone.",
+    practiceNotes:
+      "Quorum (16), vote (12), secrecy, and who was in the room are the structural checks in a CPL 210.35 defective-proceeding motion; get the minutes and vote sheet before alleging any of them.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/190.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-190-30",
+    lawId: "CPL",
+    section: "190.30",
+    title: "Grand jury; rules of evidence",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Except as this section otherwise provides, the Article 60 rules of evidence apply to grand jury proceedings where appropriate. The section creates specific hearsay exceptions, including certified reports of public-servant experts (chemists, medical examiners, firearms and fingerprint experts, and comparable scientific fields) and sworn statements attesting to matters such as ownership or lawful custody of premises or property and lack of license or consent.",
+    practiceNotes:
+      "Hearsay outside a 190.30 exception is incompetent evidence; if the only proof of an element (operability, drug identity, ownership) is an uncertified report or second-hand statement, that is a legal-sufficiency attack under CPL 190.65 and 210.20.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/190.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-190-40",
+    lawId: "CPL",
+    section: "190.40",
+    title: "Grand jury; witnesses, compulsion of evidence and immunity",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Every grand jury witness must give any evidence legally requested, even if it may tend to incriminate the witness. A witness who gives evidence receives immunity unless the witness effectively waived it under CPL 190.45, the evidence was not responsive and was gratuitously volunteered with knowledge it was not responsive, or it consists only of enterprise books and records produced under a subpoena duces tecum where the witness has no self-incrimination privilege as to production.",
+    practiceNotes:
+      "New York grand jury immunity is transactional, not merely use immunity: an immunized witness generally cannot be prosecuted for the transaction testified about. Pin down waiver, responsiveness, and scope before advising any witness.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/190.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-190-45",
+    lawId: "CPL",
+    section: "190.45",
+    title: "Grand jury; waiver of immunity",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A waiver of immunity is a written instrument subscribed by a person who is or is about to become a grand jury witness, waiving the privilege against self-incrimination and any prospective immunity under CPL 190.40. It is not effective until sworn to before the grand jury. A person called by the People and requested by the district attorney to sign a waiver has a right to confer with counsel first, and a waiver obtained in violation of that right is invalid. A waiver may by written agreement limit interrogation to specified subjects.",
+    practiceNotes:
+      "A defendant testifying under CPL 190.50 must sign this waiver, so the testimony can be used against the defendant; never treat the signature as a formality, and check the counsel-conferral and subject-limit terms on the instrument itself.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/190.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-190-50",
+    lawId: "CPL",
+    section: "190.50",
+    title: "Grand jury; who may call witnesses; defendant as witness",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The People and the grand jury may call witnesses with relevant information; otherwise no one has a right to call a witness or appear. A person who is or is about to be charged has a right to testify on written notice to the district attorney served before an indictment or prosecutor's information is filed; a defendant arraigned on a pending felony complaint must be notified of the pending or prospective proceeding and given reasonable time to decide. The district attorney must then inform the grand jury and give notice of the time and place, and the person must sign a waiver of immunity. An indictment obtained in violation of these notice rules is invalid, but the motion to dismiss must be made within five days after arraignment on the indictment or the objection is waived. The defendant may also ask the grand jury to call a particular witness.",
+    practiceNotes:
+      "The 190.50 notice decision is time-critical twice over: written notice before the vote, and a five-day window after indictment arraignment to challenge a notice violation. Calendar both dates from the felony-complaint arraignment.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/190.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-190-60",
+    lawId: "CPL",
+    section: "190.60",
+    title: "Grand jury; action to be taken",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After hearing and examining evidence, a grand jury may indict a person for an offense (CPL 190.65), direct the district attorney to file a prosecutor's information in a local criminal court (CPL 190.70), direct the district attorney to file a request for removal to Family Court (CPL 190.71), dismiss the charge (CPL 190.75), or submit a grand jury report (CPL 190.85).",
+    practiceNotes:
+      "These five are the only authorized actions; a vote to direct a prosecutor's information or dismiss is not an indictment, and withdrawal of a case after the grand jury has considered the evidence can be tantamount to a dismissal requiring court permission to resubmit.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/190.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-190-65",
+    lawId: "CPL",
+    section: "190.65",
+    title: "Grand jury; when indictment is authorized",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A grand jury may indict when the evidence before it is legally sufficient to establish that the person committed the offense and competent and admissible evidence provides reasonable cause to believe the person committed it. Evidence is not legally sufficient when corroboration that would be required as a matter of law to sustain a conviction is absent. The indictment is filed with the superior court that impaneled the grand jury.",
+    practiceNotes:
+      "Two separate tests: legal sufficiency (competent evidence of every element, accepted as true) plus reasonable cause. A missing element or missing required corroboration (e.g., accomplice, CPL 60.22) defeats the first even if suspicion is strong.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/190.65",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-190-75",
+    lawId: "CPL",
+    section: "190.75",
+    title: "Grand jury; dismissal of charge",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "If the evidence is not legally sufficient to establish that the designated person committed the crime charged or any other offense, or the grand jury is not satisfied there is reasonable cause to believe the person committed it, the grand jury must dismiss the charge. A dismissed charge may not be resubmitted to the same or another grand jury unless the court authorizes or directs resubmission, and after a second dismissal the charge may not be resubmitted again.",
+    practiceNotes:
+      "A no-bill is not a free re-presentment for the People: resubmission needs court authorization, and a second dismissal ends it. Check whether a purported resubmission had that authorization before anything else.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/190.75",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-200-20",
+    lawId: "CPL",
+    section: "200.20",
+    title: "Indictment; what offenses may be charged; joinder of offenses and consolidation of indictments",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An indictment must charge at least one crime and may charge other offenses, including petty offenses, in separate counts only if all are joinable. Two offenses are joinable when they are based on the same act or criminal transaction, when proof of one would be material and admissible as evidence in chief on trial of the other, when they are defined by the same or similar statutory provisions and so are the same or similar in law, or when each is joinable with a third offense in the indictment (chain joinder). Where joinability rests solely on similarity in law, the court may in the interest of justice and for good cause order separate trials.",
+    practiceNotes:
+      "Severance discretion exists only for the similar-in-law category; identify which paragraph the People rely on first, because same-transaction and cross-admissible-proof joinder cannot be severed under subdivision three.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/200.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-200-30",
+    lawId: "CPL",
+    section: "200.30",
+    title: "Indictment; duplicitous counts prohibited",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Each count of an indictment may charge one offense only. Where a statute defines the named offense in different subdivisions or paragraphs as different ways to commit it, each subdivision or paragraph defines a separate offense, and a count that alleges facts supporting more than one subdivision or paragraph without specifying or clearly indicating the particular one charges more than one offense.",
+    practiceNotes:
+      "A duplicitous count hides which act or theory the jury convicted on; map each count to one act, one victim, and one subdivision, and use the bill of particulars to expose counts covering multiple distinct acts.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/200.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-200-50",
+    lawId: "CPL",
+    section: "200.50",
+    title: "Indictment; form and content",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An indictment must contain, among other things, the name of the superior court, the title of the action, a separate count for each offense charged, a statement in each count that the grand jury accuses the defendant of a designated offense, and a plain and concise factual statement in each count which, without allegations of an evidentiary nature, asserts facts supporting every element of the offense charged and the defendant's commission of it with sufficient precision to clearly apprise the defendant of the conduct that is the subject of the accusation.",
+    practiceNotes:
+      "Facial sufficiency is measured count by count against every element; a count that tracks the statute but omits a factual assertion for one element, or leaves time and place so vague the defendant cannot prepare or plead double jeopardy, is the attack surface.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/200.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-200-70",
+    lawId: "CPL",
+    section: "200.70",
+    title: "Indictment; amendment of",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Before or during trial, on the People's application with notice and an opportunity to be heard, the court may order amendment of an indictment for defects, errors, or variances from the proof relating to matters of form, time, place, names of persons, and the like, when the amendment does not change the prosecution theory as reflected in the grand jury evidence or otherwise tend to prejudice the defendant on the merits; the court must grant an adjournment on the defendant's application if needed to prepare. An indictment may not be amended to change the theory, or to cure a failure to charge or state an offense, legal insufficiency of the factual allegations, or misjoinder of offenses or defendants.",
+    practiceNotes:
+      "Form versus substance is the whole fight: a wrong date or name is amendable, a new theory or a missing element is not, and the grand jury minutes are the record that proves which side of the line the amendment falls on.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/200.70",
+    practice: ["criminal"],
+  },
+  {
     id: "lab-190",
     lawId: "LAB",
     section: "190",
