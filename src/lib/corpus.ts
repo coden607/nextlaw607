@@ -716,6 +716,162 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "pen-120-00",
+    lawId: "PEN",
+    section: "120.00",
+    title: "Assault in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person commits assault in the third degree by intentionally causing physical injury to another (or a third person), recklessly causing physical injury, or with criminal negligence causing physical injury by means of a deadly weapon or dangerous instrument. Class A misdemeanor.",
+    practiceNotes:
+      "Physical injury (PL 10.00(9)) requires impairment or substantial pain; a bare allegation of being struck, without injury facts, is the usual facial-sufficiency fight.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-05",
+    lawId: "PEN",
+    section: "120.05",
+    title: "Assault in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Assault in the second degree includes intentionally causing serious physical injury, intentionally causing physical injury with a deadly weapon or dangerous instrument, recklessly causing serious physical injury with a deadly weapon or dangerous instrument, causing physical injury during a felony or immediate flight, and a long list of specified-victim theories (police/peace officers, nurses, firefighters, transit and school employees, process servers, and others). Class D felony.",
+    practiceNotes:
+      "Pin the subdivision: weapon, injury level, and victim status are separate elements, and subdivision 2 fails if the instrument as used was not readily capable of causing serious injury.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-25",
+    lawId: "PEN",
+    section: "125.25",
+    title: "Murder in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Murder in the second degree covers intentional killing (with extreme-emotional-disturbance and aiding-suicide affirmative defenses), depraved-indifference reckless killing creating a grave risk of death, felony murder during enumerated felonies or immediate flight (with a four-part non-killer affirmative defense), and specified child-victim theories. Class A-I felony.",
+    practiceNotes:
+      "Force the People to elect a theory: intent, depraved indifference, and felony murder have different proof and different lesser-included offenses.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-140-20",
+    lawId: "PEN",
+    section: "140.20",
+    title: "Burglary in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person commits burglary in the third degree by knowingly entering or remaining unlawfully in a building with intent to commit a crime therein. Class D felony.",
+    practiceNotes:
+      "Two separate mental states: knowing unlawful entry/remaining plus intent to commit a crime inside; permission, license, or a claim of right attacks the unlawful element.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/140.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-140-25",
+    lawId: "PEN",
+    section: "140.25",
+    title: "Burglary in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Burglary in the second degree is burglary where, in effecting entry, while in the building, or in immediate flight, the actor or another participant is armed with explosives or a deadly weapon, causes physical injury to a non-participant, uses or threatens immediate use of a dangerous instrument, or displays what appears to be a firearm; or where the building is a dwelling. Class C felony.",
+    practiceNotes:
+      "Dwelling status alone elevates third to second; check whether the structure was a dwelling at the time, not merely residential in character.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/140.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-155-25",
+    lawId: "PEN",
+    section: "155.25",
+    title: "Petit larceny",
+    chapter: "Penal Law",
+    blackletter:
+      "A person commits petit larceny when he steals property. Class A misdemeanor. Larceny itself is defined in PL 155.05 (wrongful taking, obtaining, or withholding with intent to deprive or appropriate).",
+    practiceNotes:
+      "No value floor, but ownership and intent to deprive must be proved; a good-faith claim of right is a defense to larceny under PL 155.15.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-155-30",
+    lawId: "PEN",
+    section: "155.30",
+    title: "Grand larceny in the fourth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Grand larceny in the fourth degree is stealing property where, among other theories, the value exceeds $1,000, the property is a credit or debit card, a firearm, a public record, or secret scientific material, it is taken from the person of another, it is obtained by extortion, or retail goods stolen under a common scheme aggregate over $1,000. Class E felony.",
+    practiceNotes:
+      "Value means market value at the time and place of the crime (PL 155.20); retail price tags alone are often the weakest proof of the $1,000 threshold.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-160-10",
+    lawId: "PEN",
+    section: "160.10",
+    title: "Robbery in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Robbery in the second degree is forcibly stealing property where the actor is aided by another person actually present, or in the course of the crime or immediate flight he or another participant causes physical injury to a non-participant or displays what appears to be a firearm, or the property is a motor vehicle. Class C felony.",
+    practiceNotes:
+      "Aided-by-another-present requires the accomplice be actually present and ready to assist; a lookout blocks away is the classic grading fight.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/160.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-160-15",
+    lawId: "PEN",
+    section: "160.15",
+    title: "Robbery in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Robbery in the first degree is forcibly stealing property where, in the course of the crime or immediate flight, the actor or another participant causes serious physical injury to a non-participant, is armed with a deadly weapon, uses or threatens immediate use of a dangerous instrument, or displays what appears to be a firearm (with an affirmative defense that the displayed firearm was not a loaded weapon capable of discharging a shot). Class B felony.",
+    practiceNotes:
+      "The unloaded/inoperable-gun affirmative defense reduces subdivision 4 to second degree; it does not defeat robbery altogether.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/160.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-220-03",
+    lawId: "PEN",
+    section: "220.03",
+    title: "Criminal possession of a controlled substance in the seventh degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person commits criminal possession of a controlled substance in the seventh degree by knowingly and unlawfully possessing a controlled substance. Residual amounts in or on a hypodermic syringe or needle are excluded, as is possession discovered through seeking immediate health care for an overdose or other life-threatening medical emergency (PL 220.78). Class A misdemeanor.",
+    practiceNotes:
+      "Knowledge and dominion/control are the elements to test, especially in shared-space and constructive-possession cases; check the overdose Good Samaritan exclusion early.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/220.03",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-220-16",
+    lawId: "PEN",
+    section: "220.16",
+    title: "Criminal possession of a controlled substance in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of a controlled substance in the third degree includes knowingly and unlawfully possessing a narcotic drug with intent to sell, specified stimulant/hallucinogen/LSD/methamphetamine intent-to-sell weight theories, and pure-weight theories such as one-half ounce or more of preparations containing a narcotic drug. Class B felony.",
+    practiceNotes:
+      "Intent to sell is usually circumstantial (packaging, scales, cash, quantity); weight theories turn on aggregate mixture weight and lab proof, so demand the lab report in discovery.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/220.16",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-03",
+    lawId: "PEN",
+    section: "265.03",
+    title: "Criminal possession of a weapon in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of a weapon in the second degree covers possessing a machine-gun, loaded firearm, or disguised gun with intent to use it unlawfully against another; possessing five or more firearms; or possessing any loaded firearm outside the person's home or place of business (subject to PL 265.02 exceptions). Class C felony.",
+    practiceNotes:
+      "Loaded means ammunition in the weapon or in a magazine inserted in it (PL 265.00(15)); operability and knowing possession are separate proof points, and the home/business exception matters for subdivision 3.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.03",
+    practice: ["criminal"],
+  },
+  {
     id: "lab-190",
     lawId: "LAB",
     section: "190",
