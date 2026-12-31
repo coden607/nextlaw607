@@ -1028,6 +1028,162 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "pen-130-35",
+    lawId: "PEN",
+    section: "130.35",
+    title: "Rape in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person is guilty of rape in the first degree when he or she engages in vaginal, oral, or anal sexual contact with another person by forcible compulsion, or with a person incapable of consent by reason of being physically helpless, or with a person less than eleven years old, or with a person less than thirteen years old where the actor is eighteen or more. Rape in the first degree is a class B felony.",
+    practiceNotes:
+      "Age and incapacity theories need no proof of force; forcible compulsion is its own element. Check which subdivision is charged, the complainant's and actor's exact ages on the alleged date, and the Article 130 definitions of sexual contact and forcible compulsion before assessing sufficiency.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-52",
+    lawId: "PEN",
+    section: "130.52",
+    title: "Forcible touching",
+    chapter: "Penal Law",
+    blackletter:
+      "A person is guilty of forcible touching when, intentionally and for no legitimate purpose, he or she forcibly touches the sexual or other intimate parts of another person to degrade or abuse that person or to gratify the actor's sexual desire, or subjects a transit passenger to sexual contact to gratify the actor's sexual desire with intent to degrade or abuse. Forcible touching includes squeezing, grabbing, or pinching. It is a class A misdemeanor.",
+    practiceNotes:
+      "Intent and purpose are elements, not inferences from contact alone: accidental or incidental contact in a crowd is the classic defense. Pin down the alleged act, the words or conduct showing purpose, and any video before conceding the touching was forcible.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.52",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-65",
+    lawId: "PEN",
+    section: "130.65",
+    title: "Sexual abuse in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person is guilty of sexual abuse in the first degree when he or she subjects another person to sexual contact by forcible compulsion, or when the other person is incapable of consent by reason of being physically helpless, or is less than eleven years old, or is less than thirteen years old and the actor is twenty-one or older. Sexual abuse in the first degree is a class D felony.",
+    practiceNotes:
+      "Note the age gap differs from rape in the first degree: here the actor must be twenty-one or older for the under-thirteen theory. Verify both ages and which theory is charged; sexual contact is defined in PEN 130.00.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.65",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-65",
+    lawId: "PEN",
+    section: "190.65",
+    title: "Scheme to defraud in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person is guilty of a scheme to defraud in the first degree when he or she engages in a systematic ongoing course of conduct with intent to defraud ten or more persons (or to obtain property from them by false pretenses) and obtains property from one or more; or with intent to defraud more than one person and obtains property worth over one thousand dollars; or targeting more than one vulnerable elderly person; or by fraudulently disposing of solid waste on others' property causing over one thousand dollars in damage. The identity of at least one victim from whom property was obtained must be proved, but not of every intended victim. It is a class E felony.",
+    practiceNotes:
+      "The systematic-course and intent elements separate this from ordinary larceny by false promise: demand proof of the scheme as a course of conduct, the victim count or dollar threshold for the charged paragraph, and at least one identified victim who parted with property.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.65",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-80",
+    lawId: "PEN",
+    section: "190.80",
+    title: "Identity theft in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person is guilty of identity theft in the first degree when he or she knowingly and with intent to defraud assumes another person's identity, by presenting or acting as that person or using their personal identifying information, and thereby obtains goods, money, property, services, or credit over two thousand dollars, or causes financial loss over two thousand dollars, or commits or attempts a class D or higher felony, or commits identity theft in the second degree after a qualifying prior conviction within five years. It is a class D felony.",
+    practiceNotes:
+      "Aggregation and the two-thousand-dollar threshold are where counts fail: itemize each transaction, tie it to the assumed identity and intent to defraud, and check whether losses are the victim's, a bank's, or double-counted.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.80",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-195-00",
+    lawId: "PEN",
+    section: "195.00",
+    title: "Official misconduct",
+    chapter: "Penal Law",
+    blackletter:
+      "A public servant is guilty of official misconduct when, with intent to obtain a benefit or deprive another person of a benefit, he or she commits an act relating to the office that is an unauthorized exercise of official functions, knowing it is unauthorized, or knowingly refrains from performing a duty imposed by law or clearly inherent in the nature of the office. Official misconduct is a class A misdemeanor.",
+    practiceNotes:
+      "Benefit intent plus knowledge of lack of authority are both required; a good-faith or merely negligent act within colorable authority is not this crime. Identify the specific duty or authorization limit from statute, regulation, or written policy, not from hindsight.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-00",
+    lawId: "PEN",
+    section: "200.00",
+    title: "Bribery in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person is guilty of bribery in the third degree when he or she confers, or offers or agrees to confer, any benefit upon a public servant upon an agreement or understanding that the public servant's vote, opinion, judgment, action, decision, or exercise of discretion will thereby be influenced. Bribery in the third degree is a class D felony.",
+    practiceNotes:
+      "The quid pro quo agreement or understanding is the element: a gift, donation, or gratuity without the understanding that official action will be influenced is a different (or no) offense. Look for the words or conduct proving the understanding, and who initiated it.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-10",
+    lawId: "PEN",
+    section: "200.10",
+    title: "Bribe receiving in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A public servant is guilty of bribe receiving in the third degree when he or she solicits, accepts, or agrees to accept any benefit from another person upon an agreement or understanding that his or her vote, opinion, judgment, action, decision, or exercise of discretion as a public servant will thereby be influenced. Bribe receiving in the third degree is a class D felony.",
+    practiceNotes:
+      "Mirror of PEN 200.00 from the official's side: solicitation alone completes the crime, but the agreement-or-understanding element still must be proved. Separate lawful fees, gifts, and campaign contributions from a benefit tied to a specific official act.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-30",
+    lawId: "PEN",
+    section: "205.30",
+    title: "Resisting arrest",
+    chapter: "Penal Law",
+    blackletter:
+      "A person is guilty of resisting arrest when he or she intentionally prevents or attempts to prevent a police officer or peace officer from effecting an authorized arrest of himself, herself, or another person. Resisting arrest is a class A misdemeanor.",
+    practiceNotes:
+      "Authorized arrest is an element: if the underlying arrest lacked probable cause or other legal basis, resisting fails with it. Also distinguish intentional prevention from reflexive pulling away, verbal protest, or going limp, and check body-camera footage against the arrest report.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-40",
+    lawId: "PEN",
+    section: "215.40",
+    title: "Tampering with physical evidence",
+    chapter: "Penal Law",
+    blackletter:
+      "A person is guilty of tampering with physical evidence when, with intent that it be used in an official or prospective official proceeding, he or she knowingly makes or prepares false physical evidence or produces or offers it knowing it to be false; or, believing physical evidence is about to be produced or used in such a proceeding and intending to prevent that, suppresses it by concealment, alteration, or destruction, or by force, intimidation, or deception against any person. It is a class E felony.",
+    practiceNotes:
+      "Belief and intent about a proceeding are the contested elements: discarding contraband during a street encounter, routine deletion, or losing an item is not automatically suppression to prevent use in a proceeding. Fix the timeline of what the person knew and when.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-50",
+    lawId: "PEN",
+    section: "215.50",
+    title: "Criminal contempt in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person is guilty of criminal contempt in the second degree for, among other conduct, disorderly or insolent behavior in a court's immediate view tending to interrupt its proceedings, breach of the peace disturbing a court, intentional disobedience or resistance to a court's lawful process or other mandate (the subdivision commonly charged for order-of-protection violations), contumacious refusal to be sworn or answer in a court proceeding, or knowingly publishing a false or grossly inaccurate report of court proceedings. It is a class A misdemeanor.",
+    practiceNotes:
+      "For order-of-protection cases under subdivision three, the People must prove a lawful mandate, the defendant's knowledge of it, and intentional disobedience. Get the exact order, proof of service or presence in court, and whether the alleged contact was actually prohibited or was invited or incidental.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-51",
+    lawId: "PEN",
+    section: "215.51",
+    title: "Criminal contempt in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person is guilty of criminal contempt in the first degree for contumaciously refusing to be sworn or to answer before a grand jury; or, in violation of a duly served order of protection (or one the defendant knows of from being present when it issued, or a qualifying out-of-state order), intentionally placing the protected person in reasonable fear of injury or death by weapon display, threats, repeated following or course of conduct, communications, repeated harassing calls, physical contact, or physical menace; or violating a stay-away provision after a qualifying contempt conviction within five years; or intentionally or recklessly damaging the protected person's property over two hundred fifty dollars. It is a class E felony.",
+    practiceNotes:
+      "The felony grade turns on fear, weapon, course-of-conduct, property-damage, or prior-conviction elements beyond mere disobedience, which is second degree. Test each aggravator separately and verify service or actual knowledge of the order before anything else.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.51",
+    practice: ["criminal"],
+  },
+  {
     id: "lab-190",
     lawId: "LAB",
     section: "190",
