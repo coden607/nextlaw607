@@ -3186,6 +3186,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/340.40",
     practice: ["criminal"],
   },
+  {
+    id: "cpl-705-00",
+    lawId: "CPL",
+    section: "705.00",
+    title: "Definitions",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "For CPL Article 705, a pen register records or decodes impulses identifying numbers dialed or otherwise transmitted on the attached telephone line, excluding provider or customer billing, billing-incident recording, and ordinary-course cost-accounting devices. A trap and trace device captures incoming impulses identifying the originating number of the instrument or device from which a wire or electronic communication was transmitted. An applicant is a district attorney or assistant district attorney, and, when empowered by law to investigate or prosecute a designated crime, the attorney general, an assistant attorney general, the deputy attorney general in charge of the statewide organized crime task force, or an assistant deputy attorney general of that task force. A law enforcement agency is an agency empowered to investigate or arrest for a felony, or authorized to prosecute or participate in prosecuting a felony. A designated crime is a CPL 700.05(8) designated offense, a Penal Law 460.10(1) criminal act, first- or second-degree bail jumping under Penal Law 215.57 or 215.56, or aggravated harassment under Penal Law 240.30(1) or (2). Justice has the CPL 700.05(4) meaning.",
+    practiceNotes:
+      "Article 705 is narrower than Article 700 eavesdropping: it covers dialed and originating numbers, not communication content, and its designated-crime list adds bail jumping and aggravated harassment to the Article 700 list.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/705.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-705-05",
+    lawId: "CPL",
+    section: "705.05",
+    title: "Pen register and trap and trace authorizations; in general",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Under the circumstances Article 705 prescribes, a justice may issue an order authorizing use of a pen register or trap and trace device on the ex parte application of an applicant authorized by law to investigate, prosecute, or participate in prosecuting the designated crimes that are the subject of the application.",
+    practiceNotes:
+      "Authorization is ex parte and applicant-driven; there is no defense notice or adversarial hearing at issuance, so challenges ordinarily come later through suppression practice.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/705.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-705-10",
+    lawId: "CPL",
+    section: "705.10",
+    title: "Orders authorizing the use of a pen register or a trap and trace device; when issuable",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An order authorizing a pen register or trap and trace device may issue only on an appropriate application conforming to Article 705 and on a determination that the application sets forth specific, articulable facts warranting the applicant's reasonable suspicion that a designated crime has been, is being, or is about to be committed, and demonstrating that the information likely to be obtained is or will be relevant to an ongoing criminal investigation of that designated crime.",
+    practiceNotes:
+      "The showing is reasonable suspicion plus relevance to an ongoing investigation, not the probable-cause and necessity showing Article 700 requires for eavesdropping warrants; do not import Article 700 standards into a 705 challenge or vice versa.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/705.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-705-15",
+    lawId: "CPL",
+    section: "705.15",
+    title: "Application for an order authorizing the use of a pen register or a trap and trace device",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An ex parte application for a pen register or trap and trace order, or an extension, must be in writing to a justice and subscribed and sworn to by the applicant. It must identify the applicant and the investigating law enforcement agency; state facts justifying issuance, including the specific facts supporting reasonable suspicion of the designated crime and the relevance of the information to the ongoing investigation, the identity if known of the person to whom the line is leased or in whose name it is listed, the identity if known of the investigation's subject, the number and if known physical location of the line and, for trap and trace, the order's geographic limits, and the designated crime or crimes involved; state the period of authorization required; and state the facts concerning all previous known applications involving any of the same persons or facilities and the action taken on each. Allegations may rest on personal knowledge, which must be stated, or on information and belief, with other persons' statements disclosed or described as sources.",
+    practiceNotes:
+      "Prior-application disclosure covers the same persons or facilities, so a renewal that omits an earlier denied application on the same line is a conformity defect under CPL 705.20(2), not a harmless omission.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/705.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-705-20",
+    lawId: "CPL",
+    section: "705.20",
+    title: "Orders authorizing the use of a pen register or a trap and trace device; determination of application",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "If the justice determines from the facts submitted that grounds exist under CPL 705.10, the justice shall grant the application and issue the order. If the application does not conform to CPL 705.15, or the justice is not satisfied grounds exist, the application must be denied. The order must contain the applicant's name, the issuance date, and the issuing justice's subscription and title; the identity if known of the person to whom the line is leased or in whose name it is listed; the identity if known of the investigation's subject; the number and if known physical location of the line and, for trap and trace, the geographic limits; and a statement of the designated crime or crimes involved. On the applicant's request, the order shall direct furnishing of the information, facilities, and technical assistance necessary to install the device under CPL 705.25.",
+    practiceNotes:
+      "Denial is mandatory for a nonconforming application or an unsatisfied justice; check the issued order against the subdivision-three contents list item by item in any later challenge.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/705.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-705-25",
+    lawId: "CPL",
+    section: "705.25",
+    title: "Pen register or trap and trace device orders; time period and extensions",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An order authorizes installation and use of a pen register or trap and trace device for a period not to exceed sixty days. Extensions may be granted only on an application under CPL 705.05 and on the judicial finding the section cross-references in CPL 705.10, and each extension period may not exceed sixty days.",
+    practiceNotes:
+      "Sixty days is the ceiling per order and per extension, with no aggregate cap stated in this section; the official text cross-references subdivision one of CPL 705.10 for the extension finding, although the reasonable-suspicion determination is stated in subdivision two, so cite the finding by substance as well as subdivision.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/705.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-705-30",
+    lawId: "CPL",
+    section: "705.30",
+    title: "Nondisclosure of existence of pen register or a trap and trace device",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An order authorizing or approving installation and use of a pen register or trap and trace device shall direct that the order be sealed until otherwise ordered by the court, and that the person owning or leasing the line, or ordered to provide assistance, not disclose the existence of the device or of the investigation to the listed subscriber or to any other person unless or until otherwise ordered by the court.",
+    practiceNotes:
+      "Sealing and nondisclosure are mandatory order terms, not discretionary add-ons; unsealing requires a further court order, which is the route to obtaining the application and order for a suppression challenge.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/705.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-705-35",
+    lawId: "CPL",
+    section: "705.35",
+    title: "Assistance in installation and use of a pen register or a trap and trace device",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On the request of an applicant authorized to use a pen register, a wire or electronic communication service provider, landlord, custodian, or other person shall forthwith furnish all information, facilities, and technical assistance necessary to install the pen register unobtrusively and with minimum interference with the services accorded the target party, if directed by court order. For trap and trace, the provider, landlord, custodian, or other person shall forthwith install the device on the appropriate line and furnish all information, facilities, and technical assistance including installation and operation, unobtrusively and with minimum interference, if directed by court order; unless otherwise ordered, trap and trace results are furnished to the applicant or agent at reasonable intervals during regular business hours for the order's duration. Persons furnishing facilities or assistance are reasonably compensated for reasonable expenses. No cause of action lies against a provider or its officers, employees, agents, or other specified persons for providing information, facilities, or assistance in accordance with a court order, and good-faith reliance on the order's validity is a complete defense to a civil or criminal action based entirely on failure to comply with Article 705.",
+    practiceNotes:
+      "Assistance duties run to landlords and custodians as well as providers, and trap-and-trace results flow during the order at reasonable business-hours intervals; provider immunity turns on acting in accordance with the order or in good-faith reliance on it.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/705.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-710-50",
+    lawId: "CPL",
+    section: "710.50",
+    title: "Motion to suppress evidence; in what courts made",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A motion to suppress evidence must be made in the superior court where an indictment is pending, or which impaneled or will impanel the grand jury if the defendant was held for grand jury action, with an alternative of county court when that superior court is supreme court; in the superior court that would have trial jurisdiction if an indictment resulted, when an undetermined felony complaint is pending in a local criminal court; or in the local criminal court itself when an information, simplified information, prosecutor's information, or misdemeanor complaint is pending there. If a superior court has determined the motion and a local criminal court later acquires trial jurisdiction through an information, prosecutor's information, or misdemeanor complaint, the superior court's determination binds the local court; if the motion was made but not yet determined when that instrument was filed, the superior court may not determine it and must refer it to the local court of trial jurisdiction.",
+    practiceNotes:
+      "Forum follows the pending instrument, and timing controls the binding-versus-referral rule: a superior-court suppression ruling made before reduction binds the local court, while a still-pending motion must be referred down.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/710.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-710-70",
+    lawId: "CPL",
+    section: "710.70",
+    title: "Motion to suppress evidence; orders of suppression; effects of orders and of failure to make motion",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On granting a motion to suppress, the court must order the evidence excluded in the pending criminal action; when the order rests on CPL 710.20(1) and excludes tangible property unlawfully taken from the defendant's possession that is not otherwise subject to lawful retention, the court may on the defendant's request also order the property restored. An order finally denying suppression may be reviewed on appeal from an ensuing judgment of conviction even if the judgment rests on a guilty plea. The Article 710 motion is the exclusive method of challenging admissibility on CPL 710.20 grounds, and a defendant who does not make the motion before or in the course of the action waives judicial determination of the contention. Article 710 does not, however, preclude contending at trial that a pretrial statement should be disregarded as involuntarily made within CPL 60.45, even if admissibility was never submitted to the court or was determined adversely on motion; in a jury trial the court must submit voluntariness to the jury with instructions to disregard the statement on an involuntariness finding.",
+    practiceNotes:
+      "Two preservation rules cut opposite ways: failure to move waives CPL 710.20 challenges, but a final denial survives a guilty plea for appellate review, and statement voluntariness can still go to the jury under CPL 60.45 even after losing the Huntley motion.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/710.70",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-460-15",
+    lawId: "CPL",
+    section: "460.15",
+    title: "Certificate granting leave to appeal to intermediate appellate court",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A certificate granting leave to appeal to an intermediate appellate court is an order of one judge or justice of the intermediate appellate court to which the appeal is sought, granting permission and certifying that the case involves questions of law or fact which ought to be reviewed by that court. The application must be made as the rules of the appellate division of the department where the intermediate appellate court is located determine, and not more than one application may be made for such a certificate.",
+    practiceNotes:
+      "Only one leave application is allowed and department rules govern its manner; this is the intermediate-court analogue of the CPL 460.20 Court of Appeals certificate, but it reaches questions of fact as well as law.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/460.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-715-10",
+    lawId: "CPL",
+    section: "715.10",
+    title: "Pretrial motion to destroy dangerous drugs",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Subject to the notice limitation in subdivision two paragraph (b), a district attorney may move in a superior court for an order destroying dangerous drugs in felony cases involving possession or sale of such drugs. The motion must be in writing with a copy of the report of analysis attached, made either ex parte where no defendants have been arrested in connection with the seizure and affidavit shows the likelihood of any future arrest is nonexistent, or on notice when a defendant has been arraigned in superior court on an indictment charging a felony involving possession or sale of a dangerous drug and the drugs sought to be destroyed are material to prosecuting that indictment. On an ex parte motion the court may order destruction of all or part of the drugs; on a noticed motion, further proceedings follow CPL 715.20.",
+    practiceNotes:
+      "Ex parte destruction is available only with no arrests and no likelihood of future arrest; once a defendant is arraigned on a material-drugs indictment, destruction requires notice and CPL 715.20 proceedings, preserving the defense ability to test or challenge the analysis.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/715.10",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
