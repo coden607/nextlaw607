@@ -4435,6 +4435,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/263.00",
     practice: ["criminal"],
   },
+  {
+    id: "pen-263-05",
+    lawId: "PEN",
+    section: "263.05",
+    title: "Use of a child in a sexual performance",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing the character and content thereof: employing, authorizing or inducing a child less than seventeen years of age to engage in a sexual performance, or, being a parent, legal guardian or custodian of such child, consenting to the child's participation in a sexual performance. Class C felony.",
+    practiceNotes:
+      "The production-side offense: employing/authorizing/inducing, plus parent/guardian/custodian consent as an alternative route. Definitions, including the under-seventeen sexual-performance cutoff for this section, are in PEN 263.00.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/263.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-263-10",
+    lawId: "PEN",
+    section: "263.10",
+    title: "Promoting an obscene sexual performance by a child",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing the character and content thereof, producing, directing or promoting any obscene performance which includes sexual conduct by a child less than seventeen years of age, including a performance created or altered by digitization as defined in PEN 245.15. Class D felony.",
+    practiceNotes:
+      "Obscene-material promoting offense with the under-seventeen cutoff; the digitization clause reaches created-or-altered performances as PEN 245.15 defines digitization. Compare PEN 263.15, the non-obscene promoting offense at the same grade.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/263.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-263-11",
+    lawId: "PEN",
+    section: "263.11",
+    title: "Possessing an obscene sexual performance by a child",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing the character and content thereof, knowingly having in possession or control, or knowingly accessing with intent to view, any obscene performance which includes sexual conduct by a child less than sixteen years of age, including a performance created or altered by digitization as defined in PEN 245.15. Class E felony.",
+    practiceNotes:
+      "Possession/control and access-with-intent-to-view are separate routes; the possession cutoff is under sixteen, one year lower than the promoting sections. The PEN 263.00 attorney-representation exclusion applies to this section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/263.11",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-263-15",
+    lawId: "PEN",
+    section: "263.15",
+    title: "Promoting a sexual performance by a child",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing the character and content thereof, producing, directing or promoting any performance which includes sexual conduct by a child less than seventeen years of age, including a performance created or altered by digitization as defined in PEN 245.15. Class D felony.",
+    practiceNotes:
+      "Promoting without the obscenity element PEN 263.10 requires, at the same class D grade and under-seventeen cutoff; promote is broadly defined in PEN 263.00 (procure through advertise, including offers).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/263.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-263-16",
+    lawId: "PEN",
+    section: "263.16",
+    title: "Possessing a sexual performance by a child",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing the character and content thereof, knowingly having in possession or control, or knowingly accessing with intent to view, any performance which includes sexual conduct by a child less than sixteen years of age, including a performance created or altered by digitization as defined in PEN 245.15. Class E felony.",
+    practiceNotes:
+      "The non-obscene possession offense: possession/control or access with intent to view, under-sixteen cutoff, class E. With PEN 263.00/263.05/263.10/263.11/263.15 this completes Article 263 in this bank.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/263.16",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-00",
+    lawId: "PEN",
+    section: "230.00",
+    title: "Prostitution",
+    chapter: "Penal Law",
+    blackletter:
+      "Engaging, agreeing or offering to engage in sexual conduct with another person in return for a fee. Class B misdemeanor.",
+    practiceNotes:
+      "The seller-side base offense; agree/offer suffices, no completed conduct or payment required. Patronizing (buyer side) is PEN 230.02-230.08; promoting prostitution starts at PEN 230.15, not yet in this bank.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-02",
+    lawId: "PEN",
+    section: "230.02",
+    title: "Patronizing a person for prostitution; definitions",
+    chapter: "Penal Law",
+    blackletter:
+      "A person patronizes a person for prostitution when: (a) pursuant to a prior understanding, paying a fee to another person as compensation for that person or a third person having engaged in sexual conduct with him or her; (b) paying or agreeing to pay a fee pursuant to an understanding that in return that person or a third person will engage in sexual conduct with him or her; or (c) soliciting or requesting another person to engage in sexual conduct with him or her in return for a fee. Person who is patronized means the person with whom the defendant engaged or was to engage in sexual conduct under the understanding, or the person solicited or requested.",
+    practiceNotes:
+      "Three patronizing routes: payment after the fact under a prior understanding, payment/agreement in advance, and bare solicitation or request for a fee. The patronized-person definition fixes whose age counts in PEN 230.05/230.06/230.08.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.02",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-03",
+    lawId: "PEN",
+    section: "230.03",
+    title: "Prostitution in a school zone",
+    chapter: "Penal Law",
+    blackletter:
+      "Being nineteen years of age or older, during the hours school is in session, committing prostitution (PEN 230.00) at a place the person knows or reasonably should know is in a school zone, knowing or reasonably should know the act is within the direct view of children attending the school. School zone (also for PEN 230.08 and 230.19): in, on or within any building, structure, athletic playing field, playground or land within the real property boundary of a public or private elementary, parochial, intermediate, junior high, vocational or high school, or any public sidewalk, street, parking lot, park, playground or private land immediately adjacent to that boundary. Class A misdemeanor.",
+    practiceNotes:
+      "Age nineteen-plus, school-in-session hours, school-zone knowledge and direct-view-of-children knowledge are all elements; subdivision 2 carries the school-zone definition other sections borrow.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.03",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-04",
+    lawId: "PEN",
+    section: "230.04",
+    title: "Patronizing a person for prostitution in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Patronizing a person for prostitution, as PEN 230.02 defines patronizing, with no age element for either party. Class A misdemeanor.",
+    practiceNotes:
+      "The base buyer-side offense; age of the person patronized is what raises it to PEN 230.05 (under eighteen) or PEN 230.06 (under fifteen/under eleven).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.04",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-05",
+    lawId: "PEN",
+    section: "230.05",
+    title: "Patronizing a person for prostitution in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Being eighteen years old or more, patronizing a person for prostitution where the person patronized is less than eighteen years old. Class E felony.",
+    practiceNotes:
+      "Defendant eighteen-plus and person patronized under eighteen; PEN 230.07 gives a defense where the defendant lacked reasonable grounds to believe the person was under the specified age.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-06",
+    lawId: "PEN",
+    section: "230.06",
+    title: "Patronizing a person for prostitution in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Patronizing a person for prostitution where the person patronized is less than eleven years old; or (2) being eighteen years old or more, patronizing a person for prostitution where the person patronized is less than fifteen years old. Class D felony.",
+    practiceNotes:
+      "Subdivision 1 has no defendant-age element (person patronized under eleven); subdivision 2 requires defendant eighteen-plus with person patronized under fifteen. PEN 230.07 age-belief defense applies.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.06",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-07",
+    lawId: "PEN",
+    section: "230.07",
+    title: "Patronizing a person for prostitution; defense",
+    chapter: "Penal Law",
+    blackletter:
+      "In any prosecution for patronizing a person for prostitution in the first or second degree, or patronizing a person for prostitution in a school zone, it is a defense that the defendant did not have reasonable grounds to believe the person was less than the age specified.",
+    practiceNotes:
+      "A reasonable-grounds age-belief defense limited to the age-graded patronizing offenses (PEN 230.05, 230.06 and the school-zone offense); it does not apply to base PEN 230.04, which has no age element.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.07",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
