@@ -2056,6 +2056,175 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "cpl-690-05",
+    lawId: "CPL",
+    section: "690.05",
+    title: "Search warrants; in general; definition",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A local criminal court may issue a search warrant on application of a police officer, district attorney, or other public servant acting in official duties, under the circumstances prescribed in CPL Article 690. A search warrant directs a police officer either to search designated premises, a vehicle, or a person and seize designated property or kinds of property and deliver it to the issuing court, or to search designated premises to arrest a person subject to a New York arrest, superior-court, or felony bench warrant — or another state or federal arrest warrant for conduct that would be a New York felony — where the premises is a third party's dwelling.",
+    practiceNotes:
+      "Two distinct warrants hide in one definition: property-seizure warrants and third-party-dwelling arrest-entry warrants. For the latter, check the underlying arrest warrant type and that the premises really is a non-subject third party's dwelling.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-10",
+    lawId: "CPL",
+    section: "690.10",
+    title: "Search warrants; property subject to seizure thereunder",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Personal property is subject to seizure under a search warrant only if there is reasonable cause to believe it is stolen, is unlawfully possessed, has been used or is possessed for use to commit or conceal an offense, or constitutes evidence or tends to demonstrate that an offense was committed or that a particular person participated in it. For an offense against another state's laws, in the instrumentality and evidence categories the court may issue the warrant only if the conduct would constitute a felony if it occurred in New York.",
+    practiceNotes:
+      "Reasonable cause must attach to a listed category for each item sought; a warrant for mere evidence of another state's non-felony-equivalent conduct is outside this section. Attack category fit item by item in suppression.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-15",
+    lawId: "CPL",
+    section: "690.15",
+    title: "Search warrants; what and who are subject to search thereunder",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A search warrant must direct a search of one or more of a designated or described place or premises, a designated or described vehicle (as defined in Penal Law 10.00), or a designated or described person. A warrant directing a search of a place, premises, or vehicle may also direct a search of any person present there or therein.",
+    practiceNotes:
+      "Persons-present authority exists only if the warrant expressly directs it — presence alone does not supply it. Check whether the warrant contains that direction before conceding a search of everyone on site was authorized.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-20",
+    lawId: "CPL",
+    section: "690.20",
+    title: "Search warrants; where executable",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A search warrant issued by a district court, the New York City Criminal Court, or a superior court judge sitting as a local criminal court may be executed pursuant to its terms anywhere in the state. A warrant issued by a city, town, or village court may be executed only in the county of issuance or an adjoining county.",
+    practiceNotes:
+      "Issuing-court type controls territorial reach. A town or village court warrant executed two counties away is executed outside its statutory territory — a clean suppression fact to develop.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-25",
+    lawId: "CPL",
+    section: "690.25",
+    title: "Search warrants; to whom addressable and by whom executable",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A search warrant must be addressed to a police officer whose geographical area of employment embraces, is embraced by, or partially embraces the county of issuance; it need not name a specific officer and may be addressed to any officer of a designated classification or any officer with general jurisdiction in the county. An officer to whom it is so addressed may execute it in the county of issuance or an adjoining county, and in any other county where it is executable only if the officer's area of employment embraces the entire county of issuance or the officer is a member of a city police department or force located in the county of issuance.",
+    practiceNotes:
+      "Addressee classification and the executing officer's employment geography are statutory requirements, not formalities. Identify who actually executed and where they are employed when execution occurred outside the issuance county.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-30",
+    lawId: "CPL",
+    section: "690.30",
+    title: "Search warrants; when executable",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A search warrant must be executed not more than ten days after issuance and thereafter returned to the court without unnecessary delay. It may be executed on any day of the week, but only between 6:00 A.M. and 9:00 P.M. unless the warrant expressly authorizes execution at any time of day or night as provided in CPL 690.45(5) as referenced by this section.",
+    practiceNotes:
+      "Ten days and the 6 A.M. to 9 P.M. window are hard defaults; nighttime execution needs express authorization on the warrant itself. Calendar issuance against execution and check the face of the warrant for night authority.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-35",
+    lawId: "CPL",
+    section: "690.35",
+    title: "Search warrants; the application",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A search-warrant application may be written (subscribed and sworn by an authorized public servant) or oral (sworn and recorded under CPL 690.36), made to a local criminal court with preliminary jurisdiction over the offense or geographical jurisdiction over the place to be searched, with stated fallback courts when the town, village, or city court with jurisdiction is unavailable; for third-party-dwelling arrest warrants, to the court with geographical jurisdiction over the premises or that issued the arrest warrant, subject to CPL 690.20 territorial limits. It must name the court and applicant, state reasonable cause to believe CPL 690.10 property (or the wanted person) may be found at the designated place, vehicle, or person, allege supporting facts (on personal knowledge or information and belief with sources and grounds stated, with supporting depositions permitted), request issuance, and for arrest-entry warrants attach the arrest warrant and accusatory instrument. It may also request any-time execution (cannot execute 6 A.M.-9 P.M., property will be removed or destroyed if not seized forthwith, or flight, another crime, or danger) or no-notice entry (property easily and quickly destroyed or disposed of, notice endangering life or safety, or, for felony arrest-entry, likely another felony or danger), each supported by factual allegations.",
+    practiceNotes:
+      "The application is the suppression record: reasonable-cause statement, sourced facts, and separate factual support for night or no-knock authority. Conclusory night/no-notice requests without specific facts are vulnerable even if probable cause for the search itself holds.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-36",
+    lawId: "CPL",
+    section: "690.36",
+    title: "Search warrants; special provisions governing oral applications therefor",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An oral search-warrant application may be communicated to a judge by telephone, radio, or other electronic communication. The applicant must identify himself and the purpose, be sworn, make the required reasonable-cause statement and factual allegations (properly identified others may supply some or all facts directly), and may make the night-execution or no-notice requests where appropriate. The judge must place the applicant and any other information provider under oath, and the oath and all remaining communication must be recorded by voice recording or verbatim stenographic or longhand notes; recordings and stenographic records must be transcribed, certified for accuracy by the judge, and filed with the original within twenty-four hours of issuance, and longhand notes must be subscribed by the judge and filed within twenty-four hours.",
+    practiceNotes:
+      "Oral warrants live or die on the recording and the twenty-four-hour filing. Demand the recording, transcription, and certification; gaps in the oath or record undermine everything the judge was told.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.36",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-40",
+    lawId: "CPL",
+    section: "690.40",
+    title: "Search warrants; determination of application",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "In deciding a search-warrant application the court may examine under oath any person it believes may possess pertinent information, with the examination recorded or summarized on the record. If satisfied there is reasonable cause to believe described CPL 690.10 property may be found at the designated place, premises, vehicle, or person — or that the wanted person may be found at the designated premises for an arrest-entry warrant — the court may grant the application and issue the warrant, and if further satisfied of CPL 690.35(4) grounds it may authorize any-hour execution or entry without notice of authority and purpose. On an oral application, the applicant prepares the warrant under CPL 690.45 and reads it verbatim to the judge.",
+    practiceNotes:
+      "Reasonable cause is the court's determination on a record that must include any sworn examination. If the judge relied on off-application testimony, check it was recorded or summarized; unrecorded supplementation cannot be reviewed.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-45",
+    lawId: "CPL",
+    section: "690.45",
+    title: "Search warrants; form and content",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A search warrant must contain the issuing court's name and, except for oral-application warrants, the issuing judge's subscription; oral-application warrants must so indicate and state the judge's name and the time and date issuance was directed. It must state the name, department, or classification of the officer addressed; describe the property sought (or the person to be searched for in an arrest-entry warrant); designate or describe the place, premises, or person to be searched by address, ownership, name, or other means essential to identification with certainty; direct execution between 6:00 A.M. and 9:00 P.M. or, where specially determined, authorize any-time execution; where specially determined, authorize entry without notice; direct return of the warrant and seized property to the court without unnecessary delay; and, for arrest-entry warrants, include a copy of the arrest warrant and underlying accusatory instrument.",
+    practiceNotes:
+      "Facial validity is checklist law: description with certainty, execution-hours direction, and any no-notice authorization must appear on the warrant. A missing certainty description or night authorization is visible without reaching probable cause.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-50",
+    lawId: "CPL",
+    section: "690.50",
+    title: "Search warrants; execution thereof",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Executing a premises or vehicle warrant, an officer must, except as provided for unoccupied premises or express no-notice authorization, give or make reasonable effort to give notice of authority and purpose to an occupant before entry and show the warrant or a copy on request; if not admitted, the officer may forcibly enter and use necessary non-deadly physical force against resistance, and deadly force only if reasonably believed necessary against use or imminent use of deadly force. No notice is required where the premises or vehicle is or is reasonably believed unoccupied, or the warrant expressly authorizes no-notice entry. For a person search, notice and showing the warrant on request are required, with the same force limits. On seizing property the officer must write and subscribe an itemized receipt naming the issuing court, given to the person searched or to the owner, tenant, or possessor if present, or left in the premises or vehicle if not. The officer must without unnecessary delay return the warrant and property to the court with a subscribed, sworn written inventory; on an arrest-entry arrest, comply with the arrest warrant, file a subscribed sworn statement of arrest and presentment without unnecessary delay, and return the warrant and any seized property with a sworn inventory.",
+    practiceNotes:
+      "Knock-and-announce, receipt, and sworn inventory are execution requirements whose breach should be documented contemporaneously. Compare the receipt and inventory against what was actually taken and later produced in discovery.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-55",
+    lawId: "CPL",
+    section: "690.55",
+    title: "Search warrants; disposition of seized property",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On receiving property seized under a search warrant, the court must either retain it in court custody pending further disposition under this section or other law, or direct that it be held by the warrant applicant, the executing officer, or their governmental or official agency or department, on condition it be returned to the court or delivered to another court on court order. A local criminal court retaining custody must, on request of another criminal court where a related criminal action is pending, cause the property to be delivered there.",
+    practiceNotes:
+      "Seized property remains court-controlled even when police physically hold it. Motions for return or inspection should be directed through the issuing court's custody authority, not treated as a police property-clerk request.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-690-60",
+    lawId: "CPL",
+    section: "690.60",
+    title: "Search warrants; covered platforms",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Operators of covered platforms — public or semi-public websites, online services, applications, or mobile applications used by covered minors (users determined by commercially reasonable age verification to be under eighteen) in New York that allow public or semi-public profiles and user-created or user-posted viewable content — must provide a streamlined, continuously available process for law enforcement agencies to contact the platform. Except as otherwise provided by law, the operator must comply with a duly executed search warrant within seventy-two hours of receipt where the warrant is provided by a law enforcement agency, its subject is information associated with a user's account, and the information is controlled by a user or the operator. A court may reasonably extend that time on written finding of good cause and that extension would not cause an adverse result (danger to life or physical safety, flight, destruction or tampering with evidence, witness intimidation, or serious jeopardy to an investigation). The section does not apply to platforms with fewer than one million discrete monthly users, and the Attorney General may sue to enjoin violations and obtain restitution, disgorgement, damages, and civil penalties up to five thousand dollars per violation.",
+    practiceNotes:
+      "This is a compliance-deadline statute, not a new probable-cause standard: seventy-two hours, court extension only on written good-cause and no-adverse-result findings, and a one-million-monthly-user floor. Defense use is timing and scope of what was produced versus what the warrant described.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/690.60",
+    practice: ["criminal"],
+  },
+  {
     id: "ucc-2-201",
     lawId: "UCC",
     section: "2-201",

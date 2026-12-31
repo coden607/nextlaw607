@@ -474,6 +474,19 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-cpl-persistent-hearing", category: "retrieval-queries", detail: "persistent felony offender hearing twenty days court statement preponderance -> CPL 400.20 first", run: () => searchStatuteIndex("persistent felony offender hearing twenty days court statement preponderance")[0]?.section === "400.20" },
   { id: "retr-cpl-second-felony", category: "retrieval-queries", detail: "second felony offender predicate felony statement ten year tolling drug -> CPL 400.21 first", run: () => searchStatuteIndex("second felony offender predicate felony statement ten year tolling drug")[0]?.section === "400.21" },
   { id: "retr-cpl-40021-exact", category: "retrieval-queries", detail: "400.21 exact section first", run: () => searchStatuteIndex("400.21")[0]?.section === "400.21" },
+  // CPL Article 690 search-warrant bank expansion (Dec 31): all 13
+  // sections added (690.05, 690.10, 690.15, 690.20, 690.25, 690.30,
+  // 690.35, 690.36, 690.40, 690.45, 690.50, 690.55, 690.60), titles/
+  // operative rules verified against official NY Senate text; concept
+  // queries probed top-hit before encoding.
+  { id: "retr-cpl-search-warrant-third-party", category: "retrieval-queries", detail: "search warrant third party dwelling arrest warrant felony -> CPL 690.05 first", run: () => searchStatuteIndex("search warrant third party dwelling arrest warrant felony")[0]?.section === "690.05" },
+  { id: "retr-cpl-seizure-property", category: "retrieval-queries", detail: "property subject seizure stolen unlawfully possessed evidence offense -> CPL 690.10 first", run: () => searchStatuteIndex("property subject seizure stolen unlawfully possessed evidence offense")[0]?.section === "690.10" },
+  { id: "retr-cpl-warrant-ten-days", category: "retrieval-queries", detail: "search warrant executed ten days six morning nine evening nighttime -> CPL 690.30 first", run: () => searchStatuteIndex("search warrant executed ten days six morning nine evening nighttime")[0]?.section === "690.30" },
+  { id: "retr-cpl-warrant-application", category: "retrieval-queries", detail: "search warrant application reasonable cause allegations fact information belief sources -> CPL 690.35 first", run: () => searchStatuteIndex("search warrant application reasonable cause allegations fact information belief sources")[0]?.section === "690.35" },
+  { id: "retr-cpl-oral-warrant", category: "retrieval-queries", detail: "oral search warrant telephone recorded twenty-four hours transcription certify -> CPL 690.36 first", run: () => searchStatuteIndex("oral search warrant telephone recorded twenty-four hours transcription certify")[0]?.section === "690.36" },
+  { id: "retr-cpl-warrant-form", category: "retrieval-queries", detail: "search warrant form content identification certainty description property -> CPL 690.45 first", run: () => searchStatuteIndex("search warrant form content identification certainty description property")[0]?.section === "690.45" },
+  { id: "retr-cpl-warrant-execution", category: "retrieval-queries", detail: "knock announce notice authority purpose forcibly enter receipt inventory seized -> CPL 690.50 first", run: () => searchStatuteIndex("knock announce notice authority purpose forcibly enter receipt inventory seized")[0]?.section === "690.50" },
+  { id: "retr-cpl-covered-platform", category: "retrieval-queries", detail: "covered platform search warrant seventy-two hours comply minor account -> CPL 690.60 first", run: () => searchStatuteIndex("covered platform search warrant seventy-two hours comply minor account")[0]?.section === "690.60" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
