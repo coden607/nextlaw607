@@ -1564,12 +1564,12 @@ export const STATUTES: StatuteDoc[] = [
     id: "cpl-450-10",
     lawId: "CPL",
     section: "450.10",
-    title: "Appeals to the court of appeals; as of right",
+    title: "Appeal by defendant to intermediate appellate court; in what cases authorized as of right",
     chapter: "Criminal Procedure Law",
     blackletter:
-      "Defines the limited circumstances in which a criminal appeal lies to the New York Court of Appeals as of right, including where there is a divided Appellate Division order or a constitutional question directly involved.",
+      "A defendant may appeal as of right to an intermediate appellate court from: a judgment other than one including a sentence of death, unless the appeal rests solely on harshness or excessiveness of a sentence imposed on a guilty plea that did not exceed the sentence agreed to as a plea condition and set forth on the record or filed as CPL 220.50(5) or 340.20(4) requires; a sentence other than death as prescribed in CPL 450.30(1), subject to the same agreed-sentence limit; a sentence including a criminal forfeiture order under Penal Law 460.30, as to that forfeiture order; an order under CPL 440.40 setting aside a non-death sentence on the People's motion; and an order denying a CPL 440.30(1-a) motion for forensic DNA testing.",
     practiceNotes:
-      "Preservation is the whole game below: objections on the record at every stage or the Court of Appeals will not reach the issue. Motions in limine and mid-trial objections should be re-argued at the appropriate stage.",
+      "The agreed-sentence bar is narrow: it blocks only a sole harsh-or-excessive challenge to a plea sentence at or below the on-record promise. Illegality, voluntariness, suppression, and other judgment errors remain appealable as of right unless separately waived. A denied DNA-testing motion is appealable as of right, while a denied CPL 440.10 motion is not (see CPL 450.15).",
     officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/450.10",
     practice: ["criminal"],
   },
@@ -1577,12 +1577,12 @@ export const STATUTES: StatuteDoc[] = [
     id: "cpl-470-05",
     lawId: "CPL",
     section: "470.05",
-    title: "Appeals to intermediate appellate courts; as of right",
+    title: "Determination of appeals; general criteria",
     chapter: "Criminal Procedure Law",
     blackletter:
-      "An appeal to the Appellate Division lies as of right from a judgment of conviction and, in limited circumstances, from other orders. The appeal must be taken within the time prescribed by the CPL.",
+      "An appellate court must determine an appeal without regard to technical errors or defects that do not affect the substantial rights of the parties. A question of law about a criminal court's ruling or instruction during a trial or proceeding is presented (preserved) when the party claiming error registered a protest at the time of the ruling or instruction, or at any later time when the court had an opportunity to effectively change it. No formal exception is needed: it is enough that the party made its position known to the court, or that in response to a protest the court expressly decided the question raised on appeal. A party who unsuccessfully sought or requested a particular ruling or instruction, expressly or impliedly, is deemed to have protested the court's ultimate disposition or failure to rule or instruct accordingly, even without an actual protest.",
     practiceNotes:
-      "Notice of appeal deadline is jurisdictional — calendar it on day one of sentencing. Raise every preservation point in the Appellate Division even if the Court of Appeals is the real target.",
+      "This is New York's preservation statute: protest when the court can still fix the error, and make the ground specific enough that the court knows the position. A denied request preserves the disposition even without a further objection, but an unprotested error is generally reachable only through the Appellate Division's interest-of-justice jurisdiction, not as a question of law in the Court of Appeals.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/470.05",
     practice: ["criminal"],
   },
@@ -2560,6 +2560,149 @@ export const STATUTES: StatuteDoc[] = [
     practiceNotes:
       "This is the defense's entitlement to the warrant and application: count fifteen days from arraignment, and if the People were late, force them to show good cause and no prejudice on the record before any intercepted evidence is used.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/700.70",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-450-15",
+    lawId: "CPL",
+    section: "450.15",
+    title: "Appeal by defendant to intermediate appellate court; in what cases authorized by permission",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Where a defendant's appeal is not authorized as of right under CPL 450.10, the defendant may appeal to an intermediate appellate court only with a certificate granting leave to appeal issued under CPL 460.15, and only from: an order denying a CPL 440.10 motion to vacate a judgment other than one including a sentence of death; an order denying a defendant's CPL 440.20 motion to set aside a sentence other than one of death; or a sentence not otherwise appealable as of right under CPL 450.10(1) or (2).",
+    practiceNotes:
+      "Denied 440.10/440.20 motions are permission appeals, not appeals as of right: the leave application under CPL 460.15, made within the CPL 460.10(4) window, is the gate. Frame the application around a question of law or a clear abuse of discretion, because leave is discretionary.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/450.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-450-20",
+    lawId: "CPL",
+    section: "450.20",
+    title: "Appeal by people to intermediate appellate court; in what cases authorized",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The People may appeal as of right to an intermediate appellate court only from enumerated sentences and orders: dismissal of an accusatory instrument or count under CPL 170.30, 170.50, or 210.20, or termination of a prosecution under CPL 180.85(4); reduction of indictment counts or dismissal with direction to file a prosecutor's information under CPL 210.20(1-a); an order setting aside a verdict and dismissing under CPL 290.10(1)(b) or 360.40; an order setting aside a verdict under CPL 330.30 or 370.10; a non-death sentence as prescribed in CPL 450.30(2)-(3); an order vacating a judgment under CPL 440.10 or setting aside a sentence under CPL 440.20 (other than death); denial of the People's CPL 440.40 motion to set aside a non-death sentence; a pretrial order suppressing evidence under CPL 710.20, provided the People file the CPL 450.50 statement; an order setting aside or modifying a forfeiture verdict under Penal Law 460.30; an order under CPL 400.27(12)(e) on intellectual disability in a capital case; an order granting forensic DNA testing under CPL 440.30(1-a); and the portion of an order dismissing an instrument or counts as a discovery sanction under CPL 245.80(2) for failure to comply with a CPL Article 245 discovery order.",
+    practiceNotes:
+      "The People's appeal right is purely statutory and closed-ended: an order not on this list is not appealable by the People, however wrong it seems. Defense counsel should check the cited subdivision first, and for suppression appeals confirm the CPL 450.50 statement was filed.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/450.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-450-30",
+    lawId: "CPL",
+    section: "450.30",
+    title: "Appeal from sentence",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A defendant's sentence appeal under CPL 450.10(2) may rest on the sentence being invalid as a matter of law or harsh or excessive. Invalid as a matter of law includes unauthorized terms, a sentence based on an erroneous determination of a prior valid conviction, and a resentence after probation or conditional-discharge revocation based on an improper revocation. A sentence appeal by permission under CPL 450.15(3) may rest only on harshness or excessiveness. The People's sentence appeal under CPL 450.20(4) may rest only on invalidity as a matter of law. An appeal from a sentence means the original sentence or a resentence after the original is vacated; the judgment is the conviction plus the original sentence only, so if resentencing occurs more than thirty days after the original sentence, a defendant who never filed a notice of appeal from the judgment may appeal only the resentence. If the People's successful sentence appeal produces a more severe resentence, a defendant who had not appealed the judgment may still appeal the conviction by filing and serving a notice of appeal or affidavit of errors within thirty days after the resentence, even if the CPL 460.10 period expired; only the conviction is reviewable on that appeal, and any challenge to the resentence needs a separate appeal.",
+    practiceNotes:
+      "Do not let a resentencing lull the defense past the judgment-appeal deadline: more than thirty days out, the conviction itself becomes unappealable absent the People's-appeal revival in subdivision 4. The People can never appeal a lawful sentence merely as too lenient.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/450.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-450-40",
+    lawId: "CPL",
+    section: "450.40",
+    title: "Appeal by people from trial order of dismissal",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The People's appeal from a trial order of dismissal under CPL 450.20(2) may be based, as CPL 290.10 indicates, on either of two grounds: the trial evidence was legally sufficient to support the dismissed count or counts, or the evidence would have been legally sufficient had the court not erroneously excluded admissible evidence offered by the People. On the second ground, if the appellate court finds the offered evidence was improperly excluded and the People made an offer of proof under CPL 290.10(3), the appellate court must treat the excluded matter, as summarized in the offer of proof, as part of the People's case in deciding legal sufficiency.",
+    practiceNotes:
+      "For the People, the offer of proof is everything on an erroneous-exclusion appeal: no CPL 290.10(3) offer, no credit for the excluded evidence. For the defense, attack both the exclusion ruling and the sufficiency of the offer-of-proof summary.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/450.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-450-50",
+    lawId: "CPL",
+    section: "450.50",
+    title: "Appeal by people from order suppressing evidence; filing of statement in appellate court",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "To appeal a suppression order under CPL 450.20(8), the People must file in the appellate court, in addition to a notice of appeal or affidavit of errors, a statement asserting that losing the suppressed evidence has rendered the sum of the proof available on a filed criminal charge either insufficient as a matter of law, or so weak in its entirety that any reasonable possibility of prosecuting the charge to a conviction has been effectively destroyed. Taking such an appeal bars prosecution of the accusatory instrument involving the suppressed evidence unless and until the suppression order is reversed on appeal and vacated.",
+    practiceNotes:
+      "The CPL 450.50 statement is a jurisdictional-style filing, not boilerplate: without it the People's suppression appeal fails, and with it the prosecution is frozen until reversal. Defense counsel should verify the statement was actually filed in the appellate court.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/450.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-450-55",
+    lawId: "CPL",
+    section: "450.55",
+    title: "Appeal by people from order reducing a count of an indictment or directing the filing of a prosecutor's information",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "In taking an appeal under CPL 450.20(1-a) from an order reducing an indictment count or directing the filing of a prosecutor's information, the People file a notice of appeal. On either party's request, the hearing and determination of the appeal must be conducted expeditiously, under rules the chief administrator of the courts adopts, with the advice and consent of the administrative board of the courts, for expeditious briefing, hearing, and determination.",
+    practiceNotes:
+      "Either side can force expedition of a count-reduction appeal. Defense counsel should be ready to brief on a compressed schedule and consider whether expedition helps or hurts the client before requesting it.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/450.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-450-60",
+    lawId: "CPL",
+    section: "450.60",
+    title: "Appeal to intermediate appellate court; to what court taken",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Appeals authorized by CPL 450.10 and 450.20 go to these intermediate appellate courts: from supreme court, to the appellate division of the department where the judgment, sentence, or order was entered; from county court, likewise to the appellate division of that department; from a local criminal court outside New York City, to the county court of that county, unless the appellate division of the second, third, or fourth department has established an appellate term and directed such appeals (or a classification of them) there instead; and from New York City criminal court, to the appellate division, first department if entered in New York or Bronx county and second department if entered in Kings, Queens, or Richmond county, unless that department's appellate term has been directed to take all such appeals.",
+    practiceNotes:
+      "Filing in the wrong intermediate court wastes the jurisdictional clock. Broome County supreme and county court appeals go to the Third Department; local-court appeals outside the city ordinarily start in county court unless an appellate term direction applies.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/450.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-450-70",
+    lawId: "CPL",
+    section: "450.70",
+    title: "Appeal by defendant directly to court of appeals; in what cases authorized",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A defendant may appeal directly to the court of appeals as of right only from superior-court judgments and orders in capital cases: a judgment including a sentence of death; an order denying a CPL 440.10 motion to vacate a judgment including a sentence of death; an order denying a CPL 440.20 motion to set aside a sentence of death; and an order denying a motion under CPL 400.27(11)(d) to set aside a sentence of death.",
+    practiceNotes:
+      "Direct Court of Appeals review as of right is death-sentence only. Every non-capital defendant reaches the Court of Appeals, if at all, by leave under CPL 450.90 and 460.20 after the intermediate appeal.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/450.70",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-450-80",
+    lawId: "CPL",
+    section: "450.80",
+    title: "Appeal by people directly to court of appeals; in what cases authorized",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The People may appeal directly to the court of appeals as of right only from superior-court orders in capital cases: an order under CPL 440.10 vacating a judgment including a sentence of death; an order under CPL 440.20 setting aside a sentence of death; an order under CPL 400.27(11)(d) setting aside a sentence of death; and an order under CPL 400.27(12) setting aside a sentence of death.",
+    practiceNotes:
+      "Like the defense side, the People's direct appeal as of right exists only where a death sentence was vacated or set aside. Other adverse intermediate orders need leave under CPL 450.90.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/450.80",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-450-90",
+    lawId: "CPL",
+    section: "450.90",
+    title: "Appeal to court of appeals from order of intermediate appellate court; in what cases authorized",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "With a certificate granting leave to appeal under CPL 460.20, either the defendant or the people may appeal to the court of appeals from any adverse or partially adverse order of an intermediate appellate court entered on an appeal taken under CPL 450.10, 450.15, or 450.20; from an order granting or denying a motion to set aside an intermediate appellate court's order for ineffective assistance or wrongful deprivation of appellate counsel (a coram nobis application); or from an adverse or partially adverse intermediate order on an appeal from an order under CPL 440.46 or 440.47. An intermediate order is adverse to the appellant below when it affirms, adverse to the respondent below when it reverses, and partially adverse to each party when it modifies. An appeal from an intermediate order reversing or modifying a criminal court's judgment, sentence, or order lies only if the court of appeals determines the reversal or modification was on the law alone, or on the law and facts that but for the legal determination would not have led to reversal or modification, or if the appeal contends the corrective action taken or directed by the intermediate court, as CPL 470.10 defines it, was illegal.",
+    practiceNotes:
+      "Leave under CPL 460.20 is the only door for non-capital cases, and subdivision 2 narrows it further when the Appellate Division reversed or modified: pure fact-based or discretionary reversals are effectively unreviewable. Preserve questions of law below or there is nothing for the Court of Appeals to grant leave on.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/450.90",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-460-10",
+    lawId: "CPL",
+    section: "460.10",
+    title: "Appeal; how taken",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "An appeal as of right to an intermediate appellate court or directly to the court of appeals is taken by filing a written notice of appeal in duplicate with the clerk of the criminal court within thirty days after imposition of sentence or, for an order not included in a judgment, within thirty days after service of a copy of the order on the appealing party, designating the appellate court. A defendant-appellant must serve a copy on the district attorney of the county embracing the criminal court within the same thirty days (on a direct court of appeals appeal the district attorney must immediately notify the defendant's custodian); the People must serve the defendant or the attorney who last appeared for the defendant. Filing and service as prescribed deems the appeal taken, and the clerk endorses the filing date and transmits the duplicate to the appellate court clerk. Local-court appeals recorded by a court stenographer follow the same route, with filing with the judge plus a copy to the appellate clerk where the local court has no clerk. Where local proceedings were not stenographically recorded, the appellant files an affidavit of errors or a notice of appeal within thirty days; a notice-first appellant must file the affidavit of errors within sixty days after receiving the transcript of the electronically recorded proceedings, serve it within three days after filing, and the local court must file its return within ten days after the affidavit. A permission appeal under CPL 450.15 requires a CPL 460.15 leave application within thirty days after service of the order, and if leave is granted, filing the certificate with a notice of appeal (or affidavit route for unrecorded local cases) within fifteen days after the certificate issues. An appeal to the court of appeals from an intermediate order requires a CPL 460.20 leave application within thirty days after service of the order, and issuance of the leave certificate itself constitutes taking the appeal. A premature or inaccurately describing instrument may be treated as valid in the appellate court's discretion in the interest of justice, and late service of a timely filed notice may be permitted for good cause where the omission was through mistake, inadvertence, or excusable neglect.",
+    practiceNotes:
+      "Thirty days to file and serve is jurisdictional in practice: file the duplicate notice with the sentencing court's clerk and serve the district attorney the same day, and keep proof of both. Subdivision 6 forgiveness for premature, misdescribed, or late-served papers is discretionary, never a plan.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/460.10",
     practice: ["criminal"],
   },
   {
