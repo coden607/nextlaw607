@@ -2706,6 +2706,162 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "pen-25-00",
+    lawId: "PEN",
+    section: "25.00",
+    title: "Defenses; burden of proof",
+    chapter: "Penal Law",
+    blackletter:
+      "When an ordinary statutory defense (one not declared an affirmative defense) is raised at trial, the People bear the burden of disproving it beyond a reasonable doubt. When a defense the statute declares to be an affirmative defense is raised at trial, the defendant bears the burden of establishing it by a preponderance of the evidence.",
+    practiceNotes:
+      "The label in the defining statute controls the burden: justification under Penal Law Article 35 is an ordinary defense the People must disprove beyond a reasonable doubt once raised, while entrapment, renunciation, and mental disease or defect are affirmative defenses the defendant must prove by a preponderance. Check the defining section before drafting a charge request.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/25.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-35-05",
+    lawId: "PEN",
+    section: "35.05",
+    title: "Justification; generally",
+    chapter: "Penal Law",
+    blackletter:
+      "Unless the later Article 35 provisions defining justifiable use of physical force limit it, conduct that would otherwise be an offense is justifiable and not criminal when it is required or authorized by law or judicial decree, or performed by a public servant in the reasonable exercise of official powers, duties, or functions; or when it is necessary as an emergency measure to avoid an imminent public or private injury about to occur through no fault of the actor, of such gravity that under ordinary standards of intelligence and morality the desirability and urgency of avoiding it clearly outweigh avoiding the injury the offense statute seeks to prevent. Necessity may not rest only on the morality or advisability of the statute, generally or as applied to a class of cases. When the defendant offers evidence of justification under the emergency subdivision, the court rules as a matter of law whether the claimed facts, if established, would constitute a defense.",
+    practiceNotes:
+      "This is New York's codified necessity (choice-of-evils) defense, and it is gated: the judge decides as a matter of law whether the proffered facts could qualify before a jury ever weighs them. Imminence, no fault in creating the situation, and a clear outweighing are all required; disagreement with the statute itself is never enough.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/35.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-35-25",
+    lawId: "PEN",
+    section: "35.25",
+    title: "Justification; use of physical force to prevent or terminate larceny or criminal mischief",
+    chapter: "Penal Law",
+    blackletter:
+      "A person may use physical force, other than deadly physical force, on another when and to the extent he or she reasonably believes it necessary to prevent or terminate what he or she reasonably believes is the other person's commission or attempted commission of larceny or criminal mischief with respect to property other than premises.",
+    practiceNotes:
+      "Property other than premises means movable property: non-deadly force only, tied to a reasonable belief that larceny or criminal mischief is occurring or being attempted. Defense of premises is Penal Law 35.20, and deadly force is never authorized by this section to protect property alone.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/35.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-35-27",
+    lawId: "PEN",
+    section: "35.27",
+    title: "Justification; use of physical force in resisting arrest prohibited",
+    chapter: "Penal Law",
+    blackletter:
+      "A person may not use physical force to resist an arrest, whether authorized or unauthorized, that is being effected or attempted by a police officer or peace officer when it would reasonably appear that the person effecting or attempting it is a police officer or peace officer.",
+    practiceNotes:
+      "Even an unlawful arrest must be challenged in court, not by force, so long as the officer's status would reasonably appear. The bar removes justification for the resistance itself; it does not decide whether the arrest was lawful or whether evidence from it is suppressible.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/35.27",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-40-10",
+    lawId: "PEN",
+    section: "40.10",
+    title: "Renunciation",
+    chapter: "Penal Law",
+    blackletter:
+      "Renunciation is an affirmative defense in four settings: for accomplice liability under Penal Law 20.00 (other than attempt), where under circumstances manifesting a voluntary and complete renunciation of criminal purpose the defendant withdrew before the offense and made a substantial effort to prevent it; for criminal facilitation, where before the facilitated felony the defendant made a substantial effort to prevent it; for attempt under Penal Law 110.00, where the defendant voluntarily and completely renounced, abandoned the effort, and if mere abandonment was insufficient took further affirmative steps that prevented the crime; and for solicitation or conspiracy where the solicited or contemplated crime was not committed and the defendant prevented it under a voluntary and complete renunciation. Renunciation is not voluntary and complete if motivated in whole or part by a belief that detection or apprehension has become more likely or the purpose harder to accomplish, or by a decision to postpone the conduct or transfer the effort to another victim or similar objective.",
+    practiceNotes:
+      "As an affirmative defense the defendant proves renunciation by a preponderance (Penal Law 25.00). Walking away because police appeared, or pausing to pick a better time or victim, defeats it. For accomplice and facilitation cases, withdrawal alone is not enough: a substantial effort to prevent the crime is required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/40.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-380-10",
+    lawId: "CPL",
+    section: "380.10",
+    title: "Applicability",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The sentencing procedure in CPL Title J applies to sentencing for every offense, whether defined within or outside the Penal Law; where a judicial hearing officer conducted the trial under CPL 350.20, references to a court mean the judicial hearing officer. Where another law provides a different or inconsistent sentencing procedure for a non-criminal offense defined in that law, that other procedure applies instead.",
+    practiceNotes:
+      "Title J is the default sentencing code even for offenses defined outside the Penal Law. The only carve-out is a non-criminal offense whose own statute supplies an inconsistent sentencing procedure.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/380.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-380-60",
+    lawId: "CPL",
+    section: "380.60",
+    title: "Authority for the execution of sentence",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Except where a sentence of death is pronounced, the sentence and commitment or certificate of conviction showing the sentence pronounced, or a certified copy, is itself the authority for execution of the sentence and serves as the order of commitment; no other warrant, order of commitment, or authority is necessary to justify or require execution.",
+    practiceNotes:
+      "The certificate of conviction doubles as the commitment order, so a challenge to custody authority usually turns on the certificate's accuracy, not on a missing separate warrant. Death sentences are the stated exception.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/380.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-380-70",
+    lawId: "CPL",
+    section: "380.70",
+    title: "Minutes of sentence",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Where a person receives an indeterminate or determinate sentence of imprisonment, the court must deliver a certified copy of the stenographic minutes of the sentencing proceeding to the person in charge of the institution to which the defendant was delivered within thirty days after the sentence was imposed. The version effective until September 1, 2027 covers indeterminate and reformatory or alternative local reformatory sentences; the determinate-sentence wording takes effect September 1, 2027.",
+    practiceNotes:
+      "Sentencing minutes follow the defendant to the institution within thirty days. Those minutes are also the record that proves what was promised, imposed, and advised at sentencing, so obtain them before framing a sentence appeal or a CPL 440.20 motion.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/380.70",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-380-80",
+    lawId: "CPL",
+    section: "380.80",
+    title: "Reporting sentence to social services",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "When a person receives a sentence of imprisonment, the sentencing court must deliver the certificate of conviction and notify the commissioner of social services of the sentence imposed, and that commissioner in turn must deliver the certificate and notification to the appropriate local commissioner of social services.",
+    practiceNotes:
+      "Imprisonment sentences are reported through the state commissioner to the local social services commissioner, which is how benefits and case records catch up with incarceration. The duty is the court's; nothing here requires action by the defendant.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/380.80",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-380-90",
+    lawId: "CPL",
+    section: "380.90",
+    title: "Reporting sentences to schools",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "When a person under nineteen who is enrolled as a student in a public or private elementary or secondary school is sentenced for a crime, the sentencing court must notify the school's designated educational official of the conviction and sentence. The official may use the notification only for purposes related to the student's educational plan, successful school adjustment, and reentry into the community; it must be kept separate from school records, accessible only to the designated official, never part of the permanent school record or appended to student documentation, and destroyed when the student is no longer enrolled in the district.",
+    practiceNotes:
+      "The school notification is confidential by design: separate from the permanent record, single-official access, destroyed on disenrollment. If a sentence report surfaces in ordinary school records, this section is the authority that it does not belong there.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/380.90",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-390-10",
+    lawId: "CPL",
+    section: "390.10",
+    title: "Requirement of fingerprint report",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Where the defendant is convicted of an offense specified in CPL 160.10(1), the court may not pronounce sentence until it has received a fingerprint report from the Division of Criminal Justice Services or a police department report on the defendant's prior arrest record. The court may use the original fingerprint report obtained after arrest or arraignment, or direct that a new report be prepared and transmitted.",
+    practiceNotes:
+      "No fingerprint report, no sentence: for CPL 160.10(1) offenses the rap sheet is a precondition to pronouncing sentence, not an afterthought. Defense counsel should review the report for wrong-person or stale entries before it drives predicate or discretionary decisions.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/390.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-710-10",
+    lawId: "CPL",
+    section: "710.10",
+    title: "Motion to suppress evidence; definitions of terms",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "In CPL Article 710: a defendant is a person charged by an accusatory instrument with an offense; evidence, when referring to matter in a prosecutor's possession or available to a prosecutor, means any tangible property or potential testimony that may be offered in evidence in a criminal action; potential testimony means information or factual knowledge of a person who is or may be available as a witness; eavesdropping means wiretapping, mechanical overhearing of a conversation, or intercepting or accessing an electronic communication as Penal Law 250.00 defines those terms; an aggrieved person includes but is not limited to an aggrieved person under CPLR 4506(2); video surveillance has the CPL 700.05 meaning; and pen register and trap and trace device have the CPL 705.00 meanings.",
+    practiceNotes:
+      "Article 710's definitions are broader than trial evidence: potential testimony in the prosecutor's hands counts as evidence for suppression purposes, and aggrieved-person standing expressly reaches beyond the CPLR 4506(2) floor. Ground a suppression motion's standing and scope in these definitions before reaching CPL 710.20.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/710.10",
+    practice: ["criminal"],
+  },
+  {
     id: "ucc-2-201",
     lawId: "UCC",
     section: "2-201",
