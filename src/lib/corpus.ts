@@ -4279,6 +4279,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.20",
     practice: ["criminal"],
   },
+  {
+    id: "pen-250-25",
+    lawId: "PEN",
+    section: "250.25",
+    title: "Tampering with private communications",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing he does not have sender or receiver consent: (1) opening or reading a sealed letter or other sealed private communication; (2) knowing such a communication was opened or read in violation of subdivision one, divulging its contents in whole or part, or a resume of any portion, without sender or receiver consent; (3) obtaining or attempting to obtain from a telephone or telegraph corporation employee, officer or representative, by connivance, deception, intimidation or any other manner, information about the contents or nature of a telephonic or telegraphic communication (law-enforcement obtaining under PEN 250.35 excepted); or (4) being such an employee, officer or representative, knowingly divulging the contents or nature of a telephonic or telegraphic communication (acting under PEN 250.35 excepted). Class B misdemeanor.",
+    practiceNotes:
+      "Sealed-letter opening, onward divulging of an unlawfully opened communication, and both sides of extracting or leaking telephone/telegraph contents are covered; the PEN 250.35 law-enforcement channel is carved out of subdivisions 3 and 4.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-30",
+    lawId: "PEN",
+    section: "250.30",
+    title: "Unlawfully obtaining communications information",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing he does not have the authorization of a telephone or telegraph corporation, obtaining or attempting to obtain, by deception, stealth or any other manner, from the corporation or its employee, officer or representative: (1) information concerning identification or location of wires, cables, lines, terminals or other apparatus used in furnishing telephone or telegraph service; or (2) information concerning a record of any communication passing over the corporation's telephone or telegraph lines. Class B misdemeanor.",
+    practiceNotes:
+      "This reaches infrastructure and records information obtained without corporate authorization, not the contents themselves; contents are PEN 250.25 territory.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-35",
+    lawId: "PEN",
+    section: "250.35",
+    title: "Failing to report criminal communications",
+    chapter: "Penal Law",
+    blackletter:
+      "A telephone or telegraph corporation, or an entity operating an electronic communications service, and any employee, officer or representative with knowledge that the corporation's or entity's facilities are being used to conduct any criminal business, traffic or transaction, must furnish or attempt to furnish to an appropriate law enforcement officer or agency all pertinent information within his possession relating to the matter and cooperate fully with any investigating officer or agency. Knowingly violating that duty is failing to report criminal communications. Class B misdemeanor.",
+    practiceNotes:
+      "Broader than PEN 250.15: it covers electronic-communications-service entities and their personnel, and the trigger is knowledge of criminal use of the facilities, not only unlawful wiretapping; PEN 250.25 subdivisions 3-4 route through this section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-40",
+    lawId: "PEN",
+    section: "250.40",
+    title: "Unlawful surveillance; definitions",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for PEN 250.45, 250.50, 250.55 and 250.60. Place and time when a person has a reasonable expectation of privacy: a place and time when a reasonable person would believe he or she could fully disrobe in privacy. Imaging device: any mechanical, digital or electronic viewing device, camera, cellular phone or other instrument capable of recording, storing or transmitting visual images usable to observe a person. Sexual or other intimate parts: male or female genitals, pubic area or buttocks, or the female breast below the top of the nipple, including parts covered only by an undergarment. Broadcast: electronically transmitting a visual image intending it be viewed. Disseminate: give, provide, lend, deliver, mail, send, forward, transfer or transmit, electronically or otherwise, to another person. Publish: disseminate intending dissemination to ten or more persons, or intending sale by another, or post/display/exhibit/circulate/advertise or allow access so as to make images available to the public, or disseminate intending such public availability. Sell: disseminate or publish in exchange for something of value.",
+    practiceNotes:
+      "The privacy test is the fully-disrobe formulation, and publish has a ten-or-more-persons prong plus public-availability prongs; PEN 245.15 borrows the disseminate/publish meanings from here.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-45",
+    lawId: "PEN",
+    section: "250.45",
+    title: "Unlawful surveillance in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Intentionally using or installing, or permitting use or installation of, an imaging device to surreptitiously view, broadcast or record: (1) for own or another's amusement, entertainment or profit, or to degrade or abuse, a person dressing or undressing or the sexual or other intimate parts of such person at a place and time of reasonable expectation of privacy, without knowledge or consent; (2) the same for own or another's sexual arousal or gratification; (3) for no legitimate purpose, a person in a bedroom, changing room, fitting room, restroom, toilet, bathroom, washroom, shower or motel/hotel/inn guest room, without knowledge or consent, with a rebuttable presumption of no legitimate purpose from use or installation in such a room; (4) without knowledge or consent, under the clothing being worn, the sexual or other intimate parts of a person; or (5) for amusement, entertainment, profit, sexual arousal or gratification, or to degrade or abuse, a person in an identifiable manner engaging in sexual conduct (PEN 130.00(10)), in the same image with another person's sexual or intimate part, at a place and time of reasonable expectation of privacy, without knowledge or consent. Class E felony.",
+    practiceNotes:
+      "Five distinct prongs with different purpose elements; only subdivision 3 needs no intimate-parts or dressing element, and it carries the rebuttable no-legitimate-purpose presumption. Definitions are in PEN 250.40, exceptions in PEN 250.65.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-50",
+    lawId: "PEN",
+    section: "250.50",
+    title: "Unlawful surveillance in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing unlawful surveillance in the second degree (PEN 250.45) having been previously convicted within the past ten years of unlawful surveillance in the first or second degree. Class D felony.",
+    practiceNotes:
+      "A pure prior-conviction enhancement: the ten-year window and the first-or-second-degree predicate are the only additions over PEN 250.45.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-55",
+    lawId: "PEN",
+    section: "250.55",
+    title: "Dissemination of an unlawful surveillance image in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "With knowledge of the unlawful conduct by which an image or images of the sexual or other intimate parts of another person or persons were obtained, where that conduct would satisfy the essential elements of unlawful surveillance in the first or second degree (PEN 250.50 or 250.45), intentionally disseminating such image or images. Class A misdemeanor.",
+    practiceNotes:
+      "Knowledge of the unlawful obtaining plus intentional dissemination; selling or publishing, creator/accomplice dissemination, and repeat dissemination are the first-degree forms in PEN 250.60.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-60",
+    lawId: "PEN",
+    section: "250.60",
+    title: "Dissemination of an unlawful surveillance image in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) With knowledge of the unlawful conduct by which an image or images of the sexual or other intimate parts of another person or persons were obtained, where that conduct would satisfy the essential elements of unlawful surveillance in the first or second degree (PEN 250.50 or 250.45), selling or publishing such image or images; (2) having created a surveillance image in violation of PEN 250.45 or 250.50, or in violation of another jurisdiction's law including all essential elements of either crime, or having acted as accomplice to such crime or agent of the person who committed it, intentionally disseminating the unlawfully created image; or (3) committing dissemination in the second degree (PEN 250.55) having been previously convicted within the past ten years of dissemination of an unlawful surveillance image in the first or second degree. Class E felony.",
+    practiceNotes:
+      "Three routes up from PEN 250.55: sell/publish, creator-or-accomplice-or-agent dissemination (including out-of-state creation with all essential elements), and a ten-year prior dissemination conviction.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-250-65",
+    lawId: "PEN",
+    section: "250.65",
+    title: "Additional provisions",
+    chapter: "Penal Law",
+    blackletter:
+      "PEN 250.45, 250.50, 250.55 and 250.60 do not apply to: (a) law enforcement personnel engaged in their authorized duties; (b) a security system where written notice is conspicuously posted on the premises stating a video surveillance system has been installed for security purposes; or (c) video surveillance devices installed so their presence is clearly and immediately obvious. For PEN 250.55 and 250.60, PEN 235.15(2) and PEN 235.24(1)-(2) also apply.",
+    practiceNotes:
+      "Posted-notice security systems and obviously-present devices are outside the surveillance offenses entirely; the obscenity-article provisions cross-referenced for dissemination are PEN 235.15(2) and 235.24(1)-(2), both already in this bank.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/250.65",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-22",
+    lawId: "PEN",
+    section: "260.22",
+    title: "Facilitating female genital mutilation",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing that a person intends to engage in circumcising, excising or infibulating the whole or any part of the labia majora or labia minora or clitoris of a person under eighteen years of age, and except as provided in PEN 130.85(2), intentionally aiding the commission or attempted commission of such conduct. Class A misdemeanor.",
+    practiceNotes:
+      "An aiding offense keyed to knowledge of the intended act against a person under eighteen; the PEN 130.85(2) exception is part of the section and that section is not yet in this bank.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.22",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-35",
+    lawId: "PEN",
+    section: "260.35",
+    title: "Misrepresentation by, or on behalf of, a caregiver for a child or children",
+    chapter: "Penal Law",
+    blackletter:
+      "Intentionally making a false written statement about oneself or another while that person is being considered for employment, or while under employment as a caregiver, to a parent or guardian of a child or children or their agent, where the statement contains a materially false representation regarding the caregiver's background related to the ability to safely care for a child or children and a reasonable person would have relied on it in making an employment decision. Caregiver means a person employed or considered for employment to provide fifteen or more hours of care per week to a child or children in the child's or caregiver's home, excluding a child day care provider required to be licensed under the social services law. Class A misdemeanor, but any imprisonment imposed shall not exceed six months.",
+    practiceNotes:
+      "Written-statement, materiality, safe-care nexus and reasonable-reliance elements all matter; the fifteen-hours-per-week caregiver definition and six-month imprisonment cap are easy to miss.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-263-00",
+    lawId: "PEN",
+    section: "263.00",
+    title: "Definitions",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for Article 263. Sexual performance: a performance or part thereof including, for PEN 263.16, sexual conduct by a child less than sixteen, or for PEN 263.05 or 263.15, sexual conduct by a child less than seventeen. Obscene sexual performance: a performance including, for PEN 263.11, sexual conduct by a child less than sixteen, or for PEN 263.10, sexual conduct by a child less than seventeen, in material that is obscene as PEN 235.00 defines it. Sexual conduct: actual or simulated vaginal, oral or anal sexual contact, sexual bestiality, masturbation, sado-masochistic abuse, or lewd exhibition of the genitals. Performance: any play, motion picture, photograph or dance, or any other visual representation exhibited before an audience. Promote: procure, manufacture, issue, sell, give, provide, lend, mail, deliver, transfer, transmute, publish, distribute, circulate, disseminate, present, exhibit or advertise, or offer or agree to do the same. Simulated: explicit depiction of subdivision-three conduct creating the appearance of it and exhibiting any uncovered portion of the breasts, genitals or buttocks. Oral/anal sexual conduct have the PEN 130.00(2) meanings; sado-masochistic abuse has the PEN 235.20(5) meaning. For PEN 263.10, 263.11, 263.15 and 263.16, possession, control and promotion exclude an attorney's conduct where the performance was provided in relation to representing a person under investigation or charged under the Penal Law or as a Family Court Act respondent, limited to representation use for the representation period.",
+    practiceNotes:
+      "Age cutoffs split by section: under sixteen for PEN 263.16/263.11, under seventeen for PEN 263.05/263.15/263.10; the attorney-representation exclusion in subdivision 9 is part of the definitions, not a separate defense section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/263.00",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
