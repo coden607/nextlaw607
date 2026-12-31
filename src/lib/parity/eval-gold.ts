@@ -408,6 +408,19 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-cpl-joinder", category: "retrieval-queries", detail: "joinder of offenses indictment similar in law -> CPL 200.20 first", run: () => searchStatuteIndex("joinder of offenses indictment similar in law")[0]?.section === "200.20" },
   { id: "retr-cpl-duplicitous", category: "retrieval-queries", detail: "duplicitous counts one offense only -> CPL 200.30 first", run: () => searchStatuteIndex("duplicitous counts one offense only")[0]?.section === "200.30" },
   { id: "retr-cpl-20070-exact", category: "retrieval-queries", detail: "200.70 exact section first", run: () => searchStatuteIndex("200.70")[0]?.section === "200.70" },
+  // PEN sex/fraud/corruption/contempt bank expansion (Dec 30 evening):
+  // 12 sections added (130.35, 130.52, 130.65, 190.65, 190.80, 195.00,
+  // 200.00, 200.10, 205.30, 215.40, 215.50, 215.51), titles/elements/
+  // class verified against official NY Senate text; concept queries
+  // probed top-hit before encoding.
+  { id: "retr-pen-rape1", category: "retrieval-queries", detail: "rape first degree forcible compulsion physically helpless -> PEN 130.35 first", run: () => searchStatuteIndex("rape first degree forcible compulsion physically helpless")[0]?.section === "130.35" },
+  { id: "retr-pen-forcible-touching", category: "retrieval-queries", detail: "forcible touching intimate parts degrade abuse -> PEN 130.52 first", run: () => searchStatuteIndex("forcible touching intimate parts degrade abuse")[0]?.section === "130.52" },
+  { id: "retr-pen-scheme-defraud", category: "retrieval-queries", detail: "scheme to defraud systematic ongoing course ten persons -> PEN 190.65 first", run: () => searchStatuteIndex("scheme to defraud systematic ongoing course ten persons")[0]?.section === "190.65" },
+  { id: "retr-pen-identity-theft", category: "retrieval-queries", detail: "identity theft first degree personal identifying information two thousand -> PEN 190.80 first", run: () => searchStatuteIndex("identity theft first degree personal identifying information two thousand")[0]?.section === "190.80" },
+  { id: "retr-pen-official-misconduct", category: "retrieval-queries", detail: "official misconduct public servant unauthorized exercise -> PEN 195.00 first", run: () => searchStatuteIndex("official misconduct public servant unauthorized exercise")[0]?.section === "195.00" },
+  { id: "retr-pen-resisting", category: "retrieval-queries", detail: "resisting arrest intentionally prevents authorized arrest -> PEN 205.30 first", run: () => searchStatuteIndex("resisting arrest intentionally prevents authorized arrest")[0]?.section === "205.30" },
+  { id: "retr-pen-tampering", category: "retrieval-queries", detail: "tampering physical evidence suppress concealment destruction proceeding -> PEN 215.40 first", run: () => searchStatuteIndex("tampering physical evidence suppress concealment destruction proceeding")[0]?.section === "215.40" },
+  { id: "retr-pen-21551-exact", category: "retrieval-queries", detail: "215.51 exact section first", run: () => searchStatuteIndex("215.51")[0]?.section === "215.51" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
