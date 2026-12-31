@@ -3498,6 +3498,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/730.70",
     practice: ["criminal"],
   },
+  {
+    id: "cpl-260-10",
+    lawId: "CPL",
+    section: "260.10",
+    title: "Jury trial; requirement thereof",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Except as otherwise provided in CPL 320.10 (waiver of jury trial), every trial of an indictment must be a jury trial.",
+    practiceNotes:
+      "Indictment trial is by jury unless jury trial is waived under CPL 320.10.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/260.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-260-20",
+    lawId: "CPL",
+    section: "260.20",
+    title: "Jury trial; defendant's presence at trial",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A defendant must be personally present during the trial of an indictment, except that a defendant who conducts himself in so disorderly and disruptive a manner that trial cannot be carried on with him in the courtroom may be removed after the court warns him he will be removed if he continues and he continues the conduct.",
+    practiceNotes:
+      "Personal presence is mandatory; removal requires disorderly disruptive conduct plus a court warning and continuation.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/260.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-260-30",
+    lawId: "CPL",
+    section: "260.30",
+    title: "Jury trial; in what order to proceed",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The general order of a jury trial is: jury selected and sworn; preliminary instructions; people's opening address; defendant's optional opening; people's evidence; defendant's optional evidence; rebuttal and surrebuttal in pattern, with discretionary interest-of-justice non-rebuttal evidence on rebuttal; defense summation; people's summation; court charge; jury retires to deliberate and if possible render a verdict.",
+    practiceNotes:
+      "Defense opens optionally but sums up first; the people open and present first and sum up last.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/260.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-300-30",
+    lawId: "CPL",
+    section: "300.30",
+    title: "Court's charge; submission of indictment to jury; definitions of terms",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Submission of a count means submitting the charged offense, a lesser included offense, or both in the alternative; the court must at least submit the charged offense if supported by legally sufficient trial evidence, or if not, the greatest lesser included offense so supported. Consecutive counts are counts on which consecutive sentences may be imposed; concurrent counts permit only concurrent sentences; inclusory concurrent counts are concurrent counts where one charges a greater offense and the others lesser offenses included within it; inconsistent counts are counts where guilt of one necessarily negates guilt of the other.",
+    practiceNotes:
+      "These definitions drive which counts must or may be submitted under CPL 300.40.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/300.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-300-40",
+    lawId: "CPL",
+    section: "300.40",
+    title: "Court's charge; submission of indictment to jury; counts to be submitted",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The court may submit only counts supported by legally sufficient trial evidence; unsupported counts should be dismissed by trial order of dismissal. A single count must be submitted; consecutive-only counts must all be submitted; concurrent first-degree murder counts must all be submitted, while other concurrent-only indictments require at least one count, with discretion for non-inclusory counts and greatest-count-plus-alternative-lesser rules for inclusory counts, guilty on the greatest deeming lesser counts dismissed (not acquitted) and guilty on a lesser deeming greater counts acquitted. Mixed groups require at least one count per group plus each individual consecutive count. Inconsistent counts require at least one, and both may be submitted in the alternative with a guilty-on-one, not-guilty-on-the-other direction. No count need be submitted if the people consent (subject to CPL 300.50 lesser-included rights) or selectivity is needed to avoid an unduly heavy jury burden. Every count not submitted is deemed dismissed; refusing a consecutive count over the people's objection is deemed a trial order of dismissal.",
+    practiceNotes:
+      "Legally sufficient evidence is the gate; unsubmitted counts are deemed dismissed, which matters for retrial and appeal.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/300.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-310-10",
+    lawId: "CPL",
+    section: "310.10",
+    title: "Jury deliberation; requirement of; where conducted",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After the charge the jury must retire to deliberate outside the courtroom, be continuously kept together under court officer (or appropriate public servant) supervision, and officers may not speak to jurors or permit others to except as court-authorized or for administerial duties. After notice and opportunity to be heard on the record outside the jury's presence, the court may recess deliberations and separate jurors for a specified reasonable period not beyond close of business on the second day following, or for good cause the third day, unless the defendant consents longer; weekend/holiday days roll to the next courthouse-open day, jurors must be admonished under CPL 270.40 before each recess, and deliberations may not resume until all twelve jurors reassemble.",
+    practiceNotes:
+      "Separation during deliberations is time-capped (second day, third for good cause) absent defense consent.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/310.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-310-20",
+    lawId: "CPL",
+    section: "310.20",
+    title: "Jury deliberation; use of exhibits and other material",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Deliberating jurors may take exhibits received in evidence that the court in its discretion permits after hearing the parties; a court-prepared written list of submitted offenses and possible verdicts, which may include dates, complainant names or specific statutory language without definitions to distinguish same-article counts if the jury is instructed the notations only distinguish counts; and a court-prepared witness-name list if the jury requests it and the court finds it will assist.",
+    practiceNotes:
+      "Exhibits and lists go to the jury room only by court discretion; distinguishing notations must not define terms.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/310.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-310-40",
+    lawId: "CPL",
+    section: "310.40",
+    title: "Verdict; rendition thereof",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The verdict must be rendered and announced by the jury foreperson in the courtroom in the presence of the court, a prosecutor, defense counsel and the defendant; if the foreperson refuses or is unable, the court may designate another juror. Before announcing, the foreperson or designee must be asked whether the jury has agreed upon a verdict and must answer affirmatively.",
+    practiceNotes:
+      "Rendition requires the defendant's presence and an affirmative agreement answer before announcement.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/310.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-310-50",
+    lawId: "CPL",
+    section: "310.50",
+    title: "Verdict; form; reconsideration of defective verdict",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Verdict form must follow the court's Article 300 instructions. A legally defective or nonconforming verdict must be explained and the jury directed to reconsider and render a proper verdict; if the jury persists, the court may record the verdict in its entirety as an acquittal as to any defendant or discharge the jury and authorize retrial, but must record an acquittal on any count where not-guilty intent is clear. An accepted verdict defective for failure to decide every instructed count is deemed an acquittal on every improperly ignored count. Enterprise corruption requires separate unanimous special verdicts on at least three criminal acts or lesser included offenses in the pattern, else the corruption verdict is recorded as an acquittal.",
+    practiceNotes:
+      "Ignored counts become acquittals; persistent defective verdicts risk acquittal recording or retrial, never conviction by default.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/310.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-310-60",
+    lawId: "CPL",
+    section: "310.60",
+    title: "Discharge of jury before rendition of verdict and effect thereof",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A deliberating jury may be discharged without a verdict only when it has deliberated extensively without agreement and agreement is unlikely within a reasonable time, when court, defendant and people all consent, or when a mistrial is declared under CPL 280.10. The defendant may then be retried on the indictment, deemed to contain all original counts except those dismissed or deemed acquittals under CPL 290.10(1).",
+    practiceNotes:
+      "Hung-jury discharge requires extensive deliberation plus unlikelihood of agreement; retrial excludes dismissed/acquitted counts.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/310.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-310-70",
+    lawId: "CPL",
+    section: "310.70",
+    title: "Rendition of partial verdict and effect thereof",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "If a deliberating jury has reached a verdict on some but not all submitted offenses or defendants, the court must order a partial verdict and terminate deliberation when ultimate agreement on the rest is so unlikely discharge would be authorized under CPL 310.60(1)(a); if reasonable possibility of agreement remains, the court may take the partial verdict and resume deliberation on the remainder or refuse the partial verdict and order deliberation on the entire case. Retrial on unresolved offenses is barred if conviction would be inconsistent with a rendered verdict, or if the unresolved offense and a higher-or-equal-grade convicted offense could not have drawn consecutive sentences. Submitted offense includes lesser included offenses submitted under CPL 300.50.",
+    practiceNotes:
+      "Partial verdicts are mandatory when the rest is hung, discretionary otherwise; inconsistency and consecutive-sentence bars limit retrial.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/310.70",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-310-80",
+    lawId: "CPL",
+    section: "310.80",
+    title: "Recording and checking of verdict and polling of jury",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After rendition the verdict must be recorded on the minutes and read to the jury, and jurors collectively asked whether it is their verdict. On either party's application the jury must be polled, each juror separately asked whether the announced verdict is in all respects his verdict. If any juror answers negatively on collective or separate inquiry, the court must refuse the verdict and direct resumed deliberation; if no disagreement is expressed, the jury must be discharged except as provided in CPL 400.27.",
+    practiceNotes:
+      "Polling is a party's right on application; one negative answer sends the jury back.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/310.80",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
