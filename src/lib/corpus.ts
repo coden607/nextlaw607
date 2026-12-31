@@ -3811,6 +3811,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/240.36",
     practice: ["criminal"],
   },
+  {
+    id: "pen-260-00",
+    lawId: "PEN",
+    section: "260.00",
+    title: "Abandonment of a child",
+    chapter: "Penal Law",
+    blackletter:
+      "A parent, guardian or other person legally charged with the care or custody of a child less than fourteen years old deserts the child in any place with intent to wholly abandon the child. Not guilty under the safe-haven provision when the child is left with intent that the child be safe from physical injury and cared for appropriately, left with an appropriate person or in a suitable location with prompt notice to an appropriate person of the child's location, and the child is not more than thirty days old. Class E felony.",
+    practiceNotes:
+      "Caretaker status plus intent to wholly abandon are the elements; the thirty-day safe-haven conditions are a complete statutory carve-out, not mitigation.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-05",
+    lawId: "PEN",
+    section: "260.05",
+    title: "Non-support of a child in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A parent, guardian or other person legally charged with the care or custody of a child less than sixteen years old fails or refuses without lawful excuse to provide support when able to do so, or becomes unable when, though employable, he or she voluntarily terminates employment, voluntarily reduces earning capacity, or fails to diligently seek employment; or a parent, guardian or other person obligated by a court child-support order for a child less than eighteen years old knowingly fails or refuses without lawful excuse to provide support on the same ability/voluntary-unemployment terms. Class A misdemeanor.",
+    practiceNotes:
+      "Ability to pay, lawful excuse, and voluntary impoverishment are the battlegrounds; subdivision two requires knowledge plus a support order.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-06",
+    lawId: "PEN",
+    section: "260.06",
+    title: "Non-support of a child in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A parent, guardian or other person legally charged with the care or custody of a child less than sixteen years old, or obligated by a court child-support order for a child less than eighteen years old, fails or refuses without lawful excuse to provide support when able to do so, and has previously been convicted in the preceding five years of PEN 260.05 or of this section. Class E felony.",
+    practiceNotes:
+      "The five-year prior non-support conviction is the elevation element; unlike PEN 260.05 the text states only failure when able, with no voluntary-unemployment clause.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.06",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-10",
+    lawId: "PEN",
+    section: "260.10",
+    title: "Endangering the welfare of a child",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly acting in a manner likely to be injurious to the physical, mental or moral welfare of a child less than seventeen years old, or directing or authorizing such a child to engage in an occupation involving a substantial risk of danger to life or health; or a parent, guardian or other person legally charged with the care or custody of a child less than eighteen years old fails or refuses to exercise reasonable diligence in the child's control to prevent the child from becoming an abused child, neglected child, juvenile delinquent or person in need of supervision as defined in Family Court Act articles ten, three and seven. The thirty-day safe-haven carve-out of PEN 260.00 also applies. Class A misdemeanor.",
+    practiceNotes:
+      "Subdivision one needs knowing conduct likely to injure, not actual injury; subdivision two is a caretaker reasonable-diligence omission theory tied to Family Court Act statuses.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-11",
+    lawId: "PEN",
+    section: "260.11",
+    title: "Endangering the welfare of a child; corroboration",
+    chapter: "Penal Law",
+    blackletter:
+      "No conviction for endangering the welfare of a child, or an attempt, upon the testimony of a victim incapable of consent because of mental defect or mental incapacity as to conduct constituting an offense or attempt referred to in PEN 130.16, without additional evidence sufficient under PEN 130.16 to sustain a conviction of an offense referred to in PEN 130.16 or an attempt.",
+    practiceNotes:
+      "Corroboration gate: the incapable-of-consent victim's testimony alone cannot sustain the endangering conviction for PEN 130.16-referred conduct.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.11",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-15",
+    lawId: "PEN",
+    section: "260.15",
+    title: "Endangering the welfare of a child; defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Affirmative defense to a PEN 260.10 prosecution based on alleged failure or refusal to provide proper medical care or treatment to an ill child: the defendant is a parent, guardian or other person legally charged with the child's care or custody, is a member or adherent of an organized church or religious group whose tenets prescribe prayer as the principal treatment for illness, and treated or caused the ill child to be treated in accordance with those tenets.",
+    practiceNotes:
+      "Affirmative defense, so the defendant carries the burden; it covers only the medical-care theory of PEN 260.10, not other endangering conduct.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-20",
+    lawId: "PEN",
+    section: "260.20",
+    title: "Unlawfully dealing with a child in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly permitting a child less than eighteen years old to enter or remain in a place, premises or establishment where sexual activity as defined by Penal Law articles 130, 230 or 263 or activity involving controlled substances as defined by article 220 is maintained or conducted, knowing or having reason to know such activity is being maintained or conducted; or giving, selling or causing to be given or sold any alcoholic beverage to a person less than twenty-one years old, except a parent or guardian, or instructional tasting by a student in a licensed or registered curriculum where tasting is required. No defense that the child acted as agent or representative of another. Affirmative defense to an alcohol sale: no conviction under this section or PEN 260.21 within the preceding five years and completion, after prosecution commenced, of an alcohol training awareness program under Alcoholic Beverage Control Law 17(12), with a reasonable adjournment to complete it. Class A misdemeanor.",
+    practiceNotes:
+      "Subdivision one needs knowledge or reason to know of the sexual/drug activity; the training-program affirmative defense is sale-only and time-limited by the five-year prior-conviction bar.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-21",
+    lawId: "PEN",
+    section: "260.21",
+    title: "Unlawfully dealing with a child in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "An owner, lessee, manager or employee of a place where alcoholic beverages are sold or given away permits a child less than sixteen years old to enter or remain unless the child is accompanied by a parent, guardian or authorized adult, the entertainment or activity benefits or is under the auspices of a non-profit school, church or other educational or religious institution, entry is otherwise permitted by law, or the establishment is closed to the public for a specified period with no alcoholic beverages sold, served, given away or consumed and written notice to the State Liquor Authority at least ten days before the closing; or marking the body of a child less than eighteen years old with indelible ink or pigments by tattooing; or selling or causing to be sold tobacco in any form to a child less than twenty-one years old, with no defense that the child acted as agent or representative of another. Class B misdemeanor.",
+    practiceNotes:
+      "Three distinct theories: under-sixteen presence where alcohol is sold, tattooing a minor, and tobacco sale under twenty-one; the closed-to-public exception needs ten days' written SLA notice.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.21",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-24",
+    lawId: "PEN",
+    section: "260.24",
+    title: "Endangering the welfare of an incompetent or physically disabled person in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Recklessly engaging in conduct likely to be injurious to the physical, mental or moral welfare of a person unable to care for himself or herself because of physical disability, mental disease or defect. Class A misdemeanor.",
+    practiceNotes:
+      "Recklessness is the mens rea; PEN 260.25 is the knowing-conduct felony counterpart on the same victim class.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.24",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-25",
+    lawId: "PEN",
+    section: "260.25",
+    title: "Endangering the welfare of an incompetent or physically disabled person in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly acting in a manner likely to be injurious to the physical, mental or moral welfare of a person unable to care for himself or herself because of physical disability, mental disease or defect. Class E felony.",
+    practiceNotes:
+      "Knowing conduct elevates the PEN 260.24 recklessness misdemeanor to a class E felony; victim inability to self-care is an element either way.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-32",
+    lawId: "PEN",
+    section: "260.32",
+    title: "Endangering the welfare of a vulnerable elderly person, or an incompetent or physically disabled person in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A caregiver (as defined in PEN 260.31) for a vulnerable elderly person, or an incompetent or physically disabled person: with intent to cause physical injury causes such injury; recklessly causes physical injury; with criminal negligence causes physical injury by means of a deadly weapon or dangerous instrument; or subjects the person to sexual contact without consent, where lack of consent results from forcible compulsion, incapacity to consent as defined in Penal Law article 130, or absence of express or implied acquiescence. PEN 130.16 corroboration applies when lack of consent rests solely on incapacity from mental disability or mental incapacity, and it is an affirmative defense that the defendant did not know of the facts or conditions responsible for incapacity based solely on mental disability, mental incapacity or physical helplessness. Class E felony.",
+    practiceNotes:
+      "Caregiver status under PEN 260.31 is an element; the sexual-contact subdivision carries its own consent, corroboration and knowledge affirmative-defense rules.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.32",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-260-34",
+    lawId: "PEN",
+    section: "260.34",
+    title: "Endangering the welfare of a vulnerable elderly person, or an incompetent or physically disabled person in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A caregiver (as defined in PEN 260.31) for a vulnerable elderly person, or an incompetent or physically disabled person, with intent to cause physical injury causes serious physical injury to such person, or recklessly causes serious physical injury to such person. Class D felony.",
+    practiceNotes:
+      "Serious physical injury plus caregiver status distinguishes this class D felony from PEN 260.32 physical-injury liability.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/260.34",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
