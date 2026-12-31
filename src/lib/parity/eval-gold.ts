@@ -370,6 +370,18 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-pen-probation", category: "retrieval-queries", detail: "sentence of probation -> PEN 65.00 first", run: () => searchStatuteIndex("sentence of probation")[0]?.section === "65.00" },
   { id: "retr-pen-violent-felony", category: "retrieval-queries", detail: "violent felony offense sentence -> PEN 70.02 first", run: () => searchStatuteIndex("violent felony offense sentence")[0]?.section === "70.02" },
   { id: "retr-pen-7006-exact", category: "retrieval-queries", detail: "70.06 exact section first", run: () => searchStatuteIndex("70.06")[0]?.section === "70.06" },
+  // CPL trial bank expansion (Dec 30 evening): 12 evidence/trial sections
+  // added (60.20, 60.22, 60.35, 60.40, 60.45, 60.50, 290.10, 300.10,
+  // 300.50, 310.30, 320.10, 330.30), titles verified against official
+  // NY Senate text; all 12 concept queries probed top-hit before encoding.
+  { id: "retr-cpl-accomplice", category: "retrieval-queries", detail: "accomplice corroboration -> CPL 60.22 first", run: () => searchStatuteIndex("accomplice corroboration")[0]?.section === "60.22" },
+  { id: "retr-cpl-lesser-included", category: "retrieval-queries", detail: "lesser included offense -> CPL 300.50 first", run: () => searchStatuteIndex("lesser included offense")[0]?.section === "300.50" },
+  { id: "retr-cpl-trial-order", category: "retrieval-queries", detail: "trial order of dismissal -> CPL 290.10 first", run: () => searchStatuteIndex("trial order of dismissal")[0]?.section === "290.10" },
+  { id: "retr-cpl-set-aside-verdict", category: "retrieval-queries", detail: "set aside verdict -> CPL 330.30 first, 440.20 second", run: () => searchStatuteIndex("set aside verdict")[0]?.section === "330.30" && searchStatuteIndex("set aside verdict")[1]?.section === "440.20" },
+  { id: "retr-cpl-waive-jury", category: "retrieval-queries", detail: "waive jury trial -> CPL 320.10 first", run: () => searchStatuteIndex("waive jury trial")[0]?.section === "320.10" },
+  { id: "retr-cpl-involuntary", category: "retrieval-queries", detail: "involuntarily made statement -> CPL 60.45 first", run: () => searchStatuteIndex("involuntarily made statement")[0]?.section === "60.45" },
+  { id: "retr-cpl-confession-corrob", category: "retrieval-queries", detail: "confession corroboration -> CPL 60.50 first", run: () => searchStatuteIndex("confession corroboration")[0]?.section === "60.50" },
+  { id: "retr-cpl-6022-exact", category: "retrieval-queries", detail: "60.22 exact section first", run: () => searchStatuteIndex("60.22")[0]?.section === "60.22" },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

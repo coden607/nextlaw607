@@ -378,6 +378,162 @@ export const STATUTES: StatuteDoc[] = [
     practice: ["criminal"],
   },
   {
+    id: "cpl-60-20",
+    lawId: "CPL",
+    section: "60.20",
+    title: "Rules of evidence; testimonial capacity; evidence given by children",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Any person may be a witness unless the court finds infancy or mental disease or defect leaves insufficient intelligence or capacity to justify receiving the evidence. Witnesses over nine testify under oath unless mental disease or defect prevents understanding an oath; witnesses under nine testify under oath only if the court is satisfied they understand it. A witness ineligible to testify under oath may give unsworn evidence if the court is satisfied of sufficient intelligence and capacity, but a defendant may not be convicted solely upon unsworn evidence.",
+    practiceNotes:
+      "Demand the capacity voir dire on the record for child or impaired witnesses, and flag any conviction resting solely on unsworn evidence as barred by subdivision 3.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/60.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-60-22",
+    lawId: "CPL",
+    section: "60.22",
+    title: "Rules of evidence; corroboration of accomplice testimony",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A defendant may not be convicted of any offense upon the testimony of an accomplice unsupported by corroborative evidence tending to connect the defendant with the commission of the offense. An accomplice is a witness who may reasonably be considered to have participated in the offense charged or an offense based on the same or some of the same facts or conduct.",
+    practiceNotes:
+      "Two-step attack: establish accomplice status as a matter of law or fact, then test whether the claimed corroboration actually tends to connect this defendant, not merely prove a crime occurred.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/60.22",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-60-35",
+    lawId: "CPL",
+    section: "60.35",
+    title: "Rules of evidence; impeachment of own witness by proof of prior contradictory statement",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "When a witness called by a party gives testimony on a material issue that tends to disprove that party's position, the party may introduce evidence that the witness previously made a signed written statement or an oral statement under oath contradictory to the testimony. The prior statement is received only to impeach credibility on that subject and does not constitute evidence in chief.",
+    practiceNotes:
+      "Object when the prior statement is argued as substantive proof, and request a limiting instruction; the signed-or-sworn requirement is a hard gate.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/60.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-60-40",
+    lawId: "CPL",
+    section: "60.40",
+    title: "Rules of evidence; proof of previous conviction; when allowed",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "If a witness, including a defendant, properly asked about a previous conviction answers in the negative or equivocally, the adverse party may independently prove the conviction. If the defense offers good-character evidence through its own witness, the people may independently prove a previous conviction tending to negate the trait attributed. Subject to section 200.60, the people may prove a previous conviction when it is an element of the offense charged or otherwise essential to a legally sufficient case.",
+    practiceNotes:
+      "This section governs proof after a denial or character door-opening; the separate question of what the prosecution may ask a testifying defendant about is litigated pretrial, so pin down both rulings before deciding whether to testify.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/60.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-60-45",
+    lawId: "CPL",
+    section: "60.45",
+    title: "Rules of evidence; admissibility of statements of defendants",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A defendant's written or oral confession, admission, or other statement about participation in the offense charged may not be received against the defendant if involuntarily made. A statement is involuntarily made when obtained by use or threatened use of physical force or other improper conduct or undue pressure undermining the ability to choose whether to speak, or by law enforcement through a promise or statement of fact creating a substantial risk of false self-incrimination, or in violation of state or federal constitutional rights. The section also requires video recording of custodial interrogation for specified serious felonies, with failure to record a factor in admissibility.",
+    practiceNotes:
+      "The Huntley hearing tests voluntariness under this section; build the record on force, pressure, promises, constitutional violations, and any missing required recording.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/60.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-60-50",
+    lawId: "CPL",
+    section: "60.50",
+    title: "Rules of evidence; statements of defendants; corroboration",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A person may not be convicted of any offense solely upon evidence of a confession or admission made by that person without additional proof that the offense charged has been committed.",
+    practiceNotes:
+      "Corpus delicti gate: if the only proof the crime happened is the defendant's own statement, move to dismiss; the additional proof need not identify the defendant.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/60.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-290-10",
+    lawId: "CPL",
+    section: "290.10",
+    title: "Trial order of dismissal",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "At the conclusion of the people's case or of all the evidence, the court may on the defendant's motion issue a trial order of dismissal of any count where the trial evidence is not legally sufficient to establish the offense charged or any lesser included offense, or reserve decision until after the verdict. Dismissal is not authorized where the evidence would have been legally sufficient had the court not erroneously excluded admissible evidence offered by the people. Dismissal of the entire indictment requires immediate discharge from custody or exoneration of bail.",
+    practiceNotes:
+      "Make the motion count by count and element by element at the close of the people's case and renew it at the close of all evidence to preserve legal-sufficiency review.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/290.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-300-10",
+    lawId: "CPL",
+    section: "300.10",
+    title: "Court's charge; in general",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After summations the court must charge the jury, stating fundamental principles including the presumption of innocence, proof beyond a reasonable doubt, and that sentence or punishment may not be considered; on request of a defendant who did not testify, the court must state no unfavorable inference may be drawn from silence. The court must state the material legal principles for the particular case, designate the counts and offenses submitted, define each submitted offense, and require a separate verdict on each count and defendant. Parties may submit requests to charge before and after the charge, and the court must rule promptly; failure to rule is deemed a denial.",
+    practiceNotes:
+      "Submit written requests to charge and object specifically to any refusal or misstatement before deliberations, or the charge error is unpreserved.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/300.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-300-50",
+    lawId: "CPL",
+    section: "300.50",
+    title: "Court's charge; submission of lesser included offenses",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "In submitting a count, the court may in its discretion also submit in the alternative any lesser included offense if there is a reasonable view of the evidence supporting a finding that the defendant committed the lesser but not the greater offense; without such a reasonable view it may not submit the lesser. If authorized and requested by either party, the court must submit the lesser; absent a request, failure to submit is not error. Error in submission is waived unless the defendant objects before the jury retires. The jury may convict of only one of the alternatively submitted offenses; guilty of one is deemed an acquittal of every greater offense submitted.",
+    practiceNotes:
+      "Request the lesser in writing with the reasonable-view evidence spelled out, and object on the record before the jury retires if refused or if an unsupported lesser is submitted over defense objection.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/300.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-310-30",
+    lawId: "CPL",
+    section: "310.30",
+    title: "Jury deliberation; request for information",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "During deliberation the jury may request further instruction or information on the law, the content or substance of trial evidence, or any other matter pertinent to its consideration. The court must return the jury to the courtroom and, after notice to both parties and in the defendant's presence, give the requested information or instruction as it deems proper. With the parties' consent, on a jury request for instruction on a statute the court may give copies of the statutory text it deems proper.",
+    practiceNotes:
+      "Jury notes must be disclosed and answered on the record with counsel heard; a meaningful response to the note as written is required, so object to any answer that sidesteps the question asked.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/310.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-320-10",
+    lawId: "CPL",
+    section: "320.10",
+    title: "Non-jury trial; when authorized",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Except where the indictment charges murder in the first degree, the defendant may at any time before trial waive a jury trial and consent to a trial without a jury in the superior court where the indictment is pending. The waiver must be in writing, signed by the defendant in person in open court in the court's presence, with court approval. The court must approve unless the waiver is a stratagem to procure an otherwise impermissible procedural advantage or the defendant is not fully aware of the consequences; disapproval requires reasons on the record.",
+    practiceNotes:
+      "Bench-trial waiver is personal and written; confirm the colloquy shows awareness of consequences, since a defective waiver undermines the verdict.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/320.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-330-30",
+    lawId: "CPL",
+    section: "330.30",
+    title: "Motion to set aside verdict; grounds for",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After a guilty verdict and before sentence, the court may on the defendant's motion set aside or modify the verdict on three grounds: any ground appearing in the record which on appeal would require reversal or modification as a matter of law; improper conduct by a juror, or by another person in relation to a juror, outside the court's presence during trial which may have affected a substantial right and was unknown to the defendant before the verdict; or new evidence discovered since trial which could not have been produced even with due diligence and creates a probability the verdict would have been more favorable.",
+    practiceNotes:
+      "File before sentence with sworn facts for juror-misconduct and newly-discovered-evidence grounds; subdivision 1 is record-only and is not a substitute for appeal on discretionary weight-of-the-evidence claims.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/330.30",
+    practice: ["criminal"],
+  },
+  {
     id: "pl-10-00",
     lawId: "PEN",
     section: "10.00",
