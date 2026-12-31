@@ -3342,6 +3342,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/715.10",
     practice: ["criminal"],
   },
+  {
+    id: "cpl-160-10",
+    lawId: "CPL",
+    section: "160.10",
+    title: "Fingerprinting; duties of police with respect thereto",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "After arrest, or arraignment on a local criminal court accusatory instrument where attendance was secured by summons or appearance ticket in the circumstances of CPL 130.60 and 150.70, police must fingerprint the person if the charged offense is a felony, a Penal Law misdemeanor, or a non-Penal Law misdemeanor that would be a felony with a prior crime conviction. Police may also fingerprint on any arrest if identity cannot be ascertained, the identification given is reasonably suspected inaccurate, or the person is reasonably suspected of being sought for another offense. Where fingerprinting is required or permitted, photograph and palmprints may also be taken, under DCJS commissioner standards.",
+    practiceNotes:
+      "Mandatory fingerprinting turns on felony/Penal Law misdemeanor class; discretionary fingerprinting needs identity doubt or sought-for-other-offense suspicion.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/160.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-160-20",
+    lawId: "CPL",
+    section: "160.20",
+    title: "Fingerprinting; forwarding of fingerprints",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "When fingerprints are taken as prescribed by CPL 160.10, the appropriate police officer or agency must forward two copies of the fingerprints to the division of criminal justice services without unnecessary delay.",
+    practiceNotes:
+      "Two copies to DCJS, without unnecessary delay.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/160.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-160-30",
+    lawId: "CPL",
+    section: "160.30",
+    title: "Fingerprinting; duties of division of criminal justice services",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On receiving fingerprints under CPL 160.20, DCJS must classify them and search its records for a previous record, including juvenile delinquent and youthful offender adjudications, and promptly transmit a report of all information on file or that no previous record exists; a certified report is presumptive evidence of the facts certified. Illegible fingerprints must be returned with an explanation of defects and a request to retake them if possible.",
+    practiceNotes:
+      "Certified DCJS rap report is presumptive evidence; illegible prints are returned for retaking.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/160.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-160-50",
+    lawId: "CPL",
+    section: "160.50",
+    title: "Order upon termination of criminal action in favor of the accused",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On termination in favor of the accused as defined in subdivision three (dismissals, acquittal, vacatur, declination, and specified marihuana/cannabis convictions, among others), the record must be sealed unless the district attorney on at least five days notice, or the court on its own motion on five days notice with reasons on the record, shows the interests of justice require otherwise. The clerk notifies DCJS and law enforcement; photographs, palmprints and fingerprints are destroyed or returned, copies sent to other jurisdictions are requested back, and official records are sealed and unavailable except to the accused or designated agent and enumerated exceptions such as law enforcement on ex parte motion showing justice requires access, gun-license issuers, parole/probation supervision, and police/peace officer employers. Specified marihuana-related convictions are vacated, dismissed and expunged as a nullity, and sealing eligibility for specified cannabis offenses cannot be waived in a plea.",
+    practiceNotes:
+      "Sealing is the default on favorable termination; the five-day interests-of-justice showing is the exception. Expungement, not mere sealing, for the listed marihuana convictions.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/160.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-160-55",
+    lawId: "CPL",
+    section: "160.55",
+    title: "Order upon termination of criminal action by conviction for noncriminal offense; entry of waiver; administrative findings",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "Regardless of the initial charge class, on termination by conviction of a traffic infraction or a violation other than driving while ability impaired under Vehicle and Traffic Law 1192(1), records are sealed on the same default terms as CPL 160.50 unless the district attorney or court on five days notice shows the interests of justice require otherwise: photographs, palmprints and fingerprints destroyed or returned (except family/household second-degree harassment prints), copies elsewhere requested back, and DCJS, police and prosecutor records sealed subject to enumerated access exceptions. Under-21 waiver and DMV administrative findings are sealed at age twenty-one or three years from the offense, whichever is greater.",
+    practiceNotes:
+      "A violation or traffic-infraction disposition seals like a favorable termination, except DWAI; family harassment prints are retained for law-enforcement access.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/160.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-160-58",
+    lawId: "CPL",
+    section: "160.58",
+    title: "Conditional sealing of certain controlled substance, marihuana or specified offense convictions",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A defendant convicted of a Penal Law Article 220 or 221 offense or a CPL 410.91 specified offense who successfully completed judicial diversion under Article 216, drug treatment alternative to prison, or a similar judicially sanctioned drug treatment program and completed the sentence may have the offense conditionally sealed, plus up to three prior eligible Article 220/221 misdemeanors. The sentencing court acts on its own or defendant motion only after receiving a fingerprint-based criminal history including sealed records, identification of the misdemeanors, proof sentences are complete, and at least thirty days for district attorneys and courts of record to comment; a hearing may be held weighing seriousness, character and treatment completion, criminal history, rehabilitation and public safety. Sealed records remain available to the defendant, qualified and law-enforcement agencies, gun-license issuers, and police/peace officer employers; no sealing while a charge is pending, and a later misdemeanor or felony arrest unseals the records unless it ends favorably or in a noncriminal conviction, when they are conditionally resealed.",
+    practiceNotes:
+      "Conditional, not permanent: a new misdemeanor/felony arrest unseals unless it ends favorably or noncriminally.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/160.58",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-160-59",
+    lawId: "CPL",
+    section: "160.59",
+    title: "Sealing of certain convictions",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A defendant convicted of up to two eligible offenses, not more than one a felony, may apply to the court of the most serious conviction to seal them; eligible offenses exclude Penal Law Article 130 sex offenses, Article 263, Article 125 felonies, violent felonies under PEN 70.02, class A felonies, certain Article 105 felonies and attempts, and sex-offender-registration offenses, with same-transaction offenses counting as one. The application needs certificates of disposition, sworn statements about other sealing applications and reasons, and service on the district attorney, who has forty-five days to object; the court obtains a fingerprint-based history including sealed records and any FBI report. Summary denial is mandatory for, among others, sex-offender registrants, prior maximum sealing, unmet waiting period, pending undisposed arrest, later crime, missing reasons statement, or two or more felonies or more than two crimes. Sealing is allowed only after at least ten years since sentence on the latest conviction or latest release from incarceration, excluding later incarceration time; if the district attorney opposes, a hearing is required, weighing elapsed time, seriousness, character and rehabilitation, victim statements, reentry impact, and public safety. Sealed convictions still count where a prior conviction enhances penalty or is an element, and eligibility cannot be waived in a plea.",
+    practiceNotes:
+      "Ten-year wait, max two eligible offenses and one felony, forty-five days for DA objection, hearing only if opposed.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/160.59",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-160-60",
+    lawId: "CPL",
+    section: "160.60",
+    title: "Effect of termination of criminal actions in favor of the accused",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On termination in favor of the accused as defined in CPL 160.50, the arrest and prosecution are deemed a nullity and the accused is restored in contemplation of law to the status occupied before arrest and prosecution. The arrest or prosecution does not disqualify the person from any lawful activity, occupation, profession or calling, and except where specifically required or permitted by statute or on specific authorization of a superior court, the person need not divulge information about the arrest or prosecution.",
+    practiceNotes:
+      "Nullity and restoration; no duty to divulge absent statute or superior court authorization.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/160.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-715-20",
+    lawId: "CPL",
+    section: "715.20",
+    title: "Proceedings on motion upon notice",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "On a noticed CPL 715.10 motion to destroy dangerous drugs, a hearing must be held not later than thirty days after the return date with the defendant present, conducted and recorded as at trial. The district attorney must establish by competent evidence the nature and quantity of the drugs; each party may call and cross-examine witnesses, object, and obtain rulings. If neither prosecution nor defendant will be prejudiced, the court may grant destruction of part or all of the drugs. The defendant may waive the hearing and consent by sworn affidavit or on-the-record declaration.",
+    practiceNotes:
+      "Thirty-day hearing, defendant present, DA proves nature and quantity; no-prejudice finding required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/715.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-720-30",
+    lawId: "CPL",
+    section: "720.30",
+    title: "Youthful offender adjudication; post-judgment motions and appeal",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "The Criminal Procedure Law provisions governing post-judgment motions and appeals in criminal cases apply to youthful offender adjudications wherever they can reasonably be so applied.",
+    practiceNotes:
+      "Post-judgment and appeal machinery carries over to youthful offender adjudications.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/720.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-720-35",
+    lawId: "CPL",
+    section: "720.35",
+    title: "Youthful offender adjudication; effect thereof; records",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "A youthful offender adjudication is not a judgment of conviction for a crime or other offense and does not disqualify the person from public office, public employment or a public license, except it is deemed a conviction only for transfer of supervision and custody under Executive Law 259-m; a prostitution-charged youth so adjudicated is a sexually exploited child. Official records are confidential and unavailable except where statute requires or permits or the court specifically authorizes, with narrow access for the youth or designated agent through the court, committing institutions, corrections and probation for authorized duties, and notice-only disclosure to a designated school educational official kept separate from school records and destroyed when enrollment ends; orders of protection and warrants may remain on the statewide registry while in effect, and Mental Hygiene Law Article 10 sex-offense records may be obtained by the named commissioners, case review panel and attorney general.",
+    practiceNotes:
+      "Not a conviction and no public-office/license disqualification; records confidential, school notice only and destroyed at disenrollment.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/720.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "cpl-730-70",
+    lawId: "CPL",
+    section: "730.70",
+    title: "Fitness to proceed; procedure following termination of custody by commissioner",
+    chapter: "Criminal Procedure Law",
+    blackletter:
+      "When a defendant is in the commissioner's custody on expiration of a final or temporary observation order, commitment order, or last retention order, or when an order dismissing the indictment is served on the commissioner, the institution superintendent may retain the defendant for care and treatment for thirty days from that date. If the superintendent determines continued institutional care and treatment is required due to mental illness or defect, application for a certification order under Mental Hygiene Law 31.33 may be made before the thirty days expire.",
+    practiceNotes:
+      "Thirty-day retention after competency custody expires; certification under Mental Hygiene Law 31.33 must be sought within it.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/CPL/730.70",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
