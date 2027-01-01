@@ -4903,6 +4903,164 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.02",
     practice: ["criminal"],
   },
+  {
+    id: "pen-265-04",
+    lawId: "PEN",
+    section: "265.04",
+    title: "Criminal possession of a weapon in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Possessing any explosive substance with intent to use it unlawfully against the person or property of another; or (2) possessing ten or more firearms. Class B felony.",
+    practiceNotes:
+      "The ten-or-more-firearms prong states no unlawful-intent element; firearm counting turns on the PEN 265.00 definitions. PEN 265.15(4) makes unlicensed possession of the explosive substance presumptive evidence of the unlawful intent.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.04",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-05",
+    lawId: "PEN",
+    section: "265.05",
+    title: "Unlawful possession of weapons by persons under sixteen",
+    chapter: "Penal Law",
+    blackletter:
+      "A person under sixteen may not possess any air-gun, spring-gun or other instrument or weapon whose propelling force is a spring or air, any gun or instrument or weapon in or upon which loaded or blank cartridges may be used, any loaded or blank cartridges or ammunition for them, or any dangerous knife; possession of a rifle or shotgun or its ammunition by the holder of a hunting license or permit under Environmental Conservation Law Article 11, used in accordance with that law, is not governed by this section. A violator shall be adjudged a juvenile delinquent.",
+    practiceNotes:
+      "Age under sixteen is the element and the disposition is a juvenile-delinquent adjudication, not a graded crime; disposing of these items to a person under sixteen is PEN 265.10(5).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-06",
+    lawId: "PEN",
+    section: "265.06",
+    title: "Unlawful possession of a weapon upon school grounds",
+    chapter: "Penal Law",
+    blackletter:
+      "A person age sixteen or older knowingly possessing any air-gun, spring-gun or other instrument or weapon whose propelling force is a spring, air, piston or CO2 cartridge in or upon a building or grounds used for educational purposes of any school, college or university, without the written authorization of the educational institution. Violation.",
+    practiceNotes:
+      "Air/spring/CO2 weapons only, and only a violation; rifle, shotgun or firearm on school grounds is the class E felony in PEN 265.01-a. Written authorization negates this section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.06",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-07",
+    lawId: "PEN",
+    section: "265.07",
+    title:
+      "Registration and serialization of firearms, rifles, shotguns, finished frames or receivers, and unfinished frames or receivers",
+    chapter: "Penal Law",
+    blackletter:
+      "An unfinished frame or receiver is unserialized material that is not yet the frame or receiver of a firearm, rifle or shotgun but has been shaped or formed to become one and may readily be made functional through milling, drilling or other means. A person licensed as a gunsmith, or required to be, or a dealer in firearms under PEN 400.00, who possesses an unserialized firearm, rifle, shotgun, finished frame or receiver, or unfinished frame or receiver must, on or before the section's effective date and promptly upon taking possession thereafter: (a) engrave, cast, stamp or otherwise conspicuously place a unique serial number and his or her name or recognized abbreviation on it, meeting or exceeding the federal requirements for licensed importers and manufacturers under 18 U.S.C. 923(i) and its regulations at the time of assembly; and (b) register it with the Division of Criminal Justice Services under that division's regulations. Failure to comply is a class E felony.",
+    practiceNotes:
+      "The serialize-and-register duty runs to licensed or licensable gunsmiths and PEN 400.00 dealers, not to possessors generally; unlicensed ghost-gun and unfinished-frame possession is PEN 265.01(9)-(10).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.07",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-08",
+    lawId: "PEN",
+    section: "265.08",
+    title: "Criminal use of a firearm in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing any class C violent felony offense as defined in PEN 70.02(1)(b) and either (1) possessing a deadly weapon that is a loaded weapon from which a shot readily capable of producing death or other serious injury may be discharged, or (2) displaying what appears to be a pistol, revolver, rifle, shotgun, machine gun or other firearm. Class C felony.",
+    practiceNotes:
+      "The underlying violent felony's class drives the degree: class C here, class B in PEN 265.09. The display prong needs only what appears to be a firearm; the possession prong needs a loaded weapon capable of discharging such a shot.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.08",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-09",
+    lawId: "PEN",
+    section: "265.09",
+    title: "Criminal use of a firearm in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Committing any class B violent felony offense as defined in PEN 70.02(1)(a) and either (a) possessing a deadly weapon that is a loaded weapon from which a shot readily capable of producing death or other serious injury may be discharged, or (b) displaying what appears to be a pistol, revolver, rifle, shotgun, machine gun or other firearm. Class B felony. (2) Sentencing: on conviction, the court shall impose an additional consecutive five-year sentence on top of the underlying class B violent felony sentence where the person displayed such a loaded weapon in furtherance of the crime, unless the court finds on the record, given the nature and circumstances of the crime and the defendant's history and character, that the additional term would be unduly harsh and that omitting it is consistent with public safety and would not deprecate the seriousness of the crime; the five years plus the underlying indeterminate minimum is the new aggregate minimum, to be served in full without parole or conditional release during it. The sentencing subdivision does not apply where liability for the display rests on another's conduct under PEN 20.00.",
+    practiceNotes:
+      "The extra consecutive five years attaches to displaying a loaded weapon in furtherance, not to the display-of-apparent-firearm prong alone, and accomplice-only display liability is carved out; the unduly-harsh finding must be on the record.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.09",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-10",
+    lawId: "PEN",
+    section: "265.10",
+    title:
+      "Manufacture, transport, disposition and defacement of weapons and dangerous instruments and appliances",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Manufacturing or causing manufacture of a machine-gun, ghost gun, unfinished frame or receiver, firearm silencer, major component of a firearm, assault weapon, large capacity ammunition feeding device or disguised gun: class D felony; a rapid-fire modification device: class E felony; a switchblade, pilum ballistic, metal knuckle or undetectable knife, billy, blackjack, bludgeon, plastic or metal knuckles, throwing star, chuka stick, sandbag, sandclub or slungshot: class A misdemeanor. (2) Transporting or shipping a machine-gun, ghost gun, firearm silencer, assault weapon, large capacity ammunition feeding device or disguised gun, or transporting or shipping five or more firearms as merchandise: class D felony; a rapid-fire modification device: class E felony; as merchandise, a firearm other than an assault weapon or specified knives and bludgeoning instruments: class A misdemeanor. (3) Disposing of a machine-gun, assault weapon, large capacity ammunition feeding device or firearm silencer: class D felony; a rapid-fire modification device: class E felony; knowingly buying, receiving, disposing of or concealing a machine-gun, firearm, large capacity ammunition feeding device, rifle or shotgun defaced to conceal or prevent detection of a crime or to misrepresent its identity: class D felony. (4) Disposing of PEN 265.01(1) weapons, instruments or appliances except a firearm: class A misdemeanor, or class D felony after a previous conviction of any crime. (5) Disposing of PEN 265.05 weapons, instruments, appliances or substances to a person under sixteen: class A misdemeanor. (6) Wilfully defacing a machine-gun, large capacity ammunition feeding device or firearm: class D felony. (7) A person other than a wholesale dealer or PEN 400.00-licensed gunsmith or dealer, lawfully possessing a firearm or semiautomatic rifle, disposing of it without first notifying in writing the licensing officer in New York City and Nassau and Suffolk counties, and elsewhere the Division of State Police at Albany: class A misdemeanor. (8) Intentionally designing or transforming a firearm, rifle, shotgun or machine-gun to resemble a toy gun by altering or concealing its original color or surface, for the purpose of selling it: class D felony. (9) Modifying a microstamping-enabled pistol or microstamping component with intent to prevent production of a microstamp: class B misdemeanor for a first offense, class A misdemeanor for a second or subsequent offense; replacing a damaged or replacement-needing component with another valid one for safe use, or replacing the pin for a legitimate sporting purpose used only for that purpose, is not unlawful. (10) A dealer in firearms or gunsmith who, on or after May 31, 2027, sells, transfers, disposes of, or transports or ships as merchandise a convertible pistol: class D felony. (11) Knowingly selling, offering to sell, transferring, distributing, selling access to, providing or otherwise disposing of digital firearm manufacturing code to a person holding neither both a PEN 400.00 gunsmith license and a valid federal firearms license: class A misdemeanor, with exceptions for reasonable belief the recipient will not use the code to violate subdivision 11 or 12, for transactions where neither party is in New York, and for recipients holding both licenses. (12) Possessing digital firearm manufacturing code with intent to illegally manufacture an item described in PEN 265.00(1), (2), (3) or (3-a), to distribute it in New York to a person the sender knows or reasonably should know is prohibited from possessing the product under PEN 265.02 or 18 U.S.C. 922(g), or to distribute it in New York to a person without both licenses: class A misdemeanor.",
+    practiceNotes:
+      "Grade turns on the act (manufacture, transport, dispose, deface) crossed with the item; subdivision 10's convertible-pistol dealer ban is dated May 31, 2027 in the current official text, and subdivisions 11-12 cover digital manufacturing code, not only physical weapons.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-11",
+    lawId: "PEN",
+    section: "265.11",
+    title: "Criminal sale of a firearm in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person not authorized pursuant to law to possess a firearm who unlawfully either (1) sells, exchanges, gives or disposes of a firearm or large capacity ammunition feeding device to another person, or (2) possesses a firearm with intent to sell it. Class D felony.",
+    practiceNotes:
+      "One firearm (or a large capacity feeding device) is enough, and possess-with-intent-to-sell is the same degree; PEN 265.15(6) makes possession of three or more firearms presumptive evidence of intent to sell.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.11",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-12",
+    lawId: "PEN",
+    section: "265.12",
+    title: "Criminal sale of a firearm in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Unlawfully selling, exchanging, giving or disposing of to another five or more firearms; or (2) unlawfully selling, exchanging, giving or disposing of to another person or persons a total of two or more firearms in a period of not more than one year. Class C felony.",
+    practiceNotes:
+      "Two routes with different counting windows: five or more to another at once, or a two-or-more total spread over not more than one year; the one-year aggregate is the lower threshold and the usual charging trap.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.12",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-13",
+    lawId: "PEN",
+    section: "265.13",
+    title: "Criminal sale of a firearm in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Unlawfully selling, exchanging, giving or disposing of to another ten or more firearms; or (2) unlawfully selling, exchanging, giving or disposing of to another person or persons a total of three or more firearms in a period of not more than one year. Class B felony.",
+    practiceNotes:
+      "Ten or more at once, or three or more in aggregate within one year; compare PEN 265.12 (five at once, two within a year) and PEN 265.11 (a single firearm).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.13",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-14",
+    lawId: "PEN",
+    section: "265.14",
+    title: "Criminal sale of a firearm with the aid of a minor",
+    chapter: "Penal Law",
+    blackletter:
+      "A person over eighteen is guilty when a person under sixteen knowingly and unlawfully sells, exchanges, gives or disposes of a firearm in violation of Article 265, and the person over eighteen, acting with the mental culpability required for the commission of that conduct, solicits, requests, commands, importunes or intentionally aids the person under sixteen to engage in it. Class C felony.",
+    practiceNotes:
+      "The adult's liability is solicitation/aiding of the under-sixteen seller's unlawful firearm sale, with the culpability the underlying conduct requires; the official body's first sentence says criminal sale of a weapon while the title and grading sentence say firearm.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.14",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-15",
+    lawId: "PEN",
+    section: "265.15",
+    title: "Presumptions of possession, unlawful intent and defacement",
+    chapter: "Penal Law",
+    blackletter:
+      "Presumptive evidence rules: (1) a machine-gun present in any room, dwelling, structure or vehicle is presumptive evidence of its unlawful possession by all persons occupying the place where it is found; (2) a PEN 265.01, 265.02, 265.03, 265.04 or 265.05 weapon, instrument, appliance or substance present in a stolen vehicle is presumptive evidence of possession by all persons occupying the vehicle when it is found; (3) a firearm, large capacity ammunition feeding device, defaced firearm, rifle, shotgun or feeding device, firearm silencer, explosive or incendiary bomb, bombshell, switchblade, pilum ballistic or metal knuckle knife, dagger, dirk, stiletto, billy, blackjack, plastic or metal knuckles, chuka stick, sandbag, sandclub or slungshot present in an automobile other than a stolen one or a public omnibus is presumptive evidence of possession by all occupants when found, except where it is found on an occupant's person, where the automobile is operated for hire by a duly licensed driver in the due, lawful and proper pursuit of the trade (presumption does not apply to the driver), or where the weapon is a pistol or revolver and an occupant not present under duress holds a valid license to have and carry it concealed; (4) possession of the PEN 265.04 explosive substance by a person not licensed or otherwise authorized to possess it is presumptive evidence of intent to use it unlawfully against another's person or property, and possession of a dagger, dirk, stiletto, dangerous knife or other weapon, instrument, appliance or substance designed, made or adapted primarily as a weapon is presumptive evidence of intent to use it unlawfully against another; (5) possession of a defaced machine-gun, firearm, rifle or shotgun is presumptive evidence the possessor defaced it; (6) possession of three or more firearms is presumptive evidence of possession with intent to sell them.",
+    practiceNotes:
+      "The automobile presumption in subdivision 3 has three stated exceptions (on an occupant's person, licensed for-hire driver, licensed concealed pistol/revolver occupant not under duress) and does not cover stolen vehicles or public omnibuses, which subdivision 2 handles separately; subdivision 6 supplies the intent-to-sell inference behind PEN 265.11(2).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.15",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
