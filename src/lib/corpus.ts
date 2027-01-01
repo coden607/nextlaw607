@@ -748,7 +748,7 @@ export const STATUTES: StatuteDoc[] = [
     title: "Murder in the second degree",
     chapter: "Penal Law",
     blackletter:
-      "Murder in the second degree covers intentional killing (with extreme-emotional-disturbance and aiding-suicide affirmative defenses), depraved-indifference reckless killing creating a grave risk of death, felony murder during enumerated felonies or immediate flight (with a four-part non-killer affirmative defense), and specified child-victim theories. Class A-I felony.",
+      "Guilty when: (1) with intent to cause death, causing the death of that person or a third person — affirmative defenses: (a) extreme emotional disturbance with a reasonable explanation or excuse judged from the viewpoint of a person in the defendant's situation as the defendant believed the circumstances to be (never reasonable where conduct resulted from discovery, knowledge or disclosure of the victim's sexual orientation, sex, gender, gender identity, gender expression or sex assigned at birth; no bar to manslaughter in the first degree or any other crime), or (b) causing or aiding suicide without duress or deception (no bar to manslaughter in the second degree or any other crime); (2) under circumstances evincing depraved indifference to human life, recklessly engaging in conduct creating a grave risk of death and thereby causing death; (3) alone or with others, committing or attempting robbery, burglary, kidnapping, arson, rape in the first degree, former PEN 130.50, sexual abuse in the first degree, aggravated sexual abuse, or escape in the first or second degree, and in the course of and in furtherance of that crime or immediate flight, defendant or another participant causing the death of a non-participant — non-sole-participant affirmative defense requires all of: did not commit or solicit/request/command/importune/cause/aid the homicidal act, was not armed with a deadly weapon or readily lethal instrument not ordinarily carried by law-abiding persons, had no reasonable ground to believe another participant was so armed, and had no reasonable ground to believe another participant intended conduct likely to result in death or serious physical injury; (4) depraved indifference, defendant eighteen or older, recklessly creating a grave risk of serious physical injury or death to a person under eleven and thereby causing death; or (5) defendant eighteen or older, in the course of committing rape in the first, second or third degree, former PEN 130.50/130.45/130.40, sexual abuse in the first degree, aggravated sexual abuse in any degree, or incest in the first, second or third degree against a person under fourteen, intentionally causing that person's death. Class A-I felony.",
     practiceNotes:
       "Force the People to elect a theory: intent, depraved indifference, and felony murder have different proof and different lesser-included offenses.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.25",
@@ -6337,6 +6337,84 @@ export const STATUTES: StatuteDoc[] = [
     practiceNotes:
       "Adds reckless driving to the PEN 125.13 aggravators (plus death-plus-serious-injury prong) and raises class C to class B; compare PEN 120.04-a aggravated vehicular assault.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.14",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-15",
+    lawId: "PEN",
+    section: "125.15",
+    title: "Manslaughter in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Guilty when: (1) recklessly causing the death of another person; or (3) intentionally causing or aiding another person to commit suicide. Class C felony.",
+    practiceNotes:
+      "Reckless-killing manslaughter; compare criminally negligent homicide (PEN 125.10, failure to perceive risk) and depraved-indifference murder (PEN 125.25(2)). Subdivision 3 is the completed aiding-suicide offense behind the PEN 125.25(1)(b) affirmative defense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-20",
+    lawId: "PEN",
+    section: "125.20",
+    title: "Manslaughter in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Guilty when: (1) with intent to cause serious physical injury to another person, causing the death of that person or a third person; or (2) with intent to cause death, causing death under circumstances that do not constitute murder because of extreme emotional disturbance as defined in PEN 125.25(1)(a) (a mitigating circumstance reducing murder to manslaughter in the first degree, which need not be proved in a prosecution initiated under this subdivision); or (4) being eighteen or older and with intent to cause physical injury to a person under eleven, recklessly engaging in conduct creating a grave risk of serious physical injury to that person and thereby causing death. Class B felony.",
+    practiceNotes:
+      "Intent-to-injure and extreme-emotional-disturbance prongs; subdivision 2 is where a successful PEN 125.25(1)(a) defense lands. Compare aggravated manslaughter in the first degree (PEN 125.22) for officer victims.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-21",
+    lawId: "PEN",
+    section: "125.21",
+    title: "Aggravated manslaughter in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Recklessly causing the death of a police officer or peace officer who was in the course of performing official duties, where the defendant knew or reasonably should have known the victim was a police officer or peace officer. Class C felony.",
+    practiceNotes:
+      "Officer-victim version of PEN 125.15(1); same class C grade, knowledge-or-reason-to-know element added. Compare PEN 125.11 (criminal negligence) and PEN 125.22 (intent).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.21",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-22",
+    lawId: "PEN",
+    section: "125.22",
+    title: "Aggravated manslaughter in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Guilty when: (1) with intent to cause serious physical injury to a police officer or peace officer in the course of performing official duties, knowing or reasonably should knowing the victim was such an officer, causing the death of that officer or another police or peace officer; or (2) with intent to cause the death of such an officer, causing death under circumstances that do not constitute murder because of extreme emotional disturbance as defined in PEN 125.25(1)(a) (mitigating circumstance reducing murder to aggravated manslaughter in the first degree or manslaughter in the first degree, need not be proved in a prosecution initiated under this subdivision). Class B felony.",
+    practiceNotes:
+      "Officer-victim version of PEN 125.20(1)-(2); the landing offense when extreme emotional disturbance defeats PEN 125.26/125.27 officer-murder charges.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.22",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-26",
+    lawId: "PEN",
+    section: "125.26",
+    title: "Aggravated murder",
+    chapter: "Penal Law",
+    blackletter:
+      "Guilty when: (1) with intent to cause death, causing the death of the intended victim or of a third person described in (a)(i), (ii), (ii-a) or (iii) engaged in official duties, where (a)(i) the intended victim was a police officer (CPL 1.20(34)) on duty and the defendant knew or reasonably should have known it; (a)(ii) the intended victim was a listed peace officer (uniformed court officer, parole officer, probation officer, or division-for-youth employee, CPL 2.10) on duty with such knowledge; (a)(ii-a) the intended victim was a firefighter, emergency medical technician, ambulance driver, paramedic, physician or registered nurse on a first-response team, or other emergency-response individual engaged in such activities, with such knowledge; or (a)(iii) the intended victim was a state correctional institution or local correctional facility employee on duty with such knowledge; and (b) the defendant was more than eighteen years old; or (2) with intent to cause the death of a person under fourteen, causing that death while acting in an especially cruel and wanton manner under a course of conduct intended to inflict and inflicting torture (intentional and depraved infliction of extreme physical pain separate from the pain of the death itself), defendant more than eighteen. Affirmative defenses: extreme emotional disturbance (never a reasonable explanation where conduct resulted from discovery, knowledge or disclosure of the victim's sexual orientation, sex, gender, gender identity, gender expression or sex assigned at birth) and causing or aiding suicide without duress or deception; neither bars conviction of aggravated manslaughter in the first or second degree, manslaughter in the first or second degree, or any crime except murder in the second degree. Class A-I felony.",
+    practiceNotes:
+      "Officer/first-responder/corrections-employee intentional murder plus child-torture murder; overlaps PEN 125.27(1)(a)(i)-(iii) and (x) — check which was charged and the more-than-eighteen element.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.26",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-27",
+    lawId: "PEN",
+    section: "125.27",
+    title: "Murder in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to cause the death of another person, causing the death of that person or a third person, defendant more than eighteen years old, plus one aggravator: (i) intended victim an on-duty police officer (CPL 1.20(34)) known or reasonably should known as such; (ii) intended victim a listed on-duty peace officer (uniformed court, parole or probation officer, division-for-youth employee) with such knowledge; (ii-a) intended victim a firefighter, emergency medical technician, ambulance driver, paramedic, first-response physician or registered nurse, or other emergency-response individual engaged in such activities, with such knowledge; (iii) intended victim an on-duty state correctional institution or local correctional facility employee with such knowledge; (iv) defendant confined in a state correctional institution or in custody on a life, commuted-life, or fifteen-to-life sentence, or escaped from such confinement and not returned; (v) witness killing to prevent testimony, retribution for prior testimony, or the same against a witness's immediate family member (spouse, parent, child, sibling, stepparent, grandparent, stepchild, grandchild); (vi) killing committed or procured under an agreement for receipt or expectation of anything of pecuniary value (murder for hire); (vii) victim killed in the course of and in furtherance of robbery, burglary first or second degree, kidnapping first degree, arson first or second degree, rape first degree, former PEN 130.50, sexual abuse first degree, aggravated sexual abuse first degree, or escape first degree, or immediate flight from such a crime or from attempted murder second degree — victim not a participant, and accomplice liability under PEN 20.00 counts only if defendant commanded the killing; (viii) same criminal transaction, with intent to cause serious physical injury or death to an additional person, causing an additional death, victim not a participant; (ix) prior murder conviction under this section or PEN 125.25, or out-of-jurisdiction equivalent; (x) especially cruel and wanton torture killing (intentional and depraved infliction of extreme physical pain, relishing or evidencing pleasure in it); (xi) intentionally causing the deaths of two or more additional persons in separate criminal transactions within twenty-four months in similar fashion or under a common scheme or plan; (xii) intended victim a judge (CPL 1.20(23)) killed because a judge; or (xiii) killing in furtherance of an act of terrorism (PEN 490.05(1)(b)). Affirmative defenses: extreme emotional disturbance (with the sexual-orientation/sex/gender-identity exclusion) and aiding suicide without duress or deception; neither bars manslaughter in the first or second degree or any crime except murder in the second degree. Class A-I felony.",
+    practiceNotes:
+      "Thirteen aggravators over intentional murder; (vii) is narrower than PEN 125.25(3) felony murder (degrees specified, accomplice limit). Sentencing exposure is life without parole eligibility under PEN 70.00 — verify current sentencing text separately.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.27",
     practice: ["criminal"],
   },
 ];
