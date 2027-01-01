@@ -1093,6 +1093,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "125.14";
     },
   },
+  {
+    id: "retr-pen-manslaughter-second",
+    category: "retrieval-queries",
+    detail: "manslaughter second degree recklessly causes death aids suicide -> PEN 125.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "manslaughter second degree recklessly causes death aids suicide",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "125.15";
+    },
+  },
+  {
+    id: "retr-pen-manslaughter-first",
+    category: "retrieval-queries",
+    detail: "manslaughter first degree intent serious physical injury extreme emotional disturbance child under eleven -> PEN 125.20 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "manslaughter first degree intent serious physical injury extreme emotional disturbance child under eleven",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "125.20";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-manslaughter-second",
+    category: "retrieval-queries",
+    detail: "aggravated manslaughter second degree recklessly death police officer peace officer official duties -> PEN 125.21 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated manslaughter second degree recklessly death police officer peace officer official duties",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "125.21";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-manslaughter-first",
+    category: "retrieval-queries",
+    detail: "aggravated manslaughter first degree intent serious physical injury police officer extreme emotional disturbance -> PEN 125.22 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated manslaughter first degree intent serious physical injury police officer extreme emotional disturbance",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "125.22";
+    },
+  },
+  {
+    id: "retr-pen-murder-second-felony",
+    category: "retrieval-queries",
+    detail: "murder second degree depraved indifference felony murder robbery burglary kidnapping arson affirmative defense -> PEN 125.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "murder second degree depraved indifference felony murder robbery burglary kidnapping arson affirmative defense",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "125.25";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-murder",
+    category: "retrieval-queries",
+    detail: "aggravated murder police officer firefighter emergency medical technician correctional employee torture child under fourteen -> PEN 125.26 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated murder police officer firefighter emergency medical technician correctional employee torture child under fourteen",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "125.26";
+    },
+  },
+  {
+    id: "retr-pen-murder-first",
+    category: "retrieval-queries",
+    detail: "murder first degree witness testimony pecuniary value terrorism judge prior murder conviction -> PEN 125.27 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "murder first degree witness testimony pecuniary value terrorism judge prior murder conviction",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "125.27";
+    },
+  },
+  {
+    id: "retr-pen-murder-second-sex-offense-child",
+    category: "retrieval-queries",
+    detail: "murder second degree sex offense child under fourteen incest intentionally causes death -> PEN 125.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "murder second degree sex offense child under fourteen incest intentionally causes death",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "125.25";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
