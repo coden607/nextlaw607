@@ -5529,6 +5529,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.30",
     practice: ["criminal"],
   },
+  {
+    id: "pen-275-32",
+    lawId: "PEN",
+    section: "275.32",
+    title: "Unlawful operation of a recording device in a motion picture or live theater in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Operating a recording device in a motion picture theater or live theater without authority or written permission from the operator. Recording device means a photographic or video camera, or any audiovisual recording function of any device used for recording the sound or picture of a motion picture; operator means the owner or lessee or their authorized agent or employee; motion picture theater means a theater, screening room, auditorium or other venue utilized primarily for exhibition of a motion picture at the time of the offense; live theater means a concert hall, recital hall, theater or auditorium where a musical, dramatic, dance or other stage rendition is presented by professional performers appearing in person before a ticketed or otherwise authorized audience, excluding student school/college renditions and children's camp or similar programs. Violation.",
+    practiceNotes:
+      "Base theater-camcording offense is only a violation; written operator permission negates it, and school/college student and children's camp renditions are excluded from live theater.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.32",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-33",
+    lawId: "PEN",
+    section: "275.33",
+    title: "Unlawful operation of a recording device in a motion picture or live theater in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Violating PEN 275.32 (1) for financial profit or commercial purposes, or (2) where the material recorded is fifteen or more minutes, or all or a substantial portion, of the motion picture or live theatrical performance, or (3) after a conviction within the past five years of violating PEN 275.32, PEN 275.34 or this section. Class A misdemeanor.",
+    practiceNotes:
+      "Elevation turns on profit/commercial purpose, fifteen-minutes-or-substantial-portion length, or a five-year prior theater-recording conviction.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.33",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-34",
+    lawId: "PEN",
+    section: "275.34",
+    title: "Unlawful operation of a recording device in a motion picture or live theater in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing unlawful operation of a recording device in a motion picture or live theater in the second degree as defined in PEN 275.33 after having previously been convicted within the past ten years of violating PEN 275.33 or this section. Class E felony.",
+    practiceNotes:
+      "Felony elevation needs a ten-year prior PEN 275.33 or 275.34 conviction; a prior third-degree violation alone does not elevate to first degree.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.34",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-35",
+    lawId: "PEN",
+    section: "275.35",
+    title: "Failure to disclose the origin of a recording in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "For commercial advantage or private financial gain, knowingly advertising or offering for sale, resale or rental, or selling, reselling or renting, or possessing for such purposes, a recording whose cover, box, jacket or label does not clearly and conspicuously disclose the actual name and address of the manufacturer or the name of the performer or principal artist. Omitting the manufacturer's actual name and address, omitting the performer or principal artist name, or omitting both, constitutes the failure to disclose. Class A misdemeanor.",
+    practiceNotes:
+      "Labeling offense, not a copying offense: either omission alone suffices, and commercial advantage or private financial gain plus knowledge are required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-40",
+    lawId: "PEN",
+    section: "275.40",
+    title: "Failure to disclose the origin of a recording in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing failure to disclose the origin of a recording in the second degree as defined in PEN 275.35 and either (1) having been convicted of failure to disclose the origin of a recording in the first or second degree within the past five years, or (2) the commission involves at least one hundred unauthorized sound recordings or at least one hundred unauthorized audiovisual recordings. Class E felony.",
+    practiceNotes:
+      "Volume threshold here is 100 sound or 100 audiovisual recordings, lower than the 1,000-sound thresholds in PEN 275.10, 275.20 and 275.30.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-45",
+    lawId: "PEN",
+    section: "275.45",
+    title: "Limitations of application",
+    chapter: "Penal Law",
+    blackletter:
+      "Article 275 does not apply to (a) any broadcaster who, in connection with or as part of a radio, television or cable broadcast transmission, or for archival preservation, transfers recorded sounds or images, or (b) any person who transfers such sounds or images for personal use and without profit for the transfer. The article neither enlarges nor diminishes the rights of parties in civil litigation.",
+    practiceNotes:
+      "Broadcaster/archival and personal-use-without-profit transfers are carved out of the whole article; civil rights are expressly unaffected.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-280-00",
+    lawId: "PEN",
+    section: "280.00",
+    title: "Definitions",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for Article 280 (unlawful use of a drone, added 2026). Drone means an unmanned aircraft and its associated operating system, including hardware and software managing flight control, navigation and sensors for autonomous or remote flight without direct human intervention from within or on the aircraft. Nefarious manner means conduct that (a) constitutes or facilitates a crime as defined in PEN 10.00(6), (b) recklessly creates a substantial risk of physical injury, (c) recklessly creates a substantial risk of property damage, (d) knowingly or intentionally interferes with an emergency response, law enforcement, search and rescue, disaster response, medical evacuation or other public safety operation, (e) knowingly or intentionally harasses, intimidates, stalks, surveils or physically menaces another person in a manner otherwise violating state or local law, (f) knowingly or intentionally delivers, attempts or facilitates delivery of contraband to a correctional, detention, secure treatment or other secure governmental facility, (g) operates a drone knowing it is equipped, modified or operated to discharge, drop, spray, project or release a projectile, substance or object creating a substantial risk of injury, property damage or disruption of public safety operations, or (h) unauthorized surveillance of a state or federal military installation. Recreational drone means a drone operated exclusively in compliance with 49 U.S.C. 44809, weighing 0.55 pounds or less on takeoff including everything on board or attached, solely for personal recreational purposes, not in connection with business, commercial, governmental or surveillance activity, and not while carrying a payload other than integral flight equipment or its onboard sensor system. Toy drone has the same 44809, 0.55-pound, recreational and non-commercial limits, plus visual line of sight without other devices or additional equipment and no camera, video transmission system or other sensor capable of recording or transmitting imagery, audio or geospatial data, and no non-integral payload. Prohibited space means any area within five hundred feet horizontally of the outer perimeter or boundary of an airport, state or federal military installation, state, local or federal correctional facility, police station, fire department station, emergency services dispatch station, large public gathering of five hundred or more persons including festivals, concerts or sporting events, critical infrastructure as defined in Public Officers Law 86(5), or school as defined in Education Law 1125(10), and the airspace up to four hundred feet vertically above the ground within those boundaries and, when not authorized by the Federal Aviation Administration, at any vertical distance above them.",
+    practiceNotes:
+      "Nefarious manner and prohibited space do the work in PEN 280.05; recreational and toy status both cap at 0.55 pounds on takeoff, and a camera disqualifies toy status.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/280.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-280-05",
+    lawId: "PEN",
+    section: "280.05",
+    title: "Unlawful use of a drone",
+    chapter: "Penal Law",
+    blackletter:
+      "Operating a drone (1) in a nefarious manner as defined in PEN 280.00(2), or (2) over prohibited space as defined in PEN 280.00(5) without express prior approval from someone the person reasonably believes has authority to grant it. Class A misdemeanor.",
+    practiceNotes:
+      "Single-grade offense with two prongs; the prohibited-space prong turns on express prior approval from someone reasonably believed authorized, subject to the PEN 280.10 exemptions.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/280.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-280-10",
+    lawId: "PEN",
+    section: "280.10",
+    title: "Applicability and restrictions",
+    chapter: "Penal Law",
+    blackletter:
+      "Article 280 does not apply to (1) a toy drone operated solely for recreation, unless operated in a manner that would recklessly create a substantial risk of physical injury or property damage; (2) a recreational drone operated solely for hobby or recreational purposes in compliance with all applicable federal laws, rules, regulations, authorizations, waivers or exemptions and all other applicable state and local laws, rules and regulations, unless operated recklessly creating such a substantial risk; (3) a drone operated for commercial, educational, agricultural, journalistic, infrastructure or other lawful purposes in compliance with all applicable federal and state and local laws, rules, regulations, authorizations, waivers or exemptions, unless operated recklessly creating such a substantial risk; or (4) a governmental employee, or a person acting on behalf of a state or local government entity, acting in a manner consistent with governmental duties.",
+    practiceNotes:
+      "Exemptions are conditional: recreational and lawful-purpose flights must comply with all other applicable federal, state and local rules, and reckless substantial-risk operation loses the first three exemptions.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/280.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-400-00",
+    lawId: "PEN",
+    section: "400.00",
+    title: "Licensing and other provisions relating to firearms",
+    chapter: "Penal Law",
+    blackletter:
+      "Firearms licensing framework (summary paraphrase; official text controls). No license is issued or renewed except by the licensing officer after investigation and a finding that all statements in a proper application are true, and only for an eligible applicant: generally twenty-one or older (honorably discharged service members excepted from the age restriction), of good moral character meaning the essential character, temperament and judgement necessary to be entrusted with a weapon and use it without endangering oneself or others, not convicted anywhere of a felony or serious offense and not subject to an outstanding felony or serious-offense arrest warrant, not a fugitive from justice, and not an unlawful user of or addicted to a controlled substance, among further statutory criteria. No person may engage in business as a gunsmith or dealer in firearms unless licensed under this section. License types include gunsmith/dealer licenses, semiautomatic rifle licenses to purchase or take possession of a semiautomatic rifle, and pistol or revolver licenses in the statutory categories. The section also governs application contents and investigation, public-record treatment and privacy exceptions for application information, license duration, amendment, suspension and revocation, and removal of weapons when a licensee becomes ineligible.",
+    practiceNotes:
+      "Licensing is investigation-first and eligibility-gated; serious offense includes offenses with all essential elements of a PEN 265.00(17) serious offense, and conviction or ineligibility triggers revocation and weapon removal.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/400.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-400-01",
+    lawId: "PEN",
+    section: "400.01",
+    title: "License to carry and possess firearms for retired sworn members of the division of state police",
+    chapter: "Penal Law",
+    blackletter:
+      "A license to carry or possess a firearm, or to purchase or take possession of a semiautomatic rifle, for a retired sworn member of the division of state police is granted in the same manner and on the same terms and conditions as licenses under PEN 400.00, except applications may be made to, and the licensing officer may be, the superintendent of state police. Retired sworn member means a former sworn member who on separation from the division was immediately entitled to retirement benefits under the retirement and social security law. Except for that licensing-officer designation for those who opt in, all PEN 400.00 provisions and requirements apply.",
+    practiceNotes:
+      "Only the licensing officer changes; eligibility and every other PEN 400.00 requirement still apply to retired state police licensees.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/400.01",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-400-02",
+    lawId: "PEN",
+    section: "400.02",
+    title: "Statewide license and record database",
+    chapter: "Penal Law",
+    blackletter:
+      "A statewide license and record database is created and maintained by the division of state police, at no cost to any municipality. Records assembled or collected for inclusion are not subject to disclosure under Public Officers Law article six. Granted license application records are periodically checked by the division of criminal justice services against criminal conviction, mental health and other necessary records for continued accuracy and whether a person remains a valid license holder, and pending applications are checked to determine whether a license may be granted; state agencies cooperate as otherwise authorized by law. On determining ineligibility or that a person is no longer a valid holder, DCJS notifies the licensing official, who must not issue or must revoke the license, with weapons removed consistent with PEN 400.00(11). Local and state law enforcement have access in performance of their duties, and database records are released pursuant to court order.",
+    practiceNotes:
+      "Database records are FOIL-exempt and released only by court order, but periodic DCJS checks drive non-issuance, revocation and weapon removal.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/400.02",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
