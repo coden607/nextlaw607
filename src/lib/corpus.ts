@@ -4509,7 +4509,7 @@ export const STATUTES: StatuteDoc[] = [
     blackletter:
       "Engaging, agreeing or offering to engage in sexual conduct with another person in return for a fee. Class B misdemeanor.",
     practiceNotes:
-      "The seller-side base offense; agree/offer suffices, no completed conduct or payment required. Patronizing (buyer side) is PEN 230.02-230.08; promoting prostitution starts at PEN 230.15, not yet in this bank.",
+      "The seller-side base offense; agree/offer suffices, no completed conduct or payment required. Patronizing (buyer side) is PEN 230.02-230.08; promoting prostitution is PEN 230.15-230.32.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.00",
     practice: ["criminal"],
   },
@@ -4589,6 +4589,162 @@ export const STATUTES: StatuteDoc[] = [
     practiceNotes:
       "A reasonable-grounds age-belief defense limited to the age-graded patronizing offenses (PEN 230.05, 230.06 and the school-zone offense); it does not apply to base PEN 230.04, which has no age element.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.07",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-01",
+    lawId: "PEN",
+    section: "230.01",
+    title: "Prostitution; affirmative defense",
+    chapter: "Penal Law",
+    blackletter:
+      "In any prosecution under PEN 230.00, 230.03, 230.19, 230.20, subdivision 2 of PEN 230.25, subdivision 2 of PEN 230.30 or PEN 230.34-a, it is an affirmative defense that the defendant's participation in the offense was a result of having been a victim of compelling prostitution (PEN 230.33), sex trafficking (PEN 230.34), sex trafficking of a child (PEN 230.34-a), or trafficking in persons under the federal Trafficking Victims Protection Act (22 U.S.C. ch. 78).",
+    practiceNotes:
+      "Trafficking-victim affirmative defense, limited to the listed sections/subdivisions; it is an affirmative defense, so the defendant carries the burden on it, unlike the PEN 230.07 age-belief defense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.01",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-08",
+    lawId: "PEN",
+    section: "230.08",
+    title: "Patronizing a person for prostitution in a school zone",
+    chapter: "Penal Law",
+    blackletter:
+      "Being twenty-one years old or more, patronizing a person for prostitution where the person patronized is less than eighteen years old, at a place the defendant knows or reasonably should know is in a school zone (as PEN 230.03(2) defines school zone). Class E felony.",
+    practiceNotes:
+      "Buyer-side school-zone offense: defendant twenty-one-plus, person patronized under eighteen, school-zone knowledge; unlike PEN 230.03 it has no school-in-session or direct-view element. PEN 230.07 age-belief defense applies.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.08",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-10",
+    lawId: "PEN",
+    section: "230.10",
+    title: "Prostitution and patronizing a person for prostitution; no defense",
+    chapter: "Penal Law",
+    blackletter:
+      "In any prosecution for prostitution or patronizing a person for prostitution, the sex of the two parties or prospective parties to the sexual conduct engaged in, contemplated or solicited is immaterial, and it is no defense that (1) such persons were of the same sex, or (2) the person who received, agreed to receive or solicited a fee was a male and the person who paid or agreed or offered to pay such fee was a female.",
+    practiceNotes:
+      "Sex-of-parties no-defense rule for prostitution and patronizing prosecutions; it negates only the two listed defenses and creates no offense or grade of its own.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-11",
+    lawId: "PEN",
+    section: "230.11",
+    title: "Aggravated patronizing a minor for prostitution in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Being twenty-one years old or more, patronizing a person for prostitution where the person patronized is less than eighteen years old, and engaging in vaginal sexual contact, oral sexual contact, anal sexual contact, or aggravated sexual contact (as PEN 130.00 defines those terms) with the person patronized. Class E felony.",
+    practiceNotes:
+      "Aggravated patronizing requires the listed sexual contact with the person patronized, not patronizing alone; defendant twenty-one-plus, person patronized under eighteen in current official text.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.11",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-12",
+    lawId: "PEN",
+    section: "230.12",
+    title: "Aggravated patronizing a minor for prostitution in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Being eighteen years old or more, patronizing a person for prostitution where the person patronized is less than fifteen years old, and engaging in vaginal sexual contact, oral sexual contact, anal sexual contact, or aggravated sexual contact (as PEN 130.00 defines those terms) with the person patronized. Class D felony.",
+    practiceNotes:
+      "Middle aggravated-patronizing grade: defendant eighteen-plus, person patronized under fifteen, plus the listed sexual contact; compare PEN 230.11 (twenty-one-plus/under eighteen, class E).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.12",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-13",
+    lawId: "PEN",
+    section: "230.13",
+    title: "Aggravated patronizing a minor for prostitution in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Patronizing a person for prostitution where the person patronized is less than eleven years old, or being eighteen years old or more, patronizing a person for prostitution where the person patronized is less than thirteen years old, and in either case engaging in vaginal sexual contact, oral sexual contact, anal sexual contact, or aggravated sexual contact (as PEN 130.00 defines those terms) with the person patronized. Class B felony.",
+    practiceNotes:
+      "Top aggravated-patronizing grade: no defendant-age element on the under-eleven prong, eighteen-plus on the under-thirteen prong, listed sexual contact required on both.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.13",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-15",
+    lawId: "PEN",
+    section: "230.15",
+    title: "Promoting prostitution; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for Article 230: (1) a person advances prostitution when, acting other than as a person in prostitution or as a patron thereof, knowingly causing or aiding a person to commit or engage in prostitution, procuring or soliciting patrons for prostitution, providing persons or premises for prostitution purposes, operating or assisting in the operation of a house of prostitution or a prostitution enterprise, or engaging in any other conduct designed to institute, aid or facilitate an act or enterprise of prostitution; (2) a person profits from prostitution when, acting other than as a person in prostitution receiving compensation for personally rendered prostitution services, accepting or receiving money or other property pursuant to an agreement or understanding whereby the person participates or is to participate in the proceeds of prostitution activity.",
+    practiceNotes:
+      "Advance/profit definitions drive every promoting grade (PEN 230.19-230.32); both definitions exclude acting as the person in prostitution, and advance also excludes acting as a patron.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-19",
+    lawId: "PEN",
+    section: "230.19",
+    title: "Promoting prostitution in a school zone",
+    chapter: "Penal Law",
+    blackletter:
+      "Being nineteen years old or more, knowingly advancing or profiting from prostitution that the defendant knows or reasonably should know is or will be committed in violation of PEN 230.03 in a school zone (as PEN 230.03(2) defines school zone) during the hours school is in session. Class E felony.",
+    practiceNotes:
+      "Promoter-side school-zone offense tied to a PEN 230.03 violation during school hours; PEN 230.01 trafficking-victim affirmative defense covers this section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.19",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-20",
+    lawId: "PEN",
+    section: "230.20",
+    title: "Promoting prostitution in the fourth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly (1) advancing or profiting from prostitution; or (2) with intent to advance or profit from prostitution, distributing or disseminating to ten or more people in a public place obscene material (as PEN 235.00(1)-(2) defines obscene material) or material that depicts nudity (as PEN 245.10(1) defines nudity). Class A misdemeanor.",
+    practiceNotes:
+      "Base promoting grade, plus a ten-or-more-people public-distribution prong for obscene/nudity material done with intent to advance or profit; PEN 230.01 affirmative defense covers this section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-25",
+    lawId: "PEN",
+    section: "230.25",
+    title: "Promoting prostitution in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly (1) advancing or profiting from prostitution by managing, supervising, controlling or owning, alone or in association with others, a house of prostitution or a prostitution business or enterprise involving prostitution activity by two or more persons in prostitution, or a business that sells travel-related services knowing the services include or are intended to facilitate travel for the purpose of patronizing a person for prostitution, including to a foreign jurisdiction regardless of prostitution's legality there; or (2) advancing or profiting from prostitution of a person less than nineteen years old. Class D felony.",
+    practiceNotes:
+      "Enterprise/house-of-prostitution and sex-travel-business prong, or person in prostitution under nineteen; PEN 230.01 affirmative defense covers only subdivision 2.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-30",
+    lawId: "PEN",
+    section: "230.30",
+    title: "Promoting prostitution in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly (1) advancing prostitution by compelling a person by force or intimidation to engage in prostitution, or profiting from such coercive conduct by another; or (2) advancing or profiting from prostitution of a person less than eighteen years old. Class C felony.",
+    practiceNotes:
+      "Force/intimidation compulsion prong (including profiting from another's coercion), or person in prostitution under eighteen; PEN 230.01 affirmative defense covers only subdivision 2.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-32",
+    lawId: "PEN",
+    section: "230.32",
+    title: "Promoting prostitution in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly advancing or profiting from prostitution of a person less than fifteen years old. Class B felony.",
+    practiceNotes:
+      "Top promoting grade in current official text is a single under-fifteen prong with no defendant-age element; compelling prostitution and sex trafficking (PEN 230.33-230.36) are next, not yet in this bank.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.32",
     practice: ["criminal"],
   },
 ];
