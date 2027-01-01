@@ -1973,6 +1973,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "165.50";
     },
   },
+  {
+    id: "retr-pen-cpsp-second",
+    category: "retrieval-queries",
+    detail: "criminal possession stolen property second degree value exceeds fifty thousand dollars -> PEN 165.52 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal possession stolen property second degree value exceeds fifty thousand dollars",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.52";
+    },
+  },
+  {
+    id: "retr-pen-cpsp-first",
+    category: "retrieval-queries",
+    detail: "criminal possession stolen property first degree value exceeds one million dollars -> PEN 165.54 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal possession stolen property first degree value exceeds one million dollars",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.54";
+    },
+  },
+  {
+    id: "retr-pen-cpsp-presumptions",
+    category: "retrieval-queries",
+    detail: "criminal possession stolen property presumptions collateral loan broker reasonable inquiry two stolen credit cards -> PEN 165.55 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal possession stolen property presumptions collateral loan broker reasonable inquiry two stolen credit cards",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.55";
+    },
+  },
+  {
+    id: "retr-pen-cpsp-no-defense",
+    category: "retrieval-queries",
+    detail: "criminal possession stolen property no defense thief participated larceny not in this state -> PEN 165.60 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal possession stolen property no defense thief participated larceny not in this state",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.60";
+    },
+  },
+  {
+    id: "retr-pen-fostering-sale-stolen-goods",
+    category: "retrieval-queries",
+    detail: "fostering sale stolen goods online marketplace retail merchandise financial gain should have known -> PEN 165.66 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "fostering sale stolen goods online marketplace retail merchandise financial gain should have known",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.66";
+    },
+  },
+  {
+    id: "retr-pen-trademark-definitions",
+    category: "retrieval-queries",
+    detail: "trademark counterfeiting definitions counterfeit trademark traffic goods olympic rings -> PEN 165.70 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "trademark counterfeiting definitions counterfeit trademark traffic goods olympic rings",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.70";
+    },
+  },
+  {
+    id: "retr-pen-trademark-second",
+    category: "retrieval-queries",
+    detail: "trademark counterfeiting second degree retail value exceeds one thousand dollars -> PEN 165.72 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "trademark counterfeiting second degree retail value exceeds one thousand dollars",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.72";
+    },
+  },
+  {
+    id: "retr-pen-counterfeit-seizure",
+    category: "retrieval-queries",
+    detail: "seizure destruction goods bearing counterfeit trademarks forty-eight hours arraignment probable cause donated indigent -> PEN 165.74 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "seizure destruction goods bearing counterfeit trademarks forty-eight hours arraignment probable cause donated indigent",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.74";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
