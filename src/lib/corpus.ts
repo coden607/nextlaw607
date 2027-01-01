@@ -5373,6 +5373,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.25",
     practice: ["criminal"],
   },
+  {
+    id: "pen-270-21",
+    lawId: "PEN",
+    section: "270.21",
+    title: "Unlawful purchase of body armor",
+    chapter: "Penal Law",
+    blackletter:
+      "Not being engaged or employed in an eligible profession, knowingly purchasing or taking possession of body armor as defined in PEN 270.20(2). Eligible professions include police officers as defined in CPL 1.20, peace officers as defined in CPL 2.10, persons in military service in New York or military or other service for the United States, and other professions designated by the Department of State under Executive Law 144-a. Class A misdemeanor for a first offense, class E felony for any subsequent offense.",
+    practiceNotes:
+      "Buyer-side body-armor ban; the official article table of contents still captions this and PEN 270.22 as body vest while the section text says body armor. Eligible-profession status is the whole defense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.21",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-270-22",
+    lawId: "PEN",
+    section: "270.22",
+    title: "Unlawful sale of body armor",
+    chapter: "Penal Law",
+    blackletter:
+      "Selling, exchanging, giving or disposing of body armor as defined in PEN 270.20(2) to an individual the seller knows or reasonably should have known is not engaged or employed in an eligible profession as defined in PEN 270.21. Class A misdemeanor for the first offense, class E felony for any subsequent offense.",
+    practiceNotes:
+      "Seller-side counterpart to PEN 270.21, with a know-or-reasonably-should-have-known standard as to the buyer's ineligibility; General Business Law 396-eee separately restricts sale/delivery.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.22",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-270-30",
+    lawId: "PEN",
+    section: "270.30",
+    title: "Unlawful fleeing a police officer in a motor vehicle in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing unlawful fleeing a police officer in a motor vehicle in the third degree as defined in PEN 270.25, and as a result of such conduct a police officer or a third person suffers serious physical injury. Class E felony.",
+    practiceNotes:
+      "Result-aggravated fleeing: the PEN 270.25 flight plus serious physical injury to an officer or third person caused by the conduct; death elevates to PEN 270.35.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-270-35",
+    lawId: "PEN",
+    section: "270.35",
+    title: "Unlawful fleeing a police officer in a motor vehicle in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing unlawful fleeing a police officer in a motor vehicle in the third degree as defined in PEN 270.25, and as a result of such conduct a police officer or a third person is killed. Class D felony.",
+    practiceNotes:
+      "Highest fleeing grade turns on a death resulting from the PEN 270.25 flight; serious physical injury short of death is PEN 270.30 second degree.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-270-40",
+    lawId: "PEN",
+    section: "270.40",
+    title: "Unlawfully installing a gas meter",
+    chapter: "Penal Law",
+    blackletter:
+      "Gas meter means any gas meter that measures usage of any end use customer of gas services. Installing the gas meter, or being the owner of the premises where the meter is unlawfully installed and knowing it was unlawfully installed. A meter is unlawfully installed when installed by any person other than a person acting on behalf of a utility corporation subject to Public Service Commission jurisdiction, unless that person has received a permit to install the gas meter from the appropriate permitting authority. Class B misdemeanor.",
+    practiceNotes:
+      "Two prongs: the installer, and the knowing premises owner. Utility-corporation installers and permit holders are the lawful routes.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-00",
+    lawId: "PEN",
+    section: "275.00",
+    title: "Definitions",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for Article 275 (unauthorized recording): person means any individual, firm, partnership, corporation or association; owner means the person who owns or has the exclusive United States license to reproduce or distribute copies of sounds fixed in a master recording, or who owns the rights to record or authorize recording of a live performance; fixed means embodied in a recording by or under the author's authority sufficiently permanently to be perceived, reproduced or communicated for more than transitory duration; performer means the person or persons appearing in a performance; performance means a live or transmitted recitation, rendering or playing of images, musical, spoken or other sounds, or a combination, in an audible sequence; recording means an original record, disc, tape, cassette, wire, film, hard drive, flash drive, memory card or other storage medium on which sounds or images are or can be recorded, or a copy duplicating the original in whole or part.",
+    practiceNotes:
+      "Owner, fixed, performer, performance and recording definitions drive every Article 275 offense; recording expressly includes hard drives, flash drives and memory cards.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-05",
+    lawId: "PEN",
+    section: "275.05",
+    title: "Manufacture of unauthorized recordings in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Knowingly and without the owner's consent, transferring or causing to be transferred any sound recording with intent to rent or sell it, cause it to be rented or sold for profit, or use it to promote the sale of any product; or (2) transporting within this state, for commercial advantage or private financial gain, a recording knowing the sounds were reproduced or transferred without the owner's consent. Applies only to sound recordings initially fixed prior to February 15, 1972. Class A misdemeanor.",
+    practiceNotes:
+      "Pre-1972 fixation limit is the key scope point: this section reaches only sound recordings initially fixed before February 15, 1972.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-10",
+    lawId: "PEN",
+    section: "275.10",
+    title: "Manufacture of unauthorized recordings in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing manufacture of unauthorized recordings in the second degree as defined in PEN 275.05 and either (1) having previously been convicted of that crime within the past five years, or (2) committing it by manufacture of one thousand unauthorized sound recordings. Applies only to sound recordings initially fixed prior to February 15, 1972. Class E felony.",
+    practiceNotes:
+      "Elevation by five-year prior PEN 275.05 conviction or one thousand unauthorized sound recordings; the pre-1972 fixation limit carries over.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-15",
+    lawId: "PEN",
+    section: "275.15",
+    title: "Manufacture or sale of an unauthorized recording of a performance in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly and without the performer's consent, recording or fixing or causing to be recorded or fixed a performance, with intent to sell or rent or cause it to be sold or rented, or to use it to promote the sale of any product; or knowingly possessing, transporting or advertising for sale, resale or rental, or selling, reselling, renting or offering for rental, sale or resale, any recording the person knows was produced in violation of this section. Class A misdemeanor.",
+    practiceNotes:
+      "Bootleg-performance offense: consent runs from the performer, not the recording owner, and downstream knowing possession/transport/advertising for sale is included.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-20",
+    lawId: "PEN",
+    section: "275.20",
+    title: "Manufacture or sale of an unauthorized recording of a performance in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing manufacture or sale of an unauthorized recording of a performance in the second degree as defined in PEN 275.15 and either (1) having previously been convicted of that crime within the past five years, or (2) the commission involves at least one thousand unauthorized sound recordings or at least one hundred unauthorized audio-visual recordings. Class E felony.",
+    practiceNotes:
+      "Elevation by five-year prior PEN 275.15 conviction, or volume: 1,000 sound or 100 audio-visual unauthorized recordings.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-25",
+    lawId: "PEN",
+    section: "275.25",
+    title: "Advertisement or sale of unauthorized recordings in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly advertising, offering for sale, resale or rental, or selling, reselling, renting, distributing or possessing for any such purpose, any recording produced or transferred without the owner's consent. Applies only to sound recordings initially fixed prior to February 15, 1972. Class A misdemeanor.",
+    practiceNotes:
+      "Downstream distribution counterpart to PEN 275.05 manufacture, with the same pre-1972 fixation limit; possession must be for sale/resale/rental purposes.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-275-30",
+    lawId: "PEN",
+    section: "275.30",
+    title: "Advertisement or sale of unauthorized recordings in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing advertisement or sale of unauthorized recordings in the second degree as defined in PEN 275.25 and either (1) having previously been convicted of that crime within the past five years, or (2) the commission involves at least one thousand unauthorized sound recordings or at least one hundred unauthorized audiovisual recordings. Class E felony.",
+    practiceNotes:
+      "Elevation by five-year prior PEN 275.25 conviction, or volume: 1,000 sound or 100 audiovisual unauthorized recordings.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/275.30",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
