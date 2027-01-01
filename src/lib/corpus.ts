@@ -5061,6 +5061,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.15",
     practice: ["criminal"],
   },
+  {
+    id: "pen-265-01-c",
+    lawId: "PEN",
+    section: "265.01-c",
+    title: "Criminal possession of a rapid-fire modification device",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly possessing any rapid-fire modification device. Class A misdemeanor.",
+    practiceNotes:
+      "Possession alone, knowingly, is the offense; manufacture, transport and disposition of a rapid-fire modification device are class E felonies under PEN 265.10(1)-(3), and PEN 265.20(a) exemptions apply to this section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.01-C",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-01-d",
+    lawId: "PEN",
+    section: "265.01-d",
+    title: "Criminal possession of a weapon in a restricted location",
+    chapter: "Penal Law",
+    blackletter:
+      "Possessing a firearm, rifle or shotgun and entering into or remaining on or in private property where the person knows or reasonably should know the owner or lessee has not permitted such possession by clear and conspicuous signage indicating that carrying firearms, rifles or shotguns on the property is permitted, or by otherwise giving express consent. Class E felony. Does not apply to police officers (CPL 1.20), designated peace officers (CPL 2.10), qualified or qualified retired law enforcement officers authorized under 18 U.S.C. 926B/926C, registered security guards with a special armed registration card at their employment location during work hours, active-duty military, persons licensed under PEN 400.00(2)(c), (d) or (e) in the course of official duties, persons lawfully taking or attempting to take wildlife under a DEC hunting permit or license or ECL 11-0707/11-0709, or MTA/NYC Transit revenue-control and security employees authorized to carry in the scope of official duties.",
+    practiceNotes:
+      "The default on private property is no carry: permission must come from clear and conspicuous signage permitting it or express consent, and the knowledge element is knows or reasonably should know permission was not given. Compare PEN 265.01-e sensitive locations, which turns on the place type, not owner permission.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.01-D",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-01-e",
+    lawId: "PEN",
+    section: "265.01-e",
+    title: "Criminal possession of a firearm, rifle or shotgun in a sensitive location",
+    chapter: "Penal Law",
+    blackletter:
+      "Possessing a firearm, rifle or shotgun in or upon a sensitive location, knowing or reasonably should know it is a sensitive location. Class E felony. Sensitive locations include: government administration places including courts; health, behavioral health or chemical dependence care locations; places of worship (except persons responsible for security there); libraries, public playgrounds, public parks (not privately held land within a park not dedicated to public use, nor the forest preserve) and zoos; OCFS-licensed/regulated/certified/funded/approved children/youth/young-adult program locations, legally exempt childcare providers and NYC Health Code childcare programs; nursery schools, preschools and summer camps (PEN 265.20(7-c)-(7-e) camp activity preserved); OPWDD, OASAS, OMH and OTDA program locations; homeless, runaway youth, family, adult, domestic violence and emergency shelters and DV residential programs; DOH residential settings; educational institution, college, university, licensed private career school, school district, public/private/charter/non-public/BOCES/special act/preschool special education/disability school and state-operated or state-supported school buildings and grounds; public transportation/transit places, conveyances and vehicles and passenger-transport facilities including airports and stations; on-premise alcohol-consumption establishments and on-premise cannabis-consumption establishments; performance, art entertainment, gaming or sporting event places such as theaters, stadiums, racetracks, museums, amusement parks, performance venues, concerts, exhibits, conference centers, banquet halls and gaming/video lottery facilities; polling places; permitted or heightened-protection restricted public sidewalks/areas identified by clear and conspicuous signage; gatherings to collectively express constitutional rights to protest or assemble; and Times Square as identified by NYC with clear and conspicuous signage. Exempt: qualified/qualified retired law enforcement (18 U.S.C. 926B/926C), police officers, designated peace officers, retired police officers, special-armed-registration security guards at work, active-duty military, PEN 400.00(2)(c)-(e) licensees in official duties, government employees with express written consent for natural resource protection/management, lawful wildlife taking and hunter education/marksmanship/safe-handling training, persons operating a licensed/certified/authorized/funded sensitive-location program from their residence in compliance with applicable rules, MTA/NYC Transit revenue-control/security employees in official duties, lawful historical reenactments/educational programming/motion picture or theatrical productions, museum/historic-site antique storage or display staff in official duties, military ceremonies/funerals/honor guards, and lawful biathlon learning/practice/training/competition including travel for it.",
+    practiceNotes:
+      "Knowledge is knows or reasonably should know the place is sensitive; the list is place-type based and long, with carve-outs inside it (worship security, park private land/forest preserve, summer-camp activity) and a separate exempt-persons list. A PEN 400.00 carry license is not itself an exemption here.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.01-E",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-16",
+    lawId: "PEN",
+    section: "265.16",
+    title: "Criminal sale of a firearm to a minor",
+    chapter: "Penal Law",
+    blackletter:
+      "A person not authorized pursuant to law to possess a firearm who unlawfully sells, exchanges, gives or disposes of a firearm to another person who is or reasonably appears to be less than nineteen years of age and who is not licensed pursuant to law to possess a firearm. Class C felony.",
+    practiceNotes:
+      "The buyer's age test is is or reasonably appears to be under nineteen, and the buyer must also be unlicensed; the seller must be unauthorized to possess. Compare PEN 265.14, the adult who aids an under-sixteen seller.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.16",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-17",
+    lawId: "PEN",
+    section: "265.17",
+    title: "Criminal purchase or disposal of a weapon",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Knowing he or she is prohibited by law from possessing a firearm, rifle or shotgun because of a prior conviction or other disability rendering him or her ineligible to lawfully possess one in this state, or knowing he or she is the subject of an outstanding warrant of arrest on alleged commission of a felony or serious offense, purchasing or otherwise acquiring a firearm, rifle or shotgun from another person; (2) knowing it would be unlawful for another person to possess a firearm, rifle or shotgun, or knowing another person is the subject of such an outstanding warrant, purchasing or otherwise acquiring one for, on behalf of, or for the use of that other person (straw purchase); or (3) knowing another person is so prohibited, or is the subject of such an outstanding warrant, disposing of a firearm, rifle or shotgun to that other person. Class D felony.",
+    practiceNotes:
+      "Knowledge is the element in every prong, including knowledge of the outstanding felony/serious-offense warrant; prong 2 is the straw-purchase route and prong 3 the knowing transfer to a prohibited person.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.17",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-19",
+    lawId: "PEN",
+    section: "265.19",
+    title: "Aggravated criminal possession of a weapon",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing criminal possession of a weapon in the second degree as defined in PEN 265.03(3) and also committing any violent felony offense as defined in PEN 70.02(1) or a drug trafficking felony as defined in PEN 10.00(21), arising out of the same criminal transaction. Class C felony.",
+    practiceNotes:
+      "Only the PEN 265.03(3) form of second-degree possession counts, and the violent or drug-trafficking felony must arise from the same criminal transaction.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.19",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-20",
+    lawId: "PEN",
+    section: "265.20",
+    title: "Exemptions",
+    chapter: "Penal Law",
+    blackletter:
+      "Exemptions from PEN 265.00(22)(h) and sections 265.01, 265.01-a, 265.01-b, 265.01-c, 265.02, 265.03, 265.04, 265.05, 265.10, 265.11, 265.12, 265.13, 265.15, 265.36, 265.37, 265.50, 265.55 and 270.05, including: (a)(1) possession by NY military when duly authorized, police officers, peace officers, US military/other service in official duty or duly authorized, defense-contract employees where necessary for manufacture/transport/installation/testing, and voluntary surrender to designated State Police, sheriff or local police officials on their terms (immunity only for unlawful possession of what is surrendered; an executor/administrator/lawful possessor of a decedent's weapon may possess up to fifteen days, then must deliver it as directed, with delivery on written request to a licensed/lawfully permitted named person and disposal under PEN 400.05 if no request within one year); (a)(2) prison/jail wardens and heads in official duty; (a)(3) licensed pistol/revolver possession and registered PEN 265.00(22)(e)-(f) weapons, with registration transmission on most license revocations and only PEN 400.00(16-a)(c) punishment for pre-2013 failure to register, but no bar to conviction under PEN 265.01(3) or 265.01-a; (a)(3-a) supervised live-fire range training under PEN 400.00; (a)(4)-(6) noncitizen hunting/trapping/fishing licensees' rifle/shotgun/crossbow/longbow and switchblade, and certificate-of-good-conduct rifle/shotgun possession except class A-I/violent felony convictions; (a)(7)-(7-f) supervised youth range possession (rifle/shotgun age twelve to under sixteen, air/compressed-gas/spring arms, pistol/revolver age fourteen to under twenty-one), licensed and approved pre-license pistol-range use, and more-than-seven-round magazines of ten-round-or-less capacity at ranges/competitions; (a)(8) manufacturers and repair/distribution/research transferees shipping direct to police, sheriffs, prisons/jails or military, or repair-and-return; (a)(9)-(9-a) regular and ordinary firearm transport as merchandise with written notice and withheld delivery for investigation, and licensed manufacturer pistol/revolver transport unloaded in a locked opaque container between business places (NYC only with police commissioner consent); (a)(10) licensed gunsmiths/dealers, except conduct prohibited by PEN 265.10(10); (a)(11) other-state police/sworn peace officers on official business in NY; (a)(12)-(13-a) college target pistol teams, higher-education gun-safety students, and nonresident competitors and convention/exhibition participants within forty-eight hours, unloaded in locked containers with program/registration documentation and home-jurisdiction license/registration; (a)(14) self-defense spray devices (pocket-sized, tear gas/pepper type, no more than 1.33 percent total capsaicinoids by regulation, warning label, directions/first-aid insert with toll-free number, proof of age, no more than two per sale) possessed for protection and used where physical force is justified under Article 35, except persons under eighteen or previously convicted of a felony or any assault (including out-of-state equivalents); (a)(16) disguised guns and assault weapons are not rifle/shotgun/pistol/revolver/firearm for paragraphs 3, 4, 5, 7, 7-a, 7-b, 9, 9-a, 10, 12, 13 and 13-a; (b) auxiliary police batons (24-26 inches, no more than 1.25 inches thick) in cities over one million and Suffolk County when duly authorized with training, never to strike except where deadly physical force is authorized; (c) billies/blackjacks possessed fulfilling NY, sister-state or permitted foreign-government purchase contracts (exempt from PEN 265.01, 265.10, 265.15); (d) automatic knives of an Education Law 216-c cutlery/knife museum and its people acting in museum business (exempt from PEN 265.01(1) and 265.15(4)); (e) qualified retired NY/federal law enforcement officers' duty-issued or duty-purchased large capacity feeding devices and comparable replacements, with qualification within twelve months before retirement and requalification at own expense within three years after retirement and every three years thereafter (exempt from PEN 265.02(8), 265.36, 265.37); (f) PEN 265.10(10) convertible-pistol exemptions for military, police, authorized peace officers, licensed gunsmiths/dealers, private-party transactions through a licensed dealer, pre-May 31, 2027 lawful private owners selling/transferring to dealers/gunsmiths and onward dealer/gunsmith transfers, and immediate-family transfers of pre-May 31, 2027 lawfully owned convertible pistols.",
+    practiceNotes:
+      "Exemption is section-specific: subdivision a lists the sections it switches off (265.01-d and 265.01-e are not in that list; they carry their own exempt-persons lists), and several paragraphs are conditioned on locked/unloaded transport, documentation, or surrender on official terms. Surrender immunity covers only unlawful possession of the surrendered item.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-25",
+    lawId: "PEN",
+    section: "265.25",
+    title: "Certain wounds to be reported",
+    chapter: "Penal Law",
+    blackletter:
+      "Every bullet wound, gunshot wound, powder burn or other injury arising from or caused by discharge of a gun or firearm, and every wound likely to or that may result in death actually or apparently inflicted by a knife, icepick or other sharp or pointed instrument, shall be reported at once to the police authorities of the city, town or village where the reporting person is located, by the attending/treating physician or, where treated in a hospital, sanitarium or other institution, its manager, superintendent or other person in charge. Failure to report is a class A misdemeanor. Does not apply to wounds, burns or injuries received by a member of the US or NY armed forces in actual performance of duty.",
+    practiceNotes:
+      "The duty runs to the treating physician or the institution's person in charge, and the report goes to police where the reporter is located, at once; only armed-forces duty injuries are carved out.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-30",
+    lawId: "PEN",
+    section: "265.30",
+    title: "Certain convictions to be reported",
+    chapter: "Penal Law",
+    blackletter:
+      "Every conviction under Article 265 or PEN 400.00 of a person who is not a citizen of the United States shall be certified to the proper officer of the United States government by the district attorney of the county in which the conviction was had.",
+    practiceNotes:
+      "A certification duty on the county district attorney, triggered by noncitizen status plus an Article 265 or PEN 400.00 conviction; the section states no penalty.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-35",
+    lawId: "PEN",
+    section: "265.35",
+    title: "Prohibited use of weapons",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Hunting with a dangerous weapon in any county wholly embraced within the territorial limits of a city: class A misdemeanor. (2) Wilfully discharging a loaded firearm or other gunpowder gun at an aircraft in motion in the air or in motion or stationary on the ground, or at a railway/street railroad train, locomotive, car, bus or vehicle on such railway, railroad or public highway: class D felony if any person's safety is endangered, otherwise class E felony. (3) Otherwise than in self defense or discharge of official duty: (a) wilfully discharging firearms, air-guns or other weapons or throwing deadly missiles in a public place or any place where a person is to be endangered, or in Putnam County within one-quarter mile of an occupied school building other than under supervised authorized instruction, although no injury ensues; (b) intentionally, without malice, pointing or aiming a firearm or gunpowder gun at or toward another person; (c) discharging a firearm or gunpowder gun without injury while intentionally, without malice, aimed at or toward a person; or (d) maiming or injuring another by discharge of a firearm or gunpowder gun pointed or aimed intentionally but without malice at that person: class A misdemeanor.",
+    practiceNotes:
+      "Subdivision 3 is the intentional-but-without-malice pointing/discharging family and expressly excludes self defense and official duty; subdivision 2 grades by whether safety was endangered, not by injury.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-37",
+    lawId: "PEN",
+    section: "265.37",
+    title: "Unlawful possession of certain ammunition feeding devices",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly possessing an ammunition feeding device containing more than seven rounds of ammunition is unlawful. In the possessor's home: first offense a violation with a $200 fine, each subsequent offense a class B misdemeanor with a $200 fine and up to three months' imprisonment. Anywhere other than the home: first offense a class B misdemeanor with a $200 fine and up to six months' imprisonment, each subsequent offense a class A misdemeanor.",
+    practiceNotes:
+      "This is rounds loaded (more than seven), not device capacity; large capacity feeding device possession is PEN 265.02(8). Home versus elsewhere and first versus subsequent offense drive the grade, and PEN 265.20(a)/(e) exemptions apply.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.37",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-40",
+    lawId: "PEN",
+    section: "265.40",
+    title: "Purchase of rifles and/or shotguns in contiguous states",
+    chapter: "Penal Law",
+    blackletter:
+      "A contiguous state is any state with any portion of its border in common with New York's border; other terms take their Gun Control Act of 1968 (18 U.S.C. 921) meanings. A New York resident may lawfully purchase or otherwise obtain a rifle and/or shotgun in a contiguous state and receive or transport it into New York, provided the person is otherwise eligible to possess a rifle and/or shotgun under New York law.",
+    practiceNotes:
+      "A permission, not an offense: it covers rifles/shotguns only, contiguous states only, and only for a resident otherwise eligible to possess under NY law.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.40",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
