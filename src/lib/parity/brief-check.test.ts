@@ -129,7 +129,7 @@ test("CPL bank expansion Dec 30: core motion sections resolve and rank", () => {
 });
 
 test("audit Jan 1: reporter punctuation variants match bank, fake cite does not", () => {
-  for (const cite of ["41 NY3d 200", "41 N.Y.3d 200"]) {
+  for (const cite of ["41 NY3d 200", "41 N.Y.3d 200", "41 N Y 3d 200"]) {
     const r = checkBrief(`People v. Bay, ${cite} (2023).`);
     const bay = r.citations.find((c) => c.cite.includes("200"));
     assert.equal(bay?.status, "in-verified-bank", cite);
