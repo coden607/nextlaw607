@@ -790,6 +790,107 @@ export const GOLD_CASES: GoldCase[] = [
   { id: "retr-pen-indoor-pyro-permit", category: "retrieval-queries", detail: "permits indoor pyrotechnics public assembly plan permit authority five hundred thousand bond owner responsible -> PEN 405.10 first", run: () => { const r = searchStatuteIndex("permits indoor pyrotechnics public assembly plan permit authority five hundred thousand bond owner responsible")[0]; return r?.lawId === "PEN" && r?.section === "405.10"; } },
   { id: "retr-pen-unpermitted-pyro-second", category: "retrieval-queries", detail: "unpermitted use indoor pyrotechnics second degree intentionally ignites detonates building permit -> PEN 405.12 first", run: () => { const r = searchStatuteIndex("unpermitted use indoor pyrotechnics second degree intentionally ignites detonates building permit")[0]; return r?.lawId === "PEN" && r?.section === "405.12"; } },
   { id: "retr-pen-aggravated-pyro-first", category: "retrieval-queries", detail: "aggravated unpermitted indoor pyrotechnics first degree recklessly serious physical injury death -> PEN 405.18 first", run: () => { const r = searchStatuteIndex("aggravated unpermitted indoor pyrotechnics first degree recklessly serious physical injury death")[0]; return r?.lawId === "PEN" && r?.section === "405.18"; } },
+  // PEN Article 120 assault start (120.01, 120.02, 120.03, 120.04,
+  // 120.06, 120.07, 120.08, 120.09, 120.09-a, 120.10, 120.11, 120.12;
+  // 120.04-a aggravated vehicular assault on official TOC, not yet
+  // banked), titles/operative rules verified against official NY Senate
+  // TOC/text; all 12 concept queries probed top-hit, 8 encoded.
+  {
+    id: "retr-pen-reckless-child-daycare",
+    category: "retrieval-queries",
+    detail:
+      "reckless assault child day care provider employee under eleven care serious physical injury -> PEN 120.01 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "reckless assault child day care provider employee under eleven care serious physical injury",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.01";
+    },
+  },
+  {
+    id: "retr-pen-vehicular-assault-second",
+    category: "retrieval-queries",
+    detail:
+      "vehicular assault second degree serious physical injury intoxication impairment vessel snowmobile rebuttable presumption -> PEN 120.03 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "vehicular assault second degree serious physical injury intoxication impairment vessel snowmobile rebuttable presumption",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.03";
+    },
+  },
+  {
+    id: "retr-pen-gang-assault-first",
+    category: "retrieval-queries",
+    detail:
+      "gang assault first degree intent serious physical injury aided two actually present -> PEN 120.07 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "gang assault first degree intent serious physical injury aided two actually present",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.07";
+    },
+  },
+  {
+    id: "retr-pen-assault-officer-firefighter-ems",
+    category: "retrieval-queries",
+    detail:
+      "assault peace officer police firefighter emergency medical prevent lawful duty serious -> PEN 120.08 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "assault peace officer police firefighter emergency medical prevent lawful duty serious",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.08";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-assault-judge",
+    category: "retrieval-queries",
+    detail:
+      "aggravated assault judge intent cause serious prevent official judicial duties court record justice -> PEN 120.09-a first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated assault judge intent cause serious prevent official judicial duties court record justice",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.09-a";
+    },
+  },
+  {
+    id: "retr-pen-assault-first",
+    category: "retrieval-queries",
+    detail:
+      "assault first degree deadly weapon disfigure permanently depraved indifference grave risk death felony flight -> PEN 120.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "assault first degree deadly weapon disfigure permanently depraved indifference grave risk death felony flight",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.10";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-assault-officer",
+    category: "retrieval-queries",
+    detail:
+      "aggravated assault police peace officer knows reasonably should know deadly weapon official duties -> PEN 120.11 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated assault police peace officer knows reasonably should know deadly weapon official duties",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.11";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-assault-under-eleven",
+    category: "retrieval-queries",
+    detail:
+      "aggravated assault person less eleven eighteen previously convicted ten years third degree -> PEN 120.12 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated assault person less eleven eighteen previously convicted ten years third degree",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.12";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
