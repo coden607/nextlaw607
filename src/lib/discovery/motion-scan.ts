@@ -12,16 +12,18 @@ export type MotionScan = {
   sections: { name: string; present: boolean }[];
   warnings: string[];
 };
-// Reporter abbreviations appear both undotted (35 NY3d 123, official NY
-// style) and dotted (40 N.Y.2d 210, 220 A.D.3d 456, 78 Misc.3d 789 —
-// Bluebook style common in filed briefs). Parallel regional cites
+// Reporter abbreviations appear undotted (35 NY3d 123, official NY
+// style), dotted (40 N.Y.2d 210, 220 A.D.3d 456, 78 Misc.3d 789 —
+// Bluebook style common in filed briefs), and letter-spaced from OCR /
+// voice dictation (41 N Y 3d 200, 220 A D 3d 456 — audit 2027-01-01:
+// the spaced Bay cite extracted nothing). Parallel regional cites
 // (123 NE3d 456, 140 NYS3d 789) are extracted as their own citations and
-// must never be mistaken for a pin cite. Both styles must extract; the
-// cite is kept as written and downstream norm() strips dots for matching.
+// must never be mistaken for a pin cite. All styles must extract; the
+// cite is kept as written and downstream norm() strips dots/spaces.
 const NY_REPORTER =
-  "(?:N\\.?Y\\.?S\\.?3d|N\\.?Y\\.?S\\.?2d|N\\.?Y\\.?S\\.?|N\\.?E\\.?3d|N\\.?E\\.?2d|N\\.?E\\.?|N\\.?Y\\.?3d|N\\.?Y\\.?2d|N\\.?Y\\.?|A\\.?D\\.?3d|A\\.?D\\.?2d|A\\.?D\\.?|Misc\\.?\\s?3d|Misc\\.?\\s?2d|Misc\\.?)";
+  "(?:N\\.?\\s?Y\\.?\\s?S\\.?\\s?3d|N\\.?\\s?Y\\.?\\s?S\\.?\\s?2d|N\\.?\\s?Y\\.?\\s?S\\.?|N\\.?\\s?E\\.?\\s?3d|N\\.?\\s?E\\.?\\s?2d|N\\.?\\s?E\\.?|N\\.?\\s?Y\\.?\\s?3d|N\\.?\\s?Y\\.?\\s?2d|N\\.?\\s?Y\\.?|A\\.?\\s?D\\.?\\s?3d|A\\.?\\s?D\\.?\\s?2d|A\\.?\\s?D\\.?|Misc\\.?\\s?3d|Misc\\.?\\s?2d|Misc\\.?)";
 const NY = new RegExp(`\\b\\d+\\s+${NY_REPORTER}\\s+\\d+(?:\\s*\\([UA]\\))?(?!\\d)`, "g");
-const US = /\b\d+\s+U\.?S\.?\s+\d+\b/g;
+const US = /\b\d+\s+U\.?\s?S\.?\s+\d+\b/g;
 // Written law beyond CPL/Penal/CPLR: the laws NY criminal briefs actually
 // cite (VTL for DWI, Executive/Correction Law, Family Court Act, NYCRR
 // court rules, federal rules, constitutions, U.S. Code with title number).
