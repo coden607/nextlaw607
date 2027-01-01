@@ -7171,6 +7171,149 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.23",
     practice: ["criminal"],
   },
+  {
+    id: "pen-145-25",
+    lawId: "PEN",
+    section: "145.25",
+    title: "Reckless endangerment of property",
+    chapter: "Penal Law",
+    blackletter:
+      "Reckless endangerment of property: recklessly engaging in conduct that creates a substantial risk of damage to another person's property in an amount exceeding two hundred fifty dollars. Class B misdemeanor.",
+    practiceNotes:
+      "Risk creation is enough; no actual damage need occur. That separates it from reckless criminal mischief in the fourth degree under 145.00(3), which requires actual reckless damage over $250.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-26",
+    lawId: "PEN",
+    section: "145.26",
+    title: "Aggravated cemetery desecration in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Aggravated cemetery desecration in the second degree: having no right to do so nor any reasonable ground to believe one has such right, opening a casket, crypt or similar vessel containing a buried or otherwise interred human body or human remains in a cemetery and unlawfully removing a body, bodily part, human remains or any object contained in the vessel, for the purpose of obtaining unlawful possession of it for oneself or a third person. Class E felony.",
+    practiceNotes:
+      "The aggravator over ordinary cemetery desecration (145.22/145.23) is opening the casket or crypt itself and removing remains or contents to possess them unlawfully.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.26",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-27",
+    lawId: "PEN",
+    section: "145.27",
+    title: "Aggravated cemetery desecration in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Aggravated cemetery desecration in the first degree: committing aggravated cemetery desecration in the second degree (PEN 145.26) after having been previously convicted within the past five years of cemetery desecration in the second degree (PEN 145.22), cemetery desecration in the first degree (PEN 145.23) or aggravated cemetery desecration in the second degree (PEN 145.26). Class D felony.",
+    practiceNotes:
+      "A qualifying cemetery-desecration prior within five years is the sole elevator from the class E to the class D felony; the prior conviction is an element to prove.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.27",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-30",
+    lawId: "PEN",
+    section: "145.30",
+    title: "Unlawfully posting advertisements",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawfully posting advertisements: (1) having no right to do so nor any reasonable ground to believe one has such right, posting, painting or otherwise affixing to another person's property any advertisement, poster, notice or other matter designed to benefit a person other than the property owner; (2) where the matter is a commercial advertisement, the vendor of the specified product, service or entertainment is presumed to be a person who placed it or caused it to be placed. Violation.",
+    practiceNotes:
+      "Only a violation, not a crime. The commercial-advertisement presumption points liability at the vendor whose product, service or entertainment is advertised.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-35",
+    lawId: "PEN",
+    section: "145.35",
+    title: "Tampering with a consumer product; consumer product defined",
+    chapter: "Penal Law",
+    blackletter:
+      "Definition for PEN 145.40 and 145.45: a 'consumer product' is any drug, food, beverage or other thing displayed or offered for sale to the public for administration into or ingestion by a human being, or for application to any external surface of a human being.",
+    practiceNotes:
+      "Definitional only; the offenses are in 145.40 (second degree) and 145.45 (first degree). The product must be displayed or offered for public sale for ingestion, administration or external application.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-40",
+    lawId: "PEN",
+    section: "145.40",
+    title: "Tampering with a consumer product in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with a consumer product in the second degree: having no right to do so nor any reasonable ground to believe one has such right, and with intent to cause physical injury to another person or to instill fear of such physical injury, altering, adulterating or otherwise contaminating a consumer product as defined in PEN 145.35. Class A misdemeanor.",
+    practiceNotes:
+      "Intent to injure or to instill fear of injury plus contamination; no actual injury or risk of serious injury need be shown at this degree.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-45",
+    lawId: "PEN",
+    section: "145.45",
+    title: "Tampering with a consumer product in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with a consumer product in the first degree: having no right to do so nor any reasonable ground to believe one has such right, and with intent to cause physical injury to another person or to instill fear of such physical injury, altering, adulterating or otherwise contaminating a consumer product as defined in PEN 145.35 and thereby creating a substantial risk of serious physical injury to one or more persons. Class E felony.",
+    practiceNotes:
+      "Same conduct and intent as second degree (145.40); the felony elevator is actually creating a substantial risk of serious physical injury.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-50",
+    lawId: "PEN",
+    section: "145.50",
+    title: "Penalties for littering on railroad tracks and rights-of-way",
+    chapter: "Penal Law",
+    blackletter:
+      "Penalties for littering on railroad tracks and rights-of-way: (1) no person may throw, dump, deposit or place, or cause to be thrown, dumped, deposited or placed, any refuse, trash, garbage, rubbish, litter or nauseous or offensive matter on railroad tracks or within railroad rights-of-way; (2) reasonable use of ashes, sand, salt or similar material for traction or hazard reduction on a highway or road within a railroad right-of-way is not prohibited; (3) a first violation is punishable by a fine up to two hundred fifty dollars and/or up to eight hours of service for a public or not-for-profit corporation, association, institution or agency, and a second or subsequent violation by a fine up to five hundred dollars and/or up to eight hours of such service; (4) the section does not apply to a railroad or its employees depositing matter pursuant to railroad rules, regulations or procedures.",
+    practiceNotes:
+      "Fine-and-service penalty scheme rather than a graded crime; note the traction-material and railroad-employee carve-outs.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-60",
+    lawId: "PEN",
+    section: "145.60",
+    title: "Making graffiti",
+    chapter: "Penal Law",
+    blackletter:
+      "Making graffiti: (1) 'graffiti' means etching, painting, covering, drawing upon or otherwise placing a mark on public or private property with intent to damage the property; (2) no person may make graffiti of any type on any building, public or private, or on any other real or personal property owned by any person, firm or corporation or any public agency or instrumentality, without the express permission of the owner or operator. Class A misdemeanor.",
+    practiceNotes:
+      "Intent to damage is built into the graffiti definition, and express owner/operator permission is the dividing line; no minimum damage amount.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-65",
+    lawId: "PEN",
+    section: "145.65",
+    title: "Possession of graffiti instruments",
+    chapter: "Penal Law",
+    blackletter:
+      "Possession of graffiti instruments: possessing any tool, instrument, article, substance, solution or other compound designed or commonly used to etch, paint, cover, draw upon or otherwise place a mark on property the possessor has no permission or authority to mark, under circumstances evincing an intent to use it to damage such property. Class B misdemeanor.",
+    practiceNotes:
+      "Like burglar's tools (140.35), possession alone is not enough: circumstances must evince intent to use the instrument to damage property the person may not mark.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.65",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-70",
+    lawId: "PEN",
+    section: "145.70",
+    title: "Criminal possession of a taximeter accelerating device",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of a taximeter accelerating device: (1) a 'taximeter' is an instrument or device that automatically calculates and displays the charge to a passenger in a vehicle licensed under local law to transport members of the public for hire; (2) a 'taximeter accelerating device' causes a taximeter to increase the displayed charge above the maximum amount permitted by local law; (3) knowingly possessing such a device with intent to use it unlawfully, with a rebuttable presumption that knowing possession is intended for unlawful use. Class A misdemeanor.",
+    practiceNotes:
+      "Knowing possession triggers a rebuttable presumption of unlawful-use intent; the device must push the fare above the local-law maximum.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.70",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
