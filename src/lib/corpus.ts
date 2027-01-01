@@ -7470,6 +7470,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.35",
     practice: ["criminal"],
   },
+  {
+    id: "pen-155-40",
+    lawId: "PEN",
+    section: "155.40",
+    title: "Grand larceny in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Grand larceny in the second degree: stealing property when (1) the value exceeds fifty thousand dollars; or (2) the property, regardless of nature and value, is obtained by extortion instilling fear that the actor or another will (a) cause future physical injury, (b) cause property damage, or (c) use or abuse a public-servant position, within or related to official duties or by failing/refusing an official duty, so as to affect a person adversely; or (3) retail goods or merchandise stolen under a common scheme or plan or single ongoing intent, aggregate value exceeding fifty thousand dollars regardless of same owner (aggregation/other charges not limited); and, in a second subdivision numbered 3, committing deed theft regardless of value of (a) one residential real property, (b) one commercial mixed-use property with at least one residential unit, or (c) two or more commercial properties. Class C felony.",
+    practiceNotes:
+      "Over $50,000, the three enumerated extortion fears at any value, aggregated retail theft over $50,000, or deed theft of a home/mixed-use/two commercial properties; note the two subdivisions numbered 3.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-155-42",
+    lawId: "PEN",
+    section: "155.42",
+    title: "Grand larceny in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Grand larceny in the first degree, in two separately amended versions that cannot be put together: version one covers stealing property when (1) value exceeds one million dollars, or (2) retail goods or merchandise stolen under a common scheme or plan or single ongoing intent with aggregate value exceeding one million dollars regardless of same owner (aggregation/other charges not limited); version two covers (1) stealing property valued over one million dollars, or (2) deed theft regardless of value of (a) residential real property occupied as a home by at least one person, (b) residential real property involving a home owned by an elderly, incompetent, incapacitated or physically disabled person, or (c) three or more residential real properties. Class B felony.",
+    practiceNotes:
+      "Highest larceny: over $1 million (including aggregated retail theft) or deed theft of an occupied/vulnerable-owner home or three-plus residences; official text carries both separately amended versions.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.42",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-155-43",
+    lawId: "PEN",
+    section: "155.43",
+    title: "Aggravated grand larceny of an automated teller machine",
+    chapter: "Penal Law",
+    blackletter:
+      "Aggravated grand larceny of an automated teller machine: committing grand larceny in the third degree as defined in PEN 155.35(2) (ATM or its contents) after a previous conviction of grand larceny in the third degree within the previous five years. Class C felony.",
+    practiceNotes:
+      "Repeat ATM grand larceny within five years of a prior third-degree grand larceny conviction raises the class D ATM offense to class C.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.43",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-155-45",
+    lawId: "PEN",
+    section: "155.45",
+    title: "Larceny; pleading and proof",
+    chapter: "Penal Law",
+    blackletter:
+      "Larceny pleading and proof: (1) where taking from the person or obtaining by extortion is an element, a larceny indictment must so specify; in all other cases an indictment, information or complaint is sufficient if it alleges the defendant stole property of the nature or value required for the charged crime, without designating the particular way, manner or theory of larceny. (2) Proof of any conduct constituting larceny under PEN 155.05 supports any larceny accusatory instrument other than one charging larceny by extortion, which must be supported by proof of extortion larceny.",
+    practiceNotes:
+      "Theory need not be pleaded or matched at proof except extortion (and from-the-person must be specified in the indictment); a variance in larceny theory alone is not fatal.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-160-00",
+    lawId: "PEN",
+    section: "160.00",
+    title: "Robbery; defined",
+    chapter: "Penal Law",
+    blackletter:
+      "Robbery is forcible stealing: in the course of committing a larceny, using or threatening the immediate use of physical force upon another person for the purpose of (1) preventing or overcoming resistance to the taking of the property or to its retention immediately after the taking, or (2) compelling the owner or another person to deliver up the property or engage in other conduct aiding the larceny.",
+    practiceNotes:
+      "Force or threatened immediate force must serve a taking/retention/delivery purpose during the larceny; force unrelated to the taking is assault plus larceny, not robbery.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/160.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-160-05",
+    lawId: "PEN",
+    section: "160.05",
+    title: "Robbery in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Robbery in the third degree: forcibly stealing property (PEN 160.00), with no added aggravator. Class D felony.",
+    practiceNotes:
+      "Baseline robbery; no weapon, injury, accomplice or vehicle element, and unlike first/second degree it is not a violent felony offense under PEN 70.02.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/160.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-00",
+    lawId: "PEN",
+    section: "165.00",
+    title: "Misapplication of property",
+    chapter: "Penal Law",
+    blackletter:
+      "Misapplication of property: knowingly possessing another's personal property under an agreement to return it at a future time and (a) loaning, leasing, pledging, pawning or otherwise encumbering it without the owner's consent so as to risk the owner being unable to recover it or suffering pecuniary loss, or (b) intentionally refusing to return rental personal property valued over one hundred dollars for thirty days after the owner's written demand (in person or certified mail to the rental-agreement address) stating the return date/time, non-consent and demand, and the class A misdemeanor warning; owner/personal property/rental agreement take General Business Law 399-w(1) meanings. Defenses: under (a), recovering the property unencumbered with no material economic loss to the owner by the time prosecution began; under (b), owner recovery without material loss, accidental destruction or theft making return impossible, or the owner's failure to comply with General Business Law 399-w. Class A misdemeanor.",
+    practiceNotes:
+      "Pawn/encumber a borrowed item, or hold rental property thirty days past a compliant written demand; cure before prosecution and accidental loss are defenses.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-05",
+    lawId: "PEN",
+    section: "165.05",
+    title: "Unauthorized use of a vehicle in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unauthorized use of a vehicle in the third degree: (1) knowing there is no owner consent, taking, operating, exercising control over, riding in or otherwise using a vehicle (non-consensual conduct is presumed knowing); (2) having custody under a compensated service agreement (maintenance, repair or use), intentionally using/operating it without consent for one's own purposes in gross deviation from the agreed purpose; or (3) having custody under a return-at-a-specified-time agreement, intentionally retaining/withholding it without consent so long beyond that time as to grossly deviate. Gross deviation includes, for custody of fifteen days or less under a written agreement, retaining at least seven days beyond the agreed period and more than two days after service/refused service of an in-person or certified-mail notice stating the return date/time, non-consent/demand, and the class A misdemeanor warning. Class A misdemeanor.",
+    practiceNotes:
+      "Joyriding and gross-deviation overholding; no intent to permanently deprive needed, which is what separates it from larceny of the vehicle.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-06",
+    lawId: "PEN",
+    section: "165.06",
+    title: "Unauthorized use of a vehicle in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unauthorized use of a vehicle in the second degree: committing unauthorized use in the third degree under PEN 165.05(1) after a previous conviction, within the preceding ten years, of third-degree unauthorized use under PEN 165.05(1) or of second-degree unauthorized use. Class E felony.",
+    practiceNotes:
+      "Repeat non-consensual vehicle use within ten years; only the subdivision-one theory of 165.05 elevates, not service/overholding custody theories.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.06",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-07",
+    lawId: "PEN",
+    section: "165.07",
+    title: "Unlawful use of secret scientific material",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful use of secret scientific material: with intent to appropriate to oneself or another the use of secret scientific material, having no right to do so and no reasonable ground to believe there is such a right, making a tangible reproduction or representation of it by writing, photographing, drawing, or mechanically or electronically reproducing or recording it. Class E felony.",
+    practiceNotes:
+      "Copying trade-secret scientific material is the crime even if the original stays put; reasonable belief in a right negates an element.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.07",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-08",
+    lawId: "PEN",
+    section: "165.08",
+    title: "Unauthorized use of a vehicle in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unauthorized use of a vehicle in the first degree: knowing there is no owner consent, taking, operating, exercising control over, riding in or otherwise using a vehicle with intent to use it in the course of or commission of a class A, B, C or D felony or in immediate flight from one (non-consensual conduct is presumed knowing). Class D felony.",
+    practiceNotes:
+      "Getaway/felony-use intent elevates joyriding to class D; the intended felony must be class A-D.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.08",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-09",
+    lawId: "PEN",
+    section: "165.09",
+    title: "Auto stripping in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Auto stripping in the third degree: (1) removing or intentionally destroying or defacing any part of a vehicle other than an abandoned vehicle (Vehicle and Traffic Law 1224(1)) without the owner's permission, or (2) removing or intentionally destroying or defacing any part of an abandoned vehicle, with a defense that the person was authorized by law or by the owner's permission. Class A misdemeanor.",
+    practiceNotes:
+      "Parts removal/defacement; abandoned-vehicle stripping is covered too, subject to the lawful-authorization/permission defense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.09",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
