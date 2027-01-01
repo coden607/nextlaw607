@@ -7015,6 +7015,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/140.30",
     practice: ["criminal"],
   },
+  {
+    id: "pen-140-35",
+    lawId: "PEN",
+    section: "140.35",
+    title: "Possession of burglar's tools",
+    chapter: "Penal Law",
+    blackletter:
+      "Possession of burglar's tools: possessing any tool, instrument or other article adapted, designed or commonly used for committing or facilitating offenses involving forcible entry into premises, larceny by a physical taking, or theft of services as defined in PEN 165.15(4), (5) and (6), under circumstances evincing an intent to use it, or knowledge that some person intends to use it, in the commission of an offense of such character. Class A misdemeanor.",
+    practiceNotes:
+      "Possession alone is not enough: the People must prove the article's adapted/designed/commonly-used character and circumstances evincing intent or knowledge. Ordinary tools need the surrounding circumstances to carry the intent element.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/140.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-140-40",
+    lawId: "PEN",
+    section: "140.40",
+    title: "Unlawful possession of radio devices",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful possession of a radio device: possessing a radio device -- any device capable of receiving a wireless voice transmission on any frequency allocated for police use, or any device capable of transmitting and receiving a wireless voice transmission -- with intent to use it in the commission of robbery, burglary, larceny, gambling or a violation of PEN Article 220. Class B misdemeanor.",
+    practiceNotes:
+      "Intent to use the device in a listed offense is the element that criminalizes possession; mere possession of a scanner or two-way radio is not the offense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/140.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-00",
+    lawId: "PEN",
+    section: "145.00",
+    title: "Criminal mischief in the fourth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal mischief in the fourth degree: having no right to do so nor any reasonable ground to believe one has such right, (1) intentionally damaging property of another person; (2) intentionally participating in the destruction of an abandoned building as defined in RPAPL 1971-a; (3) recklessly damaging property of another person in an amount exceeding two hundred fifty dollars; or (4) with intent to prevent a person from communicating a request for emergency assistance, intentionally disabling or removing telephonic, TTY or similar communication sending equipment while that person is attempting to seek or seeking emergency assistance from police, law enforcement, fire or emergency medical services, or from another person or entity to protect oneself or a third person from imminent physical injury -- an ownership interest in the equipment is not a defense to subdivision four. Class A misdemeanor.",
+    practiceNotes:
+      "Four separate theories: intentional damage of any amount, abandoned-building destruction, reckless damage over $250, and disabling emergency-communication equipment. Subdivision four expressly defeats an ownership-interest defense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-05",
+    lawId: "PEN",
+    section: "145.05",
+    title: "Criminal mischief in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal mischief in the third degree: with intent to damage property of another person, and having no right to do so nor any reasonable ground to believe one has such right, (1) damaging another's motor vehicle by breaking into it when locked with intent to steal property, having been convicted three or more times within the previous ten years, in separate criminal transactions with sentence imposed on separate occasions, of criminal mischief in the fourth, third, second or first degree; or (2) damaging property of another person in an amount exceeding two hundred fifty dollars. Class E felony.",
+    practiceNotes:
+      "The felony elevator is intent plus damage over $250, or the locked-vehicle break-in theory with three qualifying priors in ten years. Reckless damage over $250 stays fourth degree under 145.00(3).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-10",
+    lawId: "PEN",
+    section: "145.10",
+    title: "Criminal mischief in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal mischief in the second degree: with intent to damage property of another person, and having no right to do so nor any reasonable ground to believe one has such right, damaging property of another person in an amount exceeding one thousand five hundred dollars. Class D felony.",
+    practiceNotes:
+      "Intent plus damage exceeding $1,500. The amount of damage is an element the People must prove, typically through repair cost or value evidence.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-12",
+    lawId: "PEN",
+    section: "145.12",
+    title: "Criminal mischief in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal mischief in the first degree: with intent to damage property of another person, and having no right to do so nor any reasonable ground to believe one has such right, damaging property of another person by means of an explosive. Class B felony.",
+    practiceNotes:
+      "The explosive means, not the dollar amount, grades this to a class B felony; no minimum damage amount is stated.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.12",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-13",
+    lawId: "PEN",
+    section: "145.13",
+    title: "Definitions",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for PEN 145.00, 145.05, 145.10 and 145.12: 'property of another' includes all property in which another person has an ownership interest, whether or not the person who damages the property, or any other person, also has an interest in it.",
+    practiceNotes:
+      "Co-ownership is no shield: jointly owned property is still property of another for criminal mischief if another person holds an ownership interest.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.13",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-14",
+    lawId: "PEN",
+    section: "145.14",
+    title: "Criminal tampering in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal tampering in the third degree: having no right to do so nor any reasonable ground to believe one has such right, tampering with property of another person with intent to cause substantial inconvenience to that person or to a third person. Class B misdemeanor.",
+    practiceNotes:
+      "Tampering plus intent to cause substantial inconvenience; actual damage is not required, which separates it from criminal mischief.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.14",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-15",
+    lawId: "PEN",
+    section: "145.15",
+    title: "Criminal tampering in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal tampering in the second degree: having no right to do so nor any reasonable ground to believe one has such right, tampering or making connection with property of a gas, electric, sewer, steam or water-works corporation, telephone or telegraph corporation, common carrier, nuclear powered electric generating facility, or public utility operated by a municipality or district. It is an affirmative defense that the defendant did not engage in the conduct for a larcenous or otherwise unlawful or wrongful purpose. Class A misdemeanor.",
+    practiceNotes:
+      "Utility-property tampering or unauthorized connection; the no-larcenous-or-wrongful-purpose defense is affirmative, so the defendant bears that burden.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-20",
+    lawId: "PEN",
+    section: "145.20",
+    title: "Criminal tampering in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal tampering in the first degree: with intent to cause a substantial interruption or impairment of a service rendered to the public, and having no right to do so nor any reasonable ground to believe one has such right, damaging or tampering with property of a gas, electric, sewer, steam or water-works corporation, telephone or telegraph corporation, common carrier, nuclear powered electric generating facility, or public utility operated by a municipality or district, and thereby causing such substantial interruption or impairment of service. Class D felony.",
+    practiceNotes:
+      "Requires both intent to interrupt public service and actually causing a substantial interruption or impairment; second degree (145.15) needs neither.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-22",
+    lawId: "PEN",
+    section: "145.22",
+    title: "Cemetery desecration in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Cemetery desecration in the second degree: (a) with intent to damage property of another person, and having no right to do so nor any reasonable ground to believe one has such right, damaging any real or personal property maintained as a cemetery plot, grave, burial place or other place of interment of human remains; or (b) with intent to steal personal property, stealing personal property located at such a place and owned by the person or organization maintaining or owning it or by the estate, next-of-kin or representatives of the deceased person interred there. Class A misdemeanor.",
+    practiceNotes:
+      "Two theories: intentional damage to interment property, or stealing personal property from an interment place. Amount elevates to first degree under 145.23.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.22",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-145-23",
+    lawId: "PEN",
+    section: "145.23",
+    title: "Cemetery desecration in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Cemetery desecration in the first degree: with intent to damage property of another person, and having no right to do so nor any reasonable ground to believe one has such right, (a) damaging real or personal property maintained as a cemetery plot, grave, burial place or other place of interment of human remains in an amount exceeding two hundred fifty dollars; (b) with intent to steal personal property, stealing such property exceeding two hundred fifty dollars in value located at an interment place and owned by its maintainer/owner or the deceased's estate, next-of-kin or representatives; or (c) committing cemetery desecration in the second degree (PEN 145.22) having been previously convicted of that crime within the preceding five years. Class E felony.",
+    practiceNotes:
+      "Damage or theft over $250, or a second-degree cemetery desecration with a qualifying prior within five years, elevates to the class E felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.23",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
