@@ -7625,8 +7625,164 @@ export const STATUTES: StatuteDoc[] = [
       "Parts removal/defacement; abandoned-vehicle stripping is covered too, subject to the lawful-authorization/permission defense.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.09",
     practice: ["criminal"],
+  },  {
+    id: "pen-165-10",
+    lawId: "PEN",
+    section: "165.10",
+    title: "Auto stripping in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Auto stripping in the second degree: (1) committing auto stripping in the third degree (PEN 165.09) after a conviction within the last five years under PEN 165.09 or this section, or (2) removing or intentionally destroying, defacing, disguising or altering any part of two or more non-abandoned vehicles (Vehicle and Traffic Law 1224(1)) without the owner's permission, where the parts' aggregate value exceeds one thousand dollars. Class E felony.",
+    practiceNotes:
+      "Repeat stripping within five years, or two-plus vehicles over $1,000 aggregate; abandoned vehicles are excluded from the value prong.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-11",
+    lawId: "PEN",
+    section: "165.11",
+    title: "Auto stripping in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Auto stripping in the first degree: removing or intentionally destroying, defacing, disguising or altering any part of three or more non-abandoned vehicles (Vehicle and Traffic Law 1224(1)) without the owner's permission, where the parts' aggregate value exceeds three thousand dollars. Class D felony.",
+    practiceNotes:
+      "Top auto-stripping grade needs both three-plus vehicles and over $3,000 aggregate; no repeat-conviction prong.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.11",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-15",
+    lawId: "PEN",
+    section: "165.15",
+    title: "Theft of services",
+    chapter: "Penal Law",
+    blackletter:
+      "Theft of services (summary paraphrase; official text controls): (1) obtaining/attempting a service, or inducing the supplier to extend credit, using a credit/debit card known to be stolen; (2) intent to avoid restaurant or transient-guest lodging charges, avoiding/attempting by unjustifiable failure/refusal, stealth or known-false misrepresentation (nonpayment presumed intent); (3) intent to get public transportation without paying or avoid its lawful charge, by force, intimidation, stealth, deception, mechanical tampering or unjustifiable nonpayment; (4) intent to avoid telecom/cable/utility charges by tampering/connecting to supplier equipment, selling/making available a decoder/descrambler defeating encryption/jamming/addressed switching (provider's own use excepted), known-false misrepresentation, or other artifice/trick/deception/code/device, with presumptive-evidence rules for tampered/connected equipment and decoder sales and a carve-out for non-decoding converters and FCC type-accepted receivers; (5) intent to avoid telephone charges by selling/making available or using, without consent, an existing/canceled/revoked access device, or knowingly obtaining telecom service fraudulently via unauthorized/false/fictitious name, ID, number or access device (access device defined); (6) intent to avoid meter-measured charges by tampering with the meter/related equipment or preventing its measuring function without supplier consent, with presumptions; (7) knowingly accepting metered gas/steam/electricity diverted from, or misregistered by, the meter or diverted from supplier pipes/wires/conductors, with presumption; (8) intent to obtain gas/electricity/water/steam/telephone service without supplier consent by tampering with supply/prevention equipment; (9) intent to avoid theatre/concert admission or ski lift/gondola/rope-tow charge, obtaining/attempting admission unpaid; (10) obtaining/controlling another's employee labor or business/commercial/industrial equipment/facilities, knowing no entitlement, intending commercial/substantial benefit, and using/diverting it; (11) intent to avoid computer/computer-service/network charges, using/accessing or attempting and avoiding/attempting payment, overcoming anti-unauthorized-use coding being presumptive evidence; (12) intent to avoid barbershop/salon/beauty-shop charges by unjustifiable nonpayment, stealth or known-false misrepresentation. Class A misdemeanor, except: first-offense cable theft under (4)(a)/(c)/(d) valued at one hundred dollars or less, first-offense (9), and first-offense (12) are violations; telephone theft under (5)(a)/(b) over one thousand dollars or after a (5)(a) conviction within five years is a class E felony.",
+    practiceNotes:
+      "One section, twelve service-theft theories; check the grading provisos — first-offense cable/theatre/salon can be only a violation, big/repeat telephone-access-device theft a felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-16",
+    lawId: "PEN",
+    section: "165.16",
+    title: "Unauthorized sale of certain transportation services",
+    chapter: "Penal Law",
+    blackletter:
+      "Unauthorized sale of certain transportation services: intending that another avoid paying the MTA, NYC Transit Authority or a subsidiary/affiliate its lawful railroad/subway/bus/mass-transit charge, selling that person access for value without authorization through an unlimited or doctored farecard, only where the sale occurs in an authority transportation facility (PEN 240.00(2)) and public notice of the prohibition/exemptions is on the farecard or conspicuously posted. Defenses: selling a value farecard (not doctored) relinquishing all rights on sale, or an accommodation sale of a non-doctored farecard at the purchaser's request when none was immediately available, if lawfully acquired and the seller did not unlawfully create the unavailability. Farecard, unlimited farecard and doctored farecard are defined in subdivision three. Class B misdemeanor (official classification line reads 'Unauthorized sale of transportation service').",
+    practiceNotes:
+      "Swipe-selling with unlimited/doctored farecards inside noticed facilities; ordinary value-card resale and genuine accommodation sales are defenses.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.16",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-17",
+    lawId: "PEN",
+    section: "165.17",
+    title: "Unlawful use of credit card, debit card or public benefit card",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful use of credit card, debit card or public benefit card: in obtaining or attempting to obtain property or a service, using or displaying such a card known to be revoked or cancelled. Class A misdemeanor.",
+    practiceNotes:
+      "Revoked/cancelled card, not stolen — contrast theft of services with a stolen card (PEN 165.15(1)) and stolen-property possession of a card (PEN 165.45(2)).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.17",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-20",
+    lawId: "PEN",
+    section: "165.20",
+    title: "Fraudulently obtaining a signature",
+    chapter: "Penal Law",
+    blackletter:
+      "Fraudulently obtaining a signature: with intent to defraud or injure another, or to acquire a substantial benefit for oneself or a third person, obtaining a person's signature to a written instrument by a misrepresentation of fact known to be false. Class A misdemeanor.",
+    practiceNotes:
+      "Genuine signature procured by known-false statements; distinct from forgery of the signature itself.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-25",
+    lawId: "PEN",
+    section: "165.25",
+    title: "Jostling",
+    chapter: "Penal Law",
+    blackletter:
+      "Jostling: in a public place, intentionally and unnecessarily (1) placing a hand in the proximity of a person's pocket or handbag, or (2) jostling or crowding another person while a third person's hand is in the proximity of that person's pocket or handbag. Class A misdemeanor.",
+    practiceNotes:
+      "Pickpocket-proximity conduct; no taking or touching of property need be proved.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-30",
+    lawId: "PEN",
+    section: "165.30",
+    title: "Fraudulent accosting",
+    chapter: "Penal Law",
+    blackletter:
+      "Fraudulent accosting: accosting a person in a public place intending to defraud them of money or other property by a trick, swindle or confidence game; statements or conduct of a kind commonly used in a known type of confidence game, at the accosting or later/elsewhere, presume that intent. Class A misdemeanor.",
+    practiceNotes:
+      "Confidence-game approach in public; the known-game presumption supplies intent evidence.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-35",
+    lawId: "PEN",
+    section: "165.35",
+    title: "Fortune telling",
+    chapter: "Penal Law",
+    blackletter:
+      "Fortune telling: for a fee or compensation directly or indirectly solicited or received, claiming/pretending to tell fortunes or holding oneself out as able, by claimed/pretended occult powers, to answer questions, advise on personal matters, or exorcise/influence/affect evil spirits or curses; conduct solely as entertainment/amusement in a show or exhibition is excepted. Class B misdemeanor.",
+    practiceNotes:
+      "Paid occult claims; pure entertainment shows are carved out.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-40",
+    lawId: "PEN",
+    section: "165.40",
+    title: "Criminal possession of stolen property in the fifth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of stolen property in the fifth degree: knowingly possessing stolen property intending to benefit oneself or a non-owner, or to impede the owner's recovery. Class A misdemeanor.",
+    practiceNotes:
+      "Baseline stolen-property possession; no value threshold — value/kind aggravators start at fourth degree (PEN 165.45).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-45",
+    lawId: "PEN",
+    section: "165.45",
+    title: "Criminal possession of stolen property in the fourth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of stolen property in the fourth degree: knowingly possessing stolen property intending to benefit oneself or a non-owner, or to impede the owner's recovery, and (1) value exceeds one thousand dollars, (2) property is a credit/debit/public benefit card, (3) the possessor is a collateral loan broker or in the business of buying/selling/dealing in property, (4) property is one or more firearms, rifles or shotguns (PEN 265.00), (5) value exceeds one hundred dollars and property is a motor vehicle other than a motorcycle (Vehicle and Traffic Law 125, 123), (6) property is a scroll, religious vestment, vessel or other item worth at least one hundred dollars kept/used for religious worship in a place of worship of a religious corporation, or (7) property is anhydrous/liquified ammonia gas intended/known to be for methamphetamine manufacture. Class E felony.",
+    practiceNotes:
+      "Any one aggravator elevates; cards, guns, dealer status and ammonia need no $1,000 value.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-50",
+    lawId: "PEN",
+    section: "165.50",
+    title: "Criminal possession of stolen property in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of stolen property in the third degree: knowingly possessing stolen property intending to benefit oneself or a non-owner, or to impede the owner's recovery, where the value exceeds three thousand dollars. Class D felony.",
+    practiceNotes:
+      "Pure value grade over $3,000; second/first degree raise the threshold to $50,000/$1,000,000 (PEN 165.52/165.54, next slice).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.50",
+    practice: ["criminal"],
   },
 ];
+
 
 export const CASES: CaseDoc[] = [
   {

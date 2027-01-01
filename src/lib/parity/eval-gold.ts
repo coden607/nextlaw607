@@ -1885,6 +1885,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "165.05";
     },
   },
+  {
+    id: "retr-pen-auto-stripping-second",
+    category: "retrieval-queries",
+    detail: "auto stripping second degree previously convicted five years two vehicles aggregate thousand -> PEN 165.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "auto stripping second degree previously convicted five years two vehicles aggregate thousand",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.10";
+    },
+  },
+  {
+    id: "retr-pen-theft-services",
+    category: "retrieval-queries",
+    detail: "theft services restaurant hotel transient guest avoid payment stealth -> PEN 165.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "theft services restaurant hotel transient guest avoid payment stealth",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.15";
+    },
+  },
+  {
+    id: "retr-pen-unauthorized-sale-transportation",
+    category: "retrieval-queries",
+    detail: "unauthorized sale transportation services unlimited farecard doctored farecard transit authority -> PEN 165.16 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "unauthorized sale transportation services unlimited farecard doctored farecard transit authority",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.16";
+    },
+  },
+  {
+    id: "retr-pen-unlawful-use-card",
+    category: "retrieval-queries",
+    detail: "unlawful use credit card debit public benefit card revoked cancelled -> PEN 165.17 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "unlawful use credit card debit public benefit card revoked cancelled",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.17";
+    },
+  },
+  {
+    id: "retr-pen-jostling",
+    category: "retrieval-queries",
+    detail: "jostling public place hand proximity pocket handbag crowds -> PEN 165.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "jostling public place hand proximity pocket handbag crowds",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.25";
+    },
+  },
+  {
+    id: "retr-pen-fortune-telling",
+    category: "retrieval-queries",
+    detail: "fortune telling occult powers fee compensation evil spirits curses entertainment -> PEN 165.35 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "fortune telling occult powers fee compensation evil spirits curses entertainment",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.35";
+    },
+  },
+  {
+    id: "retr-pen-cpsp-fourth",
+    category: "retrieval-queries",
+    detail: "criminal possession stolen property fourth degree collateral loan broker firearms ammonia methamphetamine -> PEN 165.45 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal possession stolen property fourth degree collateral loan broker firearms ammonia methamphetamine",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.45";
+    },
+  },
+  {
+    id: "retr-pen-cpsp-third",
+    category: "retrieval-queries",
+    detail: "criminal possession stolen property third degree value exceeds three thousand dollars -> PEN 165.50 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal possession stolen property third degree value exceeds three thousand dollars",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.50";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
