@@ -6573,6 +6573,136 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.66",
     practice: ["criminal"],
   },
+  {
+    id: "pen-130-67",
+    lawId: "PEN",
+    section: "130.67",
+    title: "Aggravated sexual abuse in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Aggravated sexual abuse in the second degree: inserting a finger in the vagina, urethra, penis, rectum, or anus of another person causing physical injury, by forcible compulsion, when that person is incapable of consent by being physically helpless, or when that person is less than eleven years old. Conduct for a valid medical purpose is not a violation. Class C felony.",
+    practiceNotes:
+      "Finger plus injury plus force, helplessness, or under-eleven. Without injury the same theories are third degree (PEN 130.66); foreign-object insertion causing injury on these theories is first degree (PEN 130.70). Injury proof is the grading element.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.67",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-70",
+    lawId: "PEN",
+    section: "130.70",
+    title: "Aggravated sexual abuse in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Aggravated sexual abuse in the first degree: inserting a foreign object in the vagina, urethra, penis, rectum, or anus of another person causing physical injury, by forcible compulsion, when that person is incapable of consent by being physically helpless, or when that person is less than eleven years old. Conduct for a valid medical purpose is not a violation. Class B felony.",
+    practiceNotes:
+      "The top aggravated grade: foreign object (PEN 130.00 definition), physical injury, and force, helplessness, or under-eleven. It is also a predicate for predatory sexual assault (PEN 130.95/130.96), so charging and plea exposure compound.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.70",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-75",
+    lawId: "PEN",
+    section: "130.75",
+    title: "Course of sexual conduct against a child in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Course of sexual conduct against a child in the first degree: over a period of not less than three months, engaging in two or more acts of sexual conduct including at least one act of vaginal, oral, or anal sexual contact or aggravated sexual contact, with a child less than eleven years old, or, being eighteen or older, with a child less than thirteen years old. A person may not be subsequently prosecuted for any other sexual offense involving the same victim unless that offense occurred outside the time period charged under this section. Class B felony.",
+    practiceNotes:
+      "A course-of-conduct charge: the three-month span, two-plus acts, and at least one qualifying contact act must all be proved, and the charged period bars later same-victim sex-offense prosecutions inside it. Pin the period boundaries in the indictment and bill of particulars.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.75",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-80",
+    lawId: "PEN",
+    section: "130.80",
+    title: "Course of sexual conduct against a child in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Course of sexual conduct against a child in the second degree: over a period of not less than three months, engaging in two or more acts of sexual conduct with a child less than eleven years old, or, being eighteen or older, with a child less than thirteen years old. A person may not be subsequently prosecuted for any other sexual offense involving the same victim unless that offense occurred outside the time period charged under this section. Class D felony.",
+    practiceNotes:
+      "Same course structure as PEN 130.75 but no qualifying contact act is required, which is why it grades lower. If the proof includes vaginal, oral, or anal sexual contact or aggravated sexual contact, expect the first-degree charge instead.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.80",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-85",
+    lawId: "PEN",
+    section: "130.85",
+    title: "Female genital mutilation",
+    chapter: "Penal Law",
+    blackletter:
+      "Female genital mutilation: knowingly circumcising, excising, or infibulating the whole or any part of the labia majora, labia minora, or clitoris of a person under eighteen, or, being a parent, guardian, or other person legally responsible for the care or custody of a child under eighteen, knowingly consenting to such circumcision, excision, or infibulation. It is not a violation if necessary to the person's health and performed by a person licensed where performed as a medical practitioner, or performed on a person in labor or who has just given birth for medical purposes connected with that labor or birth by a licensed medical practitioner, midwife, or trainee. For the health-necessity exception, no account is taken of any belief that the procedure is required by custom or ritual. Class E felony.",
+    practiceNotes:
+      "Two defendants are covered: the person performing the act and the legally responsible caregiver who knowingly consents. Custom or ritual belief is expressly excluded from the health exception, and knowingly aiding the intended act against a child is a separate class A misdemeanor already in this bank.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.85",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-90",
+    lawId: "PEN",
+    section: "130.90",
+    title: "Facilitating a sex offense with a controlled substance",
+    chapter: "Penal Law",
+    blackletter:
+      "Facilitating a sex offense with a controlled substance: knowingly and unlawfully possessing a controlled substance or a prescription-only preparation, compound, mixture, or substance, administering it to another person without that person's consent and with intent to commit against that person conduct constituting an Article 130 felony, and committing or attempting to commit that felony conduct. Class D felony.",
+    practiceNotes:
+      "Both halves are required: non-consensual administration with intent, plus commission or attempt of the intended Article 130 felony. Administration alone, without the attempt, does not complete this offense; test consent, intent, and the attempt proof separately.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.90",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-91",
+    lawId: "PEN",
+    section: "130.91",
+    title: "Sexually motivated felony",
+    chapter: "Penal Law",
+    blackletter:
+      "Sexually motivated felony: committing a specified offense for the purpose, in whole or substantial part, of the actor's own direct sexual gratification. Specified offenses are listed felonies including assault in the second or first degree, gang assault in the second or first degree, stalking in the first degree, strangulation in the second or first degree, manslaughter in the second degree (subdivision one) or first degree, murder in the second degree, aggravated murder, murder in the first degree, kidnapping in the second or first degree, burglary in the third, second, or first degree, arson in the second or first degree, robbery in the third, second, or first degree, promoting prostitution in the second or first degree, compelling prostitution, sex trafficking of a child, disseminating indecent material to minors in the first degree, use of a child in a sexual performance, promoting an obscene sexual performance by a child, promoting a sexual performance by a child, and felony attempt or conspiracy to commit any of those.",
+    practiceNotes:
+      "A purpose element layered on a listed felony, not a standalone act: the sexual-gratification purpose must be proved as whole or substantial part. Sentencing consequences are in PEN 130.92 and PEN 70.80, including sex-offense sentencing exposure for an underlying violent felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.91",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-92",
+    lawId: "PEN",
+    section: "130.92",
+    title: "Sentencing",
+    chapter: "Penal Law",
+    blackletter:
+      "Sentencing for a sexually motivated felony: when the specified felony is a violent felony offense under PEN 70.02, the sexually motivated felony is deemed a violent felony offense; the sexually motivated felony is deemed the same offense level as the specified offense committed; and persons convicted of a sexually motivated felony must be sentenced under PEN 70.80.",
+    practiceNotes:
+      "Read with PEN 130.91 and PEN 70.80 before advising on exposure: the label does not raise the offense level, but it imports violent-felony treatment where applicable and mandatory sex-offense sentencing provisions.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.92",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-95",
+    lawId: "PEN",
+    section: "130.95",
+    title: "Predatory sexual assault",
+    chapter: "Penal Law",
+    blackletter:
+      "Predatory sexual assault: committing rape in the first degree, a crime formerly defined in PEN 130.50, aggravated sexual abuse in the first degree, or course of sexual conduct against a child in the first degree, and (1) in the course of the crime or immediate flight, causing serious physical injury to the victim or using or threatening the immediate use of a dangerous instrument, or (2) having engaged in such conduct against one or more additional persons, or (3) having previously been convicted of an Article 130 felony, incest (PEN 255.25), or use of a child in a sexual performance (PEN 263.05). Class A-II felony.",
+    practiceNotes:
+      "An aggravated overlay on four predicate sex offenses: serious injury, dangerous instrument, additional victims, or a qualifying prior conviction. Each subdivision has different proof; subdivision 3 turns entirely on the prior-conviction record.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.95",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-96",
+    lawId: "PEN",
+    section: "130.96",
+    title: "Predatory sexual assault against a child",
+    chapter: "Penal Law",
+    blackletter:
+      "Predatory sexual assault against a child: being eighteen years old or more, committing rape in the first degree, a crime formerly defined in PEN 130.50, aggravated sexual abuse in the first degree, or course of sexual conduct against a child in the first degree, where the victim is less than thirteen years old. Class A-II felony.",
+    practiceNotes:
+      "No injury, weapon, or prior conviction is needed: adult actor, predicate offense, and victim under thirteen complete it. Verify both ages on the alleged dates, since the eighteen/under-thirteen pairing is the whole aggravator.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.96",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [

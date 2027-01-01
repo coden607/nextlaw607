@@ -1269,6 +1269,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "130.66";
     },
   },
+  {
+    id: "retr-pen-aggravated-sexual-abuse-second",
+    category: "retrieval-queries",
+    detail: "aggravated sexual abuse second degree finger physical injury forcible compulsion physically helpless eleven -> PEN 130.67 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated sexual abuse second degree finger physical injury forcible compulsion physically helpless eleven",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.67";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-sexual-abuse-first",
+    category: "retrieval-queries",
+    detail: "aggravated sexual abuse first degree foreign object physical injury forcible compulsion physically helpless eleven -> PEN 130.70 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated sexual abuse first degree foreign object physical injury forcible compulsion physically helpless eleven",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.70";
+    },
+  },
+  {
+    id: "retr-pen-course-sexual-conduct-child-first",
+    category: "retrieval-queries",
+    detail: "course sexual conduct child first degree three months two acts vaginal oral anal aggravated thirteen -> PEN 130.75 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "course sexual conduct child first degree three months two acts vaginal oral anal aggravated thirteen",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.75";
+    },
+  },
+  {
+    id: "retr-pen-female-genital-mutilation",
+    category: "retrieval-queries",
+    detail: "female genital mutilation circumcises excises infibulates labia clitoris eighteen parent guardian consent -> PEN 130.85 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "female genital mutilation circumcises excises infibulates labia clitoris eighteen parent guardian consent",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.85";
+    },
+  },
+  {
+    id: "retr-pen-facilitating-sex-offense-controlled-substance",
+    category: "retrieval-queries",
+    detail: "facilitating sex offense controlled substance administers without consent intent felony attempt -> PEN 130.90 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "facilitating sex offense controlled substance administers without consent intent felony attempt",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.90";
+    },
+  },
+  {
+    id: "retr-pen-sexually-motivated-felony",
+    category: "retrieval-queries",
+    detail: "sexually motivated felony specified offense purpose direct sexual gratification -> PEN 130.91 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "sexually motivated felony specified offense purpose direct sexual gratification",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.91";
+    },
+  },
+  {
+    id: "retr-pen-predatory-sexual-assault",
+    category: "retrieval-queries",
+    detail: "predatory sexual assault serious physical injury dangerous instrument additional persons prior conviction -> PEN 130.95 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "predatory sexual assault serious physical injury dangerous instrument additional persons prior conviction",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.95";
+    },
+  },
+  {
+    id: "retr-pen-predatory-sexual-assault-child",
+    category: "retrieval-queries",
+    detail: "predatory sexual assault against child eighteen victim less thirteen rape first degree -> PEN 130.96 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "predatory sexual assault against child eighteen victim less thirteen rape first degree",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.96";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
