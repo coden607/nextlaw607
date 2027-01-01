@@ -5685,6 +5685,179 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/400.02",
     practice: ["criminal"],
   },
+  {
+    id: "pen-400-03",
+    lawId: "PEN",
+    section: "400.03",
+    title: "Sellers of ammunition",
+    chapter: "Penal Law",
+    blackletter:
+      "A seller of ammunition (PEN 265.00(24)) must register with the superintendent of state police; a validly PEN 400.00-licensed dealer in firearms need not. Sellers and dealers must keep an electronic record approved as to form by the superintendent, entering at the time of every ammunition transaction the date, name, age, occupation and residence of the person from whom ammunition is received or to whom delivered, and the amount, calibre, manufacturer's name and serial number or other distinguishing mark. Once the PEN 400.02 statewide database is certified operational (plus thirty days), a dealer or seller may not transfer ammunition to a non-dealer/non-seller without first contacting the database with identifying information; if the purchaser is eligible the system assigns a unique identification number, and a completed transfer is reported back, creating a state-police-accessible record kept no longer than one year, not incorporated into the PEN 400.02 database or the PEN 400.00(16-a) registry, FOIL-exempt, and ammunition purchase evidence alone is not probable cause of a crime. If the superintendent certifies ammunition checks may run through NICS or the division of state police as point of contact, contacting the division satisfies the database subdivisions. No commercial transfer of ammunition may take place unless a licensed dealer or registered seller acts as intermediary for the database contact, and the dealer/seller-to-transferee transfer must occur in person. Penalties: unregistered seller who sells ammunition, first offense violation with a one-thousand-dollar fine, second offense class A misdemeanor; failure to keep a required record, first offense violation with a five-hundred-dollar fine, second offense class B misdemeanor and registration revoked.",
+    practiceNotes:
+      "Registration, electronic transaction records, database background check and in-person intermediary transfer are separate duties with separate penalty tracks; purchase records are capped at one year and are not probable cause by themselves.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/400.03",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-400-05",
+    lawId: "PEN",
+    section: "400.05",
+    title:
+      "Disposition of weapons and dangerous instruments, appliances and substances",
+    chapter: "Penal Law",
+    blackletter:
+      "Any Article 265 weapon, instrument, appliance or substance unlawfully possessed, manufactured, transported or disposed of, or utilized in the commission of an offense, is declared a nuisance; when it comes into a police or peace officer's possession it must be surrendered immediately to the PEN 265.20(a)(1)(f) official, or to the superintendent of state police if it came into state police possession. The official must at least once each year destroy it or render it ineffective, useless and harmless, except the official must not destroy it if a judge or justice of a court of record or a district attorney files a certificate that non-destruction is necessary or proper to serve the ends of justice, or the official directs retention in a police or sheriff's laboratory for research, comparison, identification or crime prevention/detection. For any machine-gun or firearm taken from a person, the official must immediately notify the division of state police at Albany with calibre, make, model, manufacturer and serial number or other identifying mark, and a file search and notification of results must immediately be made; before destruction, a notice of intent to destroy with the same description must be forwarded, recorded, and searched without unnecessary delay. A firearm or other weapon surrendered or voluntarily delivered under PEN 265.20 and not declared a nuisance is retained no more than one year, during which the surrenderer may arrange sale or transfer to a licensed dealer or transfer back to himself or herself if a license has been issued; if no lawful disposition is made in time it is declared a nuisance and disposed of under this section.",
+    practiceNotes:
+      "Nuisance declaration turns on unlawful possession/manufacture/transport/disposal or use in an offense; voluntary surrender without a nuisance declaration gets the one-year sale/transfer-back window instead of destruction.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/400.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-400-06",
+    lawId: "PEN",
+    section: "400.06",
+    title: "National instant criminal background checks",
+    chapter: "Penal Law",
+    blackletter:
+      "Any dealer in firearms that sells, delivers or otherwise transfers any firearm must contact the division of state police to conduct a national instant criminal background check pursuant to Executive Law section 228. Failure to comply is a class A misdemeanor.",
+    practiceNotes:
+      "Dealer-side duty routed through the division of state police as point of contact; the waiting-period rule for rifles and shotguns is PEN 400.20, ammunition checks are PEN 400.03.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/400.06",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-400-10",
+    lawId: "PEN",
+    section: "400.10",
+    title: "Report of theft or loss of a firearm, rifle or shotgun",
+    chapter: "Penal Law",
+    blackletter:
+      "An owner or other person lawfully in possession of a firearm, rifle or shotgun who suffers its loss or theft, of ammunition together with a firearm, rifle or shotgun who suffers loss or theft of both, or of ammunition as a dealer in firearms or seller of ammunition who suffers its loss or theft, must within twenty-four hours of discovery report the facts and circumstances to a police department or sheriff's office. The receiving officer or department must forward notice to the division of state police via the New York Statewide Police Information Network, including caliber, make, model, manufacturer's name and serial number if any and any other distinguishing number or identification mark, and the division must receive, collect and file the information. Violation of the reporting duty is a class A misdemeanor.",
+    practiceNotes:
+      "The twenty-four-hour clock runs from discovery, and ammunition-only loss is reportable only for dealers and ammunition sellers; ammunition lost with a gun is reportable for any lawful possessor.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/400.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-400-20",
+    lawId: "PEN",
+    section: "400.20",
+    title:
+      "Waiting period in connection with the sale or transfer of a rifle or shotgun",
+    chapter: "Penal Law",
+    blackletter:
+      "When a national instant criminal background check is required by state or federal law through NICS or its successor in connection with the sale or transfer of a rifle or shotgun, the rifle or shotgun may not be delivered until either NICS has issued a proceed response to the seller or transferor, or thirty calendar days have elapsed since the seller or transferor contacted NICS to initiate the check and NICS has not notified the seller or transferor that the transfer should be denied.",
+    practiceNotes:
+      "Two delivery gates only: proceed response, or thirty calendar days elapsed with no denial notice; the section states no separate penalty.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/400.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-400-30",
+    lawId: "PEN",
+    section: "400.30",
+    title: "Application",
+    chapter: "Penal Law",
+    blackletter:
+      "Nothing in Article 400 impairs or prevents the enactment or application of any local law, code, ordinance, rule or regulation that is more restrictive than any requirement set forth in or established by Article 400.",
+    practiceNotes:
+      "Article 400 is a floor, not a ceiling: more restrictive local firearms laws survive.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/400.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-405-00",
+    lawId: "PEN",
+    section: "405.00",
+    title: "Permits for public displays of fireworks",
+    chapter: "Penal Law",
+    blackletter:
+      "Notwithstanding PEN 270.00, the permit authority (office of fire prevention and control on state property, county park commission in a county park, city licensing agency or designated officer, village trustee-designated officer, town-board-designated officer outside villages) may grant a fireworks display permit to municipalities, fair associations, amusement parks, persons or organizations applying in writing, stating the sponsoring body and the persons in charge of firing, who must hold a valid pyrotechnician certificate of competence with a verified statement identifying authorized firers and certificate numbers, the date and time, exact location, number and kind of fireworks, storage manner and place, a diagram of the grounds, and other information the authority deems necessary. Applications must be made at least five days in advance; the permit must require firing-point compliance with labor commissioner rules, firers over eighteen, competent and physically fit, at least two operators constantly on duty, and at least two approved fire extinguishers at widely separated points; permits are nontransferable and sales, possession, use and distribution are lawful solely for the permitted display. No permit may issue for a display on property whose boundary is less than five hundred yards from a racing-law breeder's property. Before issuing, the authority must require an adequate bond of not less than one million dollars (state entities, county parks, cities, villages and towns excepted), or equivalent indemnity insurance, for damages caused by the display. Local fireworks-display ordinances are superseded, with local power preserved for television-broadcast fireworks and county or qualifying city local laws prohibiting sparkling devices within stated offense caps.",
+    practiceNotes:
+      "Permit, certified firers, five-day application, two operators, two extinguishers and a one-million-dollar bond are the operative gates; legality extends solely to the permitted display.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/405.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-405-05",
+    lawId: "PEN",
+    section: "405.05",
+    title: "Seizure and destruction of fireworks",
+    chapter: "Penal Law",
+    blackletter:
+      "Fireworks possessed unlawfully may be seized by any peace officer acting pursuant to special duties or police officer, who must deliver them to the magistrate before whom the arrested person is required to be taken. The magistrate, on examination of the defendant or without awaiting a delayed or prevented examination, must determine whether the fireworks were possessed in violation of PEN 270.00, and if so must cause them to be destroyed safely for their type or delivered to the district attorney of the county of indictment or trial as the interests of justice and public safety require. On conviction, the district attorney must cause the fireworks of the conviction remaining in the district attorney's possession or control to be destroyed safely for their type.",
+    practiceNotes:
+      "Destruction follows a magistrate finding of a PEN 270.00 violation, not seizure alone; the alternative is delivery to the district attorney.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/405.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-405-10",
+    lawId: "PEN",
+    section: "405.10",
+    title: "Permits for indoor pyrotechnics",
+    chapter: "Penal Law",
+    blackletter:
+      "Indoor pyrotechnics permit framework (summary paraphrase; official text controls). The section defines terms including airburst, areas of public assembly, performer, permit authority (office of fire prevention and control on state property, county park commission, city licensing agency or designated officer, village or town designated officer) and permittee: the owner of a place of public assembly or building where pyrotechnics are to be used is responsible for obtaining the permit, but may by written agreement or lease require or authorize a lessee, licensee, pyrotechnic operator or other party to be responsible. All uses of pyrotechnics in areas of public assembly must be approved by the permit authority, which must determine that appropriate crowd management, security, fire protection including sprinklers, and other emergency services are established, with planning and use coordinated with the venue manager and producer; before a production the permittee must submit a written pyrotechnics plan to the permit authority and keep it available at the site for safety inspectors after the permit is granted. Before granting a permit the authority must require an adequate bond of not less than five hundred thousand dollars (state entities, county parks, cities, villages and towns excepted) for damages caused by the permitted use, running to the facility owner for the use and benefit of injured persons and property owners.",
+    practiceNotes:
+      "Owner responsibility can be shifted only by written agreement or lease; approval, an on-site plan and a five-hundred-thousand-dollar bond precede lawful indoor use, and PEN 405.12-405.18 grade unpermitted use.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/405.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-405-12",
+    lawId: "PEN",
+    section: "405.12",
+    title: "Unpermitted use of indoor pyrotechnics in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "A person responsible for obtaining a necessary indoor pyrotechnics permit under PEN 405.10(1)(o) who, without obtaining the permit or knowing he or she is not in compliance with its terms, intentionally ignites or detonates pyrotechnics for which the permit is required, or knowingly permits another to ignite or detonate such pyrotechnics, in a building as defined in PEN 405.10(1)(e). Class A misdemeanor.",
+    practiceNotes:
+      "Liability runs to the person responsible for the permit, and knowing noncompliance with an issued permit is treated the same as no permit.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/405.12",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-405-14",
+    lawId: "PEN",
+    section: "405.14",
+    title: "Unpermitted use of indoor pyrotechnics in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing unpermitted use of indoor pyrotechnics in the second degree (PEN 405.12) after, within the previous five-year period, having been convicted one or more times of unpermitted use of indoor pyrotechnics in the second degree or in the first degree. Class E felony.",
+    practiceNotes:
+      "Repeat-conviction elevator only: same conduct as PEN 405.12 plus a qualifying conviction inside five years.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/405.14",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-405-16",
+    lawId: "PEN",
+    section: "405.16",
+    title:
+      "Aggravated unpermitted use of indoor pyrotechnics in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing unpermitted use of indoor pyrotechnics in the second degree (PEN 405.12) and, by igniting or detonating the indoor pyrotechnics, recklessly (1) causing physical injury to another person, or (2) damaging another person's property in an amount exceeding two hundred fifty dollars. Class E felony.",
+    practiceNotes:
+      "Reckless physical injury or over-two-hundred-fifty-dollar property damage aggravates; serious physical injury or death is PEN 405.18.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/405.16",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-405-18",
+    lawId: "PEN",
+    section: "405.18",
+    title:
+      "Aggravated unpermitted use of indoor pyrotechnics in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing unpermitted use of indoor pyrotechnics in the second degree (PEN 405.12) and, by igniting or detonating the indoor pyrotechnics, recklessly causing serious physical injury or death to another person. Class D felony.",
+    practiceNotes:
+      "Highest indoor-pyrotechnics grade: recklessly causing serious physical injury or death on top of the PEN 405.12 permit offense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/405.18",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
