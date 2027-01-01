@@ -4743,8 +4743,164 @@ export const STATUTES: StatuteDoc[] = [
     blackletter:
       "Knowingly advancing or profiting from prostitution of a person less than fifteen years old. Class B felony.",
     practiceNotes:
-      "Top promoting grade in current official text is a single under-fifteen prong with no defendant-age element; compelling prostitution and sex trafficking (PEN 230.33-230.36) are next, not yet in this bank.",
+      "Top promoting grade in current official text is a single under-fifteen prong with no defendant-age element; compelling prostitution and sex trafficking are PEN 230.33-230.36; with PEN 230.40/230.45 that completes Article 230 in this bank.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.32",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-33",
+    lawId: "PEN",
+    section: "230.33",
+    title: "Compelling prostitution",
+    chapter: "Penal Law",
+    blackletter:
+      "Being eighteen years old or more, knowingly advancing prostitution by compelling a person less than eighteen years old to engage in prostitution, whether by force, intimidation, deception, manipulation, coercion, abuse of a position of power or authority, or abuse of the vulnerability or dependency of the person less than eighteen. Class B felony.",
+    practiceNotes:
+      "Compulsion of a person under eighteen by an adult, by any of the listed means including deception/manipulation and abuse of vulnerability, not force alone; PEN 230.35 bars treating the under-eighteen person as an accomplice.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.33",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-34",
+    lawId: "PEN",
+    section: "230.34",
+    title: "Sex trafficking",
+    chapter: "Penal Law",
+    blackletter:
+      "Intentionally advancing or profiting from prostitution by: (1) unlawfully providing a narcotic drug/preparation, concentrated cannabis, methadone, GHB or flunitrazepan (Rohypnol) to the person patronized with intent to impair judgment; (2) material false statements, misstatements or omissions to induce or maintain prostitution activity; (3) withholding, destroying or confiscating a passport, immigration or government identification document with intent to impair freedom of movement (agency-record correction without threat excepted); (4) requiring prostitution to retire, repay or service a real or purported debt; or (5) force or a scheme/plan/pattern instilling fear of physical injury or death, property damage, felony/unlawful-imprisonment conduct, criminal or deportation charges (reasonable-belief/sole-purpose affirmative defense), exposure of a secret, testimony manipulation, public-servant abuse, or other material harm to health, safety or immigration status. Class B felony.",
+    practiceNotes:
+      "Five trafficking means, each tied to intentionally advancing or profiting; no age element (child-specific offense is PEN 230.34-a). PEN 230.36 bars treating the person trafficked as an accomplice.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.34",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-34-a",
+    lawId: "PEN",
+    section: "230.34-a",
+    title: "Sex trafficking of a child",
+    chapter: "Penal Law",
+    blackletter:
+      "Being twenty-one years old or more, intentionally advancing or profiting from prostitution of a child less than eighteen years old. Knowledge of the child's age is not an element and not knowing, or believing the age to be eighteen or over, is no defense. For this section, advancing means acting other than as a person in prostitution or patron, with intent to cause prostitution, directly engaging in conduct facilitating an act or enterprise of prostitution; profiting means acting other than as the person in prostitution, with intent to facilitate prostitution, accepting money or property under an agreement to participate in prostitution proceeds. Class B felony.",
+    practiceNotes:
+      "Strict liability as to age and section-specific advance/profit definitions with intent elements, unlike PEN 230.15; defendant twenty-one-plus. PEN 230.01 affirmative defense covers PEN 230.34-a prosecutions of the victim.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.34-A",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-35",
+    lawId: "PEN",
+    section: "230.35",
+    title: "Promoting or compelling prostitution; accomplice",
+    chapter: "Penal Law",
+    blackletter:
+      "In a prosecution for promoting prostitution or compelling prostitution, a person less than eighteen years old from whose prostitution activity another person is alleged to have advanced or attempted to advance or profited or attempted to profit shall not be deemed to be an accomplice.",
+    practiceNotes:
+      "Accomplice bar protecting the under-eighteen person in promoting/compelling prosecutions; compare PEN 230.36 for sex trafficking, which has no age limit.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-36",
+    lawId: "PEN",
+    section: "230.36",
+    title: "Sex trafficking; accomplice",
+    chapter: "Penal Law",
+    blackletter:
+      "In a prosecution for sex trafficking, a person from whose prostitution activity another person is alleged to have advanced or attempted to advance or profited or attempted to profit shall not be deemed to be an accomplice.",
+    practiceNotes:
+      "Accomplice bar for the person trafficked in a PEN 230.34 prosecution, with no age element; compare PEN 230.35 (promoting/compelling, under eighteen only).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.36",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-40",
+    lawId: "PEN",
+    section: "230.40",
+    title: "Permitting prostitution",
+    chapter: "Penal Law",
+    blackletter:
+      "Having possession or control of premises or a vehicle known to be used for prostitution purposes or for advancing prostitution, and failing to make reasonable effort to halt or abate such use. Class B misdemeanor.",
+    practiceNotes:
+      "Premises/vehicle controller liability turns on knowledge plus failure of reasonable abatement effort, not on advancing or profiting (PEN 230.20).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-230-45",
+    lawId: "PEN",
+    section: "230.45",
+    title: "Limited immunity from prosecution",
+    chapter: "Penal Law",
+    blackletter:
+      "A victim of or witness to a crime (including one who becomes aware another is a victim) who engaged or allegedly engaged in PEN 230.00 or 230.03 conduct at or in reasonable proximity to the crime or under reasonably related circumstances, and in good faith (not prior to, during or subsequent to an arrest or investigation for that conduct) reports the crime, seeks/receives medically necessary health care, or attempts to assist investigation or prosecution, shall not be charged or prosecuted under PEN 230.00 or 230.03 for that conduct; crime includes an act reasonably appearing to be a crime. If erroneously charged, the victim/witness may request a hearing no later than fifteen days after the charges were filed; legally permissible hearsay is allowed, and clear-and-convincing proof of immunity requires dismissal.",
+    practiceNotes:
+      "Reporting/health-care/assistance immunity limited to PEN 230.00/230.03 charges; the fifteen-day hearing and clear-and-convincing dismissal route matter when a charge was filed anyway.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/230.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-00",
+    lawId: "PEN",
+    section: "265.00",
+    title: "Definitions (firearms and other dangerous weapons)",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for Penal Law Article 265 and Article 400, including: machine-gun (rapid/automatic discharge with one continuous trigger pull, including a convertible pistol with pistol converter); firearm silencer; firearm (pistol/revolver, shotgun barrel under eighteen inches, rifle barrel under sixteen inches, altered weapon under twenty-six inches overall, assault weapon, or weapon with a fire-control housing component; antique firearm excluded); major component (barrel, slide/cylinder, frame, receiver); switchblade, gravity, pilum ballistic, metal knuckle, automatic and undetectable knives; deface (serial/identification marks); serialized; rifle and shotgun (shoulder-fired, single projectile per trigger pull); loaded firearm (loaded with ammunition, or possessed by one who at the same time possesses ammunition usable to discharge it); serious offense; armor piercing ammunition; disguised gun; semiautomatic; assault weapon (semiautomatic rifle/shotgun/pistol feature tests).",
+    practiceNotes:
+      "Loaded firearm (subdivision 15) includes simultaneous possession of usable ammunition, not only a round or magazine in the weapon; firearm, assault weapon and serious offense definitions drive PEN 265.01-265.03 grading. Full feature lists are in the official text.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-01",
+    lawId: "PEN",
+    section: "265.01",
+    title: "Criminal possession of a weapon in the fourth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Possessing: (1) any firearm, electronic dart/stun gun, switchblade, pilum ballistic or metal knuckle knife, cane sword, billy, blackjack, bludgeon, plastic/metal knuckles, chuka stick, sand bag/club, wrist-brace slingshot or slungshot, shuriken or throwing star; (2) any dagger, dangerous knife, dirk, machete, razor, stiletto, imitation pistol, undetectable knife or other dangerous/deadly instrument or weapon with intent to use it unlawfully against another; (4) a rifle, shotgun, antique/black-powder/muzzle-loading firearm after a felony or serious-offense conviction; (5) any dangerous or deadly weapon while not a United States citizen; (6) a rifle/shotgun while certified not suitable and refusing to yield it on police demand (seizure/retention procedure stated); (7) knowingly, a bullet with explosive designed to detonate on impact; (8) armor piercing ammunition with intent to use it unlawfully against another; (9) a major component while prohibited from possessing a rifle/shotgun, or (second subdivision 9) knowingly a ghost gun while not a licensed gunsmith/dealer, with surrender/serialization exceptions; or (10) knowingly an unserialized or unfinished frame/receiver while not licensed, with surrender/serialization exceptions. Class A misdemeanor.",
+    practiceNotes:
+      "Per se weapons in subdivision 1 need no unlawful intent; subdivision 2 instruments do. Official text has two subdivisions numbered 9 and no subdivision 3; PEN 265.20 exemptions and PEN 400 licensing decide lawful possession.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.01",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-01-a",
+    lawId: "PEN",
+    section: "265.01-a",
+    title: "Criminal possession of a weapon on school grounds",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly possessing a rifle, shotgun or firearm in or upon a building or grounds used for educational purposes of any school, college or university (forestry lands of the SUNY college of environmental science and forestry excepted), or upon a school bus as Vehicle and Traffic Law 142 defines it, without written authorization of the educational institution; a school as Education Law 1125(10) defines it may not authorize a teacher, administrator or other employee not primarily employed as a school resource officer, police/peace officer, or security guard with a special armed guard registration card. Class E felony.",
+    practiceNotes:
+      "Knowing possession plus educational building/grounds or school bus plus no written authorization; the employee-authorization limit is part of the section, not a separate defense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.01-A",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-01-b",
+    lawId: "PEN",
+    section: "265.01-b",
+    title: "Criminal possession of a firearm",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Possessing any firearm; or (2) lawfully possessing a firearm before the effective date of the 2013 chapter that added this section, subject to PEN 400.00(16-a) registration, and knowingly failing to register it as that subdivision requires. Class E felony.",
+    practiceNotes:
+      "Standalone firearm-possession felony distinct from PEN 265.01(1) fourth-degree possession; exemptions (PEN 265.20) and licensing (PEN 400.00) are where lawful possession is decided.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.01-B",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-02",
+    lawId: "PEN",
+    section: "265.02",
+    title: "Criminal possession of a weapon in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Committing PEN 265.01(1), (2), (3) or (5) fourth-degree possession after a previous conviction of any crime; (2) possessing an explosive/incendiary bomb or bombshell, firearm silencer, machine-gun or machine-gun-simulating adaptable firearm/weapon; (3) knowingly possessing a defaced machine-gun, firearm, rifle or shotgun (defaced to conceal or prevent detection of a crime or misrepresent identity); (5) possessing three or more firearms, or possessing a firearm outside home/place of business after a felony or Penal Law class A misdemeanor conviction within the preceding five years; (6) knowingly possessing a disguised gun; (7) possessing an assault weapon; (8) possessing a large capacity ammunition feeding device; (9) possessing an unloaded firearm while also committing a drug trafficking felony (PEN 10.00(21)) in the same criminal transaction; or (10) possessing an unloaded firearm while also committing a violent felony offense (PEN 70.02(1)) in the same criminal transaction. Class D felony.",
+    practiceNotes:
+      "Official text lists no subdivision 4. Prior-conviction, quantity, defaced/disguised, assault-weapon and same-transaction prongs are separate routes; definitions are PEN 265.00.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.02",
     practice: ["criminal"],
   },
 ];
