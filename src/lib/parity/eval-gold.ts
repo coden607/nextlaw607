@@ -1621,6 +1621,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "145.23";
     },
   },
+  {
+    id: "retr-pen-reckless-endangerment-property",
+    category: "retrieval-queries",
+    detail: "reckless endangerment property substantial risk damage exceeding two hundred fifty -> PEN 145.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "reckless endangerment property substantial risk damage exceeding two hundred fifty",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.25";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-cemetery-second",
+    category: "retrieval-queries",
+    detail: "aggravated cemetery desecration second degree opens casket crypt removes human remains unlawful possession -> PEN 145.26 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated cemetery desecration second degree opens casket crypt removes human remains unlawful possession",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.26";
+    },
+  },
+  {
+    id: "retr-pen-unlawfully-posting-advertisements",
+    category: "retrieval-queries",
+    detail: "unlawfully posting advertisements poster affixes property another commercial vendor presumed -> PEN 145.30 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "unlawfully posting advertisements poster affixes property another commercial vendor presumed",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.30";
+    },
+  },
+  {
+    id: "retr-pen-consumer-product-tampering-second",
+    category: "retrieval-queries",
+    detail: "tampering consumer product second degree intent cause physical injury instill fear contaminates -> PEN 145.40 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "tampering consumer product second degree intent cause physical injury instill fear contaminates",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.40";
+    },
+  },
+  {
+    id: "retr-pen-consumer-product-tampering-first",
+    category: "retrieval-queries",
+    detail: "tampering consumer product first degree substantial risk serious physical injury contaminates -> PEN 145.45 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "tampering consumer product first degree substantial risk serious physical injury contaminates",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.45";
+    },
+  },
+  {
+    id: "retr-pen-railroad-littering",
+    category: "retrieval-queries",
+    detail: "littering railroad tracks rights-of-way refuse trash fine service hours -> PEN 145.50 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "littering railroad tracks rights-of-way refuse trash fine service hours",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.50";
+    },
+  },
+  {
+    id: "retr-pen-making-graffiti",
+    category: "retrieval-queries",
+    detail: "making graffiti etching painting mark building express permission owner operator intent damage -> PEN 145.60 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "making graffiti etching painting mark building express permission owner operator intent damage",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.60";
+    },
+  },
+  {
+    id: "retr-pen-taximeter-device",
+    category: "retrieval-queries",
+    detail: "criminal possession taximeter accelerating device knowingly possesses intent use unlawfully rebuttable presumption fare -> PEN 145.70 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal possession taximeter accelerating device knowingly possesses intent use unlawfully rebuttable presumption fare",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.70";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
