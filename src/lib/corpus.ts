@@ -5217,6 +5217,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.40",
     practice: ["criminal"],
   },
+  {
+    id: "pen-265-45",
+    lawId: "PEN",
+    section: "265.45",
+    title: "Failure to safely store rifles, shotguns, and firearms",
+    chapter: "Penal Law",
+    blackletter:
+      "Version effective until January 19, 2027: an owner or custodian of a rifle, shotgun or firearm shall not store or otherwise leave it out of immediate possession or control without first securely locking it in an appropriate safe storage depository or rendering it incapable of being fired by a gun locking device appropriate to that weapon; and no person shall store or leave one out of immediate possession or control inside a vehicle without first removing the ammunition and securely locking it in an appropriate safe storage depository out of sight from outside the vehicle (police officers, qualified law enforcement officers under 18 U.S.C. 926B and US/NY military in official duty complying with applicable storage standards excepted). A safe storage depository is a fire, impact and tamper resistant safe or secure container incapable of being opened without its key, keypad, combination or other unlocking mechanism; a glove compartment is not one for vehicle storage; stricter local safe-storage acts are not superseded. No violation where a person obtained the weapon as a result of unlawful entry, or in a lawful act of self-defense or defense of another. A violation. Version effective January 19, 2027 (first degree, class A misdemeanor): subdivision one is narrowed to owners/custodians residing with a person under eighteen, a person known or reasonably known to be prohibited by an extreme risk protection order or 18 U.S.C. 922(g)(1), (4), (8) or (9), or a person known or reasonably known to be prohibited based on a felony or serious-offense conviction; vehicle, depository and local-act rules carry over; lawful under-eighteen access under PEN 265.20(a)(7)/(7-e) or ECL Article 11 hunting license/permit use is not a violation.",
+    practiceNotes:
+      "Two versions with a January 19, 2027 changeover: check the offense date. The current version is a violation with unlawful-entry and self-defense carve-outs; the incoming first-degree version is a class A misdemeanor keyed to residing with a minor or prohibited person, with youth lawful-use carve-outs instead.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-50",
+    lawId: "PEN",
+    section: "265.50",
+    title: "Criminal manufacture, sale, or transport of an undetectable firearm, rifle or shotgun",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly manufacturing, causing to be manufactured, selling, exchanging, giving, disposing of, transporting, shipping, or possessing with intent to sell: (1) any firearm, rifle or shotgun that, after removal of grips, stocks and magazines, is not detectable by a metal detector calibrated to detect the Security Exemplar as defined under 18 U.S.C. 922(p); or (2) any major component of a firearm, rifle or shotgun that, if subject to detection devices commonly used at airports for security screening, does not generate an image adequately displaying the shape of the component. Class D felony.",
+    practiceNotes:
+      "The supply-side undetectable offense; mere knowing possession is PEN 265.55, a class E felony. PEN 265.20(a) exemptions list this section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-55",
+    lawId: "PEN",
+    section: "265.55",
+    title: "Criminal possession of an undetectable firearm, rifle or shotgun",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowingly possessing: (1) any firearm, rifle or shotgun that, after removal of grips, stocks and magazines, is not detectable by a metal detector calibrated to detect the Security Exemplar as defined under 18 U.S.C. 922(p); or (2) any major component of a firearm, rifle or shotgun that, if subject to detection devices commonly used at airports for security screening, does not generate an image adequately displaying the shape of the component. Class E felony.",
+    practiceNotes:
+      "Possession counterpart to PEN 265.50 manufacture/sale/transport (class D). PEN 265.20(a) exemptions list this section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-60",
+    lawId: "PEN",
+    section: "265.60",
+    title: "Criminal sale of a ghost gun in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing or having reason to know it is a ghost gun, selling, exchanging, giving or disposing of a ghost gun to another person. Not guilty where the person voluntarily surrenders the ghost gun to a law enforcement official designated under PEN 265.20(a)(1)(f), or within six months after the section's effective date sells, exchanges, gives or disposes of it to a gunsmith licensed under PEN 400.00. Class E felony.",
+    practiceNotes:
+      "Knowledge is knows or has reason to know it is a ghost gun; voluntary surrender to a designated official is a complete carve-out, and the licensed-gunsmith route was time-limited to six months after the effective date.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-65",
+    lawId: "PEN",
+    section: "265.65",
+    title: "Criminal purchase of a semiautomatic rifle",
+    chapter: "Penal Law",
+    blackletter:
+      "Purchasing or taking possession of a semiautomatic rifle without possessing a license to purchase or take possession of a semiautomatic rifle as provided in PEN 400.00(2). Class A misdemeanor for the first offense, class E felony for subsequent offenses.",
+    practiceNotes:
+      "The buyer-side semiautomatic rifle license offense; the seller side is PEN 265.66. Grade turns on first versus subsequent offense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.65",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-265-66",
+    lawId: "PEN",
+    section: "265.66",
+    title: "Criminal sale of a semiautomatic rifle",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing or having reason to know it is a semiautomatic rifle, selling, exchanging, giving or disposing of a semiautomatic rifle to another person who does not possess a license to purchase or take possession of a semiautomatic rifle as provided in PEN 400.00(2). Class E felony.",
+    practiceNotes:
+      "Seller-side counterpart to PEN 265.65; the seller's knowledge goes to the rifle being semiautomatic, and the buyer's lack of the PEN 400.00(2) license completes the offense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/265.66",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-270-00",
+    lawId: "PEN",
+    section: "270.00",
+    title: "Unlawfully dealing with fireworks and dangerous fireworks",
+    chapter: "Penal Law",
+    blackletter:
+      "Fireworks includes display fireworks, articles pyrotechnic, special effects, aerial/audible consumer fireworks (sky rockets, bottle rockets, missile rockets, helicopters, aerial spinners, roman candles, mines, shell devices, reloadables, firecrackers, chasers, metal wire handheld sparklers), blank cartridges and explosive preparations, and sparkling devices (ground-based/hand-held spark-shower fountains and wooden sparklers within stated gram limits, plus party poppers and snappers); dangerous fireworks are fireworks capable of causing serious physical injury such as firecrackers over fifty milligrams, torpedoes, skyrockets/rockets, Roman candles and bombs (in cities of one million or more, also sparklers over ten inches or one-fourth inch diameter and chasers). Railroad/marine flares, paper-cap toy devices, bank security devices within limits, and (except in cities of one million or more) sparkling devices are excluded. Except as otherwise provided or with a PEN 405.00 permit: offering/exposing for sale, selling or furnishing fireworks or dangerous fireworks is a class B misdemeanor, a class A misdemeanor if valued at five hundred dollars or more; possessing, using or exploding them is a violation; selling/furnishing dangerous fireworks, fireworks or sparkling devices to a person under eighteen is a class A misdemeanor, and a class E felony for dangerous fireworks to an under-eighteen after a conviction under that subparagraph within the preceding five years. Possession valued at one hundred fifty dollars or more is a presumption of intent to offer or expose for sale. Exceptions cover out-of-state transportation, railroad/motor-vehicle signaling devices, blasting high explosives, US military and government use, and permitted motion picture/television/entertainment use, transport and storage; wholesale sparkling-device sales to authorized organizations/individuals, blank cartridges for entertainment/signal/dog purposes, out-of-city sparkling-device manufacture/sale, and (outside cities of one million or more) possession of sparkling devices lawfully obtained in another jurisdiction are not prohibited. Ammunition sales are not restricted by this section, except a firearms dealer selling ammunition designed exclusively for a pistol or revolver to a person not authorized to possess one is a class B misdemeanor.",
+    practiceNotes:
+      "Value thresholds drive grading: $150 possession presumes sale intent, $500 sale value elevates to class A. Sparkling devices are the carve-out outside NYC-sized cities, but sale to under-eighteen is still class A, and the repeat dangerous-fireworks-to-minor sale is the felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-270-05",
+    lawId: "PEN",
+    section: "270.05",
+    title: "Unlawfully possessing or selling noxious material",
+    chapter: "Penal Law",
+    blackletter:
+      "Noxious material is any container containing a drug or other substance capable of generating offensive, noxious or suffocating fumes, gases or vapors, or capable of immobilizing a person. Possessing such material under circumstances evincing intent to use it or cause it to be used to inflict physical injury or annoyance, damage another's property, or disturb the public peace is unlawful possession; possession is presumptive evidence of that intent. Bank security devices as described in PEN 270.00(1) may lawfully be stored, possessed, transported, used or discharged by banks and similar institutions and manufactured, stored, possessed, transported or sold to them. A person eighteen or older may lawfully possess a self-defense spray device as defined in PEN 265.20(a)(14) in accordance with that paragraph. Selling a self-defense spray device not authorized in accordance with PEN 265.20(a)(15) is unlawful selling. Class B misdemeanor.",
+    practiceNotes:
+      "Possession alone is presumptive evidence of the intent element, but lawful self-defense spray possession by an adult under PEN 265.20(a)(14) is expressly not unlawful; unauthorized spray sales are the selling prong.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-270-10",
+    lawId: "PEN",
+    section: "270.10",
+    title: "Creating a hazard",
+    chapter: "Penal Law",
+    blackletter:
+      "(1) Having discarded in any place where it might attract children a container with a compartment of more than one and one-half cubic feet capacity and a door or lid which locks or fastens automatically when closed and cannot easily be opened from the inside, failing to remove the door, lid, locking or fastening device; or (2) being the owner or otherwise having possession of property on which an abandoned well or cesspool is located, failing to cover it with suitable protective construction. Class B misdemeanor.",
+    practiceNotes:
+      "Two omission prongs: the discarded refrigerator-type container where children might be attracted, and the uncovered abandoned well or cesspool on property the person owns or possesses.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-270-15",
+    lawId: "PEN",
+    section: "270.15",
+    title: "Unlawfully refusing to yield a party line",
+    chapter: "Penal Law",
+    blackletter:
+      "A party line is a subscriber's line telephone circuit of two or more main telephone stations, each with a distinctive ring or telephone number; an emergency call is a call to a police or fire department, or for medical aid or ambulance service, necessitated by a situation where human life or property is in jeopardy and prompt summoning of aid is essential. Being informed that a party line is needed for an emergency call and refusing immediately to relinquish the line is unlawful refusing to yield a party line. Class B misdemeanor.",
+    practiceNotes:
+      "The trigger is being informed the line is needed for an emergency call; refusal must be of immediate relinquishment.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-270-20",
+    lawId: "PEN",
+    section: "270.20",
+    title: "Unlawful wearing of body armor",
+    chapter: "Penal Law",
+    blackletter:
+      "Acting alone or with one or more other persons, committing any violent felony offense defined in PEN 70.02 while possessing a firearm, rifle or shotgun and, in the course of and in furtherance of such crime, wearing body armor. Body armor is any product that is a personal protective body covering intended to protect against gunfire, whether worn alone or sold as a complement to another product or garment. Class E felony.",
+    practiceNotes:
+      "All three must coincide: a PEN 70.02 violent felony, possession of a firearm/rifle/shotgun, and wearing body armor in the course of and in furtherance of the crime; accomplice conduct counts.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-270-25",
+    lawId: "PEN",
+    section: "270.25",
+    title: "Unlawful fleeing a police officer in a motor vehicle in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Knowing he or she has been directed to stop his or her motor vehicle by a uniformed police officer or a marked police vehicle by activation of either the lights or the lights and siren of such vehicle, thereafter attempting to flee such officer or vehicle by driving at speeds equal to or exceeding twenty-five miles per hour above the speed limit or engaging in reckless driving as defined by Vehicle and Traffic Law 1212. Class A misdemeanor.",
+    practiceNotes:
+      "Knowledge of the direction to stop, from a uniformed officer or marked vehicle with lights or lights and siren, plus flight at 25+ mph over the limit or reckless driving; serious physical injury elevates to PEN 270.30 second degree.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/270.25",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
