@@ -6170,6 +6170,175 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.35",
     practice: ["criminal"],
   },
+  {
+    id: "pen-120-40",
+    lawId: "PEN",
+    section: "120.40",
+    title: "Definitions (stalking)",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for the stalking sections (PEN 120.45-120.60): kidnapping means a kidnapping crime under Article 135; unlawful imprisonment means an unlawful imprisonment felony under Article 135; sex offense means an Article 130 felony, sexual misconduct (PEN 130.20), sexual abuse in the third degree (PEN 130.55) or sexual abuse in the second degree (PEN 130.60); immediate family means spouse, former spouse, parent, child, sibling, or any other person who regularly resides or has regularly resided in the household; specified predicate crime means a violent felony offense, listed sex/incest offenses (PEN 130.20, 130.25, 130.30, 130.55, 130.60, 130.70, 255.25, 255.26, 255.27, former 130.40/130.45), listed assault/menacing/coercion/harassment/criminal mischief/criminal tampering/arson/criminal contempt/endangering offenses (including PEN 120.00, 120.13, 120.14, 120.15, 135.60, 135.61, 135.65, 240.25, 240.30, 145.05, 145.10, 145.12, 145.20, 150.05, 150.10, 215.51, 260.10), stalking in the fourth, third or second degree (PEN 120.45, 120.50, 120.55), or an out-of-jurisdiction offense with all essential elements of such a crime where a sentence over one year or death was and is authorized in this state.",
+    practiceNotes:
+      "Predicate-crime and immediate-family definitions drive the PEN 120.50/120.55 elevators; check the victim relationship element.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-45",
+    lawId: "PEN",
+    section: "120.45",
+    title: "Stalking in the fourth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Intentionally, and for no legitimate purpose, engaging in a course of conduct directed at a specific person, knowing or reasonably should knowing the conduct: (1) is likely to cause reasonable fear of material harm to the physical health, safety or property of that person, an immediate family member, or a third party acquainted with that person; or (2) causes material harm to that person's mental or emotional health, where the conduct consists of following, telephoning or initiating communication or contact with that person, an immediate family member, or an acquainted third party, after being previously clearly informed to cease; or (3) is likely to cause reasonable fear that employment, business or career is threatened, where the conduct consists of appearing, telephoning or initiating communication or contact at the place of employment or business after being previously clearly informed to cease. Following includes unauthorized GPS or other device tracking of movements or location. Class B misdemeanor.",
+    practiceNotes:
+      "Base stalking offense; subdivisions 2 and 3 require prior clear notice to cease, subdivision 1 does not.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-50",
+    lawId: "PEN",
+    section: "120.50",
+    title: "Stalking in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing stalking in the fourth degree (PEN 120.45): (1) against three or more persons in three or more separate transactions not previously convicted; or (2) against any person after a specified predicate crime conviction (PEN 120.40(5)) within the preceding ten years where the predicate victim is the present victim or an immediate family member; or (4) after a stalking in the fourth degree conviction within the preceding ten years. Also (3) with intent to harass, annoy or alarm a specific person, intentionally engaging in a course of conduct directed at that person likely to cause reasonable fear of physical injury or serious physical injury, a sex offense, kidnapping, unlawful imprisonment or death of that person or an immediate family member. Class A misdemeanor.",
+    practiceNotes:
+      "Subdivision 3 is the fear-of-injury prong that PEN 120.55/120.60 build on; other prongs elevate PEN 120.45 by victims or priors.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-55",
+    lawId: "PEN",
+    section: "120.55",
+    title: "Stalking in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing stalking in the third degree under PEN 120.50(3) and, in the course and furtherance: (1) displaying, or possessing and threatening use of, a listed weapon (including firearm, imitation pistol, dangerous instrument, deadly instrument or deadly weapon) or displaying what appears to be a pistol, revolver, rifle, shotgun, machine gun or other firearm; or (2) after a specified predicate crime conviction (PEN 120.40(5)) within the preceding five years against the present victim or an immediate family member; or (5) against ten or more persons in ten or more separate transactions not previously convicted. Also (3) committing stalking in the fourth degree after a prior PEN 120.50(4) stalking in the third degree conviction; or (4) being twenty-one or older, repeatedly following a person under fourteen or engaging in a course of conduct or repeated acts over time intentionally placing or attempting to place that under-fourteen person in reasonable fear of physical injury, serious physical injury or death. Class E felony.",
+    practiceNotes:
+      "Weapon display, five-year predicate, ten victims, repeat, and adult-targeting-child prongs; note the shorter five-year predicate window than PEN 120.50.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-60",
+    lawId: "PEN",
+    section: "120.60",
+    title: "Stalking in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing stalking in the third degree under PEN 120.50(3) or stalking in the second degree (PEN 120.55) and, in the course and furtherance: (1) intentionally or recklessly causing physical injury to the victim; or (2) committing a class A misdemeanor defined in Article 130, a class E felony defined in PEN 130.25, former PEN 130.40 or PEN 130.85, or a class D felony defined in former PEN 130.45 or PEN 130.30. Class D felony.",
+    practiceNotes:
+      "Top stalking degree; requires the PEN 120.50(3)/120.55 base plus injury or a listed Article 130 offense in course and furtherance.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-70",
+    lawId: "PEN",
+    section: "120.70",
+    title: "Luring a child",
+    chapter: "Penal Law",
+    blackletter:
+      "Luring a child (a person less than seventeen years of age) into a motor vehicle, aircraft, watercraft, isolated area, building, or part thereof, for the purpose of committing against the child: an offense defined in PEN 70.02; an offense defined in PEN 125.25 or 125.27; a felony offense violating Article 130; an offense defined in PEN 135.25; an offense defined in PEN 230.30, 230.33, 230.34 or 230.34-a; an offense defined in PEN 255.25, 255.26 or 255.27; or an offense defined in PEN 263.05, 263.10 or 263.15. Does not preclude conviction for commission or attempted commission of any crime, including Article 135 offenses, if the evidence warrants. Class E felony, deemed class C felony if the intended underlying offense was a class A felony and class D felony if it was a class B felony.",
+    practiceNotes:
+      "Purpose element tied to the listed underlying offenses; class rises with the intended offense class.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.70",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-00",
+    lawId: "PEN",
+    section: "125.00",
+    title: "Homicide defined",
+    chapter: "Penal Law",
+    blackletter:
+      "Homicide means conduct which causes the death of a person under circumstances constituting murder, manslaughter in the first degree, manslaughter in the second degree, or criminally negligent homicide.",
+    practiceNotes:
+      "Article 125 umbrella definition; current text covers death of a person (see PEN 125.05).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-05",
+    lawId: "PEN",
+    section: "125.05",
+    title: "Homicide and related offenses; definition",
+    chapter: "Penal Law",
+    blackletter:
+      "For Article 125, person, when referring to the victim of a homicide, means a human being who has been born and is alive.",
+    practiceNotes:
+      "Born-and-alive victim definition for the whole homicide article.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-10",
+    lawId: "PEN",
+    section: "125.10",
+    title: "Criminally negligent homicide",
+    chapter: "Penal Law",
+    blackletter:
+      "With criminal negligence, causing the death of another person. Class E felony.",
+    practiceNotes:
+      "Lowest homicide culpability; compare reckless manslaughter in the second degree (PEN 125.15, next slice).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-11",
+    lawId: "PEN",
+    section: "125.11",
+    title: "Aggravated criminally negligent homicide",
+    chapter: "Penal Law",
+    blackletter:
+      "With criminal negligence, causing the death of a police officer or peace officer where the officer was in the course of performing official duties and the defendant knew or reasonably should have known the victim was a police officer or peace officer. Class C felony.",
+    practiceNotes:
+      "Officer-victim elevator over PEN 125.10; knowledge or reason to know of officer status required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.11",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-12",
+    lawId: "PEN",
+    section: "125.12",
+    title: "Vehicular manslaughter in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Causing the death of another person and either: (1) operating a motor vehicle in violation of Vehicle and Traffic Law 1192(2), (3), (4) or (4-a), or a vessel or public vessel in violation of Navigation Law 49-a(2)(b)-(e), and as a result of intoxication or drug/combined impairment operating in a manner causing the death; or (2) operating a motor vehicle over eighteen thousand pounds gross vehicle weight rating containing flammable gas, radioactive materials or explosives in violation of Vehicle and Traffic Law 1192(1), where that material causes the death and alcohol impairment causes the manner of operation; or (3) operating a snowmobile in violation of Parks, Recreation and Historic Preservation Law 25.24(1)(b)-(d) or an all terrain vehicle in violation of Vehicle and Traffic Law 1192(2), (3), (4) or (4-a), and as a result of intoxication or drug/combined impairment operating in a manner causing the death. Rebuttable presumption that unlawful intoxication or impairment caused the manner of operation. Class D felony.",
+    practiceNotes:
+      "Intoxication/impairment causation is the contested element; rebuttable presumption applies once unlawful intoxication or impairment causing death is established.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.12",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-13",
+    lawId: "PEN",
+    section: "125.13",
+    title: "Vehicular manslaughter in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing vehicular manslaughter in the second degree (PEN 125.12) plus one aggravator: (1) .18 or more blood alcohol by chemical analysis under Vehicle and Traffic Law 1194; (2) knowing or having reason to know license or privilege is suspended or revoked on a DWI or chemical-test-refusal basis (including out-of-state equivalents); (3) prior Vehicle and Traffic Law 1192 conviction within ten years (out-of-state equivalents counted); (4) causing the death of more than one other person; (5) prior Article 120/125 motor-vehicle conviction (out-of-state equivalents counted); (6) a passenger child fifteen or less is killed in the motor vehicle; or (7) a passenger child fifteen or less is killed in a vessel operated in violation of Navigation Law 49-a(2)(e-1). Rebuttable intoxication/impairment causation presumption. Class C felony.",
+    practiceNotes:
+      "Aggravator elevator over PEN 125.12; compare PEN 125.14, which adds reckless driving and raises to class B.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.13",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-125-14",
+    lawId: "PEN",
+    section: "125.14",
+    title: "Aggravated vehicular homicide",
+    chapter: "Penal Law",
+    blackletter:
+      "Engaging in reckless driving (Vehicle and Traffic Law 1212) plus vehicular manslaughter in the second degree (PEN 125.12), plus one aggravator: (1) .18 or more blood alcohol by chemical analysis under Vehicle and Traffic Law 1194; (2) knowing or having reason to know license or privilege is suspended or revoked on a DWI or chemical-test-refusal basis (including out-of-state equivalents); (3) prior Vehicle and Traffic Law 1192 conviction within ten years (out-of-state equivalents counted); (4) causing the death of more than one other person; (5) causing the death of one person and serious physical injury of at least one other; (6) prior Article 120/125 motor-vehicle conviction (out-of-state equivalents counted); or (7) a passenger child fifteen or less is killed. Rebuttable intoxication/impairment causation presumption. Class B felony.",
+    practiceNotes:
+      "Adds reckless driving to the PEN 125.13 aggravators (plus death-plus-serious-injury prong) and raises class C to class B; compare PEN 120.04-a aggravated vehicular assault.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.14",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [

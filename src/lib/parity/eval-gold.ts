@@ -992,6 +992,107 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "120.35";
     },
   },
+  // PEN Article 120 stalking/luring completion + Article 125 homicide
+  // start (120.40-120.70, 125.00-125.14; manslaughter/murder
+  // 125.15-125.27 next), titles from official NY Senate Article 120/125
+  // TOCs, operative rules verified against official NY Senate section
+  // pages; 8 concept queries encoded.
+  {
+    id: "retr-pen-stalking-fourth",
+    category: "retrieval-queries",
+    detail:
+      "stalking fourth degree intentionally no legitimate purpose course conduct reasonable fear material harm gps tracking clearly informed cease -> PEN 120.45 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "stalking fourth degree intentionally no legitimate purpose course conduct reasonable fear material harm gps tracking clearly informed cease",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.45";
+    },
+  },
+  {
+    id: "retr-pen-stalking-third",
+    category: "retrieval-queries",
+    detail:
+      "stalking third degree three more persons separate transactions intent harass annoy alarm reasonably fear physical injury kidnapping -> PEN 120.50 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "stalking third degree three more persons separate transactions intent harass annoy alarm reasonably fear physical injury kidnapping",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.50";
+    },
+  },
+  {
+    id: "retr-pen-stalking-second",
+    category: "retrieval-queries",
+    detail:
+      "stalking second degree displays threatens weapon firearm twenty-one repeatedly follows under fourteen ten more persons -> PEN 120.55 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "stalking second degree displays threatens weapon firearm twenty-one repeatedly follows under fourteen ten more persons",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.55";
+    },
+  },
+  {
+    id: "retr-pen-stalking-first",
+    category: "retrieval-queries",
+    detail:
+      "stalking first degree intentionally recklessly causes physical injury victim article 130 class misdemeanor -> PEN 120.60 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "stalking first degree intentionally recklessly causes physical injury victim article 130 class misdemeanor",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.60";
+    },
+  },
+  {
+    id: "retr-pen-luring-child",
+    category: "retrieval-queries",
+    detail:
+      "luring child motor vehicle isolated area purpose committing offense less seventeen years age -> PEN 120.70 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "luring child motor vehicle isolated area purpose committing offense less seventeen years age",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.70";
+    },
+  },
+  {
+    id: "retr-pen-criminally-negligent-homicide",
+    category: "retrieval-queries",
+    detail:
+      "criminally negligent homicide criminal negligence causes death another person class felony -> PEN 125.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminally negligent homicide criminal negligence causes death another person class felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "125.10";
+    },
+  },
+  {
+    id: "retr-pen-vehicular-manslaughter-second",
+    category: "retrieval-queries",
+    detail:
+      "vehicular manslaughter second degree intoxication impairment vessel snowmobile all terrain vehicle causes death rebuttable presumption -> PEN 125.12 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "vehicular manslaughter second degree intoxication impairment vessel snowmobile all terrain vehicle causes death rebuttable presumption",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "125.12";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-vehicular-homicide",
+    category: "retrieval-queries",
+    detail:
+      "aggravated vehicular homicide reckless driving vehicular manslaughter second degree death serious physical injury another -> PEN 125.14 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated vehicular homicide reckless driving vehicular manslaughter second degree death serious physical injury another",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "125.14";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
