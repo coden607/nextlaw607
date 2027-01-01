@@ -1709,6 +1709,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "145.70";
     },
   },
+  {
+    id: "retr-pen-arson-definitions",
+    category: "retrieval-queries",
+    detail: "arson definitions building overnight lodging watercraft motor vehicle snowmobile -> PEN 150.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "arson definitions building overnight lodging watercraft motor vehicle snowmobile",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "150.00";
+    },
+  },
+  {
+    id: "retr-pen-arson-fourth",
+    category: "retrieval-queries",
+    detail: "arson fourth degree recklessly damages building motor vehicle affirmative defense possessory proprietary interest -> PEN 150.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "arson fourth degree recklessly damages building motor vehicle affirmative defense possessory proprietary interest",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "150.05";
+    },
+  },
+  {
+    id: "retr-pen-arson-second",
+    category: "retrieval-queries",
+    detail: "arson second degree another person present building reasonable possibility non-participant -> PEN 150.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "arson second degree another person present building reasonable possibility non-participant",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "150.15";
+    },
+  },
+  {
+    id: "retr-pen-arson-first",
+    category: "retrieval-queries",
+    detail: "arson first degree incendiary device pecuniary profit serious physical injury present -> PEN 150.20 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "arson first degree incendiary device pecuniary profit serious physical injury present",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "150.20";
+    },
+  },
+  {
+    id: "retr-pen-larceny-definitions",
+    category: "retrieval-queries",
+    detail: "larceny definitions property deprive appropriate owner superior right possession -> PEN 155.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "larceny definitions property deprive appropriate owner superior right possession",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "155.00";
+    },
+  },
+  {
+    id: "retr-pen-larceny-defined",
+    category: "retrieval-queries",
+    detail: "larceny defined wrongfully takes obtains withholds false promise extortion wage theft deed theft -> PEN 155.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "larceny defined wrongfully takes obtains withholds false promise extortion wage theft deed theft",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "155.05";
+    },
+  },
+  {
+    id: "retr-pen-larceny-defenses",
+    category: "retrieval-queries",
+    detail: "larceny defenses claim of right good faith trespassory taking embezzlement affirmative -> PEN 155.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "larceny defenses claim of right good faith trespassory taking embezzlement affirmative",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "155.15";
+    },
+  },
+  {
+    id: "retr-pen-grand-larceny-third",
+    category: "retrieval-queries",
+    detail: "grand larceny third degree value exceeds three thousand dollars automated teller machine retail aggregate -> PEN 155.35 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "grand larceny third degree value exceeds three thousand dollars automated teller machine retail aggregate",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "155.35";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

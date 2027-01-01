@@ -7314,6 +7314,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/145.70",
     practice: ["criminal"],
   },
+  {
+    id: "pen-150-00",
+    lawId: "PEN",
+    section: "150.00",
+    title: "Arson; definitions",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for Article 150 arson: (1) 'building,' in addition to its ordinary meaning, includes any structure, vehicle or watercraft used for overnight lodging of persons, or used by persons for carrying on business therein; where a building consists of two or more units separately secured or occupied, each unit is not a separate building. (2) 'Motor vehicle' includes every vehicle operated or driven upon a public highway propelled by any power other than muscular power, except electrically-driven invalid chairs operated by an invalid, vehicles running only upon rails or tracks, and snowmobiles as defined in Vehicle and Traffic Law article 47.",
+    practiceNotes:
+      "Arson 'building' is broader than burglary's dwelling: overnight-lodging or business structures, vehicles and watercraft count, but separately secured units in one building are not separate buildings.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/150.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-150-01",
+    lawId: "PEN",
+    section: "150.01",
+    title: "Arson in the fifth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Arson in the fifth degree: intentionally damaging property of another without the owner's consent by intentionally starting a fire or causing an explosion. Class A misdemeanor.",
+    practiceNotes:
+      "The only misdemeanor arson: any property of another, not just a building or motor vehicle, but both the damage and the fire/explosion must be intentional and non-consensual.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/150.01",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-150-05",
+    lawId: "PEN",
+    section: "150.05",
+    title: "Arson in the fourth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Arson in the fourth degree: (1) recklessly damaging a building or motor vehicle by intentionally starting a fire or causing an explosion. (2) Affirmative defense: no person other than the defendant had a possessory or proprietary interest in the building or motor vehicle. Class E felony.",
+    practiceNotes:
+      "Reckless as to the damage but intentional as to starting the fire; sole-interest ownership is an affirmative defense the defendant must prove.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/150.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-150-10",
+    lawId: "PEN",
+    section: "150.10",
+    title: "Arson in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Arson in the third degree: (1) intentionally damaging a building or motor vehicle by starting a fire or causing an explosion. (2) Affirmative defense, all three required: (a) no person other than the defendant had a possessory or proprietary interest, or all such persons consented; (b) the defendant's sole intent was to destroy or damage the building or motor vehicle for a lawful and proper purpose; and (c) the defendant had no reasonable ground to believe the conduct might endanger another person's life or safety or damage another building or motor vehicle. Class C felony.",
+    practiceNotes:
+      "Intentional building/vehicle fire damage; the lawful-purpose affirmative defense fails if any prong fails, including reasonable ground to foresee danger.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/150.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-150-15",
+    lawId: "PEN",
+    section: "150.15",
+    title: "Arson in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Arson in the second degree: intentionally damaging a building or motor vehicle by starting a fire, when (a) another person who is not a participant in the crime is present in the building or motor vehicle at the time, and (b) the defendant knows that fact or the circumstances render the presence of such a person therein a reasonable possibility. Class B felony.",
+    practiceNotes:
+      "Occupied-building arson by fire only (explosion alone is not this section); knowledge can be proved by reasonable-possibility circumstances, and the person present must be a non-participant.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/150.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-150-20",
+    lawId: "PEN",
+    section: "150.20",
+    title: "Arson in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Arson in the first degree: (1) intentionally damaging a building or motor vehicle by causing an explosion or a fire, when (a) the explosion or fire is caused by an incendiary device propelled, thrown or placed inside or near the building or motor vehicle, or by an explosive, or either causes serious physical injury to another person other than a participant or was caused with the expectation or receipt of financial advantage or pecuniary profit by the actor; and (b) another non-participant person is present in the building or motor vehicle at the time; and (c) the defendant knows that fact or the circumstances render such presence a reasonable possibility. (2) 'Incendiary device' means a breakable container designed to explode or produce uncontained combustion upon impact, containing flammable liquid and having a wick or similar ignitable device. Class A-I felony.",
+    practiceNotes:
+      "Highest arson needs an aggravator (incendiary device/explosive, serious injury to a non-participant, or profit motive) plus a non-participant present and knowledge/reasonable possibility; insurance-profit fires are the classic pecuniary prong.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/150.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-155-00",
+    lawId: "PEN",
+    section: "155.00",
+    title: "Larceny; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions applicable to Title J larceny: (1) 'property' means any money, compensation for labor or services, personal or real property, computer data or program, thing in action, evidence of debt or contract, or any article, substance or thing of value, including gas, steam, water or electricity provided for a charge or compensation; (2) 'obtain' includes bringing about a transfer or purported transfer of property or a legal interest, to the obtainer or another; (3) 'deprive' means withholding permanently or so long/under such circumstances that the major portion of economic value or benefit is lost, or disposing so recovery is unlikely; (4) 'appropriate' means exercising control permanently or so long as to acquire the major portion of economic value or benefit, or disposing for one's own or a third person's benefit; (5) 'owner' means a person with a right to possession superior to the taker's (a thief has superior right against a later larcenous taker; joint owners have no superiority over each other; lawful possessor beats a mere security-interest holder absent contrary agreement); (6) 'secret scientific material' defined; (7)-(7-c) credit card, debit card, public benefit card and access device defined by cross-reference; (8) 'service' includes labor, professional/computer/transportation service, hotel accommodations, restaurant services, entertainment, equipment supply and public-utility commodities (a service ticket is property, not service); (9) cable television service; (10) 'workforce'; (11)-(13) residential real property, commercial property and mixed-use property; (14) 'incompetent'; (15) 'incapacitated person'; (16) 'elderly person' means sixty or older.",
+    practiceNotes:
+      "Owner means superior right to possession, not title; deprive/appropriate turn on loss/acquisition of the major portion of economic value, so temporary takings usually fail unless that threshold is met.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-155-05",
+    lawId: "PEN",
+    section: "155.05",
+    title: "Larceny; defined",
+    chapter: "Penal Law",
+    blackletter:
+      "Larceny defined: (1) a person steals property and commits larceny when, with intent to deprive another of property or to appropriate it to himself or a third person, he wrongfully takes, obtains or withholds it from an owner. (2) Included ways: (a) common-law larceny by trespassory taking, larceny by trick, embezzlement, or obtaining by false pretenses; (b) acquiring lost property (exercising control over property known lost/mislaid or delivered by mistake without reasonable measures to return it); (c) issuing a bad check (PEN 190.05); (d) false promise pursuant to a scheme to defraud, with intent/belief of non-performance provable only by facts wholly consistent with guilty intent and excluding to a moral certainty every innocent hypothesis, never from non-performance alone; (e) extortion by instilling fear of future physical injury, property damage, other crime, criminal accusation/removal proceedings, exposure of a secret or asserted fact tending to hatred/contempt/ridicule, injurious strike/boycott (except for the group's benefit), testimony/information threats, public-servant abuse, or other materially harmful act; (f) wage theft (hiring, services performed, failure to pay minimum/overtime or promised wage if greater; nonpayments aggregable into one count across counties and across a workforce); (g) deed theft (intentionally altering/falsifying/forging/misrepresenting a conveyance or financing instrument to deceive, defraud or unlawfully transfer/encumber residential or commercial property; misrepresenting oneself as owner/authorized representative with intent to defraud to obtain ownership or possession; or taking/obtaining/transferring title by fraud, misrepresentation, forgery, larceny, false pretenses, false promise or other fraudulent practice).",
+    practiceNotes:
+      "One larceny crime, many theories; false-promise intent has the moral-certainty proof guard, and wage/deed theft are the newest theories grading into grand larceny by property type.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-155-10",
+    lawId: "PEN",
+    section: "155.10",
+    title: "Larceny; no defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Larceny by extortion (and attempt) and bribe receiving by a labor official (PEN 180.20) or bribe receiving (PEN 200.05) are not mutually exclusive; it is no defense to larceny by extortion or its attempt that the same conduct also committed one of those bribe-receiving crimes.",
+    practiceNotes:
+      "Overlap with bribe receiving does not defeat an extortion-larceny charge.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-155-15",
+    lawId: "PEN",
+    section: "155.15",
+    title: "Larceny; defenses",
+    chapter: "Penal Law",
+    blackletter:
+      "Larceny defenses: (1) in a prosecution for larceny by trespassory taking or embezzlement, it is an affirmative defense that the property was appropriated under a claim of right made in good faith; (2) in larceny by extortion by fear of a criminal charge, it is an affirmative defense that the defendant reasonably believed the threatened charge true and his sole purpose was to compel or induce reasonable action to make good the wrong that was the subject of the threatened charge.",
+    practiceNotes:
+      "Good-faith claim of right is affirmative (defendant's burden) and only for trespassory taking/embezzlement theories; the extortion defense needs both reasonable belief and sole make-good purpose.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-155-20",
+    lawId: "PEN",
+    section: "155.20",
+    title: "Larceny; value of stolen property",
+    chapter: "Penal Law",
+    blackletter:
+      "Value of stolen property: (1) generally market value at the time and place of the crime, or if that cannot be satisfactorily ascertained, replacement cost within a reasonable time after the crime; (2) certain written instruments without readily ascertainable market value: evidence of debt (check, draft, promissory note) is the amount due/collectable, ordinarily face amount less any satisfied portion, whether or not issued or delivered; a transportation/entertainment/service ticket is its stated price or the issuer's general-public price; any other instrument affecting a valuable legal right, privilege or obligation is the greatest economic loss the owner might reasonably suffer from its loss; (3) gas, steam, water or electricity provided for charge is valued over any consecutive twelve-month period; (4) value that cannot be satisfactorily ascertained under subdivisions one and two is deemed less than two hundred fifty dollars.",
+    practiceNotes:
+      "Grading value is market value at time/place; unascertainable value defaults under $250, keeping the charge petit absent another grand-larceny prong.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-155-35",
+    lawId: "PEN",
+    section: "155.35",
+    title: "Grand larceny in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Grand larceny in the third degree: stealing property when (1) the value exceeds three thousand dollars; or (2) the property is an automated teller machine or its contents; or (3) retail goods or merchandise stolen pursuant to a common scheme or plan or single ongoing intent, value exceeding three thousand dollars by aggregate value regardless of same owner (aggregation and other charges not limited); and, in a second subdivision numbered 3, committing deed theft of one commercial real property regardless of value. Class D felony.",
+    practiceNotes:
+      "Value over $3,000, any ATM/contents, aggregated retail theft over $3,000, or deed theft of one commercial property; note the two subdivisions numbered 3 in current official text.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/155.35",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
