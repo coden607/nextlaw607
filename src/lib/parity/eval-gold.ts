@@ -1533,6 +1533,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "140.30";
     },
   },
+  {
+    id: "retr-pen-burglar-tools",
+    category: "retrieval-queries",
+    detail: "possession burglar tools adapted designed commonly used forcible entry premises circumstances evincing intent -> PEN 140.35 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "possession burglar tools adapted designed commonly used forcible entry premises circumstances evincing intent",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "140.35";
+    },
+  },
+  {
+    id: "retr-pen-radio-devices",
+    category: "retrieval-queries",
+    detail: "unlawful possession radio device police frequency transmitting receiving intent robbery burglary gambling -> PEN 140.40 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "unlawful possession radio device police frequency transmitting receiving intent robbery burglary gambling",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "140.40";
+    },
+  },
+  {
+    id: "retr-pen-criminal-mischief-fourth",
+    category: "retrieval-queries",
+    detail: "criminal mischief fourth degree intentionally damages property another recklessly exceeding two hundred fifty disables telephonic emergency assistance -> PEN 145.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal mischief fourth degree intentionally damages property another recklessly exceeding two hundred fifty disables telephonic emergency assistance",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.00";
+    },
+  },
+  {
+    id: "retr-pen-criminal-mischief-third",
+    category: "retrieval-queries",
+    detail: "criminal mischief third degree intent damage exceeding two hundred fifty locked motor vehicle breaking stealing three convictions ten years -> PEN 145.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal mischief third degree intent damage exceeding two hundred fifty locked motor vehicle breaking stealing three convictions ten years",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.05";
+    },
+  },
+  {
+    id: "retr-pen-criminal-mischief-second",
+    category: "retrieval-queries",
+    detail: "criminal mischief second degree intent damage property another exceeding one thousand five hundred dollars -> PEN 145.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal mischief second degree intent damage property another exceeding one thousand five hundred dollars",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.10";
+    },
+  },
+  {
+    id: "retr-pen-criminal-mischief-first",
+    category: "retrieval-queries",
+    detail: "criminal mischief first degree intent damage property another means explosive -> PEN 145.12 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal mischief first degree intent damage property another means explosive",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.12";
+    },
+  },
+  {
+    id: "retr-pen-criminal-tampering-first",
+    category: "retrieval-queries",
+    detail: "criminal tampering first degree intent substantial interruption impairment service public utility damages causes interruption -> PEN 145.20 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal tampering first degree intent substantial interruption impairment service public utility damages causes interruption",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.20";
+    },
+  },
+  {
+    id: "retr-pen-cemetery-desecration-first",
+    category: "retrieval-queries",
+    detail: "cemetery desecration first degree damages grave burial place exceeding two hundred fifty previously convicted five years -> PEN 145.23 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "cemetery desecration first degree damages grave burial place exceeding two hundred fifty previously convicted five years",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "145.23";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
