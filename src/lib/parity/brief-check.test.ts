@@ -127,3 +127,17 @@ test("CPL bank expansion Dec 30: core motion sections resolve and rank", () => {
   assert.ok(searchStatuteIndex("dismiss indictment", 3).some((x) => x.section === "210.20"));
   assert.ok(searchStatuteIndex("pre-trial motions 45 days", 3).some((x) => x.section === "255.20"));
 });
+
+test("audit Jan 1: reporter punctuation variants match bank, fake cite does not", () => {
+  for (const cite of ["41 NY3d 200", "41 N.Y.3d 200"]) {
+    const r = checkBrief(`People v. Bay, ${cite} (2023).`);
+    const bay = r.citations.find((c) => c.cite.includes("200"));
+    assert.equal(bay?.status, "in-verified-bank", cite);
+    assert.match(bay?.bankTitle ?? "", /Bay/);
+  }
+  // Same case cited two ways in one brief dedupes to one citation.
+  const both = checkBrief("People v. Bay, 41 NY3d 200. Again, 41 N.Y.3d 200.");
+  assert.equal(both.citations.filter((c) => c.cite.includes("200")).length, 1);
+  const fake = checkBrief("People v. Nonexistent, 999 NY3d 999 (2099).");
+  assert.equal(fake.citations[0]?.status, "not-in-bank-verify-live");
+});

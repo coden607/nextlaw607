@@ -205,10 +205,13 @@ function BriefCheckPage() {
       {text.trim() ? (
         <div className="flex flex-wrap gap-2">
           <Button className="min-h-11" onClick={() => download("table-of-authorities.txt", buildTableOfAuthorities(result))}>
-            Download table of authorities
+            Download table of authorities (.txt)
+          </Button>
+          <Button className="min-h-11" onClick={() => download("brief-check-report.txt", buildBriefCheckReport(result, fileName ?? "Pasted motion", quoteResults), "text/plain")}>
+            Download report (.txt)
           </Button>
           <Button className="min-h-11" onClick={() => download("brief-check-report.md", buildBriefCheckReport(result, fileName ?? "Pasted motion", quoteResults), "text/markdown")}>
-            Download check report
+            Download report (.md)
           </Button>
           <Button className="min-h-11" onClick={() => download("brief-check-report.docx", buildDocxFromReport(buildBriefCheckReport(result, fileName ?? "Pasted motion", quoteResults)), DOCX_MIME)}>
             Download report (.docx)
