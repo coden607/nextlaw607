@@ -626,9 +626,11 @@ function Discovery() {
           <li>
             <strong className="text-fg">What stays:</strong> the extracted text or transcript, plus
             file names and sizes — in this app&apos;s own database
-            {storageStatus?.authEnabled
-              ? ", scoped to your signed-in account."
-              : ". Sign-in is currently disabled on this deployment, so do not treat this as a private account vault."}{" "}
+            {storageStatus
+              ? storageStatus.authEnabled
+                ? ", scoped to your signed-in account."
+                : ". Sign-in is currently disabled on this deployment, so do not treat this as a private account vault."
+              : " (checking sign-in and storage status…)"}{" "}
             Nothing is used for training.
             {storageStatus ? <> Storage: <strong className="text-fg">{storageStatus.label}</strong></> : null}
           </li>

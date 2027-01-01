@@ -44,11 +44,10 @@ export type BriefCheck = {
   summary: { total: number; inBank: number; notInBank: number; adverseSignals: number; withPin: number; shortForm: number; quoteClaims: number };
 };
 
-const norm = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[.\s§]+/g, " ")
-    .trim();
+// Compact alphanumeric form so reporter punctuation variants match the bank:
+// "41 NY3d 200" and "41 N.Y.3d 200" both become "41ny3d200".
+// (Audit 2027-01-01: the unpunctuated Bay cite missed the bank live.)
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
 const ADVERSE: TreatmentSignal[] = [
   "overruled",
   "reversed",
