@@ -7922,6 +7922,200 @@ export const STATUTES: StatuteDoc[] = [
       "48-hour post-arraignment probable-cause check on seized counterfeit goods; convicted goods are destroyed or donated, never resold as-is.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.74",
     practice: ["criminal"],
+  },  {
+    id: "pen-170-00",
+    lawId: "PEN",
+    section: "170.00",
+    title: "Forgery; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Forgery definitions (for PEN Article 170): (1) written instrument means any instrument or article, including computer data or a computer program, containing written or printed matter or its equivalent, used to recite, embody, convey or record information or as a symbol or evidence of value, right, privilege or identification, capable of being used to some person's advantage or disadvantage; a COVID-19 vaccination card from a vaccine provider showing date, vaccine type and lot number and bearing a government logo or indication of governmental creation counts as a written instrument; (2) complete written instrument purports to be genuine and fully drawn in every essential feature, and an endorsement, attestation or acknowledgment is both a complete instrument itself and part of the main instrument; (3) incomplete written instrument contains some content or authentication matter but needs more to be complete; (4) falsely make means making or drawing a complete or incomplete instrument purporting to be the authentic creation of its ostensible maker or drawer when that maker is fictitious or did not authorize it; (5) falsely complete means adding, inserting or changing matter to transform an incomplete instrument into a complete one without authority so it purports to be authentic or fully authorized; (6) falsely alter means changing a complete or incomplete instrument without authority by erasure, obliteration, deletion, insertion, transposition or otherwise so it purports to be authentic or fully authorized; (7) forged instrument is one falsely made, completed or altered; (8) electronic access device means a mobile identification number or electronic serial number usable to obtain telephone service.",
+    practiceNotes:
+      "Written instrument is broad -- computer data and COVID vaccination cards included; falsely make/complete/alter are three distinct theories.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-05",
+    lawId: "PEN",
+    section: "170.05",
+    title: "Forgery in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Forgery in the third degree: with intent to defraud, deceive or injure another, falsely making, completing or altering a written instrument. Class A misdemeanor.",
+    practiceNotes:
+      "Baseline forgery of any written instrument; instrument type grades it up to PEN 170.10/170.15.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-10",
+    lawId: "PEN",
+    section: "170.10",
+    title: "Forgery in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Forgery in the second degree: with intent to defraud, deceive or injure another, falsely making, completing or altering a written instrument that is, purports to be, or if completed would become or represent: (1) a deed, will, codicil, contract, assignment, commercial instrument, credit card (PEN 155.00(7)), or other instrument that does or may evidence, create, transfer, terminate or otherwise affect a legal right, interest, obligation or status; (2) a public record or an instrument filed or required or authorized by law to be filed in or with a public office or public servant; (3) a written instrument officially issued or created by a public office, public servant or governmental instrumentality; (4) part of an issue of tokens, public transportation transfers, certificates or other articles made and designed as symbols of value usable in place of money to buy property or services; or (5) a prescription of a duly licensed physician or other authorized person for any drug, or any instrument or device used in taking or administering prescription-required drugs. Class D felony.",
+    practiceNotes:
+      "Deeds, wills, contracts, credit cards, public records and prescriptions are the felony forgery instruments; forged checks typically charge here.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-15",
+    lawId: "PEN",
+    section: "170.15",
+    title: "Forgery in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Forgery in the first degree: with intent to defraud, deceive or injure another, falsely making, completing or altering a written instrument that is, purports to be, or if completed would become or represent: (1) part of an issue of money, stamps, securities or other valuable instruments issued by a government or governmental instrumentality; or (2) part of an issue of stock, bonds or other instruments representing interests in or claims against a corporate or other organization or its property. Class C felony.",
+    practiceNotes:
+      "Counterfeiting government money/securities or corporate stock/bonds is the top forgery grade.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-20",
+    lawId: "PEN",
+    section: "170.20",
+    title: "Criminal possession of a forged instrument in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of a forged instrument in the third degree: knowing it is forged and intending to defraud, deceive or injure another, uttering or possessing a forged instrument. Class A misdemeanor.",
+    practiceNotes:
+      "Uttering counts the same as possessing; knowledge plus intent to defraud are both required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-25",
+    lawId: "PEN",
+    section: "170.25",
+    title: "Criminal possession of a forged instrument in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of a forged instrument in the second degree: knowing it is forged and intending to defraud, deceive or injure another, uttering or possessing a forged instrument of a kind specified in PEN 170.10 (deed, will, contract, credit card, public record, government-issued instrument, value tokens/transfers, or prescription). Class D felony.",
+    practiceNotes:
+      "Possession grade tracks the PEN 170.10 instrument list; forged checks and IDs usually land here.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-30",
+    lawId: "PEN",
+    section: "170.30",
+    title: "Criminal possession of a forged instrument in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of a forged instrument in the first degree: knowing it is forged and intending to defraud, deceive or injure another, uttering or possessing a forged instrument of a kind specified in PEN 170.15 (government money, stamps or securities, or corporate stock or bonds). Class C felony.",
+    practiceNotes:
+      "Top possession grade mirrors PEN 170.15 instruments -- counterfeit currency or securities.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-35",
+    lawId: "PEN",
+    section: "170.35",
+    title: "Criminal possession of a forged instrument; no defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of a forged instrument; no defense: it is no defense that the defendant forged or participated in forging the instrument in issue, but a person may not be convicted of both criminal possession of a forged instrument and forgery for the same instrument.",
+    practiceNotes:
+      "Forger-possessor can be charged with possession, but forgery and possession of the same instrument cannot both result in conviction.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-40",
+    lawId: "PEN",
+    section: "170.40",
+    title: "Criminal possession of forgery devices",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of forgery devices: (1) making or possessing, knowing its character, any plate, die or other device, apparatus, equipment or article specifically designed for use in counterfeiting or otherwise forging written instruments; or (2) intending to use, or to aid or permit another to use, it for forgery, making or possessing any device, apparatus, equipment or article capable of or adaptable to such use. Class D felony.",
+    practiceNotes:
+      "Purpose-built plates/dies need only knowledge; general adaptable equipment needs forgery intent.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-45",
+    lawId: "PEN",
+    section: "170.45",
+    title: "Criminal simulation",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal simulation: (1) intending to defraud, making or altering any object so it appears to have an antiquity, rarity, source or authorship it does not in fact possess; or (2) knowing its true character and intending to defraud, uttering or possessing an object so simulated. Class A misdemeanor.",
+    practiceNotes:
+      "Fake antiques/art provenance offense -- objects, not written instruments, so it is not forgery.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-50",
+    lawId: "PEN",
+    section: "170.50",
+    title: "Unlawfully using slugs; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawfully using slugs definitions (for PEN 170.55 and 170.60): (1) coin machine means a coin box, turnstile, vending machine or other mechanical or electronic device or receptacle designed to receive a coin, bill or purpose-made token and in return automatically offer, provide, assist in providing or permit acquiring property or a service; (2) slug means an object or article that by size, shape or other quality can be inserted or deposited in a coin machine as an improper substitute for a genuine coin, bill or token; (3) value of a slug means the value of the coin, bill or token it can substitute for.",
+    practiceNotes:
+      "Slug value is face value of what it replaces -- that number grades PEN 170.60.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-55",
+    lawId: "PEN",
+    section: "170.55",
+    title: "Unlawfully using slugs in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawfully using slugs in the second degree: (1) intending to defraud the owner of a coin machine, inserting or depositing a slug in the machine; or (2) making, possessing or disposing of a slug intending to enable a person to insert or deposit it in a coin machine. Class B misdemeanor.",
+    practiceNotes:
+      "Using or supplying slugs is a class B misdemeanor until aggregate value exceeds $100 (PEN 170.60).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-60",
+    lawId: "PEN",
+    section: "170.60",
+    title: "Unlawfully using slugs in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawfully using slugs in the first degree: making, possessing or disposing of slugs intending to enable a person to insert or deposit them in a coin machine, where the value of the slugs exceeds one hundred dollars. Class E felony.",
+    practiceNotes:
+      "Value over $100 of slugs held for use is the felony line; mere use stays PEN 170.55.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-65",
+    lawId: "PEN",
+    section: "170.65",
+    title: "Forgery of a vehicle identification number",
+    chapter: "Penal Law",
+    blackletter:
+      "Forgery of a vehicle identification number: (1) knowingly destroying, covering, defacing, altering or otherwise changing the form or appearance of a vehicle identification number on any vehicle or component part except tires; (2) removing such a number from a vehicle or component part except as the Vehicle and Traffic Law requires; (3) affixing a vehicle identification number to a vehicle except in accordance with the Vehicle and Traffic Law; or (4) with intent to defraud, knowingly manufacturing, producing or reproducing a vehicle identification number label, sticker or plate not made in accordance with US National Highway Safety Administration rules and/or the Vehicle and Traffic Law. Class E felony.",
+    practiceNotes:
+      "VIN tampering, removal, re-affixing and fake VIN plates; tires are expressly excepted.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.65",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-170-70",
+    lawId: "PEN",
+    section: "170.70",
+    title: "Illegal possession of a vehicle identification number",
+    chapter: "Penal Law",
+    blackletter:
+      "Illegal possession of a vehicle identification number: (1) knowingly possessing a vehicle identification number label, sticker or plate removed from the vehicle or part it was manufacturer-affixed to under 49 U.S.C. 32101 et seq. or the Vehicle and Traffic Law; (2) knowingly possessing a vehicle or part with a VIN label, sticker or plate or stamped/embossed VIN destroyed, covered, defaced, altered or changed, or with the manufacturer-affixed label removed, except when Vehicle and Traffic Law provisions and regulations were complied with; or (3) knowingly possessing a vehicle or part that by law or regulation must have a VIN, either with a label, sticker or plate not manufacturer-affixed under 49 U.S.C. 32101 et seq. or the Vehicle and Traffic Law, or with a VIN affixed, stamped or embossed other than by the manufacturer or in accordance with those laws. Class E felony.",
+    practiceNotes:
+      "Possessing removed VIN plates or vehicles with tampered/missing/non-manufacturer VINs; VTL compliance is the escape.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.70",
+    practice: ["criminal"],
   },
 ];
 

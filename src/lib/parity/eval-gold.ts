@@ -2061,6 +2061,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "165.74";
     },
   },
+  {
+    id: "retr-pen-forgery-definitions",
+    category: "retrieval-queries",
+    detail: "forgery definitions written instrument falsely make falsely complete falsely alter forged instrument electronic access device covid vaccination card -> PEN 170.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "forgery definitions written instrument falsely make falsely complete falsely alter forged instrument electronic access device covid vaccination card",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "170.00";
+    },
+  },
+  {
+    id: "retr-pen-forgery-second",
+    category: "retrieval-queries",
+    detail: "forgery second degree deed will codicil contract credit card public record prescription class d felony -> PEN 170.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "forgery second degree deed will codicil contract credit card public record prescription class d felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "170.10";
+    },
+  },
+  {
+    id: "retr-pen-forgery-first",
+    category: "retrieval-queries",
+    detail: "forgery first degree money stamps securities government stock bonds corporate class c felony -> PEN 170.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "forgery first degree money stamps securities government stock bonds corporate class c felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "170.15";
+    },
+  },
+  {
+    id: "retr-pen-cpfi-second",
+    category: "retrieval-queries",
+    detail: "criminal possession forged instrument second degree deed will contract credit card prescription utter possess -> PEN 170.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal possession forged instrument second degree deed will contract credit card prescription utter possess",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "170.25";
+    },
+  },
+  {
+    id: "retr-pen-cpfi-no-defense",
+    category: "retrieval-queries",
+    detail: "criminal possession forged instrument no defense defendant forged participated may not be convicted both same instrument -> PEN 170.35 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal possession forged instrument no defense defendant forged participated may not be convicted both same instrument",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "170.35";
+    },
+  },
+  {
+    id: "retr-pen-forgery-devices",
+    category: "retrieval-queries",
+    detail: "criminal possession forgery devices plate die specifically designed counterfeiting adaptable equipment -> PEN 170.40 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal possession forgery devices plate die specifically designed counterfeiting adaptable equipment",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "170.40";
+    },
+  },
+  {
+    id: "retr-pen-criminal-simulation",
+    category: "retrieval-queries",
+    detail: "criminal simulation antiquity rarity source authorship object intent defraud utter possess simulated -> PEN 170.45 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal simulation antiquity rarity source authorship object intent defraud utter possess simulated",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "170.45";
+    },
+  },
+  {
+    id: "retr-pen-vin-forgery",
+    category: "retrieval-queries",
+    detail: "forgery vehicle identification number destroys defaces alters removes affixes label sticker plate tires -> PEN 170.65 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "forgery vehicle identification number destroys defaces alters removes affixes label sticker plate tires",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "170.65";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
