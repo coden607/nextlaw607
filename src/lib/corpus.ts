@@ -6859,6 +6859,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.50",
     practice: ["criminal"],
   },
+  {
+    id: "pen-135-55",
+    lawId: "PEN",
+    section: "135.55",
+    title: "Substitution of children",
+    chapter: "Penal Law",
+    blackletter:
+      "Substitution of children: having been temporarily entrusted with a child less than one year old, intending to deceive a parent, guardian or other lawful custodian, substituting, producing or returning a child other than the one entrusted. Class E felony.",
+    practiceNotes:
+      "Completes the custodial-interference family in Article 135. The under-one-year and intent-to-deceive elements are both required; a good-faith mix-up without deceptive intent is not this offense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-60",
+    lawId: "PEN",
+    section: "135.60",
+    title: "Coercion in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Coercion in the third degree: compelling or inducing a person to engage in conduct they have a legal right to abstain from, to abstain from conduct they have a legal right to engage in, to join a group, organization or criminal enterprise they have a right to abstain from joining, or to produce, disseminate or display an image depicting their nudity or sexual conduct (PEN 235.20(2)-(3)), by instilling fear that if the demand is not complied with the actor or another will: (1) cause physical injury; (2) cause property damage; (3) engage in other criminal conduct; (4) accuse a person of a crime or cause criminal charges to be instituted; (5) expose a secret or publicize an asserted fact, true or false, tending to subject a person to hatred, contempt or ridicule; (6) cause a strike, boycott or other collective labor action injurious to a business (not coercive when the compelled act benefits the group in whose interest the actor purports to act); (7) testify, provide information, or withhold testimony or information about another's legal claim or defense; (8) use or abuse a public-servant position by performing or refusing an official act so as to affect a person adversely; (9) perform another act not materially benefiting the actor but calculated to materially harm health, safety, business, calling, career, financial condition, reputation or personal relationships; or (10) report immigration status or suspected immigration status. Class A misdemeanor.",
+    practiceNotes:
+      "This is the base coercion offense; older mirrors mislabel it second degree. Sexual-contact compulsion elevates to second degree (135.61); injury/property-damage fear or compelling a felony, injury or public-servant duty violation elevates to first degree (135.65). The threatened-charge affirmative defense is 135.75.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-61",
+    lawId: "PEN",
+    section: "135.61",
+    title: "Coercion in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Coercion in the second degree: committing coercion in the third degree (PEN 135.60) and thereby compelling or inducing a person to engage in vaginal sexual contact, oral sexual contact or anal sexual contact as defined in PEN 130.00. Class E felony.",
+    practiceNotes:
+      "The elevator over third degree is the compelled sexual contact, using current post-2024 PEN 130.00 terminology. Identify the specific 135.60 threat subdivision as well as the contact prong.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.61",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-65",
+    lawId: "PEN",
+    section: "135.65",
+    title: "Coercion in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Coercion in the first degree: committing coercion in the third degree (PEN 135.60) and (1) doing so by instilling fear of physical injury to a person or damage to property; or (2) thereby compelling or inducing the victim to commit or attempt a felony, cause or attempt physical injury to a person, or violate their duty as a public servant. Class D felony.",
+    practiceNotes:
+      "Two independent elevators: the type of threat (injury/property damage) or what the victim is compelled to do. Either prong must be pleaded and proved; the base 135.60 conduct is still an element.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.65",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-70",
+    lawId: "PEN",
+    section: "135.70",
+    title: "Coercion; no defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Coercion; no defense: coercion and attempted coercion are not mutually exclusive with bribe receiving by a labor official (PEN 180.20) or bribe receiving (PEN 200.05); it is no defense to a coercion or attempted-coercion prosecution that by the same conduct the defendant also committed one of those bribe-receiving crimes.",
+    practiceNotes:
+      "Overlap with bribe receiving does not defeat a coercion charge. Check the accusatory instrument for both theories arising from the same conduct.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.70",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-75",
+    lawId: "PEN",
+    section: "135.75",
+    title: "Coercion; defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Coercion; defense: in a prosecution for coercion committed by instilling fear that the victim or another person would be charged with a crime, it is an affirmative defense that the defendant reasonably believed the threatened charge to be true and their sole purpose was to compel or induce the victim to take reasonable action to make good the wrong that was the subject of the threatened charge.",
+    practiceNotes:
+      "Narrow affirmative defense: reasonable belief in the charge plus sole make-good purpose. Any additional purpose defeats it; defendant bears the burden by a preponderance.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.75",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-140-00",
+    lawId: "PEN",
+    section: "140.00",
+    title: "Criminal trespass and burglary; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for Article 140: (1) premises includes building and any real property; (2) building, beyond its ordinary meaning, includes a structure, vehicle or watercraft used for overnight lodging, for carrying on business, or as an elementary or secondary school, and an inclosed motor truck or trailer; where a building consists of units separately secured or occupied, each unit is deemed a separate building and an occupant of one unit is not deemed an occupant of another; (3) dwelling is a building usually occupied by a person lodging there at night; (4) night is the period between thirty minutes after sunset and thirty minutes before sunrise; (5) a person enters or remains unlawfully when not licensed or privileged to do so; a person who enters or remains in or about a school building without written permission from someone authorized to issue it, or without a legitimate reason or legitimate business relating to the school's operation, does so without license and privilege.",
+    practiceNotes:
+      "These definitions decide most Article 140 grading fights: dwelling versus building, separate units, and license or privilege. School-entry license has its own written-permission rule in subdivision five.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/140.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-140-05",
+    lawId: "PEN",
+    section: "140.05",
+    title: "Trespass",
+    chapter: "Penal Law",
+    blackletter:
+      "Trespass: knowingly entering or remaining unlawfully in or upon premises (PEN 140.00). Violation.",
+    practiceNotes:
+      "The base Article 140 offense and a violation, not a crime. Fenced property, schools, public housing or railroad zones elevate to criminal trespass third degree (140.10); a dwelling elevates to second degree (140.15).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/140.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-140-10",
+    lawId: "PEN",
+    section: "140.10",
+    title: "Criminal trespass in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal trespass in the third degree: knowingly entering or remaining unlawfully in a building or upon real property (a) fenced or otherwise enclosed in a manner designed to exclude intruders; (b) where the building is an elementary or secondary school, children's overnight camp or summer day camp (Public Health Law 1392), in violation of conspicuously posted entry/use rules; (c) in a city over one million, where the building is such a school or camp, in violation of a personally communicated request to leave from a principal, custodian or other person in charge; (d) outside such a city, where the building is such a school or camp, in violation of a personally communicated request to leave from a school board member, trustee or other person in charge; (e) where the building is a public housing project, in violation of conspicuously posted entry/use rules; (f) where the building is a public housing project, in violation of a personally communicated request to leave from a housing police officer or other person in charge; or (g) where the property is a railroad or rapid-transit right-of-way or yard designated and conspicuously posted as a no-trespass railroad zone. Class B misdemeanor.",
+    practiceNotes:
+      "Each paragraph is a separate theory with its own proof: enclosure design, posted rules, or a personally communicated request from the right official. Plead the paragraph; posted-rule and request-to-leave theories are not interchangeable.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/140.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-140-15",
+    lawId: "PEN",
+    section: "140.15",
+    title: "Criminal trespass in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal trespass in the second degree: knowingly entering or remaining unlawfully in a dwelling (PEN 140.00(3), a building usually occupied by a person lodging there at night). Class A misdemeanor.",
+    practiceNotes:
+      "Dwelling status is the elevator over trespass and third-degree criminal trespass. No intent to commit a crime inside is required; that intent is what makes it burglary instead.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/140.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-140-17",
+    lawId: "PEN",
+    section: "140.17",
+    title: "Criminal trespass in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal trespass in the first degree: knowingly entering or remaining unlawfully in a building and, in the course of the crime, (1) possessing, or knowing another participant possesses, an explosive or a deadly weapon; (2) possessing a firearm, rifle or shotgun (PEN 265.00) with ammunition possessed or readily accessible that can be discharged from it; or (3) knowing another participant possesses such a firearm, rifle or shotgun under the subdivision-two circumstances. Class D felony.",
+    practiceNotes:
+      "Armed trespass in a building, graded like third-degree burglary but without the intent-to-commit-a-crime element. Knowledge of a participant's weapon counts under subdivisions one and three.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/140.17",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-140-30",
+    lawId: "PEN",
+    section: "140.30",
+    title: "Burglary in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Burglary in the first degree: knowingly entering or remaining unlawfully in a dwelling with intent to commit a crime therein, and in effecting entry, while in the dwelling, or in immediate flight, the actor or another participant (1) is armed with explosives or a deadly weapon; (2) causes physical injury to a non-participant; (3) uses or threatens the immediate use of a dangerous instrument; or (4) displays what appears to be a pistol, revolver, rifle, shotgun, machine gun or other firearm, with an affirmative defense that it was not a loaded weapon from which a shot readily capable of producing death or other serious physical injury could be discharged. Class B felony.",
+    practiceNotes:
+      "Dwelling plus a weapon, injury, dangerous-instrument or apparent-firearm aggravator. The not-loaded affirmative defense applies only to the display prong (subdivision four), and participant conduct counts for every prong.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/140.30",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [

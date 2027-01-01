@@ -1445,6 +1445,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "135.50";
     },
   },
+  {
+    id: "retr-pen-coercion-third",
+    category: "retrieval-queries",
+    detail: "coercion third degree compels abstain legal right expose secret immigration status nudity image -> PEN 135.60 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "coercion third degree compels abstain legal right expose secret immigration status nudity image",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.60";
+    },
+  },
+  {
+    id: "retr-pen-coercion-second",
+    category: "retrieval-queries",
+    detail: "coercion second degree vaginal oral anal sexual contact -> PEN 135.61 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "coercion second degree vaginal oral anal sexual contact",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.61";
+    },
+  },
+  {
+    id: "retr-pen-coercion-first",
+    category: "retrieval-queries",
+    detail: "coercion first degree fear physical injury compels commit felony violate duty public servant -> PEN 135.65 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "coercion first degree fear physical injury compels commit felony violate duty public servant",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.65";
+    },
+  },
+  {
+    id: "retr-pen-substitution-children",
+    category: "retrieval-queries",
+    detail: "substitution children temporarily entrusted less than one year old deceive parent guardian -> PEN 135.55 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "substitution children temporarily entrusted less than one year old deceive parent guardian",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.55";
+    },
+  },
+  {
+    id: "retr-pen-trespass-definitions",
+    category: "retrieval-queries",
+    detail: "criminal trespass burglary definitions premises building dwelling night enter remain unlawfully license privilege -> PEN 140.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal trespass burglary definitions premises building dwelling night enter remain unlawfully license privilege",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "140.00";
+    },
+  },
+  {
+    id: "retr-pen-criminal-trespass-third",
+    category: "retrieval-queries",
+    detail: "criminal trespass third degree fenced enclosed exclude intruders public housing posted rules railroad zone -> PEN 140.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal trespass third degree fenced enclosed exclude intruders public housing posted rules railroad zone",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "140.10";
+    },
+  },
+  {
+    id: "retr-pen-criminal-trespass-first",
+    category: "retrieval-queries",
+    detail: "criminal trespass first degree explosive deadly weapon firearm ammunition readily accessible -> PEN 140.17 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal trespass first degree explosive deadly weapon firearm ammunition readily accessible",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "140.17";
+    },
+  },
+  {
+    id: "retr-pen-burglary-first",
+    category: "retrieval-queries",
+    detail: "burglary first degree dwelling armed explosives deadly weapon displays appears pistol loaded affirmative defense -> PEN 140.30 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "burglary first degree dwelling armed explosives deadly weapon displays appears pistol loaded affirmative defense",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "140.30";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
