@@ -5858,6 +5858,163 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/405.18",
     practice: ["criminal"],
   },
+  {
+    id: "pen-120-01",
+    lawId: "PEN",
+    section: "120.01",
+    title: "Reckless assault of a child by a child day care provider",
+    chapter: "Penal Law",
+    blackletter:
+      "A child day care provider or employee who recklessly causes serious physical injury to a child under eleven in their care. Class E felony.",
+    practiceNotes:
+      "Status element: provider/employee and child under care; recklessness, not intent to injure. Compare PEN 120.02 shaken/slammed infant brain injury.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.01",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-02",
+    lawId: "PEN",
+    section: "120.02",
+    title: "Reckless assault of a child",
+    chapter: "Penal Law",
+    blackletter:
+      "A person eighteen or older who recklessly causes serious physical injury to the brain of a child under five by shaking, or slamming or throwing the child so the head impacts a hard surface or object. Serious physical injury includes PEN 10.00(10) injury or extreme rotational cranial acceleration/deceleration with subdural, intracranial or retinal hemorrhaging. Class D felony.",
+    practiceNotes:
+      "Mechanism-specific: shaking/slamming/throwing plus brain injury; subdivision 2 supplies an alternative hemorrhaging-based definition.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.02",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-03",
+    lawId: "PEN",
+    section: "120.03",
+    title: "Vehicular assault in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Causing serious physical injury while operating a motor vehicle in violation of Vehicle and Traffic Law 1192(2), (3), (4) or (4-a), a vessel/public vessel in violation of Navigation Law 49-a(2)(b)-(e), a heavy vehicle carrying flammable gas, radioactive material or explosives in violation of VTL 1192(1) where that cargo causes the injury, or a snowmobile/ATV in specified intoxication/impairment violations, where intoxication or impairment causes operation that causes the injury. Rebuttable presumption from causing serious injury while unlawfully intoxicated or impaired. Class E felony.",
+    practiceNotes:
+      "Causation is an element, aided by the rebuttable presumption; aggravators in PEN 120.04, aggravated vehicular assault PEN 120.04-a not yet banked.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.03",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-04",
+    lawId: "PEN",
+    section: "120.04",
+    title: "Vehicular assault in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Vehicular assault in the second degree (PEN 120.03) plus one aggravator: .18 or more blood alcohol; knowing/reason to know license suspended or revoked on a DWI/refusal basis; prior VTL 1192 conviction within ten years; serious physical injury to more than one person; prior Article 120/125 motor-vehicle conviction; or a passenger child fifteen or less seriously injured in the vehicle or vessel. Rebuttable intoxication/impairment causation presumption. Class D felony.",
+    practiceNotes:
+      "Each subdivision is an alternative elevator over PEN 120.03; check the ten-year prior and .18 chemical-analysis proof.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.04",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-06",
+    lawId: "PEN",
+    section: "120.06",
+    title: "Gang assault in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to cause physical injury, aided by two or more other persons actually present, causing serious physical injury to the victim or a third person. Class C felony.",
+    practiceNotes:
+      "No gang-membership element: two or more aiders actually present; intent is only physical injury though serious injury must result. Compare PEN 120.07.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.06",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-07",
+    lawId: "PEN",
+    section: "120.07",
+    title: "Gang assault in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to cause serious physical injury, aided by two or more other persons actually present, causing serious physical injury to the victim or a third person. Class B felony.",
+    practiceNotes:
+      "Differs from PEN 120.06 only in intent: serious rather than physical injury; aiders actually present required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.07",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-08",
+    lawId: "PEN",
+    section: "120.08",
+    title:
+      "Assault on a peace officer, police officer, firefighter or emergency medical services professional",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to prevent a peace officer, police officer, firefighter (including acting as paramedic/EMT giving first aid on duty), or EMS paramedic/technician from performing a lawful duty, causing serious physical injury to that person. Class C felony.",
+    practiceNotes:
+      "Specific intent to prevent a lawful duty plus serious physical injury; compare PEN 120.11 weapon/knowledge form.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.08",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-09",
+    lawId: "PEN",
+    section: "120.09",
+    title: "Assault on a judge",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to prevent a judge from performing official judicial duties, causing serious physical injury to the judge. Judge means a judge of a court of record or a justice court. Class C felony.",
+    practiceNotes:
+      "Intent to prevent official judicial duties; added intent to cause serious injury is PEN 120.09-a.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.09",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-09-a",
+    lawId: "PEN",
+    section: "120.09-a",
+    title: "Aggravated assault on a judge",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to cause serious physical injury and to prevent a judge from performing official judicial duties, causing serious physical injury to the judge. Judge means a judge of a court of record or a justice court. Class B felony.",
+    practiceNotes:
+      "Two specific intents distinguish it from PEN 120.09; official section suffix is 120.09-a.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.09-A",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-10",
+    lawId: "PEN",
+    section: "120.10",
+    title: "Assault in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Four forms: (1) intent to cause serious physical injury, causing it with a deadly weapon or dangerous instrument; (2) intent to disfigure seriously and permanently or destroy, amputate or permanently disable a member or organ, causing such injury; (3) depraved-indifference reckless conduct creating a grave risk of death and causing serious physical injury; or (4) in the course/furtherance of a felony or attempted felony or immediate flight, defendant or another participant causes serious physical injury to a non-participant. Class B felony.",
+    practiceNotes:
+      "Charge the subdivision: weapon, permanent-disfigurement intent, depraved indifference, or felony-assault participant liability.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-11",
+    lawId: "PEN",
+    section: "120.11",
+    title: "Aggravated assault upon a police officer or a peace officer",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to cause serious physical injury to a person known or reasonably should be known to be a police or peace officer engaged in official duties, causing such injury with a deadly weapon or dangerous instrument. Class B felony.",
+    practiceNotes:
+      "Knowledge/reason to know officer status, official duties, weapon/instrument and serious-injury intent all required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.11",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-12",
+    lawId: "PEN",
+    section: "120.12",
+    title: "Aggravated assault upon a person less than eleven years old",
+    chapter: "Penal Law",
+    blackletter:
+      "A defendant eighteen or older commits assault in the third degree (PEN 120.00) on a person under eleven and was previously convicted of that crime on a person under eleven within the preceding ten years. Class E felony.",
+    practiceNotes:
+      "Repeat-offense elevator over PEN 120.00; both victim ages and ten-year prior must be proved.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.12",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
