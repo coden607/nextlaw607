@@ -1357,6 +1357,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "130.96";
     },
   },
+  {
+    id: "retr-pen-article-135-definitions",
+    category: "retrieval-queries",
+    detail: "restrain abduct relative definitions unlawful imprisonment kidnapping custodial interference sixteen incompetent secreting deadly physical force -> PEN 135.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "restrain abduct relative definitions unlawful imprisonment kidnapping custodial interference sixteen incompetent secreting deadly physical force",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.00";
+    },
+  },
+  {
+    id: "retr-pen-unlawful-imprisonment-first",
+    category: "retrieval-queries",
+    detail: "unlawful imprisonment first degree restrains risk serious physical injury -> PEN 135.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "unlawful imprisonment first degree restrains risk serious physical injury",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.10";
+    },
+  },
+  {
+    id: "retr-pen-kidnapping-second",
+    category: "retrieval-queries",
+    detail: "kidnapping second degree abducts another person secreting deadly physical force -> PEN 135.20 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "kidnapping second degree abducts another person secreting deadly physical force",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.20";
+    },
+  },
+  {
+    id: "retr-pen-kidnapping-first",
+    category: "retrieval-queries",
+    detail: "kidnapping first degree ransom twelve hours terrorize governmental political function dies -> PEN 135.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "kidnapping first degree ransom twelve hours terrorize governmental political function dies",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.25";
+    },
+  },
+  {
+    id: "retr-pen-labor-trafficking",
+    category: "retrieval-queries",
+    detail: "labor trafficking debt passport immigration document deportation fear compels labor -> PEN 135.35 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "labor trafficking debt passport immigration document deportation fear compels labor",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.35";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-labor-trafficking",
+    category: "retrieval-queries",
+    detail: "aggravated labor trafficking controlled substance impair judgment -> PEN 135.37 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated labor trafficking controlled substance impair judgment",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.37";
+    },
+  },
+  {
+    id: "retr-pen-custodial-interference-second",
+    category: "retrieval-queries",
+    detail: "custodial interference second degree relative child sixteen lawful custodian protracted incompetent -> PEN 135.45 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "custodial interference second degree relative child sixteen lawful custodian protracted incompetent",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.45";
+    },
+  },
+  {
+    id: "retr-pen-custodial-interference-first",
+    category: "retrieval-queries",
+    detail: "custodial interference first degree permanently remove state safety endangered health materially impaired abandoned emergency -> PEN 135.50 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "custodial interference first degree permanently remove state safety endangered health materially impaired abandoned emergency",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "135.50";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

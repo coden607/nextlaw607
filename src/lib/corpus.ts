@@ -6703,6 +6703,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.96",
     practice: ["criminal"],
   },
+  {
+    id: "pen-135-00",
+    lawId: "PEN",
+    section: "135.00",
+    title: "Unlawful imprisonment, kidnapping and custodial interference; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Article 135 definitions: restrain means intentionally and unlawfully restricting a person's movements so as to interfere substantially with liberty, by moving or confining the person without consent and knowing the restriction is unlawful; without consent includes force, intimidation, or deception, or any means at all for a child less than sixteen or an incompetent person whose lawful custodian has not acquiesced. Abduct means restraining with intent to prevent liberation by secreting or holding the person where they are not likely to be found, or by using or threatening deadly physical force. Relative means a parent, ancestor, brother, sister, uncle, or aunt.",
+    practiceNotes:
+      "These three definitions drive the whole article: restraint alone is unlawful imprisonment, restraint plus the abduction intent/manner is kidnapping, and relative status feeds the affirmative defenses (PEN 135.15, 135.30) and custodial interference (PEN 135.45). Consent analysis for under-sixteens turns on the custodian, not the child.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-05",
+    lawId: "PEN",
+    section: "135.05",
+    title: "Unlawful imprisonment in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful imprisonment in the second degree: restraining another person (as defined in PEN 135.00). Class A misdemeanor.",
+    practiceNotes:
+      "The base restraint offense: intentional, unlawful, substantial interference with liberty without consent. Exposure to a risk of serious physical injury elevates it to first degree (PEN 135.10); abduction intent makes it kidnapping (PEN 135.20). The relative/sole-purpose affirmative defense is PEN 135.15.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-10",
+    lawId: "PEN",
+    section: "135.10",
+    title: "Unlawful imprisonment in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful imprisonment in the first degree: restraining another person under circumstances exposing that person to a risk of serious physical injury. Class E felony.",
+    practiceNotes:
+      "Risk, not actual injury, is the grading element over second degree (PEN 135.05): the circumstances of the restraint must expose the victim to a risk of serious physical injury. Document the conditions (duration, environment, vulnerability, means) that create the risk.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-15",
+    lawId: "PEN",
+    section: "135.15",
+    title: "Unlawful imprisonment; defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Affirmative defense to unlawful imprisonment: the person restrained was a child less than sixteen years old, the defendant was a relative of the child (PEN 135.00), and the defendant's sole purpose was to assume control of the child.",
+    practiceNotes:
+      "All three prongs must hold, and sole purpose is usually the fight: any additional motive defeats it. The parallel kidnapping defense (PEN 135.30) has no age prong. This is an affirmative defense the defendant must prove by a preponderance.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-20",
+    lawId: "PEN",
+    section: "135.20",
+    title: "Kidnapping in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Kidnapping in the second degree: abducting another person (restraining with intent to prevent liberation by secreting/holding where not likely to be found, or by using or threatening deadly physical force, PEN 135.00). Class B felony.",
+    practiceNotes:
+      "Abduction is the line between unlawful imprisonment and kidnapping: secreting or deadly-force threat plus intent to prevent liberation. Ransom purpose, twelve-hour restraint with listed intents, or death elevates to first degree (PEN 135.25); the relative/sole-purpose affirmative defense is PEN 135.30.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-25",
+    lawId: "PEN",
+    section: "135.25",
+    title: "Kidnapping in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Kidnapping in the first degree: abducting another person and (1) intending to compel a third person to pay or deliver money or property as ransom, or to engage in or refrain from particular conduct; or (2) restraining the person abducted for more than twelve hours with intent to inflict physical injury or sexually violate or abuse them, accomplish or advance a felony, terrorize them or a third person, or interfere with a governmental or political function; or (3) the person abducted dies during the abduction or before being able to return or be returned to safety, with statutory presumptions of death from prolonged silence (parents/guardians/lawful custodians for under-sixteens and incompetent persons; a person the victim would extremely likely have visited or communicated with in other cases). Class A-I felony.",
+    practiceNotes:
+      "Three distinct aggravators: ransom/compulsion purpose, the twelve-hour-plus restraint with a listed intent, or death. The death presumptions are evidentiary shortcuts with specific predicates; plead which prong and build the timeline (abduction start, twelve-hour mark, communications) precisely.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-30",
+    lawId: "PEN",
+    section: "135.30",
+    title: "Kidnapping; defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Affirmative defense to kidnapping: the defendant was a relative of the person abducted (PEN 135.00) and the defendant's sole purpose was to assume control of that person.",
+    practiceNotes:
+      "Unlike the unlawful-imprisonment defense (PEN 135.15), there is no under-sixteen prong here. Sole purpose to assume control is the contested element; ransom or other motives defeat it. Defendant's burden by a preponderance.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-35",
+    lawId: "PEN",
+    section: "135.35",
+    title: "Labor trafficking",
+    chapter: "Penal Law",
+    blackletter:
+      "Labor trafficking: compelling or inducing another to engage in labor, or recruiting, enticing, harboring, or transporting them for labor, by intentionally (1) requiring the labor to retire, repay, or service a real or purported debt the actor caused by a systematic ongoing course of conduct with intent to defraud; (2) withholding, destroying, or confiscating an actual or purported passport, immigration document, or government identification document with intent to impair freedom of movement (with a carve-out for non-threatening agency record-correction attempts); or (3) using force or a scheme, plan, or pattern instilling fear that noncompliance will bring physical or serious physical injury or death, property damage, a felony or unlawful imprisonment in the second degree, criminal charges or deportation proceedings (with an affirmative defense for a reasonably believed true charge where the sole purpose was making good the wrong), exposure of a secret tending to subject a person to hatred, contempt, or ridicule, testimony or withheld testimony about a legal claim or defense, or abuse of a public servant position. Class D felony.",
+    practiceNotes:
+      "Three means theories: debt bondage, document confiscation, and coercive fear. The victim is not an accomplice (PEN 135.36); drugging to impair judgment is aggravated labor trafficking (PEN 135.37). Identify the specific subdivision theory in the indictment, since each has different proof and defenses.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-36",
+    lawId: "PEN",
+    section: "135.36",
+    title: "Labor trafficking; accomplice",
+    chapter: "Penal Law",
+    blackletter:
+      "In a labor trafficking prosecution, a person who was compelled or induced, or recruited, enticed, harbored, or transported, to engage in labor is not deemed an accomplice.",
+    practiceNotes:
+      "A victim-protection rule: the trafficked worker cannot be treated as an accomplice to the trafficking. It matters for charging decisions, accomplice-corroboration instructions, and any attempt to leverage the victim's own labor or related conduct.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.36",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-37",
+    lawId: "PEN",
+    section: "135.37",
+    title: "Aggravated labor trafficking",
+    chapter: "Penal Law",
+    blackletter:
+      "Aggravated labor trafficking: compelling or inducing another to engage in labor, or recruiting, enticing, harboring, or transporting them to engage in labor, by intentionally and unlawfully providing a controlled substance to that person with intent to impair their judgment. Class C felony.",
+    practiceNotes:
+      "The aggravator is the means: unlawfully supplying a controlled substance to impair judgment, in place of the debt, document, or fear theories of basic labor trafficking (PEN 135.35). Proof needs the substance, its unlawfulness, and the judgment-impairment intent.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.37",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-45",
+    lawId: "PEN",
+    section: "135.45",
+    title: "Custodial interference in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Custodial interference in the second degree: (1) being a relative of a child less than sixteen years old, intending to hold the child permanently or for a protracted period and knowing there is no legal right to do so, taking or enticing the child from the lawful custodian; or (2) knowing there is no legal right to do so, taking or enticing from lawful custody an incompetent person or another person entrusted by authority of law to the custody of another person or institution. Class A misdemeanor.",
+    practiceNotes:
+      "Knowledge of no legal right is central in both prongs, and the child prong also needs relative status plus permanent/protracted intent. Removing the victim from the state or endangering safety/health elevates to first degree (PEN 135.50). Custody orders and their service/knowledge are usually the decisive documents.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-135-50",
+    lawId: "PEN",
+    section: "135.50",
+    title: "Custodial interference in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Custodial interference in the first degree: committing custodial interference in the second degree (PEN 135.45) and (1) with intent to permanently remove the victim from this state, removing the victim from the state; or (2) under circumstances exposing the victim to a risk that safety will be endangered or health materially impaired. It is an affirmative defense to subdivision one that the victim had been abandoned or the taking was necessary in an emergency to protect the victim from mistreatment or abuse the victim had been subjected to or threatened with. Class E felony.",
+    practiceNotes:
+      "Two elevators over second degree: out-of-state removal with permanent intent, or safety/health risk. The abandonment/emergency-protection affirmative defense applies only to the removal prong, not the risk prong — plead and prove accordingly.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/135.50",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
