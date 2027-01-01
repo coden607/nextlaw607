@@ -7777,8 +7777,150 @@ export const STATUTES: StatuteDoc[] = [
     blackletter:
       "Criminal possession of stolen property in the third degree: knowingly possessing stolen property intending to benefit oneself or a non-owner, or to impede the owner's recovery, where the value exceeds three thousand dollars. Class D felony.",
     practiceNotes:
-      "Pure value grade over $3,000; second/first degree raise the threshold to $50,000/$1,000,000 (PEN 165.52/165.54, next slice).",
+      "Pure value grade over $3,000; second/first degree raise the threshold to $50,000/$1,000,000 (PEN 165.52/165.54).",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.50",
+    practice: ["criminal"],
+  },  {
+    id: "pen-165-52",
+    lawId: "PEN",
+    section: "165.52",
+    title: "Criminal possession of stolen property in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of stolen property in the second degree: knowingly possessing stolen property intending to benefit oneself or a non-owner, or to impede the owner's recovery, where the value exceeds fifty thousand dollars. Class C felony.",
+    practiceNotes:
+      "Pure value grade over $50,000; a pending 2026 bill would add residential/commercial real-property prongs but is not current law in this bank.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.52",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-54",
+    lawId: "PEN",
+    section: "165.54",
+    title: "Criminal possession of stolen property in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of stolen property in the first degree: knowingly possessing stolen property intending to benefit oneself or a non-owner, or to impede the owner's recovery, where the value exceeds one million dollars. Class B felony.",
+    practiceNotes:
+      "Top stolen-property grade is value-only over $1,000,000, mirroring grand larceny first degree (PEN 155.42).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.54",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-55",
+    lawId: "PEN",
+    section: "165.55",
+    title: "Criminal possession of stolen property; presumptions",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of stolen property; presumptions: (1) knowing possession of stolen property presumes intent to benefit oneself or a non-owner or impede the owner's recovery; (2) a collateral loan broker or property dealer possessing stolen property is presumed to know it was stolen if it was obtained without reasonable inquiry into the transferor's legal right to possess it; (3) possessing two or more stolen credit, debit or public benefit cards presumes knowledge they were stolen; (4) possessing three or more air-transportation tickets or equivalent instruments stolen by being obtained from the issuer or its agent with one or more stolen or forged credit cards presumes knowledge they were stolen.",
+    practiceNotes:
+      "Intent and knowledge presumptions for CPSP prosecutions; dealer reasonable-inquiry failure is the pawnbroker trap.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-60",
+    lawId: "PEN",
+    section: "165.60",
+    title: "Criminal possession of stolen property; no defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of stolen property; no defense: in any CPSP prosecution it is no defense that (1) the person who stole the property has not been convicted, apprehended or identified, (2) the defendant stole or participated in the larceny of the property, or (3) the larceny did not occur in this state.",
+    practiceNotes:
+      "Thief-possessor and out-of-state-larceny arguments are cut off; the thief can be convicted of possessing what they stole.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-65",
+    lawId: "PEN",
+    section: "165.65",
+    title: "Criminal possession of stolen property; corroboration",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal possession of stolen property; corroboration: (1) a CPSP defendant who participated in the larceny may not be convicted solely on an accomplice in the larceny's testimony unsupported by corroborative evidence tending to connect the defendant with the criminal possession; (2) unless inconsistent with subdivision one, conviction may rest solely on the testimony of the person the defendant obtained the property from or the person the defendant disposed of it to.",
+    practiceNotes:
+      "Accomplice-in-the-larceny testimony needs corroboration; source/recipient testimony alone can suffice.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.65",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-66",
+    lawId: "PEN",
+    section: "165.66",
+    title: "Fostering the sale of stolen goods",
+    chapter: "Penal Law",
+    blackletter:
+      "Fostering the sale of stolen goods: for financial gain, alone or in concert, (1) using any internet website, application, online marketplace, digital service or other platform or venue, including a physical building, public or private space or location, to offer for sale retail goods or merchandise that are stolen or unlawfully obtained, and (2) knowing or having reason to know (knew or should have known) they were stolen or unlawfully obtained. Class A misdemeanor.",
+    practiceNotes:
+      "Online-marketplace fencing of stolen retail goods; negligence-grade knowledge (should have known) suffices.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.66",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-70",
+    lawId: "PEN",
+    section: "165.70",
+    title: "Trademark counterfeiting; definitions",
+    chapter: "Penal Law",
+    blackletter:
+      "Trademark counterfeiting definitions (for PEN 165.71-165.74): (1) trademark means (a) a word, name, symbol or device or combination adopted and used to identify and distinguish a person's goods, in use and registered, filed or recorded under this or another state's law or registered in the US Patent and Trademark Office principal register, or (b) the International Olympic Committee five-rings symbol, the US Olympic Committee emblem, marks falsely representing IOC/USOC association or authorization, or Olympic, Olympiad or Citius Altius Fortius wording tending to confuse, mistake, deceive or falsely suggest a USOC connection; (2) counterfeit trademark is a spurious or imitation trademark used in trafficking in goods and in selling, offering or distributing goods, identical with or substantially indistinguishable from a subdivision-one trademark, excluding marks the user was authorized to use for that type of goods wherever made and unregistered trade-dress/packaging imitation such as color or shape; (3) traffic means transporting, transferring or disposing to another for anything of value, or obtaining control intending to do so; (4) goods means products, services, objects, materials, devices or substances identified by a trademark.",
+    practiceNotes:
+      "Registration (or Olympic marks) is the gate; authorized overruns and unregistered trade dress are not counterfeit trademarks.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.70",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-71",
+    lawId: "PEN",
+    section: "165.71",
+    title: "Trademark counterfeiting in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Trademark counterfeiting in the third degree: intending to deceive or defraud another, or to evade a lawful restriction on the sale, resale, offering for sale or distribution of goods, manufacturing, distributing, selling or offering for sale goods bearing a counterfeit trademark, or possessing a trademark known to be counterfeit to affix it to goods. Class A misdemeanor.",
+    practiceNotes:
+      "Baseline counterfeit-goods offense, no value threshold; possessing the fake mark itself to affix is covered.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.71",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-72",
+    lawId: "PEN",
+    section: "165.72",
+    title: "Trademark counterfeiting in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Trademark counterfeiting in the second degree: the PEN 165.71 conduct (intent to deceive/defraud or evade a lawful sale restriction; manufacturing, distributing, selling or offering counterfeit-trademark goods, or possessing a known counterfeit trademark to affix) where the retail value of all such goods exceeds one thousand dollars. Class E felony.",
+    practiceNotes:
+      "Retail value over $1,000 aggregates all counterfeit goods; grade turns on retail, not wholesale, value.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.72",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-73",
+    lawId: "PEN",
+    section: "165.73",
+    title: "Trademark counterfeiting in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Trademark counterfeiting in the first degree: the PEN 165.71 conduct (intent to deceive/defraud or evade a lawful sale restriction; manufacturing, distributing, selling or offering counterfeit-trademark goods, or possessing a known counterfeit trademark to affix) where the retail value of all such goods exceeds one hundred thousand dollars. Class C felony.",
+    practiceNotes:
+      "Top counterfeiting grade over $100,000 retail value; no intermediate $10,000 grade exists.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.73",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-165-74",
+    lawId: "PEN",
+    section: "165.74",
+    title: "Seizure and distribution or destruction of goods bearing counterfeit trademarks",
+    chapter: "Penal Law",
+    blackletter:
+      "Seizure and distribution or destruction of goods bearing counterfeit trademarks: goods manufactured, sold, offered for sale, distributed or produced in violation of this article may be seized by any police officer; within forty-eight hours after the defendant's arraignment the magistrate must determine whether probable cause exists to believe the goods violated this article and, on that finding, the court authorizes retaining them as evidence pending trial; on conviction the articles are destroyed or donated, destruction excluding auction, sale or distribution in original form, donation at the court's discretion on a law-enforcement agency's request under General Business Law 360-m restrictions and procedures for indigent individuals.",
+    practiceNotes:
+      "48-hour post-arraignment probable-cause check on seized counterfeit goods; convicted goods are destroyed or donated, never resold as-is.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/165.74",
     practice: ["criminal"],
   },
 ];
