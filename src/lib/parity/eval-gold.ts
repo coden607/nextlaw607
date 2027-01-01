@@ -891,6 +891,107 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "120.12";
     },
   },
+  // PEN Article 120 menacing/hazing/reckless-endangerment continuation
+  // (120.04-a, 120.13-120.20, 120.25, 120.30, 120.35; stalking
+  // 120.40-120.70 next), titles from official NY Senate Article 120 TOC,
+  // operative rules verified against statutory text sourced to official
+  // NY Senate section pages; 8 concept queries encoded.
+  {
+    id: "retr-pen-aggravated-vehicular-assault",
+    category: "retrieval-queries",
+    detail:
+      "aggravated vehicular assault reckless driving vehicular assault second degree .18 blood alcohol child fifteen passenger -> PEN 120.04-a first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated vehicular assault reckless driving vehicular assault second degree .18 blood alcohol child fifteen passenger",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.04-a";
+    },
+  },
+  {
+    id: "retr-pen-menacing-first",
+    category: "retrieval-queries",
+    detail:
+      "menacing first degree second degree previously convicted ten years police peace officer -> PEN 120.13 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "menacing first degree second degree previously convicted ten years police peace officer",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.13";
+    },
+  },
+  {
+    id: "retr-pen-menacing-second",
+    category: "retrieval-queries",
+    detail:
+      "menacing second degree displaying deadly weapon appears firearm repeatedly follows stay away order protection -> PEN 120.14 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "menacing second degree displaying deadly weapon appears firearm repeatedly follows stay away order protection",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.14";
+    },
+  },
+  {
+    id: "retr-pen-hazing-first",
+    category: "retrieval-queries",
+    detail:
+      "hazing first degree initiation affiliation organization substantial risk physical injury thereby causes -> PEN 120.16 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "hazing first degree initiation affiliation organization substantial risk physical injury thereby causes",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.16";
+    },
+  },
+  {
+    id: "retr-pen-menacing-officer",
+    category: "retrieval-queries",
+    detail:
+      "menacing police peace officer displaying knife firearm operable official duties knew reasonably should known -> PEN 120.18 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "menacing police peace officer displaying knife firearm operable official duties knew reasonably should known",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.18";
+    },
+  },
+  {
+    id: "retr-pen-assault-retail-worker",
+    category: "retrieval-queries",
+    detail:
+      "assault retail worker intent prevent performing act scope employment physical injury retail establishment -> PEN 120.19 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "assault retail worker intent prevent performing act scope employment physical injury retail establishment",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.19";
+    },
+  },
+  {
+    id: "retr-pen-reckless-endangerment-first",
+    category: "retrieval-queries",
+    detail:
+      "reckless endangerment first degree depraved indifference human life grave risk death -> PEN 120.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "reckless endangerment first degree depraved indifference human life grave risk death",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.25";
+    },
+  },
+  {
+    id: "retr-pen-promoting-suicide-duress",
+    category: "retrieval-queries",
+    detail:
+      "promoting suicide attempt attempt murder convicted duress deception -> PEN 120.35 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "promoting suicide attempt attempt murder convicted duress deception",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "120.35";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

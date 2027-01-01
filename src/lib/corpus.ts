@@ -6014,6 +6014,161 @@ export const STATUTES: StatuteDoc[] = [
       "Repeat-offense elevator over PEN 120.00; both victim ages and ten-year prior must be proved.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.12",
     practice: ["criminal"],
+  },  {
+    id: "pen-120-04-a",
+    lawId: "PEN",
+    section: "120.04-a",
+    title: "Aggravated vehicular assault",
+    chapter: "Penal Law",
+    blackletter:
+      "Reckless driving (Vehicle and Traffic Law 1212) plus vehicular assault in the second degree (PEN 120.03), plus one aggravator: .18 or more blood alcohol; knowing/reason to know license suspended or revoked on a DWI/refusal basis (including out-of-state equivalents); prior VTL 1192 conviction within ten years; serious physical injury to more than one person; prior Article 120/125 motor-vehicle conviction; or a passenger child fifteen or less seriously injured. Rebuttable intoxication/impairment causation presumption. Class C felony.",
+    practiceNotes:
+      "Adds reckless driving to the PEN 120.04 aggravators and raises class D to class C; compare PEN 120.03/120.04.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.04-A",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-13",
+    lawId: "PEN",
+    section: "120.13",
+    title: "Menacing in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Committing menacing in the second degree (PEN 120.14) after a conviction within the preceding ten years for menacing in the second degree or menacing a police officer or peace officer (PEN 120.18). Class E felony.",
+    practiceNotes:
+      "Repeat-offense elevator over PEN 120.14; ten-year prior must be proved.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.13",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-14",
+    lawId: "PEN",
+    section: "120.14",
+    title: "Menacing in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Intentionally placing or attempting to place another in reasonable fear of physical injury, serious physical injury or death by displaying a deadly weapon, dangerous instrument or what appears to be a pistol, revolver, rifle, shotgun, machine gun or other firearm; or repeatedly following a person or engaging in a course of conduct or repeated acts over time intentionally placing or attempting to place another in such reasonable fear; or committing menacing in the third degree in violation of the stay-away part of a duly served order of protection (or one the defendant actually knows of from being present when issued) under Family Court Act article eight, CPL 530.12, or a competent out-of-state, territorial or tribal court. Class A misdemeanor.",
+    practiceNotes:
+      "Three alternative prongs: weapon display, repeated following/course of conduct, stay-away order violation; compare PEN 120.15 physical menace.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.14",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-15",
+    lawId: "PEN",
+    section: "120.15",
+    title: "Menacing in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "By physical menace, intentionally placing or attempting to place another person in fear of death, imminent serious physical injury or physical injury. Class B misdemeanor.",
+    practiceNotes:
+      "Physical menace required; no weapon display element (that is PEN 120.14).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-16",
+    lawId: "PEN",
+    section: "120.16",
+    title: "Hazing in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "In the course of another person's initiation into or affiliation with any organization, intentionally or recklessly engaging in conduct, including making physical contact with or requiring physical activity of that person, which creates a substantial risk of physical injury to that person or a third person and thereby causes such injury. Class A misdemeanor.",
+    practiceNotes:
+      "Injury must actually result; risk-only form is PEN 120.17 violation.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.16",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-17",
+    lawId: "PEN",
+    section: "120.17",
+    title: "Hazing in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "In the course of another person's initiation into or affiliation with any organization, intentionally or recklessly engaging in conduct, including making physical contact with or requiring physical activity of that person, which creates a substantial risk of physical injury to that person or a third person. Violation.",
+    practiceNotes:
+      "No injury need result; compare PEN 120.16 where injury is caused.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.17",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-18",
+    lawId: "PEN",
+    section: "120.18",
+    title: "Menacing a police officer or peace officer",
+    chapter: "Penal Law",
+    blackletter:
+      "Intentionally placing or attempting to place a police officer or peace officer in reasonable fear of physical injury, serious physical injury or death by displaying a deadly weapon, knife, pistol, revolver, rifle, shotgun, machine gun or other firearm, whether operable or not, where the officer was performing official duties and the defendant knew or reasonably should have known the victim was a police or peace officer. Class D felony.",
+    practiceNotes:
+      "Operability expressly irrelevant; officer status knowledge and official duties required. Prior conviction elevates later PEN 120.14 to PEN 120.13.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.18",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-19",
+    lawId: "PEN",
+    section: "120.19",
+    title: "Assault on a retail worker",
+    chapter: "Penal Law",
+    blackletter:
+      "With intent to prevent a retail worker from performing an act within the scope of employment, causing physical injury to the retail worker, knowing or reasonably should have known the individual was a retail worker. Retail worker means a person whose usual place of work is a retail establishment, including an employee, owner, or person working there under arrangements with the establishment; retail establishment means a physical business or commercial entity selling goods, merchandise or services directly to consumers. Class E felony.",
+    practiceNotes:
+      "Specific intent to prevent work act plus physical injury; compare PEN 120.08 officer/EMS form.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.19",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-20",
+    lawId: "PEN",
+    section: "120.20",
+    title: "Reckless endangerment in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Recklessly engaging in conduct which creates a substantial risk of serious physical injury to another person. Class A misdemeanor.",
+    practiceNotes:
+      "Risk only, no injury required; depraved-indifference grave-risk-of-death form is PEN 120.25.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-25",
+    lawId: "PEN",
+    section: "120.25",
+    title: "Reckless endangerment in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Under circumstances evincing a depraved indifference to human life, recklessly engaging in conduct which creates a grave risk of death to another person. Class D felony.",
+    practiceNotes:
+      "Depraved indifference plus grave risk of death distinguish PEN 120.20.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-30",
+    lawId: "PEN",
+    section: "120.30",
+    title: "Promoting a suicide attempt",
+    chapter: "Penal Law",
+    blackletter:
+      "Intentionally causing or aiding another person to attempt suicide. Class E felony.",
+    practiceNotes:
+      "Attempt, not completed suicide; compare PEN 120.35 duress/deception limit on attempted-murder conviction.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-120-35",
+    lawId: "PEN",
+    section: "120.35",
+    title: "Promoting a suicide attempt; when punishable as attempt to commit murder",
+    chapter: "Penal Law",
+    blackletter:
+      "A person whose conduct constitutes both promoting a suicide attempt (PEN 120.30) and attempt to commit murder may not be convicted of attempt to commit murder unless the suicide attempt was caused or aided by use of duress or deception.",
+    practiceNotes:
+      "Conviction-limiting rule, not a standalone offense class; duress or deception is the gateway to attempted-murder liability.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/120.35",
+    practice: ["criminal"],
   },
 ];
 
