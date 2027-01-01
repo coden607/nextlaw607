@@ -1797,6 +1797,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "155.35";
     },
   },
+  {
+    id: "retr-pen-grand-larceny-second",
+    category: "retrieval-queries",
+    detail: "grand larceny second degree value exceeds fifty thousand dollars extortion fear physical injury deed theft residential -> PEN 155.40 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "grand larceny second degree value exceeds fifty thousand dollars extortion fear physical injury deed theft residential",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "155.40";
+    },
+  },
+  {
+    id: "retr-pen-grand-larceny-first",
+    category: "retrieval-queries",
+    detail: "grand larceny first degree value exceeds one million dollars retail aggregate deed theft elderly occupied home -> PEN 155.42 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "grand larceny first degree value exceeds one million dollars retail aggregate deed theft elderly occupied home",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "155.42";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-atm-larceny",
+    category: "retrieval-queries",
+    detail: "aggravated grand larceny automated teller machine previously convicted third degree within five years -> PEN 155.43 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated grand larceny automated teller machine previously convicted third degree within five years",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "155.43";
+    },
+  },
+  {
+    id: "retr-pen-larceny-pleading-proof",
+    category: "retrieval-queries",
+    detail: "larceny pleading proof indictment specify taken from the person extortion theory sufficient -> PEN 155.45 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "larceny pleading proof indictment specify taken from the person extortion theory sufficient",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "155.45";
+    },
+  },
+  {
+    id: "retr-pen-robbery-defined",
+    category: "retrieval-queries",
+    detail: "robbery defined forcible stealing immediate physical force preventing overcoming resistance retention immediately -> PEN 160.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "robbery defined forcible stealing immediate physical force preventing overcoming resistance retention immediately",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "160.00";
+    },
+  },
+  {
+    id: "retr-pen-robbery-third",
+    category: "retrieval-queries",
+    detail: "robbery third degree forcibly steals property class D felony baseline -> PEN 160.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "robbery third degree forcibly steals property class D felony baseline",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "160.05";
+    },
+  },
+  {
+    id: "retr-pen-misapplication-property",
+    category: "retrieval-queries",
+    detail: "misapplication property rental agreement written demand thirty days refuse return pawn encumber -> PEN 165.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "misapplication property rental agreement written demand thirty days refuse return pawn encumber",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.00";
+    },
+  },
+  {
+    id: "retr-pen-unauthorized-use-vehicle-third",
+    category: "retrieval-queries",
+    detail: "unauthorized use vehicle third degree knowing no consent owner gross deviation agreement joyriding -> PEN 165.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "unauthorized use vehicle third degree knowing no consent owner gross deviation agreement joyriding",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "165.05";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
