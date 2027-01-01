@@ -1181,6 +1181,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "125.25";
     },
   },
+  {
+    id: "retr-pen-sex-offense-definitions",
+    category: "retrieval-queries",
+    detail: "sex offenses definitions vaginal oral anal sexual contact forcible compulsion foreign object -> PEN 130.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "sex offenses definitions vaginal oral anal sexual contact forcible compulsion foreign object",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.00";
+    },
+  },
+  {
+    id: "retr-pen-lack-of-consent",
+    category: "retrieval-queries",
+    detail: "lack of consent incapacity seventeen custody employee detained law enforcement -> PEN 130.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "lack of consent incapacity seventeen custody employee detained law enforcement",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.05";
+    },
+  },
+  {
+    id: "retr-pen-sex-offense-corroboration",
+    category: "retrieval-queries",
+    detail: "corroboration victim testimony mental defect unsupported connect defendant sex offense -> PEN 130.16 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "corroboration victim testimony mental defect unsupported connect defendant sex offense",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.16";
+    },
+  },
+  {
+    id: "retr-pen-sexual-misconduct",
+    category: "retrieval-queries",
+    detail: "sexual misconduct without consent animal dead human body class A misdemeanor -> PEN 130.20 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "sexual misconduct without consent animal dead human body class A misdemeanor",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.20";
+    },
+  },
+  {
+    id: "retr-pen-rape-third",
+    category: "retrieval-queries",
+    detail: "rape third degree twenty-one less than seventeen clearly expressed did not consent -> PEN 130.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "rape third degree twenty-one less than seventeen clearly expressed did not consent",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.25";
+    },
+  },
+  {
+    id: "retr-pen-rape-second",
+    category: "retrieval-queries",
+    detail: "rape second degree eighteen less than fifteen affirmative defense four years older -> PEN 130.30 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "rape second degree eighteen less than fifteen affirmative defense four years older",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.30";
+    },
+  },
+  {
+    id: "retr-pen-persistent-sexual-abuse",
+    category: "retrieval-queries",
+    detail: "persistent sexual abuse forcible touching convicted two or more times ten years -> PEN 130.53 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "persistent sexual abuse forcible touching convicted two or more times ten years",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.53";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-sexual-abuse-third",
+    category: "retrieval-queries",
+    detail: "aggravated sexual abuse third degree foreign object finger forcible compulsion physically helpless eleven -> PEN 130.66 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated sexual abuse third degree foreign object finger forcible compulsion physically helpless eleven",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "130.66";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

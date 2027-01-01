@@ -6417,6 +6417,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/125.27",
     practice: ["criminal"],
   },
+  {
+    id: "pen-130-00",
+    lawId: "PEN",
+    section: "130.00",
+    title: "Sex offenses; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Article 130 definitions (post-September 1, 2024 terminology): vaginal sexual contact is contact between penis and vagina or vulva; oral sexual contact is mouth to penis, anus, or vulva/vagina; anal sexual contact is penis to anus. Sexual contact is any touching of sexual or other intimate parts to gratify sexual desire of either party, including touching through clothing and emission of ejaculate on any part of the victim. Mentally disabled means a mental disease or defect rendering a person incapable of appraising the nature of conduct; mentally incapacitated means temporarily incapable of appraising or controlling conduct due to a narcotic or intoxicating substance administered without consent, or another act committed without consent; physically helpless means unconscious or otherwise physically unable to communicate unwillingness. Forcible compulsion is compelling by physical force or by an express or implied threat placing a person in fear of immediate death, physical injury, or immediate kidnapping of self or another. Foreign object is an instrument or article capable of causing physical injury when inserted in the vagina, urethra, penis, rectum, or anus. Sexual conduct means vaginal, oral, or anal sexual contact, aggravated sexual contact, or sexual contact; aggravated sexual contact is inserting a foreign object, other than for a valid medical purpose, in a child's vagina, urethra, penis, rectum, or anus, thereby causing physical injury. Married, health care provider, and mental health care provider are also defined.",
+    practiceNotes:
+      "Every Article 130 element runs through these definitions: penetration is not required for vaginal/oral/anal sexual contact as now defined, and forcible compulsion needs force or a qualifying immediate threat, not pressure alone. Check the offense date against the September 1, 2024 redefinition before using current terms for older conduct.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-05",
+    lawId: "PEN",
+    section: "130.05",
+    title: "Sex offenses; lack of consent",
+    chapter: "Penal Law",
+    blackletter:
+      "Lack of consent is an element of every Article 130 offense whether or not specifically stated. It results from forcible compulsion, incapacity to consent, or, for sexual abuse and forcible touching, any circumstances where the victim does not expressly or impliedly acquiesce; for rape in the third degree under PEN 130.25(7)-(9) (and former PEN 130.40(3)), it also results where the victim clearly expressed non-consent and a reasonable person in the actor's situation would have understood the words and acts as lack of consent. A person is deemed incapable of consent when under seventeen, mentally disabled, mentally incapacitated, physically helpless, or in specified custody/care settings where the actor is a covered employee or official who knows or reasonably should know of that status: state corrections or hospital custody, local correctional facility, OCFS residential care, health or mental health care provider with a client or patient during treatment (for specified offenses), resident or inpatient of covered OMH/OPWDD/OASAS residential facilities, a person detained or in law-enforcement custody where the actor is the detaining or knowing officer, or a person under local probation supervision where the actor is the supervising employee. Several custody paragraphs exclude spouses and carve out consenting-adult service recipients; volunteers and contractors are covered only with the specified written notice or agreement.",
+    practiceNotes:
+      "Identify which lack-of-consent theory is charged: force, incapacity category, non-acquiescence (sexual abuse/forcible touching only), or clear-expression (130.25(7)-(9) only). For custody theories, employee status, knowledge, and written-notice proof for contractors/volunteers are elements to test, not assumptions.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-10",
+    lawId: "PEN",
+    section: "130.10",
+    title: "Sex offenses; limitation; defenses",
+    chapter: "Penal Law",
+    blackletter:
+      "Where lack of consent rests solely on incapacity because the victim was mentally disabled, mentally incapacitated, or physically helpless, it is an affirmative defense that the defendant did not know of the facts or conditions responsible for the incapacity. Conduct for a valid medical or mental health care purpose is not a violation where incapacity rests on the health-care-provider paragraph of PEN 130.05(3)(h). In prosecutions for rape in the third degree, former PEN 130.40, aggravated sexual abuse in the fourth degree, or sexual abuse in the third degree on that provider theory, it is an affirmative defense that the client or patient consented after being expressly advised the conduct was not for a valid medical purpose. Where lack of consent rests solely on the victim being under seventeen, mentally disabled, a client or patient of a health care provider, detained in law-enforcement custody, or in state corrections or hospital custody, marriage to the victim (PEN 130.00(4)) is a defense.",
+    practiceNotes:
+      "Knowledge-of-incapacity and advised-consent are affirmative defenses the defense must prove; the marriage defense is narrower than the incapacity list. Pin down the exact incapacity theory before deciding which defense is even available.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-16",
+    lawId: "PEN",
+    section: "130.16",
+    title: "Sex offenses; corroboration",
+    chapter: "Penal Law",
+    blackletter:
+      "No conviction for an Article 130 offense (or attempt) where lack of consent results solely from incapacity due to the victim's mental defect or mental incapacity may rest solely on the victim's unsupported testimony; other evidence must tend both to establish that an attempt was made to engage the victim in the charged vaginal, oral, or anal sexual contact or sexual contact at the time, and to connect the defendant with the offense or attempt.",
+    practiceNotes:
+      "A narrow corroboration rule, not a general one: it applies only to mental-defect/mental-incapacity theories, and the corroboration must cover both the act and the defendant's connection. Test sufficiency on each prong separately.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.16",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-20",
+    lawId: "PEN",
+    section: "130.20",
+    title: "Sexual misconduct",
+    chapter: "Penal Law",
+    blackletter:
+      "Sexual misconduct: engaging in vaginal, oral, or anal sexual contact with another person without that person's consent, or engaging in sexual conduct with an animal or a dead human body. Class A misdemeanor.",
+    practiceNotes:
+      "The residual non-consent offense: lack of consent here can rest on forcible compulsion or incapacity under PEN 130.05, while the clear-expression theory is charged as rape in the third degree under PEN 130.25(7)-(9). Check which consent theory the accusatory instrument actually alleges.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-25",
+    lawId: "PEN",
+    section: "130.25",
+    title: "Rape in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Rape in the third degree: (1)-(3) vaginal, oral, or anal sexual contact with a person incapable of consent by a factor other than being under seventeen; (4)-(6) actor twenty-one or older engaging in vaginal, oral, or anal sexual contact with a person under seventeen; or (7)-(9) vaginal, oral, or anal sexual contact without consent where lack of consent is by a factor other than incapacity, meaning the victim clearly expressed non-consent under PEN 130.05(2)(d). Class E felony.",
+    practiceNotes:
+      "Three distinct theories with different proof: non-age incapacity, age (21+/under-17, no force needed), and clear-expression non-consent. Verify both ages on the alleged date and which subdivision is charged before assessing a plea or sufficiency.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-30",
+    lawId: "PEN",
+    section: "130.30",
+    title: "Rape in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Rape in the second degree: (1)-(3) actor eighteen or older engaging in vaginal, oral, or anal sexual contact with a person under fifteen, or (4)-(6) vaginal, oral, or anal sexual contact with a person incapable of consent by reason of being mentally disabled or mentally incapacitated. It is an affirmative defense to subdivisions 1-3 that the defendant was less than four years older than the victim at the time of the act. Class D felony.",
+    practiceNotes:
+      "The less-than-four-years age-gap defense is affirmative and applies only to the age subdivisions, not the mental-disability/incapacity subdivisions. Exact birth dates, not ages in years, decide it.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-53",
+    lawId: "PEN",
+    section: "130.53",
+    title: "Persistent sexual abuse",
+    chapter: "Penal Law",
+    blackletter:
+      "Persistent sexual abuse: committing forcible touching (PEN 130.52), sexual abuse in the third degree (PEN 130.55), or sexual abuse in the second degree (PEN 130.60), having within the previous ten years, excluding incarceration time, been convicted two or more times in separate criminal transactions with sentence imposed on separate occasions of forcible touching, sexual abuse in the third or second degree, or any Article 130 felony (including attempt). Class E felony.",
+    practiceNotes:
+      "A recidivist elevation of misdemeanor touching/abuse: test each predicate for separate transaction, separate sentencing occasion, the ten-year window net of incarceration, and whether the predicate was an Article 130 felony or listed misdemeanor.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.53",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-55",
+    lawId: "PEN",
+    section: "130.55",
+    title: "Sexual abuse in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Sexual abuse in the third degree: subjecting another person to sexual contact without consent, with an affirmative defense where lack of consent was due solely to the other person being under seventeen, that person was more than fourteen, and the defendant was less than five years older. Class B misdemeanor.",
+    practiceNotes:
+      "Non-acquiescence suffices for lack of consent here under PEN 130.05(2)(c). The age-gap affirmative defense fails if any other non-consent factor is proved or the complainant was fourteen or under.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-60",
+    lawId: "PEN",
+    section: "130.60",
+    title: "Sexual abuse in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Sexual abuse in the second degree: subjecting another person to sexual contact when that person is incapable of consent by a factor other than being under seventeen, or is less than fourteen years old. Class A misdemeanor.",
+    practiceNotes:
+      "No actor-age element: the under-fourteen theory turns only on the complainant's age, and the incapacity theory excludes age alone. Compare PEN 130.65, where forcible compulsion, physical helplessness, or younger ages make it a felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-65-a",
+    lawId: "PEN",
+    section: "130.65-a",
+    title: "Aggravated sexual abuse in the fourth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Aggravated sexual abuse in the fourth degree: inserting a foreign object in the vagina, urethra, penis, rectum, or anus of a person incapable of consent by a factor other than being under seventeen, or inserting a finger in the vagina, urethra, penis, rectum, or anus causing physical injury to such a person. Conduct for a valid medical purpose is not a violation. Class E felony.",
+    practiceNotes:
+      "The entry-level aggravated offense: foreign-object insertion needs no injury, finger insertion does, and both need non-age incapacity. Force, physical helplessness, or child ages move the same conduct to PEN 130.66-130.70.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.65-a",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-130-66",
+    lawId: "PEN",
+    section: "130.66",
+    title: "Aggravated sexual abuse in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Aggravated sexual abuse in the third degree: (1) inserting a foreign object or a finger in the vagina, urethra, penis, rectum, or anus of another person by forcible compulsion, when that person is incapable of consent by being physically helpless, when that person is under eleven, or when that person is under thirteen and the actor is eighteen or older; or (2) inserting a foreign object causing physical injury to a person incapable of consent by being mentally disabled or mentally incapacitated. Valid medical purpose conduct is excluded. Class D felony.",
+    practiceNotes:
+      "Subdivision 1 needs no injury; subdivision 2 requires injury plus mental disability/incapacity. Finger insertion causing injury under forcible compulsion or helplessness is second degree (PEN 130.67), and foreign-object insertion causing injury on those theories is first degree (PEN 130.70).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/130.66",
+    practice: ["criminal"],
+  },
 ];
 
 export const CASES: CaseDoc[] = [
