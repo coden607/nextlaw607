@@ -2853,6 +2853,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "200.40";
     },
   },
+  {
+    id: "retr-pen-bribe-giving-public-office",
+    category: "retrieval-queries",
+    detail: "bribe giving public office money property party officer appointed nominated candidate -> PEN 200.45 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bribe giving public office money property party officer appointed nominated candidate",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.45";
+    },
+  },
+  {
+    id: "retr-pen-licensing-examination-integrity",
+    category: "retrieval-queries",
+    detail: "impairing integrity government licensing examination grade registry answers benefit -> PEN 200.55 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "impairing integrity government licensing examination grade registry answers benefit",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.55";
+    },
+  },
+  {
+    id: "retr-pen-corrupt-use-position-authority",
+    category: "retrieval-queries",
+    detail: "corrupt use position authority nomination promotion vote political influence -> PEN 200.56 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "corrupt use position authority nomination promotion vote political influence",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.56";
+    },
+  },
+  {
+    id: "retr-pen-escape-definitions-custody",
+    category: "retrieval-queries",
+    detail: "detention facility custody contraband dangerous contraband definitions escape -> PEN 205.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "detention facility custody contraband dangerous contraband definitions escape",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.00";
+    },
+  },
+  {
+    id: "retr-pen-escape-third-degree",
+    category: "retrieval-queries",
+    detail: "escape third degree escapes custody class misdemeanor -> PEN 205.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "escape third degree escapes custody class misdemeanor",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.05";
+    },
+  },
+  {
+    id: "retr-pen-escape-first-degree",
+    category: "retrieval-queries",
+    detail: "escape first degree detention facility class felony youthful offender -> PEN 205.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "escape first degree detention facility class felony youthful offender",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.15";
+    },
+  },
+  {
+    id: "retr-pen-absconding-work-release",
+    category: "retrieval-queries",
+    detail: "absconding temporary release second degree work release fails return -> PEN 205.16 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "absconding temporary release second degree work release fails return",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.16";
+    },
+  },
+  {
+    id: "retr-pen-absconding-temporary-release-first",
+    category: "retrieval-queries",
+    detail: "absconding temporary release first degree corrections community supervision fails return -> PEN 205.17 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "absconding temporary release first degree corrections community supervision fails return",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.17";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

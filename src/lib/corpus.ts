@@ -9493,6 +9493,149 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.40",
     practice: ["criminal"],
   },
+  {
+    id: "pen-200-45",
+    lawId: "PEN",
+    section: "200.45",
+    title: "Bribe giving for public office",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribe giving for public office: conferring, or offering or agreeing to confer, any money or other property upon a public servant or a party officer upon an agreement or understanding that some person will or may be appointed to a public office or designated or nominated as a candidate for public office. Class D felony.",
+    practiceNotes:
+      "Buying an appointment or nomination, not an official act; party officer is defined in PEN 200.40. Mirror offense is PEN 200.50.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-50",
+    lawId: "PEN",
+    section: "200.50",
+    title: "Bribe receiving for public office",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribe receiving for public office: a public servant or a party officer soliciting, accepting or agreeing to accept any money or other property from another person upon an agreement or understanding that some person will or may be appointed to a public office or designated or nominated as a candidate for public office. Class D felony.",
+    practiceNotes:
+      "Recipient-side mirror of PEN 200.45; solicitation alone completes it, and the seller need not be able to deliver the appointment or nomination.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-55",
+    lawId: "PEN",
+    section: "200.55",
+    title: "Impairing the integrity of a government licensing examination",
+    chapter: "Penal Law",
+    blackletter:
+      "Impairing the integrity of a government licensing examination: with intent to obtain a benefit for oneself or another person, wrongfully altering or changing an applicant's grade on a government licensing examination, causing a false or inaccurate grade to be entered into a government licensing registry, providing answers with intent to wrongfully benefit another to current questions on a pending government licensing examination, or wrongfully providing a copy of a current test used to determine competence in a licensed profession, trade, craft or other vocation. Class D felony.",
+    practiceNotes:
+      "Four insider/cheating theories, each gated by intent to obtain a benefit; the answers prong additionally requires intent to wrongfully benefit another.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-56",
+    lawId: "PEN",
+    section: "200.56",
+    title: "Corrupt use of position or authority",
+    chapter: "Penal Law",
+    blackletter:
+      "Corrupt use of position or authority: (1) while holding public office, or being nominated or seeking a nomination for it, corruptly using or promising to use official authority or influence, possessed or anticipated, to confer or help secure any office, public employment, nomination, confirmation, promotion or salary increase, on consideration that the benefited person's or another's vote or political influence or action be given for a candidate, officer or party, or on any other corrupt condition; (2) a state or political-subdivision public officer or employee with, or claiming, authority or influence over nomination, public employment, confirmation, promotion, removal or salary, corruptly promising or threatening to use it to affect, or on account of, a public officer's or employee's vote or political action; (3) corruptly making, tendering or offering to procure a nomination or appointment to public office or place, or accepting or requesting one, on payment or contribution of valuable consideration or a promise of it; or (4) corruptly making a gift, promise or contribution on condition of receiving an appointment or election to public office or public employment, or receiving, retaining or being promoted in one, or exemption from removal or discharge. Class E felony.",
+    practiceNotes:
+      "Patronage-corruption catch-all closing Article 200: trading jobs, nominations and promotions for votes, political action or valuable consideration. Broader than PEN 200.45/200.50, which require money or property for an appointment or nomination.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.56",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-00",
+    lawId: "PEN",
+    section: "205.00",
+    title: "Escape and other offenses relating to custody; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for Article 205: detention facility means any place used for confinement, pursuant to a court order, of a person charged with or convicted of an offense, charged with being or adjudicated a youthful offender, person in need of supervision or juvenile delinquent, held for extradition or as a material witness, or otherwise confined pursuant to a court order; custody means restraint by a public servant pursuant to an authorized arrest or a court order; contraband means any article or thing a person confined in a detention facility is prohibited from obtaining or possessing by statute, rule, regulation or order; dangerous contraband means contraband capable of such use as may endanger the safety or security of a detention facility or any person in it.",
+    practiceNotes:
+      "Definition only, no offense or classification. Custody vs detention facility is the grading line for escape in PEN 205.05/205.10/205.15; contraband vs dangerous contraband grades PEN 205.20/205.25.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-05",
+    lawId: "PEN",
+    section: "205.05",
+    title: "Escape in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Escape in the third degree: escaping from custody. Class A misdemeanor.",
+    practiceNotes:
+      "Base escape offense; custody is restraint by a public servant under an authorized arrest or court order (PEN 205.00). Detention-facility escapes and higher underlying felony classes elevate under PEN 205.10/205.15.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-10",
+    lawId: "PEN",
+    section: "205.10",
+    title: "Escape in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Summary paraphrase (official text controls): escape in the second degree covers escaping from a detention facility, and escaping from custody after being arrested for, charged with or convicted of a class C, class D or class E felony. Class E felony.",
+    practiceNotes:
+      "Middle grade: the place (detention facility) or a mid-level underlying felony class elevates PEN 205.05; class A/B underlying felonies and felony detention-facility escapes are PEN 205.15. Check the official text for the youthful-offender prong.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-15",
+    lawId: "PEN",
+    section: "205.15",
+    title: "Escape in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Escape in the first degree: (1) having been charged with or convicted of a felony, escaping from a detention facility; (2) having been arrested for, charged with or convicted of a class A or class B felony, escaping from custody; or (3) having been adjudicated a youthful offender, which finding was substituted for the conviction of a felony, escaping from a detention facility. Class D felony.",
+    practiceNotes:
+      "Top escape grade. Note prong 1 requires charged with or convicted of a felony (arrest alone is not enough for the detention-facility prong), while prong 2 includes arrest for a class A or B felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-16",
+    lawId: "PEN",
+    section: "205.16",
+    title: "Absconding from temporary release in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Absconding from temporary release in the second degree: having been released from confinement in a correctional institution or division for youth facility to participate in a program of work release, intentionally failing to return to the institution or facility of confinement at or before the time prescribed for return. Class A misdemeanor. Official page notes: expires September 1, 2027.",
+    practiceNotes:
+      "Work-release-specific absconding; the broader temporary-release offense is PEN 205.17. Intentional failure to return by the prescribed time is the act, no breaking out required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.16",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-17",
+    lawId: "PEN",
+    section: "205.17",
+    title: "Absconding from temporary release in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Absconding from temporary release in the first degree: having been released from confinement in a correctional institution under the jurisdiction of the state department of corrections and community supervision, or a facility under the jurisdiction of the state office of children and family services, to participate in a program of temporary release, intentionally failing to return to the institution or facility of confinement at or before the time prescribed for return. Class E felony. Official page notes: expires September 1, 2027.",
+    practiceNotes:
+      "Felony counterpart to PEN 205.16: state DOCCS/OCFS temporary release generally, not only work release. Sunset date is on the official page; verify renewal before relying on it after September 1, 2027.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.17",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-18",
+    lawId: "PEN",
+    section: "205.18",
+    title: "Absconding from a furlough program",
+    chapter: "Penal Law",
+    blackletter:
+      "Absconding from a furlough program: having been released from confinement in an institution under the jurisdiction of the commissioner of correction in a city with a population of one million or more, or of a county which elects to have this article apply to it, to participate in a furlough program, intentionally failing to return to the institution of confinement at or before the time prescribed for return. Class A misdemeanor. Official page notes: repealed September 1, 2027.",
+    practiceNotes:
+      "Local furlough counterpart to the state temporary-release offenses; the official page says repealed (not expires) September 1, 2027, unlike PEN 205.16/205.17.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.18",
+    practice: ["criminal"],
+  },
 ];
 
 
