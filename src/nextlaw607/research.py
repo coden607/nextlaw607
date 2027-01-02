@@ -1,6 +1,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from .authority import CitationFirewall, LegalAuthority, VerificationDecision
+from .opinion_provenance import CitationEvidence
 
 @dataclass(frozen=True)
 class LegalResearchRequest:
@@ -20,6 +21,7 @@ class LegalResearchRequest:
 class VerifiedAuthority:
     authority: LegalAuthority
     verification: VerificationDecision
+    proposition_evidence: CitationEvidence | None = None
 
 @dataclass(frozen=True)
 class LegalResearchResult:
@@ -35,5 +37,22 @@ class ResearchWorkflow:
         self.firewall = firewall or CitationFirewall()
 
     def evaluate(self, request: LegalResearchRequest, authorities: list[LegalAuthority]) -> LegalResearchResult:
+        """Verify source-level authority status; this does not prove proposition support."""
         verified = tuple(VerifiedAuthority(a, self.firewall.verify(a)) for a in authorities)
+        return LegalResearchResult(request, verified)
+
+    def evaluate_propositions(
+        self,
+        request: LegalResearchRequest,
+        candidates: list[tuple[LegalAuthority, CitationEvidence]],
+    ) -> LegalResearchResult:
+        """Verify each case citation and its separate pinpoint/proposition evidence."""
+        verified = tuple(
+            VerifiedAuthority(
+                authority,
+                self.firewall.verify_for_proposition(authority, evidence),
+                evidence,
+            )
+            for authority, evidence in candidates
+        )
         return LegalResearchResult(request, verified)
