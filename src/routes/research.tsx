@@ -803,8 +803,8 @@ function Research() {
                     : "ordering_key incomplete — original API order retained"}
               </p>
               <ul className="mt-2 space-y-2">
-                {reader.provenance.opinions.map((opinion) => (
-                  <li key={opinion.opinionId ?? `${opinion.clusterId}-${opinion.orderingKey}`} className="text-xs leading-normal text-subtle">
+                {reader.provenance.opinions.map((opinion, index) => (
+                  <li key={opinion.opinionId ?? `${opinion.clusterId}-${opinion.orderingKey}-${index}`} className="text-xs leading-normal text-subtle">
                     Opinion {opinion.opinionId ?? "ID unavailable"}
                     {opinion.opinionType ? ` · ${opinion.opinionType}` : ""}
                     {opinion.orderingKey ? ` · order ${opinion.orderingKey}` : " · order key unavailable"}
