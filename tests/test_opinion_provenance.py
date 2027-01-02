@@ -160,3 +160,24 @@ def test_missing_or_duplicate_ordering_keys_abstain_without_reordering():
 
     duplicate = order_cluster_opinions([first, _opinion(id=12, ordering_key="0001")])
     assert duplicate.status.value == "duplicate_keys"
+
+
+
+def test_identified_adverse_authority_requires_review_and_documented_resolution():
+    unresolved = CitationEvidence(
+        CitationExistence.MATCHED, PinpointFidelity.VERIFIED,
+        PropositionSupport.SUPPORTED, 10, True, "The court held ...",
+        "The passage supports the proposition.", True, True, True, True, True,
+        "12", "12", "a" * 64, "https://www.nycourts.gov/reporter/3dseries/2024/example.htm",
+    )
+    assert not evaluate_citation_evidence(unresolved).citeable
+
+    reviewed = CitationEvidence(
+        CitationExistence.MATCHED, PinpointFidelity.VERIFIED,
+        PropositionSupport.SUPPORTED, 10, True, "The court held ...",
+        "The passage supports the proposition after considering later treatment.",
+        True, True, True, True, True,
+        "12", "12", "a" * 64, "https://www.nycourts.gov/reporter/3dseries/2024/example.htm",
+        True, "distinguished",
+    )
+    assert evaluate_citation_evidence(reviewed).citeable
