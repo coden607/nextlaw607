@@ -3029,6 +3029,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "205.65";
     },
   },
+  {
+    id: "retr-pen-perjury-third",
+    category: "retrieval-queries",
+    detail: "perjury third degree swears falsely class misdemeanor -> PEN 210.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "perjury third degree swears falsely class misdemeanor",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "210.05";
+    },
+  },
+  {
+    id: "retr-pen-perjury-second",
+    category: "retrieval-queries",
+    detail: "perjury second degree subscribed written instrument oath required mislead public servant material -> PEN 210.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "perjury second degree subscribed written instrument oath required mislead public servant material",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "210.10";
+    },
+  },
+  {
+    id: "retr-pen-perjury-first",
+    category: "retrieval-queries",
+    detail: "perjury first degree false testimony material class felony -> PEN 210.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "perjury first degree false testimony material class felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "210.15";
+    },
+  },
+  {
+    id: "retr-pen-perjury-inconsistent",
+    category: "retrieval-queries",
+    detail: "perjury inconsistent statements irreconcilable inconsistency indictment lesser degree -> PEN 210.20 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "perjury inconsistent statements irreconcilable inconsistency indictment lesser degree",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "210.20";
+    },
+  },
+  {
+    id: "retr-pen-perjury-retraction",
+    category: "retrieval-queries",
+    detail: "perjury affirmative defense retracted false statement substantially affected proceeding exposed -> PEN 210.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "perjury affirmative defense retracted false statement substantially affected proceeding exposed",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "210.25";
+    },
+  },
+  {
+    id: "retr-pen-apparently-sworn-first",
+    category: "retrieval-queries",
+    detail: "apparently sworn false statement first degree jurat oath required mislead public servant material -> PEN 210.40 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "apparently sworn false statement first degree jurat oath required mislead public servant material",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "210.40";
+    },
+  },
+  {
+    id: "retr-pen-punishable-false-written",
+    category: "retrieval-queries",
+    detail: "punishable false written statement legally authorized form notice knowingly -> PEN 210.45 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "punishable false written statement legally authorized form notice knowingly",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "210.45";
+    },
+  },
+  {
+    id: "retr-pen-perjury-corroboration",
+    category: "retrieval-queries",
+    detail: "perjury corroboration uncorroborated testimony single witness falsity -> PEN 210.50 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "perjury corroboration uncorroborated testimony single witness falsity",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "210.50";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

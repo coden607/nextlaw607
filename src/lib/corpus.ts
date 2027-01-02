@@ -9739,6 +9739,148 @@ export const STATUTES: StatuteDoc[] = [
       "Top hindering grade; the knowing-or-believing element about class A conduct is express here and absent from PEN 205.55/205.60, so what the defendant knew about the underlying crime matters.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.65",
     practice: ["criminal"],
+  },  {
+    id: "pen-210-00",
+    lawId: "PEN",
+    section: "210.00",
+    title: "Perjury and related offenses; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for Article 210: (1) oath includes an affirmation and every other mode authorized by law of attesting to the truth of that which is stated; (2) swear means to state under oath; (3) testimony is an oral statement under oath in a proceeding before a court, body, agency, public servant or other person authorized by law to conduct the proceeding and administer or cause the oath to be administered; (4) an affidavit, deposition or other subscribed written instrument is one for which an oath is required by law when, without an oath or swearing, it would not have legal efficacy in a court or before a public or governmental body, agency or public servant under statute or regulation; (5) a person swears falsely by intentionally making a false statement not believed true while giving testimony or under oath in a subscribed written instrument, and false swearing in a subscribed instrument is not complete until delivered to another with intent it be uttered or published as true; (6) attesting officer is a notary public or other person authorized to administer oaths for affidavits, depositions and subscribed instruments and certify appearance and swearing; (7) jurat is the attesting officer's certification clause that the subscriber appeared and swore to the truth of the contents.",
+    practiceNotes:
+      "Definition only, no classification. Delivery-with-intent-to-publish completes written false swearing; an undelivered signed false affidavit is not yet complete perjury under subdivision 5.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-210-05",
+    lawId: "PEN",
+    section: "210.05",
+    title: "Perjury in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Perjury in the third degree: swearing falsely (PEN 210.00(5) -- intentionally making a false statement not believed true while giving testimony or under oath in a subscribed written instrument). Class A misdemeanor.",
+    practiceNotes:
+      "Base perjury grade; no materiality, testimony, or public-servant element required. Material false testimony elevates to PEN 210.15, material subscribed instruments meant to mislead a public servant to PEN 210.10.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-210-10",
+    lawId: "PEN",
+    section: "210.10",
+    title: "Perjury in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Perjury in the second degree: swearing falsely where the false statement is (a) made in a subscribed written instrument for which an oath is required by law, (b) made with intent to mislead a public servant in the performance of official functions, and (c) material to the action, proceeding or matter involved. Class E felony.",
+    practiceNotes:
+      "Written-instrument felony grade; all three prongs required. Compare PEN 210.40, the apparently-sworn counterpart where no oath was actually administered but a jurat was affixed.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-210-15",
+    lawId: "PEN",
+    section: "210.15",
+    title: "Perjury in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Perjury in the first degree: swearing falsely where the false statement (a) consists of testimony and (b) is material to the action, proceeding or matter in which it is made. Class D felony.",
+    practiceNotes:
+      "Top perjury grade, keyed to material oral testimony. Some mirror tables mislabel this a class E felony; the statutory body says class D felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-210-20",
+    lawId: "PEN",
+    section: "210.20",
+    title: "Perjury; pleading and proof where inconsistent statements involved",
+    chapter: "Penal Law",
+    blackletter:
+      "Inconsistent-statements perjury procedure: where a person made two statements under oath inconsistent to the degree one is necessarily false, each if false would be perjuriously so, and each was made within New York jurisdiction and the limitations period for the crime charged, inability to establish specifically which is false does not preclude prosecution: (1) the indictment or information may set forth both statements and charge, without designating either, that one is false and perjuriously made; (2) falsity may be established by proof or showing of irreconcilable inconsistency; (3) the highest convictable degree is set by hypothetically assuming each statement false -- same degree for both caps at that degree, different degrees cap at the lesser.",
+    practiceNotes:
+      "Procedural rule, no classification. Note CPL 210.20 (motion to dismiss indictment) is a different law with the same number; this is Penal Law 210.20. PEN 210.50 corroboration expressly excepts prosecutions under this section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-210-25",
+    lawId: "PEN",
+    section: "210.25",
+    title: "Perjury; defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Perjury retraction defense: in any prosecution for perjury, it is an affirmative defense that the defendant retracted the false statement in the course of the proceeding in which it was made, before the false statement substantially affected the proceeding and before it became manifest that its falsity was or would be exposed.",
+    practiceNotes:
+      "Affirmative defense, so the defendant carries it; both timing conditions must hold -- retraction after substantial effect, or after exposure became manifest, does not qualify. By its terms it covers perjury prosecutions, not the apparently-sworn or punishable-statement offenses.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-210-30",
+    lawId: "PEN",
+    section: "210.30",
+    title: "Perjury; no defense",
+    chapter: "Penal Law",
+    blackletter:
+      "No defense to a perjury prosecution that: (1) the defendant was not competent to make the false statement alleged; (2) the defendant mistakenly believed the false statement to be immaterial; or (3) the oath was administered or taken irregularly, or the attesting officer's authority or jurisdiction was defective, if the defect was excusable under any statute or rule of law.",
+    practiceNotes:
+      "Bars three specific defenses; mistaken belief about materiality is expressly not a defense even though materiality is an element of PEN 210.10/210.15. The irregular-oath bar only applies where the defect was excusable.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-210-35",
+    lawId: "PEN",
+    section: "210.35",
+    title: "Making an apparently sworn false statement in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Making an apparently sworn false statement in the second degree: (a) subscribing a written instrument knowing it contains a statement in fact false and not believed true, (b) intending or believing the instrument will be uttered or delivered with a jurat affixed, and (c) the instrument is uttered or delivered with a jurat affixed. Class A misdemeanor.",
+    practiceNotes:
+      "Covers the fake-sworn affidavit gap: no oath need actually have been administered, but a jurat must actually be affixed and the instrument uttered or delivered. Note CPL 210.35 (grand jury defective proceeding) is a different law with the same number.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-210-40",
+    lawId: "PEN",
+    section: "210.40",
+    title: "Making an apparently sworn false statement in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Making an apparently sworn false statement in the first degree: committing PEN 210.35 where (a) the written instrument is one for which an oath is required by law, (b) the false statement is made with intent to mislead a public servant in the performance of official functions, and (c) the false statement is material to the action, proceeding or matter involved. Class E felony.",
+    practiceNotes:
+      "Felony apparently-sworn grade mirroring PEN 210.10's three prongs, but without an actually administered oath. All three prongs required on top of the PEN 210.35 base.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-210-45",
+    lawId: "PEN",
+    section: "210.45",
+    title: "Making a punishable false written statement",
+    chapter: "Penal Law",
+    blackletter:
+      "Making a punishable false written statement: knowingly making a false statement, not believed true, in a written instrument bearing a legally authorized form notice that false statements made therein are punishable. Class A misdemeanor.",
+    practiceNotes:
+      "The form-notice offense behind verified accusatory instruments and supporting depositions: no oath, jurat, or materiality element, but the instrument must bear the legally authorized punishable-false-statements notice and the statement must be knowingly false and disbelieved.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-210-50",
+    lawId: "PEN",
+    section: "210.50",
+    title: "Perjury and related offenses; requirement of corroboration",
+    chapter: "Penal Law",
+    blackletter:
+      "Corroboration requirement: in any prosecution for perjury (except an inconsistent-statements prosecution under PEN 210.20), or for making an apparently sworn false statement, or making a punishable false written statement, falsity of a statement may not be established by the uncorroborated testimony of a single witness.",
+    practiceNotes:
+      "Defense-protective proof rule across Article 210 offenses; one contradicting witness alone cannot establish falsity. The PEN 210.20 inconsistent-statements route is expressly excepted.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.50",
+    practice: ["criminal"],
   },
 ];
 
