@@ -9882,6 +9882,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/210.50",
     practice: ["criminal"],
   },
+  {
+    id: "pen-215-00",
+    lawId: "PEN",
+    section: "215.00",
+    title: "Bribing a witness",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribing a witness: conferring, offering or agreeing to confer any benefit on a witness or person about to be called as a witness in any action or proceeding, on an agreement or understanding that (a) the witness's testimony will thereby be influenced, or (b) the witness will absent himself or otherwise avoid or seek to avoid appearing or testifying. Class D felony.",
+    practiceNotes:
+      "Benefit plus agreement-or-understanding are the contested elements; a payment with no link to testimony or non-appearance is not this offense. Compare PEN 215.05 (the witness who takes the benefit) and PEN 215.10 (wrongful inducement without a benefit). Pending bills would raise the grade; they are not current law.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-05",
+    lawId: "PEN",
+    section: "215.05",
+    title: "Bribe receiving by a witness",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribe receiving by a witness: a witness or person about to be called as a witness in any action or proceeding solicits, accepts or agrees to accept any benefit from another person on an agreement or understanding that (a) his testimony will thereby be influenced, or (b) he will absent himself or otherwise avoid or seek to avoid appearing or testifying. Class D felony.",
+    practiceNotes:
+      "Mirror of PEN 215.00 from the witness's side; solicitation alone completes it, no benefit need change hands. The agreement-or-understanding element separates it from legitimate witness fees and expenses.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-10",
+    lawId: "PEN",
+    section: "215.10",
+    title: "Tampering with a witness in the fourth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with a witness in the fourth degree: knowing a person is or is about to be called as a witness in an action or proceeding, (a) wrongfully inducing or attempting to induce that person to absent himself or otherwise avoid or seek to avoid appearing or testifying, or (b) knowingly making a false statement or practicing fraud or deceit with intent to affect that person's testimony. Class A misdemeanor.",
+    practiceNotes:
+      "Base tampering grade and the only one reaching any action or proceeding, not just criminal ones; no threat or injury required. Lawful advice about rights or privileges is not wrongful inducement -- the wrongfulness element is where advice-of-counsel and privilege claims are fought.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-11",
+    lawId: "PEN",
+    section: "215.11",
+    title: "Tampering with a witness in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with a witness in the third degree: knowing a person is about to be called as a witness in a criminal proceeding, wrongfully compelling or attempting to compel that person (1) to absent himself or otherwise avoid or seek to avoid appearing or testifying, or (2) to swear falsely, in either case by instilling fear that the actor will cause physical injury to that person or another person. Class E felony.",
+    practiceNotes:
+      "Fear-of-physical-injury is the elevating element over PEN 215.10, and the proceeding must be criminal. Threats of non-physical harm (job, reputation, exposure) do not meet subdivision 1 or 2 as written.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.11",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-12",
+    lawId: "PEN",
+    section: "215.12",
+    title: "Tampering with a witness in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with a witness in the second degree: (1) intentionally causing physical injury to a person to obstruct, delay, prevent or impede testimony in a criminal proceeding by that person or another, or to compel that person or another to swear falsely; or (2) intentionally causing physical injury to a person on account of that person or another having testified in a criminal proceeding. Class D felony.",
+    practiceNotes:
+      "Actual intentional physical injury, not merely fear of it, plus a testimony-linked purpose or retaliatory motive. The injury victim and the witness need not be the same person under either subdivision.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.12",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-13",
+    lawId: "PEN",
+    section: "215.13",
+    title: "Tampering with a witness in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with a witness in the first degree: (1) intentionally causing serious physical injury to a person to obstruct, delay, prevent or impede testimony in a criminal proceeding by that person or another, or to compel that person or another to swear falsely; or (2) intentionally causing serious physical injury to a person on account of that person or another having testified in a criminal proceeding. Class B felony.",
+    practiceNotes:
+      "Top tampering grade; serious physical injury (PEN 10.00(10)) is the only element separating it from PEN 215.12. Medical proof of the serious-injury threshold is usually the grading fight.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.13",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-14",
+    lawId: "PEN",
+    section: "215.14",
+    title: "Employer unlawfully penalizing witness or victim",
+    chapter: "Penal Law",
+    blackletter:
+      "Employer unlawfully penalizing witness or victim: a victim of an offense on which an accusatory instrument is based, a person subpoenaed to attend a criminal proceeding as a witness under CPL Article 610, or a person exercising victim rights under CPL 380.50, CPL 390.30 or Executive Law 259-i(2), who notifies the employer or agent before the attendance day of intent to appear as a witness, consult with the district attorney, or exercise rights under the CPL, Family Court Act or Executive Law, may not be discharged or penalized for the absence caused by that service; the party who sought the attendance must provide verification of service on employer request, and the employer may withhold wages during attendance. Discharge or penalty in violation is a class B misdemeanor. Victim includes the aggrieved party, next of kin if deceased, a victim representative or good samaritan as defined in Executive Law 621(6)-(7), and a person pursuing an order of protection under the CPL or Family Court Act.",
+    practiceNotes:
+      "Prior-day notice to the employer is a condition of the protection, and wage withholding during attendance is expressly allowed -- only discharge or other penalty is criminal. Verification of service runs from the party who sought attendance, not the employee.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.14",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-15",
+    lawId: "PEN",
+    section: "215.15",
+    title: "Intimidating a victim or witness in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Intimidating a victim or witness in the third degree: knowing another person possesses information relating to a criminal transaction, and other than in the course of that transaction or immediate flight from it, (1) wrongfully compelling or attempting to compel that person to refrain from communicating the information to any court, grand jury, prosecutor, police officer or peace officer by instilling fear the actor will cause physical injury to that person or another; or (2) intentionally damaging the property of that person or another to compel refraining from communicating, or on account of having communicated, such information to any court, grand jury, prosecutor, police officer or peace officer. Class E felony.",
+    practiceNotes:
+      "Unlike PEN 215.11, no pending proceeding or witness status is needed -- possessing information about a criminal transaction is enough -- but conduct during the transaction or immediate flight is expressly excluded. Subdivision 2 property damage needs no fear element.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-16",
+    lawId: "PEN",
+    section: "215.16",
+    title: "Intimidating a victim or witness in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Intimidating a victim or witness in the second degree: other than in the course of the criminal transaction or immediate flight from it, (1) intentionally causing physical injury to another person to obstruct, delay, prevent or impede communication of information relating to a criminal transaction to any court, grand jury, prosecutor, police officer or peace officer, or to compel that person or another to swear falsely; (2) intentionally causing physical injury to another person on account of that person or another having communicated such information; or (3) recklessly causing physical injury to another person by intentionally damaging property, to obstruct communication or on account of a communication. Class D felony.",
+    practiceNotes:
+      "Subdivision 3 is the odd one out: recklessness as to the injury suffices when it flows from intentional property damage. Subdivisions 1 and 2 require intentional injury, mirroring PEN 215.12 but keyed to communication of information rather than testimony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.16",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-17",
+    lawId: "PEN",
+    section: "215.17",
+    title: "Intimidating a victim or witness in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Intimidating a victim or witness in the first degree: other than in the course of the criminal transaction or immediate flight from it, (1) intentionally causing serious physical injury to another person to obstruct, delay, prevent or impede communication of information relating to a criminal transaction to any court, grand jury, prosecutor, police officer or peace officer, or to compel that person or another to swear falsely; or (2) intentionally causing serious physical injury to another person on account of that person or another having communicated such information. Class B felony.",
+    practiceNotes:
+      "Top intimidation grade; no reckless-property-damage prong as in PEN 215.16(3) -- serious physical injury must be intentional. Compare PEN 215.13, the testimony-keyed counterpart at the same class B grade.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.17",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-19",
+    lawId: "PEN",
+    section: "215.19",
+    title: "Bribing a juror",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribing a juror: conferring, offering or agreeing to confer any benefit on a juror on an agreement or understanding that the juror's vote, opinion, judgment, decision or other action as a juror will thereby be influenced. Class D felony.",
+    practiceNotes:
+      "No payment need be accepted and no verdict need change; the offer on the stated understanding completes it. Compare PEN 215.22 (rewarding a juror after service) and PEN 215.25 (unauthorized communication with a juror), both misdemeanors.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.19",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-20",
+    lawId: "PEN",
+    section: "215.20",
+    title: "Bribe receiving by a juror",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribe receiving by a juror: a juror solicits, accepts or agrees to accept any benefit from another person on an agreement or understanding that his vote, opinion, judgment, decision or other action as a juror will thereby be influenced. Class D felony.",
+    practiceNotes:
+      "Mirror of PEN 215.19 from the juror's side; solicitation alone suffices. Selling information about a pending case before discharge is the lesser PEN 215.28 misconduct offense, not this section, absent the influence understanding.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.20",
+    practice: ["criminal"],
+  },
 ];
 
 
