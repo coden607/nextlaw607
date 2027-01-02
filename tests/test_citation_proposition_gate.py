@@ -54,3 +54,12 @@ def test_proposition_gate_requires_matching_pinpoint_and_source_hash():
 
 def test_proposition_gate_passes_only_when_both_firewalls_pass():
     assert CitationFirewall().verify_for_proposition(_authority(), _evidence()).verified
+
+
+
+def test_proposition_gate_rejects_unregistered_or_nonprimary_pinpoint_source():
+    result = CitationFirewall().verify_for_proposition(
+        _authority(), _evidence(source_url="https://example.com/opinion")
+    )
+    assert not result.verified
+    assert any("not registered" in reason for reason in result.reasons)
