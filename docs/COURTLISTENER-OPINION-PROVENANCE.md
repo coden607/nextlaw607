@@ -16,6 +16,19 @@ Official references:
 - https://github.com/freelawproject/courtlistener/issues/8730 (closed Dec. 30, 2026; schema change confirmed in the current export script)
 - https://github.com/freelawproject/courtlistener/blob/main/scripts/make_bulk_data.sh
 
+## Citation lookup contract
+
+CourtListener Citation Lookup uses POST /api/rest/v4/citation-lookup/ with form-encoded text. The adapter preserves per-citation outcomes:
+- 200 = matched record;
+- 404 = valid citation not found in CourtListener;
+- 400 = invalid/unrecognized reporter citation;
+- 300 = ambiguous match; never choose a cluster automatically;
+- 429 = request or per-citation throttle; mark unavailable and do not retry blindly.
+
+The official API documents a 64,000-character text limit, at most 250 citations looked up per request, and a throttle of 60 valid citations per minute. The client enforces the character limit, preserves per-citation 429 results, and does not auto-batch or retry. A 200 response proves citation-record existence only; proposition support, source/pinpoint fidelity, temporal validity, and adverse authority remain separate gates.
+
+Official reference: https://wiki.free.law/c/courtlistener/help/api/rest/v4/citation-lookup
+
 ## Implementation contract
 
 1. Preserve every Opinion row and every Opinion Contents row. Do not collapse records merely because they share a cluster.
