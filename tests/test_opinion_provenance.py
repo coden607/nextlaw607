@@ -78,6 +78,7 @@ def test_citation_lookup_match_does_not_establish_proposition_support():
         CitationExistence.MATCHED, PinpointFidelity.VERIFIED,
         PropositionSupport.NOT_ASSESSED, 10, True, None, None,
         True, True, True, True, False,
+        "12", "12", "a" * 64, "https://www.nycourts.gov/reporter/3dseries/2024/example.htm",
     )
     decision = evaluate_citation_evidence(evidence)
     assert not decision.citeable
@@ -103,5 +104,6 @@ def test_complete_independently_assessed_evidence_passes_integrity_gate():
         PropositionSupport.SUPPORTED, 10, True, "The court held ...",
         "The passage directly supports the proposition.", True, True,
         True, True, False,
+        "12", "12", "a" * 64, "https://www.nycourts.gov/reporter/3dseries/2024/example.htm",
     )
     assert evaluate_citation_evidence(evidence).citeable
