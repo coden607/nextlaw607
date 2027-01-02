@@ -15,6 +15,9 @@ import {
   ORDER_OPTIONS,
   presetById,
   type Department,
+  type OpinionOrderingStatus,
+  type OpinionSourceMetadata,
+  type OpinionTextField,
 } from "@/lib/parity/opinion-search";
 import { searchBank } from "@/lib/parity/brief-check";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
@@ -73,6 +76,10 @@ function Research() {
     text: string;
     source: string;
     truncated: boolean;
+    provenance: {
+      opinions: Array<OpinionSourceMetadata & { textField: OpinionTextField }>;
+      ordering: OpinionOrderingStatus;
+    } | null;
   } | null>(null);
   const [readerBusy, setReaderBusy] = useState<string | null>(null);
   const [readerErr, setReaderErr] = useState<string | null>(null);
@@ -234,6 +241,7 @@ function Research() {
         text: res.text,
         source: res.source,
         truncated: res.truncated,
+        provenance: res.provenance,
       });
       setFindTerm("");
     } finally {
@@ -784,6 +792,40 @@ function Research() {
               </Button>
             </div>
           </div>
+          {reader.provenance ? (
+            <div className="mt-4 rounded-lg border border-border p-3" aria-label="Opinion source provenance">
+              <p className="text-xs leading-normal text-muted">
+                {reader.provenance.opinions.length} opinion source record(s) ·{" "}
+                {reader.provenance.ordering === "ordered_by_key"
+                  ? "ordered by CourtListener ordering_key"
+                  : reader.provenance.ordering === "duplicate_ordering_keys"
+                    ? "duplicate ordering keys — original API order retained"
+                    : "ordering_key incomplete — original API order retained"}
+              </p>
+              <ul className="mt-2 space-y-2">
+                {reader.provenance.opinions.map((opinion) => (
+                  <li key={opinion.opinionId ?? `${opinion.clusterId}-${opinion.orderingKey}`} className="text-xs leading-normal text-subtle">
+                    Opinion {opinion.opinionId ?? "ID unavailable"}
+                    {opinion.opinionType ? ` · ${opinion.opinionType}` : ""}
+                    {opinion.orderingKey ? ` · order ${opinion.orderingKey}` : " · order key unavailable"}
+                    {opinion.mainVersionId
+                      ? ` · version link → opinion ${opinion.mainVersionId}`
+                      : " · main-version relationship not supplied"}
+                    {opinion.extractedByOcr === true
+                      ? " · OCR-derived"
+                      : opinion.extractedByOcr === false
+                        ? " · not flagged as OCR"
+                        : " · OCR flag unavailable"}
+                    {` · text field: ${opinion.textField}`}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <p className="mt-3 text-xs leading-normal text-subtle">
+              Opinion version/source metadata was unavailable on this fallback text path; opinion identity and ordering remain unresolved.
+            </p>
+          )}
           <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
             <div>
               <Label htmlFor="find-in-opinion">Find in opinion</Label>
