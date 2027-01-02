@@ -8338,6 +8338,214 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/178.26",
     practice: ["criminal"],
   },
+  {
+    id: "pen-180-00",
+    lawId: "PEN",
+    section: "180.00",
+    title: "Commercial bribing in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Commercial bribing in the second degree: conferring, offering or agreeing to confer any benefit on an employee, agent or fiduciary, without the consent of that person's employer or principal, intending to influence the recipient's conduct in relation to the employer's or principal's affairs. Class A misdemeanor.",
+    practiceNotes:
+      "Private-sector kickback baseline; lack of employer/principal consent plus intent to influence are the core elements.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-03",
+    lawId: "PEN",
+    section: "180.03",
+    title: "Commercial bribing in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Commercial bribing in the first degree: the PEN 180.00 conduct (benefit to an employee, agent or fiduciary without employer/principal consent, intending to influence conduct in the employer's or principal's affairs) where the benefit's value exceeds $1,000 and it causes economic harm to the employer or principal exceeding $250. Class E felony.",
+    practiceNotes:
+      "Felony grade needs BOTH thresholds: benefit over $1,000 and economic harm over $250.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.03",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-05",
+    lawId: "PEN",
+    section: "180.05",
+    title: "Commercial bribe receiving in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Commercial bribe receiving in the second degree: an employee, agent or fiduciary who, without the employer or principal's consent, solicits, accepts or agrees to accept any benefit from another person on an agreement or understanding that it will influence conduct in relation to the employer's or principal's affairs. Class A misdemeanor.",
+    practiceNotes:
+      "Recipient-side counterpart to PEN 180.00; the agreement/understanding to be influenced must be proved.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-08",
+    lawId: "PEN",
+    section: "180.08",
+    title: "Commercial bribe receiving in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Commercial bribe receiving in the first degree: the PEN 180.05 conduct (employee, agent or fiduciary soliciting or accepting a benefit without employer/principal consent on an understanding it will influence conduct in the employer's or principal's affairs) where the benefit's value exceeds $1,000 and it causes economic harm to the employer or principal exceeding $250. Class E felony.",
+    practiceNotes:
+      "Recipient-side felony; both the $1,000 benefit and $250 economic-harm thresholds must be met.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.08",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-10",
+    lawId: "PEN",
+    section: "180.10",
+    title: "Bribery of labor official; definition of term",
+    chapter: "Penal Law",
+    blackletter:
+      "Labor-official definition (for PEN Article 180): a labor official is any duly appointed representative of a labor organization, or any duly appointed trustee or representative of an employee welfare trust fund.",
+    practiceNotes:
+      "Definition only; it supplies the status element for PEN 180.15 and 180.25.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-15",
+    lawId: "PEN",
+    section: "180.15",
+    title: "Bribing a labor official",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribing a labor official: conferring, offering or agreeing to confer any benefit on a labor official (PEN 180.10), intending to influence the official regarding any acts, decisions or duties as a labor official. Class D felony.",
+    practiceNotes:
+      "No dollar threshold and no consent element, unlike commercial bribing; straight class D felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-20",
+    lawId: "PEN",
+    section: "180.20",
+    title: "Bribing a labor official; defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribing-a-labor-official defense: in a PEN 180.15 prosecution it is a defense that the defendant conferred or agreed to confer the benefit because of the labor official's conduct constituting larceny by extortion, attempted extortion, coercion, or attempted coercion.",
+    practiceNotes:
+      "Extortion/coercion by the official is a complete defense for the payer -- contrast PEN 180.30 for the receiver.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-25",
+    lawId: "PEN",
+    section: "180.25",
+    title: "Bribe receiving by a labor official",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribe receiving by a labor official: a labor official (PEN 180.10) soliciting, accepting or agreeing to accept any benefit from another person on an agreement or understanding that it will influence the official regarding any acts, decisions or duties as a labor official. Class D felony.",
+    practiceNotes:
+      "Receiver-side counterpart to PEN 180.15, same class D felony grade.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-30",
+    lawId: "PEN",
+    section: "180.30",
+    title: "Bribe receiving by a labor official; no defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribe receiving by a labor official; no defense: PEN 180.25 and larceny by extortion, attempted extortion, coercion or attempted coercion are not mutually exclusive, and it is no defense to a PEN 180.25 prosecution that the same conduct also constituted one of those other crimes.",
+    practiceNotes:
+      "The official cannot escape PEN 180.25 by showing the taking was really extortion or coercion.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-35",
+    lawId: "PEN",
+    section: "180.35",
+    title: "Sports bribery and tampering; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Sports bribery and tampering definitions (for PEN Article 180): (1) sports contest means any professional or amateur sport or athletic game or contest viewed by the public; (2) sports participant means a person who participates or expects to participate as player, contestant or team member, or as coach, manager, trainer or other person directly associated with a player, contestant or team; (3) sports official means a person who acts or expects to act as umpire, referee, judge or otherwise to officiate; (4) pari-mutuel betting is betting authorized under the pari-mutuel revenue law (L.1940, ch. 254, as amended); (5) pari-mutuel horse race is a horse race on which such betting is conducted.",
+    practiceNotes:
+      "Definitions only; participant vs official status drives which prong of PEN 180.40/180.45 applies.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-40",
+    lawId: "PEN",
+    section: "180.40",
+    title: "Sports bribing",
+    chapter: "Penal Law",
+    blackletter:
+      "Sports bribing: (1) conferring, offering or agreeing to confer any benefit on a sports participant intending to influence the participant not to give best efforts in a sports contest; or (2) conferring, offering or agreeing to confer any benefit on a sports official intending to influence the official to perform duties improperly. Class D felony.",
+    practiceNotes:
+      "Payer side is a class D felony; the participant prong requires intent to suppress best efforts.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-45",
+    lawId: "PEN",
+    section: "180.45",
+    title: "Sports bribe receiving",
+    chapter: "Penal Law",
+    blackletter:
+      "Sports bribe receiving: (1) a sports participant soliciting, accepting or agreeing to accept any benefit on an agreement or understanding of being influenced not to give best efforts in a sports contest; or (2) a sports official soliciting, accepting or agreeing to accept any benefit on an agreement or understanding of performing duties improperly. Class E felony.",
+    practiceNotes:
+      "Receiver side grades one step below the payer (PEN 180.40 class D vs class E here).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-50",
+    lawId: "PEN",
+    section: "180.50",
+    title: "Tampering with a sports contest in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with a sports contest in the second degree: intending to influence a sports contest's outcome, tampering with a sports participant, sports official, or any animal, equipment or other thing involved in conducting or operating the contest, in a manner contrary to the rules and usages purporting to govern it. Class A misdemeanor.",
+    practiceNotes:
+      "General tampering grade; the horse-racing-specific conduct in PEN 180.51 is the felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-51",
+    lawId: "PEN",
+    section: "180.51",
+    title: "Tampering with a sports contest in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with a sports contest in the first degree: intending to influence a pari-mutuel horse race's outcome by (1) administering a Public Health Law 3306 controlled substance to an equine animal in the race in any manner; (2) knowingly entering, furnishing for entry, bringing into the state for entry, or riding/driving in the race a horse under an assumed name, deceptively out of its proper class, or painted, disguised or represented as a different horse; (3) knowingly and falsely registering with the Jockey Club, U.S. Trotting Association, American Quarter Horse Association or National Steeplechase and Hunt Association a horse previously registered under a different name; or (4) agreeing with others to enter such a misrepresented or drugged animal, where conviction requires an overt act in furtherance alleged and proved. Class E felony.",
+    practiceNotes:
+      "Ringer/doped-horse felony; the agreement prong uniquely requires a pleaded and proved overt act.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.51",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-52",
+    lawId: "PEN",
+    section: "180.52",
+    title: "Impairing the integrity of a pari-mutuel betting system in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Impairing the integrity of a pari-mutuel betting system in the second degree: intending to obtain a payment for oneself or a third person, or intending to defraud any person, (1) altering, changing or interfering with equipment or a device used in connection with pari-mutuel betting; or (2) causing false, inaccurate, delayed or unauthorized data, impulse or signal to be fed into, transmitted over, registered in or displayed on such equipment or device. Class E felony.",
+    practiceNotes:
+      "Baseline betting-system tampering; payment value over $1,500 elevates to PEN 180.53.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.52",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-53",
+    lawId: "PEN",
+    section: "180.53",
+    title: "Impairing the integrity of a pari-mutuel betting system in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Impairing the integrity of a pari-mutuel betting system in the first degree: the PEN 180.52 conduct (altering or interfering with pari-mutuel betting equipment, or feeding false, inaccurate, delayed or unauthorized data, impulse or signal into it) done intending to obtain a payment for oneself or a third person, or intending to defraud any person, where the payment's value exceeds $1,500. Class D felony.",
+    practiceNotes:
+      "Felony upgrade turns on the payment value exceeding $1,500.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.53",
+    practice: ["criminal"],
+  },
 ];
 
 
