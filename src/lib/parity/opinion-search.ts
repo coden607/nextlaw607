@@ -368,7 +368,7 @@ export type OpinionSourceMetadata = {
 function positiveId(value: unknown): number | null {
   if (typeof value === "number" && Number.isInteger(value) && value > 0) return value;
   if (typeof value !== "string") return null;
-  const match = value.trim().match(/(?:^|\\/)(\\d+)\\/?$/);
+  const match = value.trim().match(/(?:^|\/)(\d+)\/?$/);
   if (!match) return null;
   const parsed = Number(match[1]);
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
