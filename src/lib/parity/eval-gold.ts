@@ -3205,6 +3205,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "215.19";
     },
   },
+  {
+    id: "retr-pen-juror-gratuity",
+    category: "retrieval-queries",
+    detail: "providing juror gratuity concluded proceeding benefit intent reward service grand jury -> PEN 215.22 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "providing juror gratuity concluded proceeding benefit intent reward service grand jury",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.22";
+    },
+  },
+  {
+    id: "retr-pen-tampering-juror-second",
+    category: "retrieval-queries",
+    detail: "tampering juror second degree prior discharge payment benefit supplying information pending proceeding -> PEN 215.23 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "tampering juror second degree prior discharge payment benefit supplying information pending proceeding",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.23";
+    },
+  },
+  {
+    id: "retr-pen-tampering-juror-first",
+    category: "retrieval-queries",
+    detail: "tampering juror first degree intent influence outcome communicates juror except authorized law -> PEN 215.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "tampering juror first degree intent influence outcome communicates juror except authorized law",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.25";
+    },
+  },
+  {
+    id: "retr-pen-misconduct-juror-second",
+    category: "retrieval-queries",
+    detail: "misconduct juror second degree accepts payment benefit consideration supplying information violation -> PEN 215.28 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "misconduct juror second degree accepts payment benefit consideration supplying information violation",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.28";
+    },
+  },
+  {
+    id: "retr-pen-compounding-crime",
+    category: "retrieval-queries",
+    detail: "compounding crime benefit refrain initiating prosecution restitution indemnification affirmative defense -> PEN 215.45 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "compounding crime benefit refrain initiating prosecution restitution indemnification affirmative defense",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.45";
+    },
+  },
+  {
+    id: "retr-pen-aggravated-contempt",
+    category: "retrieval-queries",
+    detail: "aggravated criminal contempt order protection intentionally recklessly physical injury protected person -> PEN 215.52 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated criminal contempt order protection intentionally recklessly physical injury protected person",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.52";
+    },
+  },
+  {
+    id: "retr-pen-bail-jumping-second",
+    category: "retrieval-queries",
+    detail: "bail jumping second degree released bail recognizance felony charge not appear thirty days -> PEN 215.56 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bail jumping second degree released bail recognizance felony charge not appear thirty days",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.56";
+    },
+  },
+  {
+    id: "retr-pen-bail-jumping-first",
+    category: "retrieval-queries",
+    detail: "bail jumping first degree indictment class felony not appear thirty days voluntarily -> PEN 215.57 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bail jumping first degree indictment class felony not appear thirty days voluntarily",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.57";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

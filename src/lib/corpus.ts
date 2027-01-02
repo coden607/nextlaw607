@@ -10037,6 +10037,161 @@ export const STATUTES: StatuteDoc[] = [
       "Mirror of PEN 215.19 from the juror's side; solicitation alone suffices. Selling information about a pending case before discharge is the lesser PEN 215.28 misconduct offense, not this section, absent the influence understanding.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.20",
     practice: ["criminal"],
+  },  {
+    id: "pen-215-22",
+    lawId: "PEN",
+    section: "215.22",
+    title: "Providing a juror with a gratuity",
+    chapter: "Penal Law",
+    blackletter:
+      "Providing a juror with a gratuity: a person who was a party in a concluded civil or criminal action or proceeding, or a person with regard to whom a grand jury has taken action under CPL 190.60 (or someone acting on behalf of such a party or person), directly or indirectly confers, offers to confer or agrees to confer any benefit on a person he or she knows has served as a juror in that action or proceeding or on that grand jury, with intent to reward that person for the service. Class A misdemeanor.",
+    practiceNotes:
+      "Post-service reward, not pre-verdict influence -- that is PEN 215.19/215.20. Knowledge that the recipient served as juror in the actor's own concluded case or grand jury, plus intent to reward the service, are the contested elements.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.22",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-23",
+    lawId: "PEN",
+    section: "215.23",
+    title: "Tampering with a juror in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with a juror in the second degree: prior to discharge of the jury, (1) conferring, or offering or agreeing to confer, any payment or benefit on a juror or on a third person acting on behalf of the juror, in consideration for the juror or third person supplying information in relation to an action or proceeding pending or about to be brought before the juror; or (2) acting on behalf of a juror, accepting or agreeing to accept any payment or benefit for oneself or for the juror in consideration for supplying such information prior to discharge. Class B misdemeanor.",
+    practiceNotes:
+      "Buying or selling juror information before discharge; no intent to influence the outcome need be shown. Compare PEN 215.25 (unauthorized communication with intent to influence) and PEN 215.28 (the juror's own sale of information, only a violation).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.23",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-25",
+    lawId: "PEN",
+    section: "215.25",
+    title: "Tampering with a juror in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with a juror in the first degree: with intent to influence the outcome of an action or proceeding, communicating with a juror in that action or proceeding, except as authorized by law. Class A misdemeanor.",
+    practiceNotes:
+      "Communication plus intent to influence the outcome; no benefit, payment or threat is required, which separates it from PEN 215.19 bribery and PEN 215.23 information-buying. Lawful authorization is a complete answer.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-28",
+    lawId: "PEN",
+    section: "215.28",
+    title: "Misconduct by a juror in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Misconduct by a juror in the second degree: in relation to an action or proceeding pending or about to be brought before him and prior to discharge, a juror accepts or agrees to accept any payment or benefit for himself or for a third person in consideration for supplying any information concerning the action or proceeding. Violation.",
+    practiceNotes:
+      "The juror's side of the PEN 215.23 information sale, graded only a violation -- the lowest grade in Article 215. Selling a vote instead is PEN 215.20 (class D felony) or PEN 215.30.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.28",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-30",
+    lawId: "PEN",
+    section: "215.30",
+    title: "Misconduct by a juror in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Misconduct by a juror in the first degree: a juror, in relation to an action or proceeding pending or about to be brought before him, agrees to give a vote, opinion, judgment, decision or report for or against any party to the action or proceeding. Class A misdemeanor.",
+    practiceNotes:
+      "A bare agreement to vote a particular way completes it; no benefit need be offered or accepted. With a benefit on an influence understanding it becomes PEN 215.20 bribe receiving, a class D felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-35",
+    lawId: "PEN",
+    section: "215.35",
+    title: "Tampering with physical evidence; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with physical evidence; definitions of terms, applicable to PEN 215.40: (1) physical evidence means any article, object, document, record or other thing of physical substance which is or is about to be produced or used as evidence in an official proceeding; (2) official proceeding means any action or proceeding conducted by or before a legally constituted judicial, legislative, administrative or other governmental agency or official, in which evidence may properly be received.",
+    practiceNotes:
+      "Definition-only section feeding PEN 215.40. The is-or-is-about-to-be-produced limit and the official-proceeding requirement are where 215.40 charges are fought; purely private disputes fall outside both definitions.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-45",
+    lawId: "PEN",
+    section: "215.45",
+    title: "Compounding a crime",
+    chapter: "Penal Law",
+    blackletter:
+      "Compounding a crime: (a) soliciting, accepting or agreeing to accept any benefit on an agreement or understanding that the actor will refrain from initiating a prosecution for a crime; or (b) conferring, or offering or agreeing to confer, any benefit on another person on an agreement or understanding that the other person will refrain from initiating a prosecution for a crime. Affirmative defense: the benefit did not exceed an amount the defendant reasonably believed due as restitution or indemnification for harm caused by the crime. Class A misdemeanor.",
+    practiceNotes:
+      "Both sides of the hush-money bargain are covered. The restitution affirmative defense protects genuine settlements up to a reasonably believed amount due; anything above that, or tied to silence rather than repayment, loses the defense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-52",
+    lawId: "PEN",
+    section: "215.52",
+    title: "Aggravated criminal contempt",
+    chapter: "Penal Law",
+    blackletter:
+      "Aggravated criminal contempt: (1) in violation of a duly served order of protection, or one the defendant has actual knowledge of because present in court when it was issued, or an order of protection issued by a court of competent jurisdiction in another state, territorial or tribal jurisdiction, intentionally or recklessly causing physical injury or serious physical injury to a person for whose protection the order was issued; (2) committing criminal contempt in the first degree under PEN 215.51(b) or (d) after a prior aggravated criminal contempt conviction; or (3) committing criminal contempt in the first degree under PEN 215.51(b)(i), (ii), (iii), (v) or (vi) or 215.51(c) after a prior first-degree criminal contempt conviction under 215.51(b), (c) or (d) within the preceding five years. Class D felony.",
+    practiceNotes:
+      "Top contempt grade, built on pre-existing PEN 215.50/215.51. Subdivision 1 needs injury plus a qualifying order and service or actual knowledge; subdivisions 2 and 3 are pure recidivist elevators keyed to specific 215.51 paragraphs.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.52",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-54",
+    lawId: "PEN",
+    section: "215.54",
+    title: "Criminal contempt; prosecution and punishment",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal contempt; prosecution and punishment: adjudication for criminal contempt under Judiciary Law 750(A) does not bar a prosecution for criminal contempt under PEN 215.50 based on the same conduct, but on conviction under 215.50 the court in sentencing must take the previous punishment into consideration.",
+    practiceNotes:
+      "No double-jeopardy-style bar between Judiciary Law summary contempt and a PEN 215.50 prosecution for the same conduct; the protection is at sentencing, where prior punishment must be considered.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.54",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-55",
+    lawId: "PEN",
+    section: "215.55",
+    title: "Bail jumping in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Bail jumping in the third degree: released from custody or allowed to remain at liberty by court order, on bail or on own recognizance, on condition of subsequently appearing personally in connection with a criminal action or proceeding, and not appearing personally on the required date or voluntarily within thirty days thereafter. Class A misdemeanor.",
+    practiceNotes:
+      "Base bail-jumping grade for any criminal action or proceeding. The thirty-day voluntary-appearance window is an element, not a grace defense -- appearance within it defeats the charge.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-56",
+    lawId: "PEN",
+    section: "215.56",
+    title: "Bail jumping in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Bail jumping in the second degree: released from custody or allowed to remain at liberty by court order, on bail or on own recognizance, on condition of subsequently appearing personally in connection with a charge of committing a felony, and not appearing personally on the required date or voluntarily within thirty days thereafter. Class E felony.",
+    practiceNotes:
+      "Elevated over PEN 215.55 solely by the pending charge being a felony; the thirty-day voluntary-appearance window applies the same way. An indictment charging a class A or B felony moves it to PEN 215.57.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.56",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-215-57",
+    lawId: "PEN",
+    section: "215.57",
+    title: "Bail jumping in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Bail jumping in the first degree: released from custody or allowed to remain at liberty by court order, on bail or on own recognizance, on condition of subsequently appearing personally in connection with an indictment pending against him charging a class A or class B felony, and not appearing personally on the required date or voluntarily within thirty days thereafter. Class D felony.",
+    practiceNotes:
+      "Top bail-jumping grade; it requires both an indictment and a class A or B felony charge in it. A felony complaint without indictment, or a class C-or-lower indictment, stays at PEN 215.56.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/215.57",
+    practice: ["criminal"],
   },
 ];
 
