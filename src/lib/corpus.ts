@@ -9182,6 +9182,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.90",
     practice: ["criminal"],
   },
+  {
+    id: "pen-195-02",
+    lawId: "PEN",
+    section: "195.02",
+    title: "Concealment of a human corpse",
+    chapter: "Penal Law",
+    blackletter:
+      "Concealment of a human corpse: having a reasonable expectation that a human corpse or part of one will be produced for or used as physical evidence in an official proceeding, an autopsy as part of a criminal investigation, or an examination by law enforcement personnel as part of a criminal investigation, concealing, altering or destroying the corpse or part, alone or in concert with another, with intent to prevent its production, use or discovery. Class E felony.",
+    practiceNotes:
+      "Reasonable expectation of evidentiary use plus intent to prevent production, use or discovery are the contested elements; mere failure to report a death is not this crime.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.02",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-195-05",
+    lawId: "PEN",
+    section: "195.05",
+    title: "Obstructing governmental administration in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Obstructing governmental administration in the second degree: intentionally obstructing, impairing or perverting the administration of law or another governmental function, or preventing or attempting to prevent a public servant from performing an official function, by intimidation, physical force or interference, by an independently unlawful act, by interfering (with or without physical force) with radio, telephone, television or other telecommunications systems owned or operated by the state or a county, city, town, village, fire district or emergency medical service, or by releasing a dangerous animal intending it to obstruct governmental administration; or, intending to violate a closing or sealing order issued to address a public health or safety concern, damaging or removing a padlock or device installed to effectuate the order. Class A misdemeanor.",
+    practiceNotes:
+      "The caption says second degree but the body and classification line say simply obstructing governmental administration, class A misdemeanor. Mere words or passive noncompliance, without intimidation, force, interference or an independently unlawful act, are the usual sufficiency fight.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-195-06",
+    lawId: "PEN",
+    section: "195.06",
+    title: "Killing or injuring a police animal",
+    chapter: "Penal Law",
+    blackletter:
+      "Killing or injuring a police animal: intentionally killing or injuring any animal while it is in the performance of its duties and under the supervision of a police or peace officer. Class A misdemeanor.",
+    practiceNotes:
+      "Intent plus on-duty-and-supervised status are required; killing a police work dog or horse is the class E felony in PEN 195.06-a.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.06",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-195-06-a",
+    lawId: "PEN",
+    section: "195.06-a",
+    title: "Killing a police work dog or police work horse",
+    chapter: "Penal Law",
+    blackletter:
+      "Killing a police work dog or police work horse: intentionally killing a police work dog or police work horse while it is in the performance of its duties and under the supervision of a police officer. A police work dog or horse is a dog or horse owned or harbored by a state or municipal police department or a state or federal law enforcement agency, trained to aid law enforcement officers and actually being used for police work purposes. Class E felony.",
+    practiceNotes:
+      "Felony counterpart to PEN 195.06: killing only (not injuring), dog or horse only, and the trained-and-actually-used definition must be proved.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.06-A",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-195-07",
+    lawId: "PEN",
+    section: "195.07",
+    title: "Obstructing governmental administration in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Obstructing governmental administration in the first degree: committing obstructing governmental administration in the second degree (PEN 195.05) by interfering with a telecommunications system, thereby causing serious physical injury to another person. Class E felony.",
+    practiceNotes:
+      "Only the telecommunications-interference theory of 195.05 elevates, and only when it causes serious physical injury.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.07",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-195-08",
+    lawId: "PEN",
+    section: "195.08",
+    title: "Obstructing governmental administration by means of a self-defense spray device",
+    chapter: "Penal Law",
+    blackletter:
+      "Obstructing governmental administration by means of a self-defense spray device: with intent to prevent a police officer or peace officer from performing a lawful duty, causing temporary physical impairment to a police or peace officer by intentionally discharging a self-defense spray device as defined in PEN 265.20(a)(14). Class D felony.",
+    practiceNotes:
+      "Intent to prevent a lawful duty plus actual temporary physical impairment; lawful-duty status and who discharged the spray are the contested points.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.08",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-195-10",
+    lawId: "PEN",
+    section: "195.10",
+    title: "Refusing to aid a peace or a police officer",
+    chapter: "Penal Law",
+    blackletter:
+      "Refusing to aid a peace or a police officer: upon command by a peace or police officer identifiable or identified as such, unreasonably failing or refusing to aid the officer in effecting an arrest or in preventing another person from committing any offense. Class B misdemeanor.",
+    practiceNotes:
+      "Requires an actual command from an identifiable officer and an unreasonable refusal; no general duty to volunteer help.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-195-15",
+    lawId: "PEN",
+    section: "195.15",
+    title: "Obstructing firefighting operations",
+    chapter: "Penal Law",
+    blackletter:
+      "Obstructing firefighting operations: intentionally and unreasonably obstructing the efforts of a firefighter in extinguishing a fire, or preventing or dissuading another from extinguishing or helping to extinguish a fire; obstructing a firefighter, police officer or peace officer performing duties amid imminent danger from an explosion, threat of explosion, or toxic fumes or gases; or obstructing a firefighter performing emergency medical care on a sick or injured person. Class A misdemeanor.",
+    practiceNotes:
+      "Intentional and unreasonable obstruction is required; being present, filming, or slow compliance alone is the sufficiency fight.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-195-16",
+    lawId: "PEN",
+    section: "195.16",
+    title: "Obstructing emergency medical services",
+    chapter: "Penal Law",
+    blackletter:
+      "Obstructing emergency medical services: intentionally and unreasonably obstructing the efforts of any emergency medical service, technician, personnel, system or unit specified in Public Health Law 3001 in the performance of their duties. Class A misdemeanor.",
+    practiceNotes:
+      "The covered responders are defined by Public Health Law 3001; intentional and unreasonable obstruction must be proved.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.16",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-195-17",
+    lawId: "PEN",
+    section: "195.17",
+    title: "Obstruction of governmental duties by means of a bomb, destructive device, explosive, or hazardous substance",
+    chapter: "Penal Law",
+    blackletter:
+      "Obstruction of governmental duties by means of a bomb, destructive device, explosive, or hazardous substance: in furtherance of a felony offense, knowingly and unlawfully installing or causing to be installed a bomb, destructive device, explosive, or hazardous substance in any object, place, or compartment subject to a search, so as to obstruct, prevent, hinder or delay the administration of law or performance of a government function. Class D felony.",
+    practiceNotes:
+      "Booby-trap theory: furtherance of a felony, a place subject to search, and obstructive purpose are all required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.17",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-195-20",
+    lawId: "PEN",
+    section: "195.20",
+    title: "Defrauding the government",
+    chapter: "Penal Law",
+    blackletter:
+      "Defrauding the government: a public servant or party officer engaging in a scheme constituting a systematic ongoing course of conduct with intent to defraud the state, a political subdivision, or a governmental instrumentality, or to obtain property, services or other resources from it by false or fraudulent pretenses, representations or promises, or to defraud it by using its property, services or resources for private business or other compensated non-governmental purposes, and thereby obtaining property, services or other resources worth more than $1,000. Class E felony.",
+    practiceNotes:
+      "Public servant or party officer only; systematic ongoing scheme and over-$1,000 obtained are required, so a single small misuse is not this felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/195.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-03",
+    lawId: "PEN",
+    section: "200.03",
+    title: "Bribery in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribery in the second degree: conferring, or offering or agreeing to confer, any benefit valued in excess of $5,000 upon a public servant upon an agreement or understanding that the public servant's vote, opinion, judgment, action, decision or exercise of discretion as a public servant will thereby be influenced. Class C felony.",
+    practiceNotes:
+      "Same quid pro quo as PEN 200.00 third degree; the over-$5,000 benefit value elevates to a class C felony. Value the benefit as conferred, not as hoped.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.03",
+    practice: ["criminal"],
+  },
 ];
 
 

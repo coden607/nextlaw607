@@ -2677,6 +2677,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "190.90";
     },
   },
+  {
+    id: "retr-pen-concealment-corpse",
+    category: "retrieval-queries",
+    detail: "concealment human corpse evidence autopsy -> PEN 195.02 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "concealment human corpse evidence autopsy",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "195.02";
+    },
+  },
+  {
+    id: "retr-pen-obstructing-gov-admin-second",
+    category: "retrieval-queries",
+    detail: "obstructing governmental administration intimidation physical force interference public servant -> PEN 195.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "obstructing governmental administration intimidation physical force interference public servant",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "195.05";
+    },
+  },
+  {
+    id: "retr-pen-killing-police-work-dog",
+    category: "retrieval-queries",
+    detail: "killing police work dog horse felony -> PEN 195.06-a first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "killing police work dog horse felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "195.06-a";
+    },
+  },
+  {
+    id: "retr-pen-obstructing-gov-admin-first",
+    category: "retrieval-queries",
+    detail: "obstructing governmental administration telecommunications serious physical injury -> PEN 195.07 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "obstructing governmental administration telecommunications serious physical injury",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "195.07";
+    },
+  },
+  {
+    id: "retr-pen-obstructing-spray-device",
+    category: "retrieval-queries",
+    detail: "self-defense spray device temporary physical impairment police officer -> PEN 195.08 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "self-defense spray device temporary physical impairment police officer",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "195.08";
+    },
+  },
+  {
+    id: "retr-pen-refusing-aid-officer",
+    category: "retrieval-queries",
+    detail: "refusing aid police officer command arrest -> PEN 195.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "refusing aid police officer command arrest",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "195.10";
+    },
+  },
+  {
+    id: "retr-pen-defrauding-government",
+    category: "retrieval-queries",
+    detail: "defrauding government public servant scheme systematic thousand -> PEN 195.20 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "defrauding government public servant scheme systematic thousand",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "195.20";
+    },
+  },
+  {
+    id: "retr-pen-bribery-second",
+    category: "retrieval-queries",
+    detail: "bribery second degree benefit excess five thousand public servant -> PEN 200.03 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bribery second degree benefit excess five thousand public servant",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.03";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
