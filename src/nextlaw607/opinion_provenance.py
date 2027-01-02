@@ -274,6 +274,8 @@ class CitationEvidence:
     authority_status_current: bool | None
     adverse_authority_search_complete: bool
     adverse_authority_found: bool | None
+    adverse_authority_reviewed: bool = False
+    adverse_authority_disposition: str | None = None
     requested_pinpoint: str | None = None
     verified_pinpoint: str | None = None
     source_text_sha256: str | None = None
@@ -314,6 +316,12 @@ def evaluate_citation_evidence(evidence: CitationEvidence) -> CitationIntegrityD
         reasons.append("current authority status is not established")
     if not evidence.adverse_authority_search_complete:
         reasons.append("adverse-authority search is incomplete")
-    if evidence.adverse_authority_found is not False:
-        reasons.append("adverse authority is unresolved or present")
+    elif evidence.adverse_authority_found is None:
+        reasons.append("adverse-authority result is unknown")
+    elif evidence.adverse_authority_found is True:
+        allowed_dispositions = {"distinguished", "limited", "not_adverse", "not_applicable", "reconciled"}
+        if not evidence.adverse_authority_reviewed:
+            reasons.append("identified adverse authority has not been reviewed")
+        elif evidence.adverse_authority_disposition not in allowed_dispositions:
+            reasons.append("adverse-authority disposition is unresolved or controlling")
     return CitationIntegrityDecision(not reasons, tuple(reasons))
