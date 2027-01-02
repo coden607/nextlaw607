@@ -30,7 +30,7 @@ def test_bulk_opinion_schema_absence_does_not_invent_version_relationship():
 
 def test_explicit_api_main_version_relationship_resolves():
     old = _opinion(id=10, main_version="https://www.courtlistener.com/api/rest/v4/opinions/11/")
-    main = _opinion(id=11, main_version=11)
+    main = _opinion(id=11)
     result = resolve_main_version([old, main], 10)
     assert result.resolved and result.main_version_id == 11
 
