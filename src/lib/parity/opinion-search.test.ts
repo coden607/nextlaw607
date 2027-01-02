@@ -6,6 +6,8 @@ import {
   classifyCourt,
   enrichOpinionHit,
   extractOpinionText,
+  extractOpinionTextWithSource,
+  parseOpinionSourceMetadata,
   findInOpinion,
   homeDepartmentRelation,
   isRealIsoDate,
