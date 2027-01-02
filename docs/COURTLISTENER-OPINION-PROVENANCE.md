@@ -4,22 +4,22 @@
 
 The CourtListener bulk schema is source-specific and must be treated as versioned input.
 
-- The Opinions export includes opinion ID, cluster ID, opinion type, html_with_citations, plain_text, extracted_by_ocr, and related source metadata.
+- The Opinions export includes opinion ID, cluster ID, opinion type, html_with_citations, plain_text, extracted_by_ocr, ordering_key, and main_version_id in the current export script.
 - The Opinion Contents export contains one row per content source and includes opinion_id, source, extraction_type, is_main_version, sha1, page_count, download_url, and local_path.
-- The current bulk Opinions export does not expose main_version_id or ordering_key. The REST Opinion API documents main_version and ordering_key, but the bulk export omission means those relationships cannot be reconstructed from the bulk files alone.
+- The CourtListener bulk export script was updated on December 30, 2026 to include ordering_key and main_version_id in the Opinions file. Issue #8730 was closed on that date. These fields must still be treated as optional when reading older snapshots or partial datasets. The REST Opinion API also documents main_version and ordering_key; ordering_key is only populated for some ingestion sources. The actual December 31 bulk archive has not been independently downloaded in this workstream.
 - OpinionContent.is_main_version identifies a preferred content record. It must never be conflated with Opinion.main_version, which relates opinion records.
 
 Official references:
 - https://wiki.free.law/c/courtlistener/help/api/bulk-data/bulk-legal-data
 - https://wiki.free.law/c/courtlistener/help/api/rest/v4/case-law
 - https://github.com/freelawproject/courtlistener/discussions/8727
-- https://github.com/freelawproject/courtlistener/issues/8730
+- https://github.com/freelawproject/courtlistener/issues/8730 (closed Dec. 30, 2026; schema change confirmed in the current export script)
 - https://github.com/freelawproject/courtlistener/blob/main/scripts/make_bulk_data.sh
 
 ## Implementation contract
 
 1. Preserve every Opinion row and every Opinion Contents row. Do not collapse records merely because they share a cluster.
-2. Resolve an opinion-version relationship only from an explicit main_version / main_version_id relationship. If the field is absent, return an unresolved status; do not infer it from is_main_version.
+2. Resolve an opinion-version relationship only from an explicit main_version / main_version_id relationship. If the field is absent, return an unresolved status; do not infer it from is_main_version. For older bulk snapshots, this is an expected unresolved condition.
 3. Prefer exactly one content record with is_main_version=true. Multiple such records are ambiguous and must not be selected arbitrarily.
 4. If no preferred content record exists, use html_with_citations as the documented opinion-text fallback. Keep plain_text as a lower-confidence fallback.
 5. Store source SHA-1 separately from a locally computed SHA-256. Never compare them as if they were the same digest.
