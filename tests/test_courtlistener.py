@@ -27,3 +27,28 @@ def test_token_is_sent_only_when_configured():
         seen.append(req.get_header('Authorization')); return 200, b'{"results":[]}'
     CourtListenerClient(token='abc',transport=t).search_opinions('x')
     assert seen==['Token abc']
+
+
+
+def test_fetch_opinion_preserves_explicit_version_and_ordering_metadata():
+    def t(request):
+        assert request.full_url.endswith("/opinions/10/")
+        return 200, json.dumps({
+            "id": 10, "cluster": "https://www.courtlistener.com/api/rest/v4/clusters/100/",
+            "main_version": "https://www.courtlistener.com/api/rest/v4/opinions/11/",
+            "ordering_key": "0002", "html_with_citations": "<p>linked</p>",
+            "extracted_by_ocr": True,
+        }).encode()
+
+    opinion = CourtListenerClient(transport=t).fetch_opinion(10)
+    assert opinion.opinion_id == 10
+    assert opinion.cluster_id == 100
+    assert opinion.main_version_id == 11
+    assert opinion.ordering_key == "0002"
+    assert opinion.extracted_by_ocr is True
+
+
+def test_fetch_opinion_rejects_invalid_id_without_request():
+    import pytest
+    with pytest.raises(ValueError):
+        CourtListenerClient(transport=lambda request: (200, b"{}")).fetch_opinion(0)
