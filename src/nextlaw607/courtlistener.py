@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from .authority import AuthorityStatus, LegalAuthority, SourceTier
+from .opinion_provenance import OpinionRecord
 
 COURTLISTENER_MCP_URL = "https://mcp.courtlistener.com/"
 COURTLISTENER_API_BASE = "https://www.courtlistener.com/api/rest/v4"
@@ -65,6 +66,19 @@ class CourtListenerClient:
                 status=str(raw.get("status") or ""),
             ))
         return hits
+
+    def fetch_opinion(self, opinion_id: int) -> OpinionRecord:
+        """Fetch one opinion's explicit version metadata from the REST API."""
+        if isinstance(opinion_id, bool) or not isinstance(opinion_id, int) or opinion_id <= 0:
+            raise ValueError("opinion_id must be a positive integer")
+        request = self._request(f"{self.base_url}/opinions/{opinion_id}/")
+        status, body = self.transport(request)
+        if status != 200:
+            raise RuntimeError(f"CourtListener opinion lookup failed with HTTP {status}")
+        payload = json.loads(body)
+        if not isinstance(payload, dict):
+            raise ValueError("CourtListener opinion response must be an object")
+        return OpinionRecord.from_mapping(payload)
 
     def candidate_authority(self, hit: CourtListenerSearchHit, *, jurisdiction: str, holding: str = "") -> LegalAuthority:
         citation = hit.citations[0] if hit.citations else f"CourtListener cluster {hit.cluster_id}"
