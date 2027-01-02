@@ -25,7 +25,7 @@ Official references:
 5. Store source SHA-1 separately from a locally computed SHA-256. Never compare them as if they were the same digest.
 6. Preserve ordering_key only when supplied by the source. Do not synthesize ordering from row order or IDs.
 7. A citation lookup match proves only that a citation record was found. It does not prove pinpoint fidelity, proposition support, current validity, or absence of adverse authority.
-8. A citeable result requires explicit evidence for existence, source identity, pinpoint, proposition support, jurisdictional fit, temporal validity, current treatment, and a completed adverse-authority pass. Unknown states fail closed.
+8. Use ResearchWorkflow.evaluate_propositions for claim-level research. A source-level authority lookup is not a proposition-level citation clearance. A proposition-citable result requires explicit evidence for existence, source identity, matching pinpoint, proposition support, jurisdictional fit, temporal validity, current treatment, and a completed adverse-authority pass. Unknown states fail closed.
 
 ## Public-data evaluation proposal (not executed)
 
