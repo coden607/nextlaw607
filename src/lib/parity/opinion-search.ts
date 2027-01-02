@@ -353,19 +353,66 @@ function stripHtmlToText(html: string): string {
  * are stripped. Returns "" when the payload carries no usable text —
  * callers must report that honestly, never invent text.
  */
-export function extractOpinionText(body: unknown): string {
-  if (!body || typeof body !== "object") return "";
+export type OpinionTextField = "html_with_citations" | "plain_text" | "html" | "html_lawbox" | "html_columbia" | "none";
+
+export type OpinionSourceMetadata = {
+  opinionId: number | null;
+  clusterId: number | null;
+  mainVersionId: number | null;
+  orderingKey: string | null;
+  opinionType: string | null;
+  extractedByOcr: boolean | null;
+  downloadUrl: string | null;
+};
+
+function positiveId(value: unknown): number | null {
+  if (typeof value === "number" && Number.isInteger(value) && value > 0) return value;
+  if (typeof value !== "string") return null;
+  const match = value.trim().match(/(?:^|\\/)(\\d+)\\/?$/);
+  if (!match) return null;
+  const parsed = Number(match[1]);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
+}
+
+export function parseOpinionSourceMetadata(body: unknown): OpinionSourceMetadata {
+  if (!body || typeof body !== "object") {
+    return { opinionId: null, clusterId: null, mainVersionId: null, orderingKey: null, opinionType: null, extractedByOcr: null, downloadUrl: null };
+  }
   const rec = body as Record<string, unknown>;
+  return {
+    opinionId: positiveId(rec.id),
+    clusterId: positiveId(rec.cluster_id ?? rec.cluster),
+    mainVersionId: positiveId(rec.main_version_id ?? rec.main_version),
+    orderingKey: rec.ordering_key == null || rec.ordering_key === "" ? null : String(rec.ordering_key),
+    opinionType: typeof rec.type === "string" ? rec.type : null,
+    extractedByOcr: typeof rec.extracted_by_ocr === "boolean" ? rec.extracted_by_ocr : null,
+    downloadUrl: typeof rec.download_url === "string" ? rec.download_url : null,
+  };
+}
+
+export function extractOpinionTextWithSource(body: unknown): { text: string; field: OpinionTextField } {
+  if (!body || typeof body !== "object") return { text: "", field: "none" };
+  const rec = body as Record<string, unknown>;
+  const citationHtml = rec.html_with_citations;
+  if (typeof citationHtml === "string" && citationHtml.trim()) {
+    const text = stripHtmlToText(citationHtml);
+    if (text) return { text, field: "html_with_citations" };
+  }
   const plain = typeof rec.plain_text === "string" ? rec.plain_text.trim() : "";
-  if (plain.length >= 200) return plain;
-  for (const field of ["html_with_citations", "html", "html_lawbox", "html_columbia"]) {
+  if (plain) return { text: plain, field: "plain_text" };
+  for (const field of ["html", "html_lawbox", "html_columbia"] as const) {
     const html = rec[field];
     if (typeof html === "string" && html.trim()) {
       const text = stripHtmlToText(html);
-      if (text.length > plain.length) return text;
+      if (text) return { text, field };
     }
   }
-  return plain;
+  return { text: "", field: "none" };
+}
+
+/** html_with_citations is the preferred CourtListener text field for source-aware reading. */
+export function extractOpinionText(body: unknown): string {
+  return extractOpinionTextWithSource(body).text;
 }
 
 export type OpinionFindResult = {
