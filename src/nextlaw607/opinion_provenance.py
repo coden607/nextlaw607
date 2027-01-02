@@ -223,6 +223,10 @@ class CitationEvidence:
     authority_status_current: bool | None
     adverse_authority_search_complete: bool
     adverse_authority_found: bool | None
+    requested_pinpoint: str | None = None
+    verified_pinpoint: str | None = None
+    source_text_sha256: str | None = None
+    source_url: str | None = None
 
 
 @dataclass(frozen=True)
@@ -241,6 +245,12 @@ def evaluate_citation_evidence(evidence: CitationEvidence) -> CitationIntegrityD
         reasons.append("source identity or opinion version is unresolved")
     if evidence.pinpoint_fidelity is not PinpointFidelity.VERIFIED:
         reasons.append(f"pinpoint fidelity is {evidence.pinpoint_fidelity.value}")
+    elif not evidence.requested_pinpoint or not evidence.verified_pinpoint or evidence.requested_pinpoint != evidence.verified_pinpoint:
+        reasons.append("requested and verified pinpoints are missing or do not match")
+    if not evidence.source_url:
+        reasons.append("source URL is missing")
+    if not evidence.source_text_sha256 or not re.fullmatch(r"[0-9a-fA-F]{64}", evidence.source_text_sha256):
+        reasons.append("source text SHA-256 is missing or invalid")
     if evidence.proposition_support is not PropositionSupport.SUPPORTED:
         reasons.append(f"proposition support is {evidence.proposition_support.value}")
     if not evidence.support_excerpt or not evidence.support_rationale:
