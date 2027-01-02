@@ -9337,6 +9337,161 @@ export const STATUTES: StatuteDoc[] = [
       "Same quid pro quo as PEN 200.00 third degree; the over-$5,000 benefit value elevates to a class C felony. Value the benefit as conferred, not as hoped.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.03",
     practice: ["criminal"],
+  },  {
+    id: "pen-200-04",
+    lawId: "PEN",
+    section: "200.04",
+    title: "Bribery in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribery in the first degree: conferring, or offering or agreeing to confer, (1) any benefit upon a public servant upon an agreement or understanding that the public servant's vote, opinion, judgment, action, decision or exercise of discretion will thereby be influenced in the investigation, arrest, detention, prosecution or incarceration of any person for a class A felony defined in Article 220 (controlled substances) or an attempt to commit one; or (2) any benefit valued in excess of $100,000 upon a public servant upon such an agreement or understanding. Class B felony.",
+    practiceNotes:
+      "Two elevators over PEN 200.00/200.03: the Article 220 class A drug-felony subject matter (any benefit value), or a benefit over $100,000. Check which prong is charged; prong 1 needs the underlying class A felony or attempt identified.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.04",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-05",
+    lawId: "PEN",
+    section: "200.05",
+    title: "Bribery; defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribery defense: in any prosecution for bribery, it is a defense that the defendant conferred or agreed to confer the benefit upon the public servant as a result of conduct of the public servant constituting larceny by extortion, attempted extortion, coercion, or attempted coercion.",
+    practiceNotes:
+      "The payer-side shield: a benefit extracted by the official's own extortion or coercion is a defense to bribery. Contrast PEN 200.15, which denies the mirror defense to the bribe-receiving official.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-11",
+    lawId: "PEN",
+    section: "200.11",
+    title: "Bribe receiving in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribe receiving in the second degree: a public servant soliciting, accepting or agreeing to accept any benefit valued in excess of $5,000 from another person upon an agreement or understanding that his or her vote, opinion, judgment, action, decision or exercise of discretion as a public servant will thereby be influenced. Class C felony.",
+    practiceNotes:
+      "Mirror of PEN 200.03 from the official's side; solicitation alone completes it, and the over-$5,000 value elevates over PEN 200.10 third degree.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.11",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-12",
+    lawId: "PEN",
+    section: "200.12",
+    title: "Bribe receiving in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribe receiving in the first degree: a public servant soliciting, accepting or agreeing to accept (a) any benefit upon an agreement or understanding that his or her vote, opinion, judgment, action, decision or exercise of discretion will thereby be influenced in the investigation, arrest, detention, prosecution or incarceration of any person for a class A felony defined in Article 220 (controlled substances) or an attempt to commit one; or (b) any benefit valued in excess of $100,000 upon such an agreement or understanding. Class B felony.",
+    practiceNotes:
+      "Official-side mirror of PEN 200.04, with the same two prongs: Article 220 class A drug-felony subject matter, or benefit over $100,000.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.12",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-15",
+    lawId: "PEN",
+    section: "200.15",
+    title: "Bribe receiving; no defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Bribe receiving; no defense: (1) bribe receiving and larceny by extortion, attempted extortion, coercion and attempted coercion are not mutually exclusive, and it is no defense to bribe receiving that by the same conduct the defendant also committed one of those crimes; (2) it is no defense to any Article 200 prosecution that the public servant did not have power or authority to perform the act or omission for which the bribe, gratuity or reward was given.",
+    practiceNotes:
+      "Two doors closed: the official cannot recharacterize the taking as mere extortion to escape bribe receiving, and lack of actual authority to deliver the promised act is no defense anywhere in Article 200.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-20",
+    lawId: "PEN",
+    section: "200.20",
+    title: "Rewarding official misconduct in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Rewarding official misconduct in the second degree: knowingly conferring, or offering or agreeing to confer, any benefit upon a public servant for having violated his duty as a public servant. Class E felony.",
+    practiceNotes:
+      "Backward-looking payment for a duty already violated, so no advance quid pro quo agreement is needed as in bribery; knowledge of the violation is the culpable mental state.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-22",
+    lawId: "PEN",
+    section: "200.22",
+    title: "Rewarding official misconduct in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Rewarding official misconduct in the first degree: knowingly conferring, or offering or agreeing to confer, any benefit upon a public servant for having violated his duty as a public servant in the investigation, arrest, detention, prosecution or incarceration of any person for a class A felony defined in Article 220 (controlled substances) or an attempt to commit one. Class C felony.",
+    practiceNotes:
+      "Same reward-for-past-violation theory as PEN 200.20, elevated to a class C felony only by the Article 220 class A drug-felony subject matter; benefit value does not matter.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.22",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-25",
+    lawId: "PEN",
+    section: "200.25",
+    title: "Receiving reward for official misconduct in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Receiving reward for official misconduct in the second degree: a public servant soliciting, accepting or agreeing to accept any benefit from another person for having violated his duty as a public servant. Class E felony.",
+    practiceNotes:
+      "Official-side mirror of PEN 200.20: payment for a duty violation already committed, no advance agreement required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-27",
+    lawId: "PEN",
+    section: "200.27",
+    title: "Receiving reward for official misconduct in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Receiving reward for official misconduct in the first degree: a public servant soliciting, accepting or agreeing to accept any benefit from another person for having violated his duty as a public servant in the investigation, arrest, detention, prosecution or incarceration of any person for a class A felony defined in Article 220 (controlled substances) or an attempt to commit one. Class C felony.",
+    practiceNotes:
+      "Official-side mirror of PEN 200.22; the Article 220 class A drug-felony subject matter is the sole elevator over PEN 200.25.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.27",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-30",
+    lawId: "PEN",
+    section: "200.30",
+    title: "Giving unlawful gratuities",
+    chapter: "Penal Law",
+    blackletter:
+      "Giving unlawful gratuities: knowingly conferring, or offering or agreeing to confer, any benefit upon a public servant for having engaged in official conduct which he was required or authorized to perform, and for which he was not entitled to any special or additional compensation. Class A misdemeanor.",
+    practiceNotes:
+      "The lawful-act counterpart to rewarding misconduct: even a tip for doing the job right is a crime when no special compensation is authorized. No quid pro quo agreement needed.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-35",
+    lawId: "PEN",
+    section: "200.35",
+    title: "Receiving unlawful gratuities",
+    chapter: "Penal Law",
+    blackletter:
+      "Receiving unlawful gratuities: a public servant soliciting, accepting or agreeing to accept any benefit for having engaged in official conduct which he was required or authorized to perform, and for which he was not entitled to any special or additional compensation. Class A misdemeanor.",
+    practiceNotes:
+      "Official-side mirror of PEN 200.30; solicitation alone completes it, and the conduct rewarded was lawful, required or authorized official action.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-200-40",
+    lawId: "PEN",
+    section: "200.40",
+    title: "Bribe giving and bribe receiving for public office; definition of term",
+    chapter: "Penal Law",
+    blackletter:
+      "Definition for bribe giving and bribe receiving for public office: as used in PEN 200.45 and 200.50, party officer means a person who holds any position or office in a political party, whether by election, appointment or otherwise.",
+    practiceNotes:
+      "Definition only, no offense or classification; it widens PEN 200.45/200.50 beyond public servants to anyone holding a political party position.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/200.40",
+    practice: ["criminal"],
   },
 ];
 

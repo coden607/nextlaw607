@@ -2765,6 +2765,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "200.03";
     },
   },
+  {
+    id: "retr-pen-bribery-first",
+    category: "retrieval-queries",
+    detail: "bribery first degree benefit excess hundred thousand dollars public servant -> PEN 200.04 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bribery first degree benefit excess hundred thousand dollars public servant",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.04";
+    },
+  },
+  {
+    id: "retr-pen-bribery-defense-extortion",
+    category: "retrieval-queries",
+    detail: "bribery defense extortion coercion public servant benefit -> PEN 200.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bribery defense extortion coercion public servant benefit",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.05";
+    },
+  },
+  {
+    id: "retr-pen-bribe-receiving-second",
+    category: "retrieval-queries",
+    detail: "bribe receiving second degree benefit excess five thousand dollars -> PEN 200.11 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bribe receiving second degree benefit excess five thousand dollars",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.11";
+    },
+  },
+  {
+    id: "retr-pen-bribe-receiving-no-defense",
+    category: "retrieval-queries",
+    detail: "bribe receiving no defense power authority perform act omission -> PEN 200.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bribe receiving no defense power authority perform act omission",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.15";
+    },
+  },
+  {
+    id: "retr-pen-rewarding-misconduct-second",
+    category: "retrieval-queries",
+    detail: "rewarding official misconduct second degree knowingly benefit violated duty -> PEN 200.20 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "rewarding official misconduct second degree knowingly benefit violated duty",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.20";
+    },
+  },
+  {
+    id: "retr-pen-receiving-reward-misconduct-first",
+    category: "retrieval-queries",
+    detail: "receiving reward official misconduct first degree article 220 -> PEN 200.27 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "receiving reward official misconduct first degree article 220",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.27";
+    },
+  },
+  {
+    id: "retr-pen-giving-unlawful-gratuities",
+    category: "retrieval-queries",
+    detail: "giving unlawful gratuities benefit official conduct required authorized perform -> PEN 200.30 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "giving unlawful gratuities benefit official conduct required authorized perform",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.30";
+    },
+  },
+  {
+    id: "retr-pen-party-officer-definition",
+    category: "retrieval-queries",
+    detail: "party officer definition political party position bribe public office -> PEN 200.40 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "party officer definition political party position bribe public office",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "200.40";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
