@@ -274,12 +274,12 @@ class CitationEvidence:
     authority_status_current: bool | None
     adverse_authority_search_complete: bool
     adverse_authority_found: bool | None
-    adverse_authority_reviewed: bool = False
-    adverse_authority_disposition: str | None = None
     requested_pinpoint: str | None = None
     verified_pinpoint: str | None = None
     source_text_sha256: str | None = None
     source_url: str | None = None
+    adverse_authority_reviewed: bool = False
+    adverse_authority_disposition: str | None = None
 
 
 @dataclass(frozen=True)
