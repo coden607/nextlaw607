@@ -2941,6 +2941,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "205.17";
     },
   },
+  {
+    id: "retr-pen-absconding-community-treatment",
+    category: "retrieval-queries",
+    detail: "absconding community treatment facility transfer corrections leaves without authorization -> PEN 205.19 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "absconding community treatment facility transfer corrections leaves without authorization",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.19";
+    },
+  },
+  {
+    id: "retr-pen-prison-contraband-second",
+    category: "retrieval-queries",
+    detail: "promoting prison contraband second degree introduces contraband detention facility misdemeanor -> PEN 205.20 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "promoting prison contraband second degree introduces contraband detention facility misdemeanor",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.20";
+    },
+  },
+  {
+    id: "retr-pen-prison-contraband-first",
+    category: "retrieval-queries",
+    detail: "promoting prison contraband first degree dangerous contraband detention facility felony -> PEN 205.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "promoting prison contraband first degree dangerous contraband detention facility felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.25";
+    },
+  },
+  {
+    id: "retr-pen-evading-arrest-mask",
+    category: "retrieval-queries",
+    detail: "evading arrest concealment identity mask facial covering legitimate purpose -> PEN 205.35 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "evading arrest concealment identity mask facial covering legitimate purpose",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.35";
+    },
+  },
+  {
+    id: "retr-pen-renders-criminal-assistance",
+    category: "retrieval-queries",
+    detail: "renders criminal assistance harbors conceals warns suppresses physical evidence definition -> PEN 205.50 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "renders criminal assistance harbors conceals warns suppresses physical evidence definition",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.50";
+    },
+  },
+  {
+    id: "retr-pen-hindering-third",
+    category: "retrieval-queries",
+    detail: "hindering prosecution third degree criminal assistance committed felony misdemeanor -> PEN 205.55 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "hindering prosecution third degree criminal assistance committed felony misdemeanor",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.55";
+    },
+  },
+  {
+    id: "retr-pen-hindering-second",
+    category: "retrieval-queries",
+    detail: "hindering prosecution second degree criminal assistance class felony -> PEN 205.60 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "hindering prosecution second degree criminal assistance class felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.60";
+    },
+  },
+  {
+    id: "retr-pen-hindering-first",
+    category: "retrieval-queries",
+    detail: "hindering prosecution first degree knowing believing class felony conduct -> PEN 205.65 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "hindering prosecution first degree knowing believing class felony conduct",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "205.65";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

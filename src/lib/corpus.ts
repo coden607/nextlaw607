@@ -9636,6 +9636,110 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.18",
     practice: ["criminal"],
   },
+  {
+    id: "pen-205-19",
+    lawId: "PEN",
+    section: "205.19",
+    title: "Absconding from a community treatment facility",
+    chapter: "Penal Law",
+    blackletter:
+      "Absconding from a community treatment facility: having been released from confinement in a correctional institution under the jurisdiction of the state department of corrections and community supervision by transfer to a community treatment facility, leaving that facility without authorization, or intentionally failing to return to it at or before the prescribed return time. Class E felony. Official page notes: expires September 1, 2027.",
+    practiceNotes:
+      "Transfer-to-treatment variant of the absconding offenses; unlike PEN 205.16/205.17 it also covers leaving without authorization, not only late return. Sunset date is on the official page; verify renewal before relying on it after September 1, 2027.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.19",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-20",
+    lawId: "PEN",
+    section: "205.20",
+    title: "Promoting prison contraband in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Promoting prison contraband in the second degree: (1) knowingly and unlawfully introducing any contraband into a detention facility; or (2) being confined in a detention facility, knowingly and unlawfully making, obtaining or possessing any contraband. Class A misdemeanor.",
+    practiceNotes:
+      "Contraband is defined in PEN 205.00 as anything a confined person is prohibited from obtaining or possessing by statute, rule, regulation or order -- the facility rule is an element to prove. Dangerous contraband elevates to PEN 205.25.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-25",
+    lawId: "PEN",
+    section: "205.25",
+    title: "Promoting prison contraband in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Promoting prison contraband in the first degree: (1) knowingly and unlawfully introducing any dangerous contraband into a detention facility; or (2) being confined in a detention facility, knowingly and unlawfully making, obtaining or possessing any dangerous contraband. Class D felony.",
+    practiceNotes:
+      "Dangerous contraband (PEN 205.00) is contraband capable of use endangering the safety or security of the facility or anyone in it; that capability, not the label alone, separates this felony from PEN 205.20.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-35",
+    lawId: "PEN",
+    section: "205.35",
+    title: "Evading arrest by concealment of identity",
+    chapter: "Penal Law",
+    blackletter:
+      "Evading arrest by concealment of identity: in the course of committing a felony or class A misdemeanor, or in immediate flight from one, wearing a mask or facial covering or otherwise obscuring the face, completely or partially, for no legitimate purpose and with intent to prevent identification, apprehension or arrest for that crime. Class B misdemeanor.",
+    practiceNotes:
+      "Current official text is the mask/facial-covering offense; older mirrors carry a different, repealed formulation. Legitimate purpose and specific intent to prevent identification are both elements, and the underlying crime must be a felony or class A misdemeanor.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-50",
+    lawId: "PEN",
+    section: "205.50",
+    title: "Hindering prosecution; definition of term",
+    chapter: "Penal Law",
+    blackletter:
+      "Definition for PEN 205.55/205.60/205.65: a person renders criminal assistance when, intending to prevent, hinder or delay discovery or apprehension of, or the lodging of a criminal charge against, a person known or believed to have committed a crime or to be sought by law enforcement for one, or intending to help a person profit or benefit from a crime, the person (1) harbors or conceals that person; (2) warns of impending discovery or apprehension; (3) provides money, transportation, a weapon, a disguise or other means of avoiding discovery or apprehension; (4) prevents or obstructs, by force, intimidation or deception, anyone from an act that might aid discovery, apprehension or charging; (5) suppresses physical evidence by concealment, alteration or destruction; or (6) aids the person to protect or expeditiously profit from an advantage derived from the crime.",
+    practiceNotes:
+      "Definition only, no classification. Specific intent plus one of the six listed acts; mere silence or failure to report is not listed. The grade in PEN 205.55/205.60/205.65 turns on the assisted person's felony class.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-55",
+    lawId: "PEN",
+    section: "205.55",
+    title: "Hindering prosecution in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Hindering prosecution in the third degree: rendering criminal assistance (PEN 205.50) to a person who has committed a felony. Class A misdemeanor.",
+    practiceNotes:
+      "Base hindering grade; any felony by the assisted person suffices. Class B/C and class A underlying felonies elevate to PEN 205.60/205.65. Pending bills would raise these classifications; they are not current law.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-60",
+    lawId: "PEN",
+    section: "205.60",
+    title: "Hindering prosecution in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Hindering prosecution in the second degree: rendering criminal assistance (PEN 205.50) to a person who has committed a class B or class C felony. Class E felony.",
+    practiceNotes:
+      "Middle hindering grade, keyed to the assisted person's class B or C felony; unlike PEN 205.65 it states no separate knowing-or-believing element about the class.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-205-65",
+    lawId: "PEN",
+    section: "205.65",
+    title: "Hindering prosecution in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Hindering prosecution in the first degree: rendering criminal assistance (PEN 205.50) to a person who has committed a class A felony, knowing or believing that person engaged in conduct constituting a class A felony. Class D felony.",
+    practiceNotes:
+      "Top hindering grade; the knowing-or-believing element about class A conduct is express here and absent from PEN 205.55/205.60, so what the defendant knew about the underlying crime matters.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/205.65",
+    practice: ["criminal"],
+  },
 ];
 
 
