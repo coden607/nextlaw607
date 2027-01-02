@@ -171,10 +171,38 @@ def resolve_main_version(opinions: Sequence[OpinionRecord], opinion_id: int) -> 
         current = by_id[target]
 
 
+class OpinionOrderingStatus(str, Enum):
+    COMPLETE = "complete"
+    INCOMPLETE = "incomplete"
+    DUPLICATE_KEYS = "duplicate_keys"
+
+
+@dataclass(frozen=True)
+class OpinionOrderingResult:
+    opinions: tuple[OpinionRecord, ...]
+    status: OpinionOrderingStatus
+
+    @property
+    def ordered(self) -> bool:
+        return self.status is OpinionOrderingStatus.COMPLETE
+
+
+def order_cluster_opinions(opinions: Sequence[OpinionRecord]) -> OpinionOrderingResult:
+    """Use source ordering_key only when every row has a unique key; otherwise preserve input and abstain."""
+    rows = tuple(opinions)
+    if any(not item.ordering_key for item in rows):
+        return OpinionOrderingResult(rows, OpinionOrderingStatus.INCOMPLETE)
+    keys = [item.ordering_key for item in rows]
+    if len(set(keys)) != len(keys):
+        return OpinionOrderingResult(rows, OpinionOrderingStatus.DUPLICATE_KEYS)
+    return OpinionOrderingResult(tuple(sorted(rows, key=lambda item: item.ordering_key or "")), OpinionOrderingStatus.COMPLETE)
+
+
 class ContentSelectionStatus(str, Enum):
     EXPLICIT_MAIN_CONTENT = "explicit_main_content"
     AMBIGUOUS_MAIN_CONTENT = "ambiguous_main_content"
     OPINION_HTML_WITH_CITATIONS = "opinion_html_with_citations"
+    OPINION_PLAIN_TEXT_FALLBACK = "opinion_plain_text_fallback"
     SINGLE_SOURCE_UNCONFIRMED = "single_source_unconfirmed"
     NO_CONTENT = "no_content"
 
@@ -205,7 +233,7 @@ def select_opinion_text(opinion: OpinionRecord, content_rows: Sequence[OpinionCo
         return SelectedOpinionText(opinion.opinion_id, row.content, row.source, row.content_sha256, ContentSelectionStatus.SINGLE_SOURCE_UNCONFIRMED, False)
     if opinion.plain_text:
         text = opinion.plain_text
-        return SelectedOpinionText(opinion.opinion_id, text, "opinion.plain_text", hashlib.sha256(text.encode()).hexdigest(), ContentSelectionStatus.OPINION_HTML_WITH_CITATIONS, False)
+        return SelectedOpinionText(opinion.opinion_id, text, "opinion.plain_text", hashlib.sha256(text.encode()).hexdigest(), ContentSelectionStatus.OPINION_PLAIN_TEXT_FALLBACK, False)
     return SelectedOpinionText(opinion.opinion_id, None, None, None, ContentSelectionStatus.NO_CONTENT, False)
 
 
