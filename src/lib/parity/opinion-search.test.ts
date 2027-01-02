@@ -8,6 +8,7 @@ import {
   extractOpinionText,
   extractOpinionTextWithSource,
   parseOpinionSourceMetadata,
+  orderOpinionSources,
   findInOpinion,
   homeDepartmentRelation,
   isRealIsoDate,
@@ -178,4 +179,22 @@ test("findInOpinion counts all matches and returns bounded contexts", () => {
   const many = findInOpinion("a a a a a a a a", "a", 3);
   assert.equal(many.count, 8);
   assert.equal(many.contexts.length, 3);
+});
+
+
+test("opinion sources sort only when ordering keys are complete and unique", () => {
+  const records = [
+    { opinionId: 1, orderingKey: "0002" },
+    { opinionId: 2, orderingKey: "0001" },
+  ];
+  const ordered = orderOpinionSources(records);
+  assert.equal(ordered.status, "ordered_by_key");
+  assert.deepEqual(ordered.items.map((item) => item.opinionId), [2, 1]);
+
+  const incomplete = orderOpinionSources([records[0], { opinionId: 3, orderingKey: null }]);
+  assert.equal(incomplete.status, "ordering_key_incomplete");
+  assert.equal(incomplete.items[0].opinionId, 1);
+
+  const duplicate = orderOpinionSources([records[0], { opinionId: 3, orderingKey: "0002" }]);
+  assert.equal(duplicate.status, "duplicate_ordering_keys");
 });
