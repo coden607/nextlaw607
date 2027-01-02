@@ -1,0 +1,64 @@
+# CourtListener opinion identity and citation-integrity contract
+
+## Verified source contract
+
+The CourtListener bulk schema is source-specific and must be treated as versioned input.
+
+- The Opinions export includes opinion ID, cluster ID, opinion type, html_with_citations, plain_text, extracted_by_ocr, and related source metadata.
+- The Opinion Contents export contains one row per content source and includes opinion_id, source, extraction_type, is_main_version, sha1, page_count, download_url, and local_path.
+- The current bulk Opinions export does not expose main_version_id or ordering_key. The REST Opinion API documents main_version and ordering_key, but the bulk export omission means those relationships cannot be reconstructed from the bulk files alone.
+- OpinionContent.is_main_version identifies a preferred content record. It must never be conflated with Opinion.main_version, which relates opinion records.
+
+Official references:
+- https://wiki.free.law/c/courtlistener/help/api/bulk-data/bulk-legal-data
+- https://wiki.free.law/c/courtlistener/help/api/rest/v4/case-law
+- https://github.com/freelawproject/courtlistener/discussions/8727
+- https://github.com/freelawproject/courtlistener/issues/8730
+- https://github.com/freelawproject/courtlistener/blob/main/scripts/make_bulk_data.sh
+
+## Implementation contract
+
+1. Preserve every Opinion row and every Opinion Contents row. Do not collapse records merely because they share a cluster.
+2. Resolve an opinion-version relationship only from an explicit main_version / main_version_id relationship. If the field is absent, return an unresolved status; do not infer it from is_main_version.
+3. Prefer exactly one content record with is_main_version=true. Multiple such records are ambiguous and must not be selected arbitrarily.
+4. If no preferred content record exists, use html_with_citations as the documented opinion-text fallback. Keep plain_text as a lower-confidence fallback.
+5. Store source SHA-1 separately from a locally computed SHA-256. Never compare them as if they were the same digest.
+6. Preserve ordering_key only when supplied by the source. Do not synthesize ordering from row order or IDs.
+7. A citation lookup match proves only that a citation record was found. It does not prove pinpoint fidelity, proposition support, current validity, or absence of adverse authority.
+8. A citeable result requires explicit evidence for existence, source identity, pinpoint, proposition support, jurisdictional fit, temporal validity, current treatment, and a completed adverse-authority pass. Unknown states fail closed.
+
+## Public-data evaluation proposal (not executed)
+
+Dataset: 25 New York appellate opinion clusters, selected from public CourtListener records and official New York reporter/court sources. Include source-diverse clusters where available; do not manufacture a main-version relationship for bulk-only records.
+
+Baseline: current NextLaw607 CourtListener search candidate path, retaining its existing rule that search results are candidates and not automatically verified authority.
+
+Comparison: source-aware records using Opinion Contents and, where available, explicit REST main_version / ordering_key metadata.
+
+Metrics:
+- correct opinion identity / version resolution rate;
+- ambiguous and unresolved relationship detection;
+- content-source selection accuracy;
+- duplicate false-collapse rate;
+- source-text SHA-256 reproducibility;
+- reporter pinpoint fidelity against official reporter pagination;
+- citation existence precision;
+- proposition-support precision, assessed against the cited passage;
+- adverse-authority retrieval recall;
+- temporal-validity classification accuracy;
+- abstention rate on missing and conflicting evidence.
+
+Proposed pass criteria:
+- 100% of explicit main-version links resolve to the referenced opinion;
+- 100% of absent or conflicting relationships remain explicitly unresolved;
+- zero automatic opinion merges based only on shared cluster ID;
+- zero arbitrary selection when multiple content rows are marked main;
+- 100% reproducible hashes for identical source text;
+- zero citation marked citeable when pinpoint, proposition support, temporal validity, current treatment, or adverse-authority review is unknown;
+- at least 95% recall for the manually labeled adverse-authority set, without claiming CourtListener coverage is exhaustive.
+
+The 25-cluster experiment is a proposal only. No bulk data was downloaded, no live query was run, and no benchmark result is claimed. A reversible next step is to run this fixture in an isolated evaluation lane and retain raw public-source snapshots, hashes, labels, and evaluator version.
+
+## Limitations
+
+CourtListener is a discovery and citation-history aid, not a substitute for official New York opinions or a commercial citator. Its records can be incomplete, source text can be OCR-derived, and bulk relationship fields may lag the REST API. The implementation therefore records provenance and uncertainty rather than silently upgrading a repository record into controlling authority.
