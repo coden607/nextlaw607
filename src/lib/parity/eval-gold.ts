@@ -2237,6 +2237,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "178.26";
     },
   },
+  {
+    id: "retr-pen-commercial-bribing-second",
+    category: "retrieval-queries",
+    detail: "commercial bribing second degree benefit employee agent fiduciary without consent intent influence class a misdemeanor -> PEN 180.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "commercial bribing second degree benefit employee agent fiduciary without consent intent influence class a misdemeanor",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "180.00";
+    },
+  },
+  {
+    id: "retr-pen-commercial-bribing-first",
+    category: "retrieval-queries",
+    detail: "commercial bribing first degree benefit exceeds one thousand economic harm two hundred fifty class e felony -> PEN 180.03 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "commercial bribing first degree benefit exceeds one thousand economic harm two hundred fifty class e felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "180.03";
+    },
+  },
+  {
+    id: "retr-pen-commercial-bribe-receiving-second",
+    category: "retrieval-queries",
+    detail: "commercial bribe receiving second degree solicits accepts benefit agreement understanding influence employer affairs -> PEN 180.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "commercial bribe receiving second degree solicits accepts benefit agreement understanding influence employer affairs",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "180.05";
+    },
+  },
+  {
+    id: "retr-pen-bribing-labor-official",
+    category: "retrieval-queries",
+    detail: "bribing labor official benefit intent influence acts decisions duties class d felony -> PEN 180.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bribing labor official benefit intent influence acts decisions duties class d felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "180.15";
+    },
+  },
+  {
+    id: "retr-pen-bribe-receiving-labor-no-defense",
+    category: "retrieval-queries",
+    detail: "bribe receiving labor official no defense extortion coercion not mutually exclusive -> PEN 180.30 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bribe receiving labor official no defense extortion coercion not mutually exclusive",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "180.30";
+    },
+  },
+  {
+    id: "retr-pen-sports-bribing",
+    category: "retrieval-queries",
+    detail: "sports bribing participant best efforts official perform duties improperly class d felony -> PEN 180.40 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "sports bribing participant best efforts official perform duties improperly class d felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "180.40";
+    },
+  },
+  {
+    id: "retr-pen-tampering-sports-contest-first",
+    category: "retrieval-queries",
+    detail: "tampering sports contest first degree pari-mutuel horse race controlled substance assumed name disguised overt act -> PEN 180.51 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "tampering sports contest first degree pari-mutuel horse race controlled substance assumed name disguised overt act",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "180.51";
+    },
+  },
+  {
+    id: "retr-pen-impairing-pari-mutuel-first",
+    category: "retrieval-queries",
+    detail: "impairing integrity pari-mutuel betting system first degree payment exceeds fifteen hundred false data signal -> PEN 180.53 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "impairing integrity pari-mutuel betting system first degree payment exceeds fifteen hundred false data signal",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "180.53";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
