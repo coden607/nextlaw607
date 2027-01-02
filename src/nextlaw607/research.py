@@ -32,6 +32,14 @@ class LegalResearchResult:
     def citable_authorities(self) -> tuple[VerifiedAuthority, ...]:
         return tuple(a for a in self.authorities if a.verification.verified)
 
+    @property
+    def proposition_citable_authorities(self) -> tuple[VerifiedAuthority, ...]:
+        """Authorities cleared for a specific proposition, not merely source existence."""
+        return tuple(
+            item for item in self.authorities
+            if item.verification.verified and item.proposition_evidence is not None
+        )
+
 class ResearchWorkflow:
     def __init__(self, firewall: CitationFirewall | None = None) -> None:
         self.firewall = firewall or CitationFirewall()
