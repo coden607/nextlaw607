@@ -59,7 +59,19 @@ class CitationFirewall:
         """Require both authority verification and separate proposition/pinpoint evidence."""
         authority_decision = self.verify(authority, today=today)
         evidence_decision = evaluate_citation_evidence(evidence)
-        reasons = authority_decision.reasons + evidence_decision.reasons
+        reasons = list(authority_decision.reasons + evidence_decision.reasons)
+        registry = SourceRegistry()
+        if evidence.source_url and not registry.is_registered_url(evidence.source_url):
+            reasons.append("proposition source URL is not registered")
+        elif evidence.source_url and (
+            not registry.is_official_url(evidence.source_url, authority.jurisdiction)
+            or not registry.supports(
+                evidence.source_url,
+                SourceCapability.PRIMARY_TEXT,
+                authority.jurisdiction,
+            )
+        ):
+            reasons.append("proposition pinpoint source is not an official primary-text source")
         if reasons:
             return VerificationDecision(False, "UNVERIFIED — DO NOT CITE", reasons)
         return VerificationDecision(True, "VERIFIED", ())
