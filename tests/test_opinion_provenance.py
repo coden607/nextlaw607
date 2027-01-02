@@ -107,3 +107,14 @@ def test_complete_independently_assessed_evidence_passes_integrity_gate():
         "12", "12", "a" * 64, "https://www.nycourts.gov/reporter/3dseries/2024/example.htm",
     )
     assert evaluate_citation_evidence(evidence).citeable
+
+
+
+def test_current_bulk_fields_resolve_opinion_version_and_preserve_order():
+    old = _opinion(main_version_id="11", ordering_key="0001")
+    main = _opinion(id=11, ordering_key="0002")
+    assert old.main_version_id == 11
+    assert old.ordering_key == "0001"
+    result = resolve_main_version([old, main], 10)
+    assert result.resolved
+    assert result.main_version_id == 11
