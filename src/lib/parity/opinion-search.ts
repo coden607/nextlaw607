@@ -374,6 +374,24 @@ function positiveId(value: unknown): number | null {
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
 }
 
+export type OpinionOrderingStatus = "ordered_by_key" | "ordering_key_incomplete" | "duplicate_ordering_keys";
+
+export function orderOpinionSources<T extends { orderingKey: string | null }>(
+  items: T[],
+): { items: T[]; status: OpinionOrderingStatus } {
+  if (items.some((item) => !item.orderingKey)) {
+    return { items, status: "ordering_key_incomplete" };
+  }
+  const keys = items.map((item) => item.orderingKey as string);
+  if (new Set(keys).size !== keys.length) {
+    return { items, status: "duplicate_ordering_keys" };
+  }
+  return {
+    items: [...items].sort((a, b) => (a.orderingKey ?? "").localeCompare(b.orderingKey ?? "")),
+    status: "ordered_by_key",
+  };
+}
+
 export function parseOpinionSourceMetadata(body: unknown): OpinionSourceMetadata {
   if (!body || typeof body !== "object") {
     return { opinionId: null, clusterId: null, mainVersionId: null, orderingKey: null, opinionType: null, extractedByOcr: null, downloadUrl: null };
