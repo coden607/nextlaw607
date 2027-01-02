@@ -63,3 +63,25 @@ def test_proposition_gate_rejects_unregistered_or_nonprimary_pinpoint_source():
     )
     assert not result.verified
     assert any("not registered" in reason for reason in result.reasons)
+
+
+
+def test_research_workflow_proposition_lane_excludes_lookup_only_candidates():
+    from nextlaw607.research import LegalResearchRequest, ResearchWorkflow
+
+    result = ResearchWorkflow().evaluate_propositions(
+        LegalResearchRequest("Does the rule apply?", "NY"),
+        [(_authority(), _evidence(proposition_support=PropositionSupport.NOT_ASSESSED))],
+    )
+    assert not result.citable_authorities
+    assert result.authorities[0].proposition_evidence is not None
+
+
+def test_research_workflow_proposition_lane_exposes_only_fully_supported_authorities():
+    from nextlaw607.research import LegalResearchRequest, ResearchWorkflow
+
+    result = ResearchWorkflow().evaluate_propositions(
+        LegalResearchRequest("Does the rule apply?", "NY"),
+        [(_authority(), _evidence())],
+    )
+    assert len(result.citable_authorities) == 1
