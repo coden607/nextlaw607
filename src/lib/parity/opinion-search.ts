@@ -348,10 +348,10 @@ function stripHtmlToText(html: string): string {
 }
 
 /**
- * Opinion text from a CourtListener opinion API payload. plain_text is
- * preferred when substantial (>= 200 chars); otherwise the HTML fields
- * are stripped. Returns "" when the payload carries no usable text —
- * callers must report that honestly, never invent text.
+ * Opinion text from a CourtListener opinion API payload. html_with_citations
+ * is preferred because it preserves CourtListener's linked citation markup;
+ * plain_text and other HTML fields are fallbacks. Returns "" when no usable
+ * text exists — callers must report that honestly, never invent text.
  */
 export type OpinionTextField = "html_with_citations" | "plain_text" | "html" | "html_lawbox" | "html_columbia" | "none";
 
