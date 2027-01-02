@@ -57,7 +57,7 @@ Metrics:
 - reporter pinpoint fidelity against official reporter pagination;
 - citation existence precision;
 - proposition-support precision, assessed against the cited passage;
-- adverse-authority retrieval recall;
+- adverse-authority retrieval recall and reviewed-disposition accuracy;
 - temporal-validity classification accuracy;
 - abstention rate on missing and conflicting evidence.
 
