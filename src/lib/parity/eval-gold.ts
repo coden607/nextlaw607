@@ -3117,6 +3117,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "210.50";
     },
   },
+  {
+    id: "retr-pen-bribing-witness",
+    category: "retrieval-queries",
+    detail: "bribing witness benefit agreement understanding testimony influenced absent avoid appearing -> PEN 215.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bribing witness benefit agreement understanding testimony influenced absent avoid appearing",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.00";
+    },
+  },
+  {
+    id: "retr-pen-tampering-witness-fourth",
+    category: "retrieval-queries",
+    detail: "tampering witness fourth degree wrongfully induces absent false statement fraud deceit affect testimony -> PEN 215.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "tampering witness fourth degree wrongfully induces absent false statement fraud deceit affect testimony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.10";
+    },
+  },
+  {
+    id: "retr-pen-tampering-witness-third",
+    category: "retrieval-queries",
+    detail: "tampering witness third degree criminal proceeding compel swear falsely fear physical injury -> PEN 215.11 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "tampering witness third degree criminal proceeding compel swear falsely fear physical injury",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.11";
+    },
+  },
+  {
+    id: "retr-pen-tampering-witness-first",
+    category: "retrieval-queries",
+    detail: "tampering witness first degree intentionally serious physical injury obstruct testimony class felony -> PEN 215.13 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "tampering witness first degree intentionally serious physical injury obstruct testimony class felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.13";
+    },
+  },
+  {
+    id: "retr-pen-employer-penalizing-witness",
+    category: "retrieval-queries",
+    detail: "employer unlawfully penalizing witness victim discharge penalty subpoenaed criminal proceeding wages withheld -> PEN 215.14 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "employer unlawfully penalizing witness victim discharge penalty subpoenaed criminal proceeding wages withheld",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.14";
+    },
+  },
+  {
+    id: "retr-pen-intimidating-victim-third",
+    category: "retrieval-queries",
+    detail: "intimidating victim witness third degree possesses information criminal transaction refrain communicating property damages -> PEN 215.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "intimidating victim witness third degree possesses information criminal transaction refrain communicating property damages",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.15";
+    },
+  },
+  {
+    id: "retr-pen-intimidating-victim-first",
+    category: "retrieval-queries",
+    detail: "intimidating victim witness first degree serious physical injury obstruct communication information grand jury prosecutor -> PEN 215.17 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "intimidating victim witness first degree serious physical injury obstruct communication information grand jury prosecutor",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.17";
+    },
+  },
+  {
+    id: "retr-pen-bribing-juror",
+    category: "retrieval-queries",
+    detail: "bribing juror benefit agreement understanding vote opinion judgment decision influenced -> PEN 215.19 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bribing juror benefit agreement understanding vote opinion judgment decision influenced",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "215.19";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
