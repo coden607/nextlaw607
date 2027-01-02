@@ -2589,6 +2589,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "190.76";
     },
   },
+  {
+    id: "retr-pen-aggravated-identity-theft",
+    category: "retrieval-queries",
+    detail: "aggravated identity theft armed forces deployed outside continental united states five hundred -> PEN 190.80-a first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "aggravated identity theft armed forces deployed outside continental united states five hundred",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.80-a";
+    },
+  },
+  {
+    id: "retr-pen-identity-theft-third",
+    category: "retrieval-queries",
+    detail: "identity theft third degree intent defraud assumes identity class A misdemeanor -> PEN 190.78 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "identity theft third degree intent defraud assumes identity class A misdemeanor",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.78";
+    },
+  },
+  {
+    id: "retr-pen-unlawful-possession-id-second",
+    category: "retrieval-queries",
+    detail: "unlawful possession personal identification information second degree two hundred fifty items -> PEN 190.82 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "unlawful possession personal identification information second degree two hundred fifty items",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.82";
+    },
+  },
+  {
+    id: "retr-pen-identity-theft-defenses",
+    category: "retrieval-queries",
+    detail: "identity theft affirmative defense under twenty-one purchasing alcohol tobacco age restricted -> PEN 190.84 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "identity theft affirmative defense under twenty-one purchasing alcohol tobacco age restricted",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.84";
+    },
+  },
+  {
+    id: "retr-pen-skimmer-second",
+    category: "retrieval-queries",
+    detail: "skimmer device second degree credit card debit card public benefit card intent identity theft -> PEN 190.85 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "skimmer device second degree credit card debit card public benefit card intent identity theft",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.85";
+    },
+  },
+  {
+    id: "retr-pen-immigrant-assistance-second",
+    category: "retrieval-queries",
+    detail: "immigrant assistant services fraud second degree class A misdemeanor wrongfully obtains property -> PEN 190.87 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "immigrant assistant services fraud second degree class A misdemeanor wrongfully obtains property",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.87";
+    },
+  },
+  {
+    id: "retr-pen-immigrant-assistance-first",
+    category: "retrieval-queries",
+    detail: "immigrant assistance services fraud first degree property exceeds one thousand dollars -> PEN 190.89 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "immigrant assistance services fraud first degree property exceeds one thousand dollars",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.89";
+    },
+  },
+  {
+    id: "retr-pen-veterans-benefits-compensation",
+    category: "retrieval-queries",
+    detail: "unlawful compensation veterans benefits matter knowingly willfully general business law 349-f -> PEN 190.90 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "unlawful compensation veterans benefits matter knowingly willfully general business law 349-f",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.90";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
