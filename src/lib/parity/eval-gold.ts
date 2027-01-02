@@ -2501,6 +2501,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "190.27";
     },
   },
+  {
+    id: "retr-pen-concealing-will",
+    category: "retrieval-queries",
+    detail: "unlawfully concealing will intent defraud conceals secretes suppresses mutilates destroys codicil testamentary -> PEN 190.30 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "unlawfully concealing will intent defraud conceals secretes suppresses mutilates destroys codicil testamentary",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.30";
+    },
+  },
+  {
+    id: "retr-pen-criminal-usury-second",
+    category: "retrieval-queries",
+    detail: "criminal usury second degree knowingly charges interest exceeding twenty-five percent per annum loan -> PEN 190.40 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal usury second degree knowingly charges interest exceeding twenty-five percent per annum loan",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.40";
+    },
+  },
+  {
+    id: "retr-pen-criminal-usury-first",
+    category: "retrieval-queries",
+    detail: "criminal usury first degree previously convicted scheme business making collecting usurious loans -> PEN 190.42 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal usury first degree previously convicted scheme business making collecting usurious loans",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.42";
+    },
+  },
+  {
+    id: "retr-pen-unlawful-collection-practices",
+    category: "retrieval-queries",
+    detail: "unlawful collection practices simulates summons complaint court order seal enforce claim judgment -> PEN 190.50 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "unlawful collection practices simulates summons complaint court order seal enforce claim judgment",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.50";
+    },
+  },
+  {
+    id: "retr-pen-scheme-defraud-second",
+    category: "retrieval-queries",
+    detail: "scheme defraud second degree systematic ongoing course conduct more than one person obtains property -> PEN 190.60 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "scheme defraud second degree systematic ongoing course conduct more than one person obtains property",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.60";
+    },
+  },
+  {
+    id: "retr-pen-scheme-defraud-state-prescriptions",
+    category: "retrieval-queries",
+    detail: "scheme defraud state unlawfully selling prescriptions reimburse thousand dollars goods services -> PEN 190.70 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "scheme defraud state unlawfully selling prescriptions reimburse thousand dollars goods services",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.70";
+    },
+  },
+  {
+    id: "retr-pen-unauthorized-radio-transmission",
+    category: "retrieval-queries",
+    detail: "unauthorized radio transmission knowingly frequency AM FM kilohertz megahertz FCC license -> PEN 190.72 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "unauthorized radio transmission knowingly frequency AM FM kilohertz megahertz FCC license",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.72";
+    },
+  },
+  {
+    id: "retr-pen-access-device-first",
+    category: "retrieval-queries",
+    detail: "criminal use access device first degree telecommunications services value exceeds one thousand dollars -> PEN 190.76 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal use access device first degree telecommunications services value exceeds one thousand dollars",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.76";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

@@ -8858,6 +8858,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.27",
     practice: ["criminal"],
   },
+  {
+    id: "pen-190-30",
+    lawId: "PEN",
+    section: "190.30",
+    title: "Unlawfully concealing a will",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawfully concealing a will: with intent to defraud, concealing, secreting, suppressing, mutilating or destroying a will, codicil or other testamentary instrument. Class E felony.",
+    practiceNotes:
+      "Intent to defraud plus concealment/destruction of a testamentary instrument; no probate filing required.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-35",
+    lawId: "PEN",
+    section: "190.35",
+    title: "Misconduct by corporate official",
+    chapter: "Penal Law",
+    blackletter:
+      "Misconduct by corporate official: (1) a stock-corporation director knowingly concurring in a vote/act intended to make an unlawful dividend, pay out capital stock to a stockholder unlawfully, discount/receive a note or debt evidence for a called capital-stock installment or to let a stockholder withdraw paid-in money, or apply corporate funds to buy its own shares except as law provides; or (2) a director/officer issuing or concurring to issue capital stock beyond the duly authorized amount, or selling/agreeing to sell or being interested in selling shares they do not actually own (bona fide public-offering underwriter/dealer sales excepted). Class B misdemeanor.",
+    practiceNotes:
+      "Stock corporations only; knowing concurrence for the dividend/capital theories.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-40",
+    lawId: "PEN",
+    section: "190.40",
+    title: "Criminal usury in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal usury in the second degree: not being authorized or permitted by law, knowingly charging, taking or receiving money or other property as interest on a loan or forbearance of money or other property at a rate exceeding twenty-five percent per year, or the equivalent rate for a longer or shorter period. Class E felony.",
+    practiceNotes:
+      "The 25% criminal-usury ceiling; authorization by law is the carve-out.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-42",
+    lawId: "PEN",
+    section: "190.42",
+    title: "Criminal usury in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal usury in the first degree: the same unauthorized knowing charge/taking/receipt of interest above twenty-five percent per year (or equivalent) as PEN 190.40, plus either a prior conviction for criminal usury or its attempt, or conduct that was part of a scheme or business of making or collecting usurious loans. Class C felony.",
+    practiceNotes:
+      "Same rate threshold as second degree; prior conviction or loan-sharking scheme/business elevates.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.42",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-45",
+    lawId: "PEN",
+    section: "190.45",
+    title: "Possession of usurious loan records",
+    chapter: "Penal Law",
+    blackletter:
+      "Possession of usurious loan records: with knowledge of its contents, possessing any writing, paper, instrument or article used to record criminally usurious transactions prohibited by PEN 190.40. Class A misdemeanor.",
+    practiceNotes:
+      "Knowledge of contents required; records must be of 190.40-prohibited transactions.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-50",
+    lawId: "PEN",
+    section: "190.50",
+    title: "Unlawful collection practices",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful collection practices: with intent to enforce a claim or judgment for money or property, knowingly sending, mailing or delivering a notice, document or instrument that has no judicial or official sanction and whose format/appearance simulates a summons, complaint, court order or process, or a government insignia, seal or printed form, or is otherwise calculated to induce belief it has judicial or official sanction. Class B misdemeanor.",
+    practiceNotes:
+      "Fake court papers to collect a debt; genuinely issued process is outside the section.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.50",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-55",
+    lawId: "PEN",
+    section: "190.55",
+    title: "Making a false statement of credit terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Making a false statement of credit terms: knowingly and willfully violating chapter two of the federal Truth in Lending Act and its regulations (as amended) by understating or failing to state the interest rate required to be disclosed, or by failing to make, or making a false, inaccurate or incomplete statement of, other credit terms in violation of that act. Class A misdemeanor.",
+    practiceNotes:
+      "State crime keyed to federal Truth in Lending disclosure duties; knowing and willful.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-60",
+    lawId: "PEN",
+    section: "190.60",
+    title: "Scheme to defraud in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Scheme to defraud in the second degree: engaging in a scheme constituting a systematic ongoing course of conduct with intent to defraud more than one person, or to obtain property from more than one person by false or fraudulent pretenses, representations or promises, and so obtaining property from one or more of them. The prosecution must prove the identity of at least one person from whom property was obtained, but not of any other intended victim. Class A misdemeanor.",
+    practiceNotes:
+      "More-than-one-person intent plus property actually obtained; PEN 190.65 first degree is the felony grade.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.60",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-70",
+    lawId: "PEN",
+    section: "190.70",
+    title: "Scheme to defraud the state by unlawfully selling prescriptions",
+    chapter: "Penal Law",
+    blackletter:
+      "Scheme to defraud the state by unlawfully selling prescriptions: with intent to defraud the state, engaging in a scheme constituting a systematic, ongoing course of conduct to make, sell, deliver for sale or offer for sale one or more prescriptions, and so obtaining goods or services from the state worth more than $1,000, or causing the state to reimburse another more than $1,000 for delivering such goods or services. Class A misdemeanor.",
+    practiceNotes:
+      "State as victim; over-$1,000 obtained or reimbursed is the threshold.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.70",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-72",
+    lawId: "PEN",
+    section: "190.72",
+    title: "Unauthorized radio transmission",
+    chapter: "Penal Law",
+    blackletter:
+      "Unauthorized radio transmission: knowingly making or causing a radio transmission in New York on a frequency assigned and licensed by the FCC for AM stations (530-1700 kHz) or FM stations (88-108 MHz), without authorization or first obtaining a license from the FCC or a duly authorized federal agency, in violation of federal law. Class A misdemeanor.",
+    practiceNotes:
+      "Pirate AM/FM broadcasting; pending bills to make it a class D felony are not current law.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.72",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-75",
+    lawId: "PEN",
+    section: "190.75",
+    title: "Criminal use of an access device in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal use of an access device in the second degree: knowingly using an access device (as defined in PEN 155.00(7-c)) without the owner's consent, intending to unlawfully obtain telecommunications services for oneself or a third person. Class A misdemeanor.",
+    practiceNotes:
+      "Telecommunications services only; no value threshold at second degree.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.75",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-76",
+    lawId: "PEN",
+    section: "190.76",
+    title: "Criminal use of an access device in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal use of an access device in the first degree: knowingly using an access device (as defined in PEN 155.00(7-c)) without the owner's consent, intending to unlawfully obtain telecommunications services for oneself or a third person, and so obtaining such services worth more than $1,000. Class E felony.",
+    practiceNotes:
+      "Over-$1,000 in telecommunications services obtained elevates second degree to a felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.76",
+    practice: ["criminal"],
+  },
 ];
 
 
