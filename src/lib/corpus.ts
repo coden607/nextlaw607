@@ -9013,6 +9013,174 @@ export const STATUTES: StatuteDoc[] = [
       "Over-$1,000 in telecommunications services obtained elevates second degree to a felony.",
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.76",
     practice: ["criminal"],
+  },  {
+    id: "pen-190-77",
+    lawId: "PEN",
+    section: "190.77",
+    title: "Offenses involving theft of identity; definitions",
+    chapter: "Penal Law",
+    blackletter:
+      "Definitions for the identity-theft offenses: personal identifying information (for PEN 190.78, 190.79, 190.80, 190.80-a and 190.85) covers name, address, telephone number, date of birth, driver's license and social security numbers, place of employment, mother's maiden name, financial, savings, checking, brokerage, credit and debit card account numbers or codes, ATM number or code, taxpayer identification number, computer system password, signature or copy, electronic signature, unique biometric data (fingerprint, voice print, retinal or iris image), telephone calling card number, mobile identification number or code, electronic serial number or personal identification number, medical information, health insurance information, or any other name, number, code or information usable alone or with other information to assume another person's identity. Also defines electronic signature (State Technology Law 302(3)), personal identification number, member of the armed forces, medical information and health insurance information.",
+    practiceNotes:
+      "The catch-all identity-assumption clause is broad; check which defined term the charged section actually uses -- 190.81-190.83 use a narrower list.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.77",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-78",
+    lawId: "PEN",
+    section: "190.78",
+    title: "Identity theft in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Identity theft in the third degree: knowingly and with intent to defraud assuming another person's identity by presenting oneself as, acting as, or using the personal identifying information of that person, and thereby obtaining goods, money, property or services or using credit in that person's name or causing financial loss to that or another person, or committing a class A misdemeanor or higher-level crime. Class A misdemeanor.",
+    practiceNotes:
+      "No dollar threshold at third degree; knowledge, intent to defraud and the thereby-result are the contested elements.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.78",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-79",
+    lawId: "PEN",
+    section: "190.79",
+    title: "Identity theft in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Identity theft in the second degree: the same knowing, intent-to-defraud identity assumption as PEN 190.78, and thereby obtaining goods, money, property, services or credit in the other person's name in an aggregate amount exceeding $500, or causing financial loss exceeding $500, or committing, attempting or acting as accessory to a felony, or committing third-degree identity theft after a listed identity-theft, unlawful-possession, skimmer or grand-larceny conviction within the last five years. Class E felony.",
+    practiceNotes:
+      "Aggregate amount and the five-year prior-conviction window drive elevation; itemize transactions and verify the prior is a listed offense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.79",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-80-a",
+    lawId: "PEN",
+    section: "190.80-a",
+    title: "Aggravated identity theft",
+    chapter: "Penal Law",
+    blackletter:
+      "Aggravated identity theft: knowingly and with intent to defraud assuming another person's identity by presenting oneself as, acting as, or using that person's personal identifying information, knowing that person is a member of the armed forces presently deployed outside the continental United States, and thereby obtaining goods, money, property, services or credit in the member's name exceeding $500 in aggregate, or causing the member financial loss exceeding $500. Class D felony.",
+    practiceNotes:
+      "Double knowledge element -- armed-forces membership and present deployment outside the continental United States -- plus the over-$500 result.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.80-A",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-81",
+    lawId: "PEN",
+    section: "190.81",
+    title: "Unlawful possession of personal identification information in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful possession of personal identification information in the third degree: knowingly possessing another person's financial services, savings, checking, brokerage, credit card, debit card or ATM account number or code, personal identification number, mother's maiden name, computer system password, electronic signature or unique biometric data (fingerprint, voice print, retinal or iris image), knowing the information is intended to be used in furtherance of a crime defined in the Penal Law. Class A misdemeanor.",
+    practiceNotes:
+      "Possession plus knowledge of intended criminal use; the listed categories are narrower than the PEN 190.77 definition.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.81",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-82",
+    lawId: "PEN",
+    section: "190.82",
+    title: "Unlawful possession of personal identification information in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful possession of personal identification information in the second degree: knowingly possessing 250 or more items of the personal identification information listed in PEN 190.81 (account numbers or codes, personal identification number, mother's maiden name, computer password, electronic signature, unique biometric data) of another person, knowing the information is intended to be used in furtherance of a crime defined in the Penal Law. Class E felony.",
+    practiceNotes:
+      "The 250-item count is the elevation element; how items are counted (duplicates, same person) is worth challenging.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.82",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-83",
+    lawId: "PEN",
+    section: "190.83",
+    title: "Unlawful possession of personal identification information in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful possession of personal identification information in the first degree: committing second-degree unlawful possession (PEN 190.82) and, with intent to further second-degree identity theft, supervising more than three accomplices; or after a listed identity-theft, unlawful-possession, skimmer or grand-larceny conviction within the last five years; or with intent to further second-degree identity theft, supervising more than two accomplices while knowing the information belongs to a member of the armed forces presently deployed outside the continental United States. Class D felony.",
+    practiceNotes:
+      "Supervision counts differ by prong (more than three generally, more than two for the deployed-service-member prong).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.83",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-84",
+    lawId: "PEN",
+    section: "190.84",
+    title: "Defenses",
+    chapter: "Penal Law",
+    blackletter:
+      "Affirmative defenses to identity theft or unlawful possession of personal identification information under Article 190: the person was under 21 and used or possessed another's information solely to purchase alcohol; was under 18 and did so solely to purchase tobacco products; or used or possessed the information solely to misrepresent age to gain access to an age-restricted place.",
+    practiceNotes:
+      "Affirmative defense, so the defendant carries the burden; solely-for-the-purpose wording is the limit.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.84",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-85",
+    lawId: "PEN",
+    section: "190.85",
+    title: "Unlawful possession of a skimmer device in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful possession of a skimmer device in the second degree: possessing a skimmer device -- a device designed or adapted to obtain personal identifying information from a credit card, debit card, public benefit card, access card or device, or other card or device containing such information -- with intent that it be used in furtherance of identity theft or unlawful possession of personal identification information under Article 190. Class A misdemeanor.",
+    practiceNotes:
+      "Intent for the device's use, not mere possession of dual-use hardware, is the element to test.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.85",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-86",
+    lawId: "PEN",
+    section: "190.86",
+    title: "Unlawful possession of a skimmer device in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful possession of a skimmer device in the first degree: committing second-degree skimmer possession (PEN 190.85) after a listed identity-theft, unlawful-possession, skimmer or grand-larceny conviction within the last five years. Class E felony.",
+    practiceNotes:
+      "Elevation is prior-conviction only; verify the prior is listed and inside the five-year window.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.86",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-87",
+    lawId: "PEN",
+    section: "190.87",
+    title: "Immigrant assistant services fraud in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Immigrant assistance services fraud in the second degree: with intent to defraud a person seeking immigrant assistance services (General Business Law Article 28-C) from the defendant, violating General Business Law 460-d with intent to obtain property from that person by false or fraudulent pretenses, representations or promises, and thereby wrongfully obtaining such property. Class A misdemeanor. The official section caption reads assistant; the body reads assistance.",
+    practiceNotes:
+      "Incorporates the General Business Law 460-d prohibited acts; identify the specific 460-d violation charged. There is no PEN 190.88.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.87",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-89",
+    lawId: "PEN",
+    section: "190.89",
+    title: "Immigrant assistance services fraud in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Immigrant assistance services fraud in the first degree: the same conduct as PEN 190.87 -- intent to defraud a person seeking immigrant assistance services, violating General Business Law 460-d to obtain property by false or fraudulent pretenses, representations or promises -- where the property wrongfully obtained exceeds $1,000 in value. Class E felony.",
+    practiceNotes:
+      "Over-$1,000 property value elevates second degree to a felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.89",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-90",
+    lawId: "PEN",
+    section: "190.90",
+    title: "Unlawful compensation in a veterans' benefits matter",
+    chapter: "Penal Law",
+    blackletter:
+      "Unlawful compensation in a veterans' benefits matter: knowingly and willfully violating paragraph (a) of subdivision two of General Business Law 349-f, the pension-poaching provision restricting soliciting, contracting for, charging or receiving fees or compensation in a veterans' benefits matter except as permitted under federal law or state law. Class A misdemeanor.",
+    practiceNotes:
+      "Newer section incorporating General Business Law 349-f(2)(a); the federal-permission exception lives in that incorporated text.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.90",
+    practice: ["criminal"],
   },
 ];
 
