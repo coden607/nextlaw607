@@ -195,7 +195,16 @@ export const fetchOpinionFullText = createServerFn({ method: "POST" })
           const joined = ordered.items.map((item) => item.text).filter(Boolean).join("\n\n---\n\n");
           if (joined.length >= 500) {
             const provenance: OpinionReaderProvenance = {
-              opinions: ordered.items.map(({ text: _text, ...metadata }) => metadata),
+              opinions: ordered.items.map((item) => ({
+                opinionId: item.opinionId,
+                clusterId: item.clusterId,
+                mainVersionId: item.mainVersionId,
+                orderingKey: item.orderingKey,
+                opinionType: item.opinionType,
+                extractedByOcr: item.extractedByOcr,
+                downloadUrl: item.downloadUrl,
+                textField: item.textField,
+              })),
               ordering: ordered.status,
             };
             return finish(joined, "CourtListener API opinion text (html_with_citations preferred)", provenance);
