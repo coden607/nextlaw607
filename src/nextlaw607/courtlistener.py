@@ -160,11 +160,13 @@ class CourtListenerClient:
                 and str(cluster.get("id", "")).isdigit()
                 and int(cluster["id"]) > 0
             )
+            normalized = item.get("normalized_citations")
+            normalized_values = normalized if isinstance(normalized, list) else []
             results.append(CitationLookupResult(
                 citation=str(item.get("citation") or ""),
                 status=status_map.get(int(item.get("status", 0)), CitationExistence.UNAVAILABLE),
                 http_status=int(item.get("status", 0)),
-                normalized_citations=tuple(str(value) for value in item.get("normalized_citations", []) if value),
+                normalized_citations=tuple(str(value) for value in normalized_values if value),
                 start_index=int(item["start_index"]) if item.get("start_index") is not None else None,
                 end_index=int(item["end_index"]) if item.get("end_index") is not None else None,
                 error_message=str(item.get("error_message") or ""),
