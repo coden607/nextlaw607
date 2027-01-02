@@ -1,10 +1,11 @@
 from __future__ import annotations
 
+import csv
 import hashlib
 import re
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Mapping, Sequence
+from typing import Any, Iterator, Mapping, Sequence, TextIO
 
 
 def _optional_int(value: Any) -> int | None:
@@ -104,6 +105,28 @@ class OpinionContentRecord:
     @property
     def content_sha256(self) -> str:
         return hashlib.sha256(self.content.encode("utf-8")).hexdigest()
+
+
+def read_opinion_csv(stream: TextIO) -> Iterator[OpinionRecord]:
+    """Stream the CourtListener Opinions CSV; relationship fields remain optional for old dumps."""
+    reader = csv.DictReader(stream)
+    headers = set(reader.fieldnames or ())
+    missing = {"id", "cluster_id"} - headers
+    if missing:
+        raise ValueError(f"opinions CSV is missing required columns: {', '.join(sorted(missing))}")
+    for row in reader:
+        yield OpinionRecord.from_mapping(row)
+
+
+def read_opinion_contents_csv(stream: TextIO) -> Iterator[OpinionContentRecord]:
+    """Stream the source-specific Opinion Contents CSV without collapsing source rows."""
+    reader = csv.DictReader(stream)
+    headers = set(reader.fieldnames or ())
+    missing = {"id", "opinion_id", "content"} - headers
+    if missing:
+        raise ValueError(f"opinion-contents CSV is missing required columns: {', '.join(sorted(missing))}")
+    for row in reader:
+        yield OpinionContentRecord.from_mapping(row)
 
 
 class OpinionVersionStatus(str, Enum):
