@@ -8117,6 +8117,227 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/170.70",
     practice: ["criminal"],
   },
+  {
+    id: "pen-175-00",
+    lawId: "PEN",
+    section: "175.00",
+    title: "Definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "False written statement definitions (for PEN Article 175): (1) enterprise means any entity of one or more persons, corporate or otherwise, public or private, engaged in business, commercial, professional, industrial, eleemosynary, social, political or governmental activity; (2) business record means any writing or article, including computer data or a computer program, kept or maintained by an enterprise to evidence or reflect its condition or activity; (3) written instrument means any instrument or article, including computer data or a computer program, containing written or printed matter or its equivalent, used to recite, embody, convey or record information or as a symbol or evidence of value, right, privilege or identification, capable of being used to some person's advantage or disadvantage.",
+    practiceNotes:
+      "Enterprise and business record are broad -- computer data counts, and a one-person entity qualifies.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/175.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-175-05",
+    lawId: "PEN",
+    section: "175.05",
+    title: "Falsifying business records in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Falsifying business records in the second degree: with intent to defraud, (1) making or causing a false entry in an enterprise's business records; (2) altering, erasing, obliterating, deleting, removing or destroying a true entry; (3) omitting a true entry in violation of a duty known to be imposed by law or by the nature of the person's position; or (4) preventing the making of a true entry or causing its omission. Class A misdemeanor.",
+    practiceNotes:
+      "Baseline falsifying-business-records charge; intent to defraud is the mens rea, no other crime need be intended (that elevates to PEN 175.10).",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/175.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-175-10",
+    lawId: "PEN",
+    section: "175.10",
+    title: "Falsifying business records in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Falsifying business records in the first degree: committing falsifying business records in the second degree (PEN 175.05) where the intent to defraud includes an intent to commit another crime or to aid or conceal its commission. Class E felony.",
+    practiceNotes:
+      "Felony grade turns entirely on the added intent to commit, aid or conceal another crime.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/175.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-175-15",
+    lawId: "PEN",
+    section: "175.15",
+    title: "Falsifying business records; defense",
+    chapter: "Penal Law",
+    blackletter:
+      "Falsifying business records defense: in any prosecution for falsifying business records, it is an affirmative defense that the defendant was a clerk, bookkeeper or other employee who, without personal benefit, merely executed the orders of the employer or of a superior officer or employee generally authorized to direct the defendant's activities.",
+    practiceNotes:
+      "Affirmative defense for subordinate employees acting on orders without personal benefit; defendant bears the burden.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/175.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-175-20",
+    lawId: "PEN",
+    section: "175.20",
+    title: "Tampering with public records in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with public records in the second degree: knowing the person lacks authority from anyone entitled to grant it, knowingly removing, mutilating, destroying, concealing, making a false entry in or falsely altering any record or other written instrument filed with, deposited in, or otherwise constituting a record of a public office or public servant. Class A misdemeanor.",
+    practiceNotes:
+      "No intent to defraud required at this grade -- unauthorized knowing tampering suffices; defraud intent makes it PEN 175.25.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/175.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-175-25",
+    lawId: "PEN",
+    section: "175.25",
+    title: "Tampering with public records in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Tampering with public records in the first degree: knowing the person lacks authority from anyone entitled to grant it, and with intent to defraud, knowingly removing, mutilating, destroying, concealing, making a false entry in or falsely altering any record or other written instrument filed with, deposited in, or otherwise constituting a record of a public office or public servant. Class D felony.",
+    practiceNotes:
+      "Same conduct as PEN 175.20 plus intent to defraud jumps two grades to a class D felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/175.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-175-30",
+    lawId: "PEN",
+    section: "175.30",
+    title: "Offering a false instrument for filing in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Offering a false instrument for filing in the second degree: knowing a written instrument contains a false statement or false information, offering or presenting it to a public office or public servant with knowledge or belief that it will be filed with, registered or recorded in or otherwise become part of that office's or servant's records. Class A misdemeanor.",
+    practiceNotes:
+      "Knowledge of falsity plus expected filing; no intent to defraud needed at this grade.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/175.30",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-175-35",
+    lawId: "PEN",
+    section: "175.35",
+    title: "Offering a false instrument for filing in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Offering a false instrument for filing in the first degree: (1) knowing a written instrument contains a false statement or false information, and with intent to defraud the state or any political subdivision, public authority or public benefit corporation, offering or presenting it to a public office, public servant, public authority or public benefit corporation with knowledge or belief it will be filed, registered, recorded or otherwise become part of its records; or (2) committing offering a false instrument for filing in the second degree where the instrument is a UCC 9-502 financing statement, the asserted collateral is property of a state or local officer (Public Officers Law section 2) or a judge or justice of the unified court system, the statement relates to no actual transaction, and it was filed in retaliation for that person's performance of official duties. Class E felony.",
+    practiceNotes:
+      "Two felony paths: intent to defraud a public entity, or retaliatory fake UCC financing statements against officials and judges.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/175.35",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-175-40",
+    lawId: "PEN",
+    section: "175.40",
+    title: "Issuing a false certificate",
+    chapter: "Penal Law",
+    blackletter:
+      "Issuing a false certificate: being a public servant authorized by law to make or issue official certificates or other official written instruments, and with intent to defraud, deceive or injure another, issuing such an instrument, or making it with intent that it be issued, knowing it contains a false statement or false information. Class E felony.",
+    practiceNotes:
+      "Only public servants authorized to issue official certificates; making with intent to issue counts even before issuance.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/175.40",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-175-45",
+    lawId: "PEN",
+    section: "175.45",
+    title: "Issuing a false financial statement",
+    chapter: "Penal Law",
+    blackletter:
+      "Issuing a false financial statement: with intent to defraud, (1) knowingly making or uttering a written instrument purporting to describe a person's financial condition or ability to pay that is inaccurate in some material respect; or (2) representing in writing that such an instrument describing financial condition or ability to pay as of a prior date is accurate as to current condition or ability to pay, knowing it is materially inaccurate in that respect. Class A misdemeanor.",
+    practiceNotes:
+      "Material inaccuracy is the line; stale statements re-presented as current are the second theory.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/175.45",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-178-00",
+    lawId: "PEN",
+    section: "178.00",
+    title: "Criminal diversion of prescription medications and prescriptions; definitions",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal diversion definitions (for PEN Article 178): (1) prescription medication or device means any article for which a prescription is required to be lawfully sold, delivered or distributed by a person authorized by law to practice pharmacy; (2) prescription means a direction or authorization by written prescription form or oral prescription permitting a person to lawfully obtain a prescription medication or device from an authorized dispenser; (3) criminal diversion act means knowingly (a) transferring or delivering, for anything of pecuniary value, a prescription medication or device with knowledge or reasonable grounds to know the recipient has no medical need for it, (b) receiving, for anything of pecuniary value, a prescription medication or device with knowledge or reasonable grounds to know the seller or transferor is not authorized by law to sell or transfer it, (c) transferring or delivering a prescription for anything of pecuniary value, or (d) receiving a prescription for anything of pecuniary value. Prescribing, dispensing or receipt of brand-name or generic mifepristone or any medication-abortion drug is not a criminal diversion act solely because it is no longer FDA-approved or no longer bears the current label, if its labeling was true and accurate when manufactured and the drug is recommended for the prescribed purpose under current World Health Organization guidelines.",
+    practiceNotes:
+      "Pecuniary value exchange is required; the mifepristone/medication-abortion carve-out turns on manufacture-time labeling and WHO guidelines.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/178.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-178-05",
+    lawId: "PEN",
+    section: "178.05",
+    title: "Criminal diversion of prescription medications and prescriptions; limitation",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal diversion limitation: PEN Article 178 does not apply to (a) a duly licensed physician or other person authorized to issue a prescription acting in good faith in the lawful course of the profession, (b) a duly licensed pharmacist acting in good faith in the lawful course of pharmacy practice, or (c) a person acting in good faith seeking treatment for a medical condition or assisting another to obtain treatment. No provision of the article on sale of a prescription medication or device authorizes any act prohibited by Public Health Law Article 33 or PEN Article 220.",
+    practiceNotes:
+      "Good-faith prescribers, pharmacists and treatment-seekers are outside the article; controlled-substance laws still apply.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/178.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-178-10",
+    lawId: "PEN",
+    section: "178.10",
+    title: "Criminal diversion of prescription medications and prescriptions in the fourth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal diversion of prescription medications and prescriptions in the fourth degree: committing a criminal diversion act (PEN 178.00). Class A misdemeanor.",
+    practiceNotes:
+      "Baseline diversion grade; benefit value and priors elevate under PEN 178.15-178.25.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/178.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-178-15",
+    lawId: "PEN",
+    section: "178.15",
+    title: "Criminal diversion of prescription medications and prescriptions in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal diversion of prescription medications and prescriptions in the third degree: (1) committing a criminal diversion act where the value of the benefit exchanged exceeds one thousand dollars; or (2) committing criminal diversion in the fourth degree having previously been convicted of criminal diversion in the fourth degree. Class E felony.",
+    practiceNotes:
+      "Over $1,000 benefit or a prior fourth-degree conviction makes it a felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/178.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-178-20",
+    lawId: "PEN",
+    section: "178.20",
+    title: "Criminal diversion of prescription medications and prescriptions in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal diversion of prescription medications and prescriptions in the second degree: committing a criminal diversion act where the value of the benefit exchanged exceeds three thousand dollars. Class D felony.",
+    practiceNotes:
+      "Benefit over $3,000; value of the benefit exchanged, not drug quantity, grades the offense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/178.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-178-25",
+    lawId: "PEN",
+    section: "178.25",
+    title: "Criminal diversion of prescription medications and prescriptions in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal diversion of prescription medications and prescriptions in the first degree: committing a criminal diversion act where the value of the benefit exchanged exceeds fifty thousand dollars. Class C felony.",
+    practiceNotes:
+      "Top diversion grade over $50,000 benefit exchanged.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/178.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-178-26",
+    lawId: "PEN",
+    section: "178.26",
+    title: "Fraud and deceit related to controlled substances",
+    chapter: "Penal Law",
+    blackletter:
+      "Fraud and deceit related to controlled substances: (1) no person shall willfully (a) obtain or attempt to obtain a controlled substance, a prescription for one, or an official New York state prescription form by fraud, deceit, misrepresentation or subterfuge, by concealment of a material fact, or by use of a false name or giving a false address; (b) make a false statement in any prescription, order, application, report or record required by Public Health Law Article 33; (c) falsely assume the title of, or represent being, a licensed manufacturer, distributor, pharmacy, pharmacist, practitioner, researcher, approved institutional dispenser, owner or employee of a registered outsourcing facility or other authorized person to obtain a controlled substance; (d) make or utter any false or forged prescription or written order; (e) affix any false or forged label to a package or receptacle containing controlled substances; or (f) imprint on or affix to any controlled substance a false or forged code number or symbol. (2) Possession of a false or forged controlled-substance prescription by anyone other than a pharmacist lawfully pursuing the profession is presumptive evidence of intent to use it to illegally obtain a controlled substance. (3) Possession of a blank official prescription form by a person it was not lawfully issued to is presumptive evidence of the same intent. (4) A person supplied a controlled substance or prescription by one practitioner during treatment who, with intent to deceive, intentionally withholds or fails to disclose that fact and is supplied by another practitioner during that treatment violates this section. (5) Public Health Law 3396(1) applies. Class A misdemeanor.",
+    practiceNotes:
+      "Doctor-shopping nondisclosure and forged-prescription possession presumptions live here; presumptions are evidence, not elements.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/178.26",
+    practice: ["criminal"],
+  },
 ];
 
 
