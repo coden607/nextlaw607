@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Callable
 from urllib.parse import urlencode
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from .authority import AuthorityStatus, LegalAuthority, SourceTier
@@ -17,8 +18,11 @@ Transport = Callable[[Request], tuple[int, bytes]]
 
 
 def _default_transport(request: Request) -> tuple[int, bytes]:
-    with urlopen(request, timeout=20) as response:  # nosec: fixed HTTPS endpoint by default
-        return response.status, response.read()
+    try:
+        with urlopen(request, timeout=20) as response:  # nosec: fixed HTTPS endpoint by default
+            return response.status, response.read()
+    except HTTPError as response:
+        return response.code, response.read()
 
 
 @dataclass(frozen=True)
@@ -31,6 +35,7 @@ class CitationLookupResult:
     end_index: int | None = None
     error_message: str = ""
     cluster_ids: tuple[int, ...] = ()
+    wait_until: str | None = None
 
 
 @dataclass(frozen=True)
@@ -123,6 +128,14 @@ class CourtListenerClient:
             method="POST",
         )
         status, raw = self.transport(request)
+        if status == 429:
+            payload = json.loads(raw) if raw else {}
+            wait_until = payload.get("wait_until") if isinstance(payload, dict) else None
+            return [CitationLookupResult(
+                citation="", status=CitationExistence.UNAVAILABLE, http_status=429,
+                error_message=str(payload.get("detail") or "CourtListener request rate limit reached"),
+                wait_until=str(wait_until) if wait_until else None,
+            )]
         if status != 200:
             raise RuntimeError(f"CourtListener citation lookup request failed with HTTP {status}")
         payload = json.loads(raw)
