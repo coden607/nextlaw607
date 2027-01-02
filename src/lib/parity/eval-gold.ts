@@ -2325,6 +2325,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "180.53";
     },
   },
+  {
+    id: "retr-pen-rent-gouging-third",
+    category: "retrieval-queries",
+    detail: "rent gouging third degree less than two hundred fifty dollars lawful rental charges lease renewal -> PEN 180.55 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "rent gouging third degree less than two hundred fifty dollars lawful rental charges lease renewal",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "180.55";
+    },
+  },
+  {
+    id: "retr-pen-rent-gouging-first",
+    category: "retrieval-queries",
+    detail: "rent gouging first degree systematic ongoing course conduct three apartment units regulated separate transactions -> PEN 180.57 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "rent gouging first degree systematic ongoing course conduct three apartment units regulated separate transactions",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "180.57";
+    },
+  },
+  {
+    id: "retr-pen-rent-gouging-definition",
+    category: "retrieval-queries",
+    detail: "rent gouging definition lawful rental charges registered reported contracted court approved stipulation settlement DHCR -> PEN 180.54 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "rent gouging definition lawful rental charges registered reported contracted court approved stipulation settlement DHCR",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "180.54";
+    },
+  },
+  {
+    id: "retr-pen-fraud-insolvency",
+    category: "retrieval-queries",
+    detail: "fraud insolvency intent defraud creditor administrator assignee trustee benefit creditors conceal debtor estate -> PEN 185.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "fraud insolvency intent defraud creditor administrator assignee trustee benefit creditors conceal debtor estate",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "185.00";
+    },
+  },
+  {
+    id: "retr-pen-fraud-security-interest",
+    category: "retrieval-queries",
+    detail: "fraud involving security interest security agreement personal property fails account proceeds disposition -> PEN 185.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "fraud involving security interest security agreement personal property fails account proceeds disposition",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "185.05";
+    },
+  },
+  {
+    id: "retr-pen-fraudulent-disposition-mortgaged",
+    category: "retrieval-queries",
+    detail: "fraudulent disposition mortgaged property mortgage lien intent defraud mortgagee purchaser -> PEN 185.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "fraudulent disposition mortgaged property mortgage lien intent defraud mortgagee purchaser",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "185.10";
+    },
+  },
+  {
+    id: "retr-pen-fraudulent-disposition-conditional-sale",
+    category: "retrieval-queries",
+    detail: "fraudulent disposition conditional sale contract buyer full ownership condition performed goods -> PEN 185.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "fraudulent disposition conditional sale contract buyer full ownership condition performed goods",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "185.15";
+    },
+  },
+  {
+    id: "retr-pen-residential-mortgage-fraud-third",
+    category: "retrieval-queries",
+    detail: "residential mortgage fraud third degree proceeds exceeds three thousand dollars -> PEN 187.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "residential mortgage fraud third degree proceeds exceeds three thousand dollars",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "187.15";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },

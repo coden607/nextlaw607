@@ -8546,6 +8546,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.53",
     practice: ["criminal"],
   },
+  {
+    id: "pen-180-54",
+    lawId: "PEN",
+    section: "180.54",
+    title: "Rent gouging; definition of term",
+    chapter: "Penal Law",
+    blackletter:
+      "Rent gouging definition: as used in Article 180, lawful rental and other lawful charges means rent registered, reported or contracted for under chapter 403 of the laws of 1983, article two of the Private Housing Finance Law, or section 8 of the federal Housing Act of 1968, or rent in a court-approved stipulation of settlement, even if later decreased by DHCR or a court.",
+    practiceNotes:
+      "Baseline definition for the rent-gouging grades; the lawful charge is measured against the regulated/contracted figure, not a later decrease.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.54",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-55",
+    lawId: "PEN",
+    section: "180.55",
+    title: "Rent gouging in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Rent gouging in the third degree: in connection with leasing, renting or using real property, soliciting, accepting or agreeing to accept consideration worth less than $250 in addition to lawful rental and other lawful charges, on an understanding that furnishing it will increase, or failing to furnish it will decrease, the possibility of obtaining or renewing the lease, rental or use. Class B misdemeanor.",
+    practiceNotes:
+      "Under-$250 side payment above lawful charges tied to obtaining or renewing the lease.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.55",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-56",
+    lawId: "PEN",
+    section: "180.56",
+    title: "Rent gouging in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Rent gouging in the second degree: in connection with leasing, renting or using real property, soliciting, accepting or agreeing to accept consideration worth $250 or more in addition to lawful rental and other lawful charges, on an understanding that furnishing it will increase, or failing to furnish it will decrease, the possibility of obtaining or renewing the lease, rental or use. Class A misdemeanor.",
+    practiceNotes:
+      "Same conduct as PEN 180.55 at $250 or more; the amount alone grades it up.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.56",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-180-57",
+    lawId: "PEN",
+    section: "180.57",
+    title: "Rent gouging in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Rent gouging in the first degree: in a scheme constituting a systematic ongoing course of conduct involving three or more rent-regulated apartment units, soliciting, accepting or agreeing to accept consideration in three separate transactions, knowing it exceeds lawful rental and other lawful charges, on an understanding it affects obtaining or renewing the lease, and thereby obtaining it. Class E felony.",
+    practiceNotes:
+      "Felony grade needs a systematic scheme, three or more regulated units, three separate transactions, knowledge, and actual obtaining.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/180.57",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-185-00",
+    lawId: "PEN",
+    section: "185.00",
+    title: "Fraud in insolvency",
+    chapter: "Penal Law",
+    blackletter:
+      "Fraud in insolvency: with intent to defraud a creditor, knowing an administrator (assignee/trustee for creditors, liquidator, receiver or similar) has been or is about to be appointed, or a composition or creditor-benefit arrangement made or about to be made, conveying, concealing, destroying or encumbering the debtor's estate, obtaining a substantial part of it, presenting a writing known to contain a false material statement about the estate, or misrepresenting or refusing to disclose the estate's existence, amount or location to the administrator. Class A misdemeanor.",
+    practiceNotes:
+      "Four theories: disposing of, grabbing, false-writing, and nondisclosure; knowledge of the pending creditor proceeding plus intent to defraud are core.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/185.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-185-05",
+    lawId: "PEN",
+    section: "185.05",
+    title: "Fraud involving a security interest",
+    chapter: "Penal Law",
+    blackletter:
+      "Fraud involving a security interest: having executed a security agreement creating a security interest in personal property securing a monetary obligation, either (1) with a right to sell and a duty to account, selling or disposing of the property and wrongfully failing to account for the proceeds, or (2) with no right to sell, knowingly secreting, withholding or disposing of the property in violation of the agreement. Class A misdemeanor.",
+    practiceNotes:
+      "Two prongs turn on whether the agreement allowed sale: failure to account versus unauthorized secreting/disposal.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/185.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-185-10",
+    lawId: "PEN",
+    section: "185.10",
+    title: "Fraudulent disposition of mortgaged property",
+    chapter: "Penal Law",
+    blackletter:
+      "Fraudulent disposition of mortgaged property: having executed a mortgage of real or personal property (or an instrument intended to operate as one), selling, assigning, exchanging, secreting, injuring, destroying or otherwise disposing of property on which the mortgage is then a lien, intending to defraud the mortgagee or a purchaser. Class A misdemeanor.",
+    practiceNotes:
+      "Intent to defraud the mortgagee or purchaser, while the lien is live, is the gravamen.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/185.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-185-15",
+    lawId: "PEN",
+    section: "185.15",
+    title: "Fraudulent disposition of property subject to a conditional sale contract",
+    chapter: "Penal Law",
+    blackletter:
+      "Fraudulent disposition of property subject to a conditional sale contract: before the condition is performed, the buyer or a legal successor in interest sells, assigns, mortgages, exchanges, secretes, injures, destroys or otherwise disposes of the goods under claim of full ownership, intending to defraud another. Class A misdemeanor.",
+    practiceNotes:
+      "Claim of full ownership before the condition is performed distinguishes this from a mere contract breach.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/185.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-187-00",
+    lawId: "PEN",
+    section: "187.00",
+    title: "Definitions",
+    chapter: "Penal Law",
+    blackletter:
+      "Residential mortgage fraud definitions: person means any individual or entity; residential mortgage loan is credit primarily secured by a mortgage, deed of trust or other lien on residential real property or co-op stock/proprietary lease; residential real property is property used or intended as a home (including one-to-four family, condo and co-op units, excluding unimproved land for future dwellings); residential mortgage fraud is knowingly, with intent to defraud, presenting, causing to be presented, or preparing a written statement for soliciting, applying for, underwriting or closing such a loan (or a related county-clerk filing) that contains materially false information or conceals material information to mislead.",
+    practiceNotes:
+      "The defined act in subdivision 4 drives every grade in Article 187; proceeds amount only grades it.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/187.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-187-05",
+    lawId: "PEN",
+    section: "187.05",
+    title: "Residential mortgage fraud in the fifth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Residential mortgage fraud in the fifth degree: committing residential mortgage fraud as defined in PEN 187.00 (knowingly, with intent to defraud, presenting or preparing a materially false or misleading written statement in connection with a residential mortgage loan). Class A misdemeanor.",
+    practiceNotes:
+      "Baseline grade; no proceeds threshold.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/187.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-187-10",
+    lawId: "PEN",
+    section: "187.10",
+    title: "Residential mortgage fraud in the fourth degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Residential mortgage fraud in the fourth degree: committing residential mortgage fraud and thereby receiving proceeds or other funds aggregating more than $1,000. Class E felony.",
+    practiceNotes:
+      "Proceeds over $1,000 make it a felony.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/187.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-187-15",
+    lawId: "PEN",
+    section: "187.15",
+    title: "Residential mortgage fraud in the third degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Residential mortgage fraud in the third degree: committing residential mortgage fraud and thereby receiving proceeds or other funds aggregating more than $3,000. Class D felony.",
+    practiceNotes:
+      "Proceeds over $3,000; aggregate across the scheme.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/187.15",
+    practice: ["criminal"],
+  },
 ];
 
 
