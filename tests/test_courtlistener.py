@@ -110,3 +110,15 @@ def test_citation_lookup_preserves_per_citation_throttle_status():
     result = client.lookup_citations("x")[0]
     assert result.status.value == "unavailable"
     assert result.http_status == 429
+
+
+
+def test_citation_lookup_maps_request_level_rate_limit_without_retry():
+    client = CourtListenerClient(
+        token="x",
+        transport=lambda request: (429, json.dumps({"wait_until": "2027-01-02T09:00:00Z"}).encode()),
+    )
+    result = client.lookup_citations("41 NY3d 200")[0]
+    assert result.status.value == "unavailable"
+    assert result.http_status == 429
+    assert result.wait_until == "2027-01-02T09:00:00Z"
