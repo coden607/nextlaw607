@@ -2149,6 +2149,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "170.65";
     },
   },
+  {
+    id: "retr-pen-falsifying-business-records-second",
+    category: "retrieval-queries",
+    detail: "falsifying business records second degree false entry intent to defraud enterprise class a misdemeanor -> PEN 175.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "falsifying business records second degree false entry intent to defraud enterprise class a misdemeanor",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "175.05";
+    },
+  },
+  {
+    id: "retr-pen-falsifying-business-records-first",
+    category: "retrieval-queries",
+    detail: "falsifying business records first degree intent commit another crime aid conceal class e felony -> PEN 175.10 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "falsifying business records first degree intent commit another crime aid conceal class e felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "175.10";
+    },
+  },
+  {
+    id: "retr-pen-tampering-public-records-first",
+    category: "retrieval-queries",
+    detail: "tampering public records first degree intent to defraud removes mutilates destroys conceals class d felony -> PEN 175.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "tampering public records first degree intent to defraud removes mutilates destroys conceals class d felony",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "175.25";
+    },
+  },
+  {
+    id: "retr-pen-offering-false-instrument-second",
+    category: "retrieval-queries",
+    detail: "offering false instrument filing second degree knowing false statement public office filed registered recorded -> PEN 175.30 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "offering false instrument filing second degree knowing false statement public office filed registered recorded",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "175.30";
+    },
+  },
+  {
+    id: "retr-pen-offering-false-instrument-first",
+    category: "retrieval-queries",
+    detail: "offering false instrument filing first degree financing statement retaliation judge official duties ucc -> PEN 175.35 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "offering false instrument filing first degree financing statement retaliation judge official duties ucc",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "175.35";
+    },
+  },
+  {
+    id: "retr-pen-issuing-false-financial-statement",
+    category: "retrieval-queries",
+    detail: "issuing false financial statement financial condition ability to pay material inaccurate uttering -> PEN 175.45 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "issuing false financial statement financial condition ability to pay material inaccurate uttering",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "175.45";
+    },
+  },
+  {
+    id: "retr-pen-criminal-diversion-definitions",
+    category: "retrieval-queries",
+    detail: "criminal diversion act prescription medication pecuniary value no medical need definitions mifepristone -> PEN 178.00 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal diversion act prescription medication pecuniary value no medical need definitions mifepristone",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "178.00";
+    },
+  },
+  {
+    id: "retr-pen-fraud-deceit-controlled-substances",
+    category: "retrieval-queries",
+    detail: "fraud deceit controlled substances false name address forged prescription doctor shopping presumptive evidence -> PEN 178.26 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "fraud deceit controlled substances false name address forged prescription doctor shopping presumptive evidence",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "178.26";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
