@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from enum import Enum
 from .sources import SourceCapability, SourceRegistry
+from .opinion_provenance import CitationEvidence, evaluate_citation_evidence
 
 
 class AuthorityStatus(str, Enum):
@@ -47,6 +48,33 @@ class VerificationDecision:
 class CitationFirewall:
     def __init__(self, max_age_days: int = 90) -> None:
         self.max_age_days = max_age_days
+
+    def verify_for_proposition(
+        self,
+        authority: LegalAuthority,
+        evidence: CitationEvidence,
+        *,
+        today: date | None = None,
+    ) -> VerificationDecision:
+        """Require both authority verification and separate proposition/pinpoint evidence."""
+        authority_decision = self.verify(authority, today=today)
+        evidence_decision = evaluate_citation_evidence(evidence)
+        reasons = list(authority_decision.reasons + evidence_decision.reasons)
+        registry = SourceRegistry()
+        if evidence.source_url and not registry.is_registered_url(evidence.source_url):
+            reasons.append("proposition source URL is not registered")
+        elif evidence.source_url and (
+            not registry.is_official_url(evidence.source_url, authority.jurisdiction)
+            or not registry.supports(
+                evidence.source_url,
+                SourceCapability.PRIMARY_TEXT,
+                authority.jurisdiction,
+            )
+        ):
+            reasons.append("proposition pinpoint source is not an official primary-text source")
+        if reasons:
+            return VerificationDecision(False, "UNVERIFIED — DO NOT CITE", reasons)
+        return VerificationDecision(True, "VERIFIED", ())
 
     def verify(self, authority: LegalAuthority, *, today: date | None = None) -> VerificationDecision:
         today = today or date.today()

@@ -12,9 +12,14 @@ import { fetchOpinionText } from "./discovery/caselaw.server.ts";
 import {
   buildOpinionSearchUrl,
   enrichOpinionHit,
-  extractOpinionText,
+  extractOpinionTextWithSource,
+  orderOpinionSources,
+  parseOpinionSourceMetadata,
   parseClusterSubOpinions,
   validateDateRange,
+  type OpinionOrderingStatus,
+  type OpinionSourceMetadata,
+  type OpinionTextField,
   type RawOpinionHit,
 } from "./parity/opinion-search.ts";
 import type { ResearchHit } from "./types";
@@ -116,6 +121,12 @@ export const searchOpinions = createServerFn({ method: "POST" })
     }
   });
 
+type OpinionReaderSource = OpinionSourceMetadata & { textField: OpinionTextField };
+type OpinionReaderProvenance = {
+  opinions: OpinionReaderSource[];
+  ordering: OpinionOrderingStatus;
+};
+
 /**
  * Full opinion text for the reader. With a token: cluster -> sub_opinions
  * (max 3) API plain_text. Without one (or if the API path yields too
@@ -132,6 +143,7 @@ export const fetchOpinionFullText = createServerFn({ method: "POST" })
       source: "",
       url: data.url,
       truncated: false,
+      provenance: null,
     });
     let parsed: URL;
     try {
@@ -143,13 +155,14 @@ export const fetchOpinionFullText = createServerFn({ method: "POST" })
       return fail("Full-text reader only opens https://www.courtlistener.com opinion pages.");
     }
     const LIMIT = 150_000;
-    const finish = (text: string, source: string) => ({
+    const finish = (text: string, source: string, provenance: OpinionReaderProvenance | null = null) => ({
       ok: true as const,
       error: "",
       text: text.slice(0, LIMIT),
       source,
       url: data.url,
       truncated: text.length > LIMIT,
+      provenance,
     });
 
     const token = (process.env.COURTLISTENER_API_TOKEN?.trim() || process.env.COURTLISTENER_API_KEY?.trim());
@@ -166,16 +179,35 @@ export const fetchOpinionFullText = createServerFn({ method: "POST" })
         );
         if (clusterRes.ok) {
           const subUrls = parseClusterSubOpinions(await clusterRes.json()).slice(0, 3);
-          const parts: string[] = [];
+          const sourceRecords: Array<OpinionReaderSource & { text: string }> = [];
           for (const subUrl of subUrls) {
             const subRes = await fetch(subUrl, { headers });
             if (!subRes.ok) continue;
-            const text = extractOpinionText(await subRes.json());
-            if (text) parts.push(text);
+            const payload: unknown = await subRes.json();
+            const extracted = extractOpinionTextWithSource(payload);
+            sourceRecords.push({
+              ...parseOpinionSourceMetadata(payload),
+              textField: extracted.field,
+              text: extracted.text,
+            });
           }
-          const joined = parts.join("\n\n---\n\n");
+          const ordered = orderOpinionSources(sourceRecords);
+          const joined = ordered.items.map((item) => item.text).filter(Boolean).join("\n\n---\n\n");
           if (joined.length >= 500) {
-            return finish(joined, "CourtListener API plain text (Free Law Project)");
+            const provenance: OpinionReaderProvenance = {
+              opinions: ordered.items.map((item) => ({
+                opinionId: item.opinionId,
+                clusterId: item.clusterId,
+                mainVersionId: item.mainVersionId,
+                orderingKey: item.orderingKey,
+                opinionType: item.opinionType,
+                extractedByOcr: item.extractedByOcr,
+                downloadUrl: item.downloadUrl,
+                textField: item.textField,
+              })),
+              ordering: ordered.status,
+            };
+            return finish(joined, "CourtListener API opinion text (html_with_citations preferred)", provenance);
           }
         }
       } catch {

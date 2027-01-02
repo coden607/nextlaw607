@@ -348,24 +348,89 @@ function stripHtmlToText(html: string): string {
 }
 
 /**
- * Opinion text from a CourtListener opinion API payload. plain_text is
- * preferred when substantial (>= 200 chars); otherwise the HTML fields
- * are stripped. Returns "" when the payload carries no usable text —
- * callers must report that honestly, never invent text.
+ * Opinion text from a CourtListener opinion API payload. html_with_citations
+ * is preferred because it preserves CourtListener's linked citation markup;
+ * plain_text and other HTML fields are fallbacks. Returns "" when no usable
+ * text exists — callers must report that honestly, never invent text.
  */
-export function extractOpinionText(body: unknown): string {
-  if (!body || typeof body !== "object") return "";
+export type OpinionTextField = "html_with_citations" | "plain_text" | "html" | "html_lawbox" | "html_columbia" | "none";
+
+export type OpinionSourceMetadata = {
+  opinionId: number | null;
+  clusterId: number | null;
+  mainVersionId: number | null;
+  orderingKey: string | null;
+  opinionType: string | null;
+  extractedByOcr: boolean | null;
+  downloadUrl: string | null;
+};
+
+function positiveId(value: unknown): number | null {
+  if (typeof value === "number" && Number.isInteger(value) && value > 0) return value;
+  if (typeof value !== "string") return null;
+  const match = value.trim().match(/(?:^|\/)(\d+)\/?$/);
+  if (!match) return null;
+  const parsed = Number(match[1]);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
+}
+
+export type OpinionOrderingStatus = "ordered_by_key" | "ordering_key_incomplete" | "duplicate_ordering_keys";
+
+export function orderOpinionSources<T extends { orderingKey: string | null }>(
+  items: T[],
+): { items: T[]; status: OpinionOrderingStatus } {
+  if (items.some((item) => !item.orderingKey)) {
+    return { items, status: "ordering_key_incomplete" };
+  }
+  const keys = items.map((item) => item.orderingKey as string);
+  if (new Set(keys).size !== keys.length) {
+    return { items, status: "duplicate_ordering_keys" };
+  }
+  return {
+    items: [...items].sort((a, b) => (a.orderingKey ?? "").localeCompare(b.orderingKey ?? "")),
+    status: "ordered_by_key",
+  };
+}
+
+export function parseOpinionSourceMetadata(body: unknown): OpinionSourceMetadata {
+  if (!body || typeof body !== "object") {
+    return { opinionId: null, clusterId: null, mainVersionId: null, orderingKey: null, opinionType: null, extractedByOcr: null, downloadUrl: null };
+  }
   const rec = body as Record<string, unknown>;
+  return {
+    opinionId: positiveId(rec.id),
+    clusterId: positiveId(rec.cluster_id ?? rec.cluster),
+    mainVersionId: positiveId(rec.main_version_id ?? rec.main_version),
+    orderingKey: rec.ordering_key == null || rec.ordering_key === "" ? null : String(rec.ordering_key),
+    opinionType: typeof rec.type === "string" ? rec.type : null,
+    extractedByOcr: typeof rec.extracted_by_ocr === "boolean" ? rec.extracted_by_ocr : null,
+    downloadUrl: typeof rec.download_url === "string" ? rec.download_url : null,
+  };
+}
+
+export function extractOpinionTextWithSource(body: unknown): { text: string; field: OpinionTextField } {
+  if (!body || typeof body !== "object") return { text: "", field: "none" };
+  const rec = body as Record<string, unknown>;
+  const citationHtml = rec.html_with_citations;
+  if (typeof citationHtml === "string" && citationHtml.trim()) {
+    const text = stripHtmlToText(citationHtml);
+    if (text) return { text, field: "html_with_citations" };
+  }
   const plain = typeof rec.plain_text === "string" ? rec.plain_text.trim() : "";
-  if (plain.length >= 200) return plain;
-  for (const field of ["html_with_citations", "html", "html_lawbox", "html_columbia"]) {
+  if (plain) return { text: plain, field: "plain_text" };
+  for (const field of ["html", "html_lawbox", "html_columbia"] as const) {
     const html = rec[field];
     if (typeof html === "string" && html.trim()) {
       const text = stripHtmlToText(html);
-      if (text.length > plain.length) return text;
+      if (text) return { text, field };
     }
   }
-  return plain;
+  return { text: "", field: "none" };
+}
+
+/** html_with_citations is the preferred CourtListener text field for source-aware reading. */
+export function extractOpinionText(body: unknown): string {
+  return extractOpinionTextWithSource(body).text;
 }
 
 export type OpinionFindResult = {
