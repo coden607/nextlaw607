@@ -8702,6 +8702,162 @@ export const STATUTES: StatuteDoc[] = [
     officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/187.15",
     practice: ["criminal"],
   },
+  {
+    id: "pen-187-01",
+    lawId: "PEN",
+    section: "187.01",
+    title: "Limitation on prosecution",
+    chapter: "Penal Law",
+    blackletter:
+      "Limitation on prosecution: an individual who applies for a residential mortgage loan intending to occupy the property securing it is not liable under Article 187 as a principal, but may still be charged as an accessory if they aid another person or entity committing an Article 187 crime.",
+    practiceNotes:
+      "Owner-occupant applicants are shielded as principals only; accessory liability and other statutes are untouched.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/187.01",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-187-20",
+    lawId: "PEN",
+    section: "187.20",
+    title: "Residential mortgage fraud in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Residential mortgage fraud in the second degree: committing residential mortgage fraud as defined in PEN 187.00 and thereby receiving proceeds or other funds aggregating more than $50,000. Class C felony.",
+    practiceNotes:
+      "Proceeds over $50,000; aggregate across the scheme.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/187.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-187-25",
+    lawId: "PEN",
+    section: "187.25",
+    title: "Residential mortgage fraud in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Residential mortgage fraud in the first degree: committing residential mortgage fraud as defined in PEN 187.00 and thereby receiving proceeds or other funds aggregating more than $1,000,000. Class B felony.",
+    practiceNotes:
+      "Top grade; proceeds over one million dollars, aggregated.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/187.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-00",
+    lawId: "PEN",
+    section: "190.00",
+    title: "Issuing a bad check; definitions of terms",
+    chapter: "Penal Law",
+    blackletter:
+      "Bad-check definitions for Article 190: check means a check, draft or similar sight order not post-dated at utterance; drawer is the named primary obligor; representative drawer signs for the principal; uttering is delivering (or causing delivery) so the recipient gains rights against the drawer; passing is a payee/holder/bearer delivering another's check to a third person other than for collection; funds means money or credit; insufficient funds means no account or less than the check amount, and a no-account dishonor counts as insufficient funds.",
+    practiceNotes:
+      "Post-dated checks fall outside the definition; utter versus pass identifies the actor.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.00",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-05",
+    lawId: "PEN",
+    section: "190.05",
+    title: "Issuing a bad check",
+    chapter: "Penal Law",
+    blackletter:
+      "Issuing a bad check: either (1) as drawer or representative drawer, uttering a check knowing the drawer lacks sufficient funds with the drawee to cover it, intending or believing payment will be refused on presentation, and payment is in fact refused; or (2) passing another's check with the same knowledge, intent or belief, and actual refusal. Class B misdemeanor.",
+    practiceNotes:
+      "Knowledge plus intent/belief of refusal plus actual dishonor; amount does not grade it.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.05",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-10",
+    lawId: "PEN",
+    section: "190.10",
+    title: "Issuing a bad check; presumptions",
+    chapter: "Penal Law",
+    blackletter:
+      "Bad-check presumptions: a subscribing or representative drawer is presumed to know of insufficiency existing at utterance; intent or belief that an ultimately dishonored check would be refused is presumed if there was no account at utterance, or if funds were insufficient at utterance, presentation came within thirty days, and funds were still insufficient at presentation. Dishonor and insufficiency at presentation may be proved by notice of protest or a sworn certificate from an authorized drawee representative, which is presumptive evidence.",
+    practiceNotes:
+      "Presumptions supply knowledge/intent proof; they are evidentiary, not elements themselves.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.10",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-15",
+    lawId: "PEN",
+    section: "190.15",
+    title: "Issuing a bad check; defenses",
+    chapter: "Penal Law",
+    blackletter:
+      "Bad-check affirmative defenses: (1) the defendant or someone for them made full satisfaction of the check amount within ten days after dishonor; or (2) the defendant acted only as an employee representative drawer, without personal benefit, merely carrying out orders of the employer or a superior generally authorized to direct them.",
+    practiceNotes:
+      "Ten-day full payment after dishonor is the classic cure defense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.15",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-20",
+    lawId: "PEN",
+    section: "190.20",
+    title: "False advertising",
+    chapter: "Penal Law",
+    blackletter:
+      "False advertising: with intent to promote sale or increase consumption of property or services, making or causing a false or misleading statement in an advertisement addressed to the public or a substantial number of people, or publishing an advertisement violating the federal Truth in Lending Act chapter and its regulations. It is an affirmative defense that the statement was not knowingly or recklessly made or caused. Class A misdemeanor.",
+    practiceNotes:
+      "Public-facing ads only; lack of knowledge/recklessness is an affirmative defense.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.20",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-23",
+    lawId: "PEN",
+    section: "190.23",
+    title: "False personation",
+    chapter: "Penal Law",
+    blackletter:
+      "False personation: after being informed of the consequences, knowingly misrepresenting one's actual name, date of birth or address to a police officer or peace officer with intent to prevent the officer from ascertaining that information. Class B misdemeanor.",
+    practiceNotes:
+      "Warning of consequences first is an element; distinct from impersonating another.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.23",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-25",
+    lawId: "PEN",
+    section: "190.25",
+    title: "Criminal impersonation in the second degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal impersonation in the second degree: (1) impersonating another and acting in that character intending to obtain a benefit or injure/defraud another; (2) pretending to represent a person or organization and so acting with the same intent; (3) pretending to be a public servant (including unauthorized uniform/badge/insignia or claiming agency authority) intending to induce submission to pretended authority, solicit funds, or cause reliance; (4) impersonating another, or pretending to be a public servant, by internet/electronic communication with benefit/injury/defraud or submission/reliance intent; or (5) using another's electronic signature without permission intending benefit or injury/defraud. Class A misdemeanor.",
+    practiceNotes:
+      "Five theories; public-servant pretense needs submission, solicitation or reliance intent.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.25",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-26",
+    lawId: "PEN",
+    section: "190.26",
+    title: "Criminal impersonation in the first degree",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal impersonation in the first degree: pretending to be a police officer or federal law enforcement officer (CPL 2.15), including unauthorized uniform/badge/insignia or claiming police/federal authority, intending to induce submission or reliance and, in the course of the pretense, committing or attempting a felony; or pretending to be a licensed physician or other authorized prescriber and communicating an oral prescription to a pharmacist that must be reduced to writing under Public Health Law 3332. Class E felony.",
+    practiceNotes:
+      "Police pretense alone is second degree; felony-in-course or fake-prescriber call elevates.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.26",
+    practice: ["criminal"],
+  },
+  {
+    id: "pen-190-27",
+    lawId: "PEN",
+    section: "190.27",
+    title: "Criminal sale of a police uniform",
+    chapter: "Penal Law",
+    blackletter:
+      "Criminal sale of a police uniform: selling or offering for sale a police officer's uniform to anyone unless shown valid photo ID proving the buyer belongs to the department that authorized that uniform, or a purchase authorization for specified uniforms signed by that department's chief or commissioner accompanied by personal photo ID. Police officer includes federal law enforcement officers under CPL 2.15; uniform includes any identifying part such as shield, badge, numbers or insignia. Class A misdemeanor.",
+    practiceNotes:
+      "Seller-side offense; ID/authorization check is the compliance gate.",
+    officialUrl: "https://www.nysenate.gov/legislation/laws/PEN/190.27",
+    practice: ["criminal"],
+  },
 ];
 
 

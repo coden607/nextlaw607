@@ -2413,6 +2413,94 @@ export const GOLD_CASES: GoldCase[] = [
       return r?.lawId === "PEN" && r?.section === "187.15";
     },
   },
+  {
+    id: "retr-pen-mortgage-fraud-limitation",
+    category: "retrieval-queries",
+    detail: "limitation prosecution individual applies residential mortgage loan intends occupy accessory -> PEN 187.01 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "limitation prosecution individual applies residential mortgage loan intends occupy accessory",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "187.01";
+    },
+  },
+  {
+    id: "retr-pen-residential-mortgage-fraud-second",
+    category: "retrieval-queries",
+    detail: "residential mortgage fraud second degree proceeds exceeds fifty thousand dollars -> PEN 187.20 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "residential mortgage fraud second degree proceeds exceeds fifty thousand dollars",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "187.20";
+    },
+  },
+  {
+    id: "retr-pen-residential-mortgage-fraud-first",
+    category: "retrieval-queries",
+    detail: "residential mortgage fraud first degree proceeds exceeds one million dollars -> PEN 187.25 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "residential mortgage fraud first degree proceeds exceeds one million dollars",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "187.25";
+    },
+  },
+  {
+    id: "retr-pen-issuing-bad-check",
+    category: "retrieval-queries",
+    detail: "issuing bad check utters knowing insufficient funds payment refused presentation -> PEN 190.05 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "issuing bad check utters knowing insufficient funds payment refused presentation",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.05";
+    },
+  },
+  {
+    id: "retr-pen-bad-check-defenses",
+    category: "retrieval-queries",
+    detail: "bad check affirmative defense full satisfaction ten days dishonor employee representative -> PEN 190.15 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "bad check affirmative defense full satisfaction ten days dishonor employee representative",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.15";
+    },
+  },
+  {
+    id: "retr-pen-false-personation",
+    category: "retrieval-queries",
+    detail: "false personation informed consequences misrepresents name date birth address police officer -> PEN 190.23 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "false personation informed consequences misrepresents name date birth address police officer",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.23";
+    },
+  },
+  {
+    id: "retr-pen-criminal-impersonation-first",
+    category: "retrieval-queries",
+    detail: "criminal impersonation first degree pretends police officer commits felony pharmacist prescription -> PEN 190.26 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal impersonation first degree pretends police officer commits felony pharmacist prescription",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.26";
+    },
+  },
+  {
+    id: "retr-pen-sale-police-uniform",
+    category: "retrieval-queries",
+    detail: "criminal sale police uniform photo identification chief commissioner authorization shield badge -> PEN 190.27 first",
+    run: () => {
+      const r = searchStatuteIndex(
+        "criminal sale police uniform photo identification chief commissioner authorization shield badge",
+      )[0];
+      return r?.lawId === "PEN" && r?.section === "190.27";
+    },
+  },
   // Discovery discrepancy fixtures (Dec 30): formats as written in police
   // paperwork; false-conflict guards are as important as detection.
   { id: "disc-abbr-month", category: "discovery-discrepancies", detail: "Dec 5, 2026 abbreviated month parsed", run: () => extractDates("on Dec 5, 2026")[0] === "2026-12-05" },
