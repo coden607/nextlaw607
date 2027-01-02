@@ -1,8 +1,10 @@
+from io import StringIO
+
 from nextlaw607.opinion_provenance import (
     CitationEvidence, CitationExistence, ContentSelectionStatus,
     OpinionContentRecord, OpinionRecord, OpinionVersionStatus,
     PinpointFidelity, PropositionSupport, evaluate_citation_evidence,
-    resolve_main_version, select_opinion_text,
+    read_opinion_csv, read_opinion_contents_csv, resolve_main_version, select_opinion_text,
 )
 
 
@@ -118,3 +120,23 @@ def test_current_bulk_fields_resolve_opinion_version_and_preserve_order():
     result = resolve_main_version([old, main], 10)
     assert result.resolved
     assert result.main_version_id == 11
+
+
+
+def test_streaming_bulk_readers_parse_current_and_older_opinion_schemas():
+    old_dump = StringIO("id,cluster_id,plain_text\\n10,100,Old snapshot\\n")
+    old = list(read_opinion_csv(old_dump))
+    assert old[0].main_version_id is None
+    assert old[0].ordering_key is None
+
+    current_dump = StringIO("id,cluster_id,main_version_id,ordering_key\\n10,100,11,0001\\n")
+    current = list(read_opinion_csv(current_dump))
+    assert current[0].main_version_id == 11
+    assert current[0].ordering_key == "0001"
+
+
+def test_streaming_opinion_contents_reader_preserves_source_rows():
+    dump = StringIO("id,opinion_id,source,extraction_type,is_main_version,content\\n1,10,scan,ocr,true,Text A\\n2,10,scraper,html,false,Text B\\n")
+    rows = list(read_opinion_contents_csv(dump))
+    assert len(rows) == 2
+    assert [row.is_main_version for row in rows] == [True, False]
