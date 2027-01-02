@@ -4,7 +4,7 @@ from nextlaw607.opinion_provenance import (
     CitationEvidence, CitationExistence, ContentSelectionStatus,
     OpinionContentRecord, OpinionRecord, OpinionVersionStatus,
     PinpointFidelity, PropositionSupport, evaluate_citation_evidence,
-    read_opinion_csv, read_opinion_contents_csv, resolve_main_version, select_opinion_text,
+    read_opinion_csv, read_opinion_contents_csv, order_cluster_opinions, resolve_main_version, select_opinion_text,
 )
 
 
@@ -140,3 +140,23 @@ def test_streaming_opinion_contents_reader_preserves_source_rows():
     rows = list(read_opinion_contents_csv(dump))
     assert len(rows) == 2
     assert [row.is_main_version for row in rows] == [True, False]
+
+
+
+def test_ordering_uses_only_complete_unique_source_keys():
+    first = _opinion(id=10, ordering_key="0002")
+    second = _opinion(id=11, ordering_key="0001")
+    result = order_cluster_opinions([first, second])
+    assert result.ordered
+    assert [row.opinion_id for row in result.opinions] == [11, 10]
+
+
+def test_missing_or_duplicate_ordering_keys_abstain_without_reordering():
+    first = _opinion(id=10, ordering_key="0001")
+    second = _opinion(id=11)
+    incomplete = order_cluster_opinions([first, second])
+    assert not incomplete.ordered
+    assert [row.opinion_id for row in incomplete.opinions] == [10, 11]
+
+    duplicate = order_cluster_opinions([first, _opinion(id=12, ordering_key="0001")])
+    assert duplicate.status.value == "duplicate_keys"
