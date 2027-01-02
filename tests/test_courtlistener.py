@@ -52,3 +52,61 @@ def test_fetch_opinion_rejects_invalid_id_without_request():
     import pytest
     with pytest.raises(ValueError):
         CourtListenerClient(transport=lambda request: (200, b"{}")).fetch_opinion(0)
+
+
+
+def test_citation_lookup_parses_existence_and_cluster_identity():
+    seen = {}
+
+    def transport(request):
+        seen["method"] = request.method
+        seen["url"] = request.full_url
+        seen["body"] = request.data.decode()
+        seen["auth"] = request.get_header("Authorization")
+        return 200, json.dumps([
+            {
+                "citation": "41 NY3d 200", "normalized_citations": ["41 N.Y.3d 200"],
+                "start_index": 10, "end_index": 21, "status": 200,
+                "clusters": [{"id": 123}],
+            },
+            {
+                "citation": "1 U.S. 200", "normalized_citations": ["1 U.S. 200"],
+                "start_index": 30, "end_index": 40, "status": 404,
+                "clusters": [],
+            },
+            {
+                "citation": "1 H. 150", "normalized_citations": ["1 Handy 150", "1 Haw. 150"],
+                "start_index": 50, "end_index": 58, "status": 300,
+                "clusters": [{"id": 1}, {"id": 2}],
+            },
+        ]).encode()
+
+    client = CourtListenerClient(token="test-token", transport=transport)
+    results = client.lookup_citations("A proposition citing 41 NY3d 200; also 1 U.S. 200 and 1 H. 150.")
+    assert seen["method"] == "POST"
+    assert seen["url"].endswith("/citation-lookup/")
+    assert "text=" in seen["body"]
+    assert seen["auth"] == "Token test-token"
+    assert [item.status.value for item in results] == ["matched", "not_found", "ambiguous"]
+    assert results[0].cluster_ids == (123,)
+    assert results[2].normalized_citations == ("1 Handy 150", "1 Haw. 150")
+
+
+def test_citation_lookup_enforces_character_limit_and_requires_token():
+    import pytest
+    with pytest.raises(ValueError):
+        CourtListenerClient(token="x").lookup_citations("x" * 64001)
+    with pytest.raises(RuntimeError):
+        CourtListenerClient().lookup_citations("41 NY3d 200")
+
+
+def test_citation_lookup_preserves_per_citation_throttle_status():
+    client = CourtListenerClient(
+        token="x",
+        transport=lambda request: (200, json.dumps([
+            {"citation": "x", "status": 429, "normalized_citations": [], "clusters": []}
+        ]).encode()),
+    )
+    result = client.lookup_citations("x")[0]
+    assert result.status.value == "unavailable"
+    assert result.http_status == 429
